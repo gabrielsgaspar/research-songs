@@ -1114,12 +1114,30 @@ def score_prepare(
         list[str] | None,
         typer.Option(help="Take only the songs of this decade, such as 1980s. Repeat for more."),
     ] = None,
+    years_file: Annotated[
+        Path | None,
+        typer.Option(
+            help="A CSV file with the columns iso3 and year, and the column take (the most "
+            "songs of that year; empty for all). A country that it names takes only the "
+            "songs of those years; the other countries keep all their years."
+        ),
+    ] = None,
 ) -> None:
     """Write the batch file of the eligible songs that have no current score. Sends nothing."""
+    import csv
+
     from songs.common.paths import data_root
     from songs.stage_30_topics import scoring_run
 
-    plan = scoring_run.prepare(data_root(), countries, max_requests, decades=decade)
+    years: dict[str, dict[int, int | None]] = {}
+    if years_file is not None:
+        with years_file.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                take = row.get("take") or None
+                years.setdefault(row["iso3"].upper(), {})[int(row["year"])] = take and int(take)
+    plan = scoring_run.prepare(
+        data_root(), countries, max_requests, decades=decade, years=years or None
+    )
     for code, counts in plan["countries"].items():
         typer.echo(
             f"{code}: "

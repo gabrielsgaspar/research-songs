@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 102,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 359229,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 44070,
+    "reasoning_tokens": 22447,
+    "request_error": 0,
+    "requests": 102,
+    "songs_non_song": 1,
+    "songs_song_lyrics": 101
+  },
+  "collected_utc": "2026-11-27T20:14:56Z",
+  "decades": [],
+  "iso3": "DEU",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 231990,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 86455,
+    "requests": 102,
+    "reused": 0,
+    "scored": 145433,
+    "scores_folder": "lyrics/DEU/scores/20261125T165022Z/",
+    "songs": 294172,
+    "songs_folder": "lyrics/DEU/songs/20261127T124232Z/",
+    "songs_to_score": 102
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0667,
+  "run_id": "20261127T161526Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/DEU/scores/20261127T201505Z/",
+  "usage_usd": 0.0624
+}
