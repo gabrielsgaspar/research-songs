@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 4,
+  "backfilled": false,
+  "bulk_file": "raw/manual_review/SAU/20261128/SAU_shortlist_recovery_reviewed.xlsx",
+  "campaign_id": "20261128T161143Z",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T16:11:43Z",
+  "iso3": "SAU",
+  "known_gaps": [
+    "Web evidence without local lyric text and uncertain dates were left for review."
+  ],
+  "limits_hit": null,
+  "notes": "",
+  "request_delay_seconds": 0,
+  "requests_sent": 0,
+  "route": "manual_review",
+  "rows_added": 142,
+  "run_id": "20261128T161143Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 142,
+  "songs_attempted": 147,
+  "songs_rejected": {
+    "Artist and title already held": 2,
+    "Lyric text already held": 1,
+    "Source record already held": 2
+  },
+  "source": "review_workbook",
+  "started_utc": "2026-11-28T16:11:43Z",
+  "state": "complete"
+}
