@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 1388,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 5045155,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 609685,
+    "reasoning_tokens": 315438,
+    "request_error": 0,
+    "requests": 1388,
+    "songs_non_song": 9,
+    "songs_song_lyrics": 1379
+  },
+  "collected_utc": "2026-11-27T20:57:33Z",
+  "decades": [],
+  "iso3": "VEN",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 11074,
+    "in_open_run": 0,
+    "left_for_next_run": 119,
+    "other_decade": 3032,
+    "requests": 1388,
+    "reused": 0,
+    "scored": 6535,
+    "scores_folder": "lyrics/VEN/scores/20261125T143709Z/",
+    "songs": 13165,
+    "songs_folder": "lyrics/VEN/songs/20261126T121238Z/",
+    "songs_to_score": 1388
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0783,
+  "run_id": "20261127T171347Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/VEN/scores/20261127T205742Z/",
+  "usage_usd": 0.8703
+}
