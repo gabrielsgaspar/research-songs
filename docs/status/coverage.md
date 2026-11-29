@@ -97,7 +97,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [HRV](../../countries/HRV/) | 20 | 2026-11-29 | dump_name, manual_review, old_layout | cuspajz, genius, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama | 26999 |
 | [HTI](../../countries/HTI/) | 11 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline, wikimizik | 2056 |
 | [HUN](../../countries/HUN/) | 6 | 2026-11-27 | dump_name, old_layout | genius, lrclib, old_pipeline | 26265 |
-| [IDN](../../countries/IDN/) | 6 | 2026-11-27 | dump_name, old_layout | genius, lrclib, old_pipeline | 24988 |
+| [IDN](../../countries/IDN/) | 7 | 2026-11-29 | dump_name, live, old_layout | genius, kapanlagi, lrclib, old_pipeline | 24988 |
 | [IND](../../countries/IND/) | 12 | 2026-11-29 | dump_name, old_layout | genius, giitaayan, gitimala, lrclib, old_pipeline | 50339 |
 | [IRL](../../countries/IRL/) | 6 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 28933 |
 | [IRN](../../countries/IRN/) | 14 | 2026-11-28 | dump_name, old_layout | genius, lrclib, musicdel, mustext, old_pipeline, ritmahang, zibamatn | 12150 |
