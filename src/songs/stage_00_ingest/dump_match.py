@@ -141,6 +141,8 @@ DOMINANCE = 5
 # The only Discogs artist of a name with no home release is taken when the name has two
 # words or this many letters: a short name of one word is the name of many people.
 MIN_ONLY_NAME_LETTERS = 8
+# The roster tag of an artist that a lyric site listed for the country, with no check.
+UNVERIFIED_TAG = "source_profile_unverified"
 # Discogs marks the second artist of one name as "Name (2)".
 _HOMONYM = r"\s\(\d+\)$"
 # The order in which the result of one roster artist wins over that of another.
@@ -1044,6 +1046,8 @@ def discogs_ids(country: Path, discogs: Path, iso3: str) -> dict:
        and the key has two words or `MIN_ONLY_NAME_LETTERS` letters (`by_only_name`). The
        roster gives the country, and the name gives the artist. Many such artists work
        abroad, so `songs lyrics roster-check` must run after an import with this rule.
+       A roster artist with the tag `UNVERIFIED_TAG` gets no id by this step: nothing
+       but a lyric site gives its country, so the roster does not give the country.
 
     Two or more roster artists of the country with the same key all get the chosen id
     (`by_same_key` counts them when one Discogs artist has the key). No other roster
@@ -1065,6 +1069,13 @@ def discogs_ids(country: Path, discogs: Path, iso3: str) -> dict:
             "artist_id, artist_name, discogs_artist_id",
         )
         ids = {artist_id: int(number) for artist_id, _, number in roster if number}
+        unverified = {
+            row[0]
+            for row in schemas.read_table(schemas.COUNTRY_ARTISTS, country, connection)
+            .filter(f"country_tag = '{UNVERIFIED_TAG}'")
+            .project("artist_id")
+            .fetchall()
+        }
         named_before = set()
         if (country / schemas.COUNTRY_LINKS.file).is_file():
             named_before = {
@@ -1138,6 +1149,9 @@ def discogs_ids(country: Path, discogs: Path, iso3: str) -> dict:
             failed = "id_taken" if pick in taken else reason
             result[failed] += len(artists)
             continue
+        if reason == "by_only_name":
+            result["no_home_release"] += sum(artist_id in unverified for artist_id in artists)
+            artists = [artist_id for artist_id in artists if artist_id not in unverified]
         if reason:
             result[reason] += len(artists)
         for artist_id in artists:

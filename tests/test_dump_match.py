@@ -1227,17 +1227,25 @@ def test_the_only_discogs_artist_of_a_long_name_gets_the_id_with_no_home_release
     write(
         schemas.COUNTRY_ARTISTS,
         country,
-        [artist("a1", "Hanna Gunnarsdottir"), artist("a2", "Hanna"), artist("a3", "Gunnhildur")],
+        [
+            artist("a1", "Hanna Gunnarsdottir"),
+            artist("a2", "Hanna"),
+            artist("a3", "Gunnhildur"),
+            # Only a lyric site gives the country of this artist.
+            artist("a4", "Sigrun Halldorsdottir") | {"country_tag": dump_match.UNVERIFIED_TAG},
+        ],
     )
-    # No release in Iceland credits one of the three Discogs artists.
+    # No release in Iceland credits one of the four Discogs artists.
     write_named_discogs(
-        tmp_path / "discogs", "(81, 'Hanna Gunnarsdottir'), (82, 'Hanna'), (83, 'Gunnhildur (2)')"
+        tmp_path / "discogs",
+        "(81, 'Hanna Gunnarsdottir'), (82, 'Hanna'), (83, 'Gunnhildur (2)'), "
+        "(84, 'Sigrun Halldorsdottir')",
     )
 
     found = dump_match.discogs_ids(country, tmp_path / "discogs", "ISL")
 
     assert found["by_name"] == {"a1": (81, "Hanna Gunnarsdottir"), "a3": (83, "Gunnhildur (2)")}
-    assert (found["by_only_name"], found["no_home_release"]) == (2, 1)
+    assert (found["by_only_name"], found["no_home_release"]) == (2, 2)
 
 
 def test_a_title_meets_its_track_in_another_script_or_spelling(tmp_path):
