@@ -4,11 +4,17 @@
                                                   folder of each country
     out  clean/quality/text_copies/<YYYYMMDD>/    text_copies.parquet, _MANIFEST.json
 
-A song B is a text copy of a song A of the same country when one of two conditions
+A song B is a text copy of a song A of the same country when one of three conditions
 holds (the keys are those of `songs.common.lyric_hash`):
 
 1. `same_text`: A and B have the same `text_key`, for any two artists.
 2. `same_artist_start`: A and B have the same `artist_id` and the same `start_key`.
+3. `same_artist_lines`: A and B have the same `artist_id` and share most of their long
+   lines. A long line has `MIN_LINE_CHARS` kept characters or more, and each song
+   counts a line one time. The two songs share `MIN_SHARED` long lines or more, and
+   `MIN_SHARE` or more of the long lines of the song with fewer of them. A song with
+   fewer than `MIN_LINES` long lines is never such a copy. This finds a live version
+   or a second release of a song, whose text differs in some lines.
 
 A text with no key is never a copy. A song of any route can be marked: a campaign
 song (route `dump_name`) or an older song. The duplicate decisions of the old
@@ -25,19 +31,26 @@ The songs of one key are a group, and one song represents the group, in this ord
    its lists as `eligible_songs.load_rule` does: the tracked files in
    `resources/lyrics/`, the newest song quarantine folder of the data folder (it
    must exist), and the newest artist country table when the data folder has one.
-2. An older song before a campaign song. So a campaign song represents a group
-   only when another rule leaves out every older song of the group.
-3. Of the older songs, the song with the earliest year, and a song with no year
+2. A linked song before a song with no link. A linked song has a row in
+   `links.parquet` of the folder, and its artist has a Discogs artist id. Discogs
+   confirms its title and its year.
+3. An older song before a campaign song.
+4. Of the older songs, the song with the earliest year, and a song with no year
    last. An analysis by country and year cannot use a song with no year, and the
    year of a re-release or of a cover is later than the year of the first release.
-4. The smallest `run_id`, then the smallest `song_id`, so that the order is stable.
+5. The smallest `run_id`, then the smallest `song_id`, so that the order is stable.
 
 Every other song of the group gets one row, with that song as `kept_song_id`. The
 reason is `same_text` when the song is not the first of its `same_text` group, else
 `same_artist_start`. The first song in `ORDER` of a set of linked groups is never
 marked, so each text keeps one song.
 
-The rule reads each text one time, on two threads, one country at a time. The data
+The condition `same_artist_lines` reads only the songs that the two keys did not
+mark. It makes no chain: the songs are read in `ORDER`, and a song is a copy only
+when a song that stays shares its lines directly. So the kept song of each such copy
+has `MIN_SHARE` of its lines or more.
+
+The rule reads each text two times, on two threads, one country at a time. The data
 folders are write-once, so the rule marks the copies and deletes nothing; the rule
 for eligible songs leaves the marked songs out.
 """
@@ -50,13 +63,70 @@ import duckdb
 import pandas as pd
 
 from songs.common import lyric_hash, manifests, paths, schemas
-from songs.common.schemas import SAME_ARTIST_START, SAME_TEXT
+from songs.common.schemas import SAME_ARTIST_LINES, SAME_ARTIST_START, SAME_TEXT
 from songs.stage_50_analysis import eligible_songs
 
 ROUTE = "dump_name"
 # The order of the songs of a group; `campaign` is true for the route `ROUTE`.
-ORDER = "left_out, campaign, old_year NULLS LAST, run_id, song_id"
+ORDER = "left_out, NOT linked, campaign, old_year NULLS LAST, run_id, song_id"
+MIN_LINE_CHARS, MIN_LINES, MIN_SHARED, MIN_SHARE = 20, 4, 3, 0.6
 NO_COPIES = "SELECT NULL::VARCHAR AS country_iso3, NULL::VARCHAR AS song_id WHERE false"
+
+
+def _linked_sql(folder: Path) -> str:
+    """Return the SQL test of a linked song: a Discogs track link and a Discogs artist id."""
+    links = folder / schemas.COUNTRY_LINKS.file
+    artists = folder / schemas.COUNTRY_ARTISTS.file
+    if not (links.exists() and artists.exists()):
+        return "false"
+    return (
+        f"(song_id IN (SELECT song_id FROM '{links.as_posix()}') AND artist_id IN ("
+        f"SELECT artist_id FROM '{artists.as_posix()}' WHERE discogs_artist_id IS NOT NULL))"
+    )
+
+
+def _line_copies(connection: duckdb.DuckDBPyConnection) -> list[tuple]:
+    """Return (song id, kept song id, campaign) of the `same_artist_lines` copies.
+
+    Reads the tables `keyed` and `marked` and the view `songs` of `country_copies`.
+    """
+    connection.execute(
+        f"CREATE TEMP TABLE ranked AS SELECT song_id, artist_id, campaign, "
+        f"row_number() OVER (ORDER BY {ORDER}) AS rank FROM keyed "
+        "WHERE text_key IS NOT NULL AND song_id NOT IN (SELECT song_id FROM marked)"
+    )
+    connection.execute(
+        rf"""
+        CREATE TEMP TABLE lines AS SELECT DISTINCT rank, artist_id, hash(line) AS line
+        FROM (
+            SELECT rank, ranked.artist_id, regexp_replace(lower(nfc_normalize(
+                unnest(string_split(lyrics, chr(10))))), '[^\p{{L}}\p{{N}}]', '', 'g') AS line
+            FROM ranked JOIN songs USING (song_id)
+        )
+        WHERE length(line) >= {MIN_LINE_CHARS}
+        """
+    )
+    connection.execute(
+        "CREATE TEMP TABLE sizes AS SELECT rank, count(*) AS size FROM lines "
+        f"GROUP BY rank HAVING count(*) >= {MIN_LINES}"
+    )
+    pairs = connection.execute(
+        f"""
+        SELECT a.rank, b.rank FROM lines a
+        JOIN lines b ON a.artist_id = b.artist_id AND a.line = b.line AND b.rank < a.rank
+        JOIN sizes x ON x.rank = a.rank JOIN sizes y ON y.rank = b.rank
+        GROUP BY a.rank, b.rank, x.size, y.size
+        HAVING count(*) >= {MIN_SHARED} AND count(*) >= {MIN_SHARE} * least(x.size, y.size)
+        ORDER BY a.rank, b.rank
+        """
+    ).fetchall()
+    # The pairs come in `ORDER`, so each earlier song is settled when a pair names it.
+    kept: dict[int, int] = {}
+    for rank, earlier in pairs:
+        if rank not in kept and earlier not in kept:
+            kept[rank] = earlier
+    names = dict(connection.execute("SELECT rank, (song_id, campaign) FROM ranked").fetchall())
+    return [(names[rank][0], names[kept[rank]][0], names[rank][1]) for rank in sorted(kept)]
 
 
 def country_copies(folder: Path, iso3: str, data: Path) -> tuple[list[tuple], dict[str, int]]:
@@ -80,7 +150,7 @@ def country_copies(folder: Path, iso3: str, data: Path) -> tuple[list[tuple], di
         connection.execute(
             "CREATE TEMP TABLE keyed AS SELECT song_id, artist_id, run_id, "
             f"coalesce(route = '{ROUTE}', false) AS campaign, "
-            "ineligible_reason IS NOT NULL AS left_out, "
+            f"ineligible_reason IS NOT NULL AS left_out, {_linked_sql(folder)} AS linked, "
             f"CASE WHEN NOT campaign THEN year END AS old_year, {lyric_hash.text_keys_sql()} "
             "FROM songs"
         )
@@ -88,9 +158,10 @@ def country_copies(folder: Path, iso3: str, data: Path) -> tuple[list[tuple], di
             "SELECT count(*), coalesce(count_if(campaign), 0), "
             "coalesce(count_if(text_key IS NULL), 0) FROM keyed"
         ).fetchall()[0]
-        rows = connection.execute(
+        code = paths.check_iso3(iso3)
+        connection.execute(
             f"""
-            SELECT '{paths.check_iso3(iso3)}', song_id,
+            CREATE TEMP TABLE marked AS SELECT '{code}', song_id,
                 CASE WHEN text_first <> song_id THEN text_first ELSE start_first END,
                 CASE WHEN text_first <> song_id THEN '{SAME_TEXT}' ELSE '{SAME_ARTIST_START}' END,
                 campaign
@@ -103,15 +174,21 @@ def country_copies(folder: Path, iso3: str, data: Path) -> tuple[list[tuple], di
                 FROM keyed WHERE text_key IS NOT NULL
             )
             WHERE text_first <> song_id OR start_first <> song_id
-            ORDER BY song_id
             """
-        ).fetchall()
+        )
+        rows = connection.execute("SELECT * FROM marked").fetchall()
+        rows += [
+            (code, song_id, kept, SAME_ARTIST_LINES, campaign)
+            for song_id, kept, campaign in _line_copies(connection)
+        ]
+        rows.sort(key=lambda row: row[1])
     counts = {
         "songs_in": songs_in,
         "campaign_songs": campaign,
         "songs_no_key": no_key,
         SAME_TEXT: sum(row[3] == SAME_TEXT for row in rows),
         SAME_ARTIST_START: sum(row[3] == SAME_ARTIST_START for row in rows),
+        SAME_ARTIST_LINES: sum(row[3] == SAME_ARTIST_LINES for row in rows),
         "campaign_copies": sum(row[4] for row in rows),
     }
     return [row[:4] for row in rows], counts
@@ -135,6 +212,7 @@ def check_copies(data: Path, *, write: bool = False, today: date | None = None) 
         "songs_no_key",
         SAME_TEXT,
         SAME_ARTIST_START,
+        SAME_ARTIST_LINES,
         "campaign_copies",
     )
     counts = dict.fromkeys(("countries", *names, "copies"), 0)

@@ -370,19 +370,23 @@ Two places read the newest complete folder. The rule for eligible songs leaves o
 
 A country can hold the same lyrics two or more times, from a second source with other punctuation or spacing. A campaign can add such a copy, and the old pipeline holds many: on 2026-11-24, 554,752 of the 4,295,956 older songs had the same `text_key` as another older song of the same country, and the duplicate checks of the old pipeline flagged only 51,443 of them. `songs lyrics copy-check --write` writes `clean/quality/text_copies/<YYYYMMDD>/` (`src/songs/stage_10_clean/text_copies.py`). Without `--write`, the command only prints the counts. It reads the newest complete songs folder of every country, one country at a time. No person checks a row.
 
-The keys are those of `songs.common.lyric_hash`: the text in lower case with only its letters and digits, of any script. A kept text of fewer than 30 characters has no key. A song B is a text copy of a song A of the same country when one of two conditions holds:
+The keys are those of `songs.common.lyric_hash`: the text in lower case with only its letters and digits, of any script. A kept text of fewer than 30 characters has no key. A song B is a text copy of a song A of the same country when one of three conditions holds:
 
 1. `same_text`: A and B have the same `text_key`, for any two artists.
 2. `same_artist_start`: A and B have the same `artist_id` and the same `start_key`, the key of the first 300 kept characters.
+3. `same_artist_lines`: A and B have the same `artist_id` and share most of their long lines. A long line has 20 kept characters or more, and each song counts a line one time. The two songs share 3 long lines or more, and 60% or more of the long lines of the song with fewer of them. A song with fewer than 4 long lines is never such a copy. This finds a live version or a second release of a song, whose text differs in some lines.
 
 A song of any route can be a copy. The songs of one key are a group. One song represents the group, in this order:
 
 1. A song that the rule for eligible songs lets in before a song that it leaves out for another reason than `text_copy` (for example an old duplicate flag, the song quarantine list or a year out of range). The check calls `classify` with no text copies, and reads its lists as `load_rule` does, so the data folder needs a song quarantine folder. A song left out that represents a group would leave out the whole text.
-2. An older song before a campaign song (route `dump_name`). So a campaign song represents a group only when another rule leaves out every older song of the group.
-3. Of the older songs, the song with the earliest year, and a song with no year last. An analysis by country and year cannot use a song with no year, and the year of a re-release or of a cover is later than the year of the first release.
-4. The smallest `run_id`, then the smallest `song_id`.
+2. A linked song before a song with no link. A linked song has a row in `links.parquet` of its folder, and its artist has a Discogs artist id. Discogs confirms its title and its year.
+3. An older song before a campaign song (route `dump_name`).
+4. Of the older songs, the song with the earliest year, and a song with no year last. An analysis by country and year cannot use a song with no year, and the year of a re-release or of a cover is later than the year of the first release.
+5. The smallest `run_id`, then the smallest `song_id`.
 
 Each other song of the group gets one row, with that song as `kept_song_id`. The reason is `same_text` when the song is not the first of its `same_text` group, else `same_artist_start`. The first song of a set of linked groups is never a copy, so each text keeps one song.
+
+The condition `same_artist_lines` reads only the songs that the two keys did not mark. It makes no chain: the check reads the songs in the order above, and a song is a copy only when a song that stays shares its lines directly. On 2026-11-29, in a count for the USA, 93.3% of 317,974 such copies with no link had the Discogs title of their linked copy in the page address of their source. For a random other song of the same artist the rate was 0.1%. The count used sets of songs with a chain, so it is a lower limit for this rule.
 
 The folders of the data are write-once, so the table marks the copies and deletes nothing. The rule for eligible songs leaves out a song that the newest complete table lists, with the reason `text_copy` (section "Analysis release"). With no such folder, the rule leaves out no song for this reason. An import of a dump holds back a new copy before it enters (`held_text`, see `countries/README.md`). The manifest names the songs folder of each country that the rule read. It counts the songs read, the campaign songs, the songs whose text has no key, the copies by reason, and the copies that are campaign songs (`campaign_copies`).
 
@@ -426,8 +430,8 @@ Folder: `clean/quality/text_copies/<YYYYMMDD>/`. Key: `country_iso3`, `song_id`.
 | --- | --- | --- | --- |
 | `country_iso3` | string | yes | Country of the song |
 | `song_id` | string | yes | The copy: a song of any route in `songs.parquet` of the country |
-| `kept_song_id` | string | yes | The song of the same country that represents the group: a song that no other rule for eligible songs leaves out; then an older song before a song of the route `dump_name`; of the older songs, the earliest year, with no year last; then the smallest `run_id` and the smallest `song_id` |
-| `reason` | string | yes | `same_text`: the same `text_key` as the kept song (`songs.common.lyric_hash`). `same_artist_start`: the same artist and the same `start_key` |
+| `kept_song_id` | string | yes | The song of the same country that represents the group: a song that no other rule for eligible songs leaves out; then a song with a Discogs link before a song with none; then an older song before a song of the route `dump_name`; of the older songs, the earliest year, with no year last; then the smallest `run_id` and the smallest `song_id` |
+| `reason` | string | yes | `same_text`: the same `text_key` as the kept song (`songs.common.lyric_hash`). `same_artist_start`: the same artist and the same `start_key`. `same_artist_lines`: the same artist and most long lines of the text |
 
 ### `uncredited_songs.parquet`: one row per campaign song whose dump credit does not name its roster artist
 
