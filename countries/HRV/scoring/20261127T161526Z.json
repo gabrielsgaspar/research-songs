@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 279,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 972497,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 125754,
+    "reasoning_tokens": 66606,
+    "request_error": 0,
+    "requests": 279,
+    "songs_song_lyrics": 279
+  },
+  "collected_utc": "2026-11-27T20:14:56Z",
+  "decades": [],
+  "iso3": "HRV",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 25110,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 8271,
+    "requests": 279,
+    "reused": 0,
+    "scored": 16560,
+    "scores_folder": "lyrics/HRV/scores/20261124T214134Z/",
+    "songs": 26998,
+    "songs_folder": "lyrics/HRV/songs/20261126T014830Z/",
+    "songs_to_score": 279
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0667,
+  "run_id": "20261127T161526Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/HRV/scores/20261127T201510Z/",
+  "usage_usd": 0.1727
+}
