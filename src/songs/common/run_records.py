@@ -28,6 +28,7 @@ ROUTES = (
     "archive",
     "dump_name",
     "held_title",
+    "drop_copies",
     "local_source",
     "manual_review",
     "old_layout",

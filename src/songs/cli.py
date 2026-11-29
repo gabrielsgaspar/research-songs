@@ -1027,6 +1027,42 @@ def lyrics_copy_check(
     typer.echo(f"wrote {result['folder']}" if write else "dry run: nothing written")
 
 
+@lyrics_app.command("drop-copies")
+def lyrics_drop_copies(
+    countries: Annotated[list[str], typer.Argument(help="Country codes, three capital letters.")],
+    write: Annotated[
+        bool,
+        typer.Option("--write", help="Write the folders. Without it, the command only prints."),
+    ] = False,
+    reason: Annotated[
+        str | None, typer.Option(help="Why the run repeats with the same table of copies.")
+    ] = None,
+) -> None:
+    """Write a songs folder of each country without the text copies of a linked song.
+
+    A copy stays when its kept song has no Discogs link, or when only the copy has a score.
+    The earlier folders keep every row. Run `songs lyrics copy-check --write` first.
+    """
+    from songs.common.paths import data_root
+    from songs.stage_10_clean import text_copies
+
+    typer.echo("country	songs	copies	dropped	stay: " + ", ".join(text_copies.STAYS))
+    for code in map(_country, countries):
+        try:
+            found = text_copies.drop_copies(data_root(), code, write=write, repeat_reason=reason)
+        except (FileNotFoundError, ValueError) as error:
+            typer.echo(f"error: {error}", err=True)
+            raise typer.Exit(1) from error
+        stays = ", ".join(str(found["stays"][name]) for name in text_copies.STAYS)
+        typer.echo(
+            f"{code}	{found['songs']}	{found['copies']}	{found['dropped']}	{stays}"
+        )
+        if found["path"] is not None:
+            typer.echo(f"wrote {found['path']}")
+    if not write:
+        typer.echo("dry run: nothing written")
+
+
 @lyrics_app.command("credit-check")
 def lyrics_credit_check(
     write: Annotated[
