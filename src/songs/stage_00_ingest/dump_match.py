@@ -162,6 +162,9 @@ ARTIST_OTHER_COUNTRY = "artist_other_country"
 # The class of a song that the import would add, whose text the country holds or the import adds.
 HELD_TEXT = "held_text"
 ROUTE = "dump_name"
+# The run that gives a year to songs that a country holds, and the source key of its record.
+HELD_ROUTE = "held_title"
+HELD_SOURCE = "held_songs"
 # A person's decision on a close match wins over `same_numbers`.
 REVIEWED_FILE = Path("resources") / "lyrics" / "reviewed_close_matches.csv"
 # The tracked country of an artist; it wins over the table of artist countries.
@@ -1269,7 +1272,13 @@ def variant_keys(
 
 
 def match_discogs(
-    songs: list[dict], country: Path, discogs: Path, iso3: str, new_artists: dict | None = None
+    songs: list[dict],
+    country: Path,
+    discogs: Path,
+    iso3: str,
+    new_artists: dict | None = None,
+    *,
+    held: bool = False,
 ) -> list[dict]:
     """Look for each roster_new song of `match_dump` in the Discogs tracks of its artist.
 
@@ -1286,7 +1295,9 @@ def match_discogs(
     with the shortest title is added, and the first one when two are equally short.
     A song with more than one roster artist is looked up for each artist that has a
     Discogs id; `_ARTIST_ORDER` chooses the artist, and `roster_artist_id` names it.
-    An artist of `new_artists` has the Discogs id that it gives.
+    An artist of `new_artists` has the Discogs id that it gives. With `held`, the songs
+    are songs of the folder `country` itself (`date_held_songs`), so a song of the
+    folder with the same loose title key does not hold them back.
     """
     resolved = discogs_ids(country.resolve(), discogs.resolve(), iso3)
     discogs_of, by_name = resolved["ids"], resolved["by_name"]
@@ -1368,7 +1379,7 @@ def match_discogs(
         """Return the class, the hits and the close score of a song for one roster artist."""
         by_exact, by_loose, keys, by_bridge = tracks_of(int(discogs_of[artist_id]))
         exact, loose = name_key(song["song_name"]), loose_key(song["song_name"])
-        if (artist_id, loose) in held_loose:
+        if not held and (artist_id, loose) in held_loose:
             return "held_loose_title", [], None
         kind, hits, score = "exact", by_exact.get(exact, []), None
         if not hits:
@@ -1999,3 +2010,149 @@ def import_dump(
                 f"same numbers, or {REVIEWED_FILE.as_posix()} accepts them."
             ).strip()
     return {"path": out, "songs_attempted": plan["songs_in"], "rejected": rejected, **counts}
+
+
+def date_held_songs(
+    data: Path,
+    iso3: str,
+    discogs: Path | None = None,
+    *,
+    countries: Path | None = None,
+    repeat_reason: str | None = None,
+) -> dict:
+    """Give a year to the songs of a country that have no year and no Discogs link.
+
+    Each such song is looked up in the Discogs tracks of its roster artist with
+    `match_discogs`, as a dump song is. A song gets the year of its track when the class
+    is one of `ADDED` and the track has a year. The command writes a new folder
+    `lyrics/<ISO3>/songs/<run id>/`: each song that got a year replaces its earlier row
+    and gets a link whose match method starts with `held_`. No song is added or removed,
+    and the stored text hash of a song stays. The run record has the route `HELD_ROUTE`,
+    the songs read (`songs_attempted`), the songs that got a year (`songs_accepted`) and
+    every other song by reason. A song with no title key is not looked up. When no song
+    gets a year, the command writes no folder and no run record, and `path` is None. A second run
+    with the same Discogs folder needs `repeat_reason`.
+    """
+    paths.check_iso3(iso3)
+    earlier = paths.latest_country_songs_dir(data, iso3)
+    if earlier is None:
+        raise FileNotFoundError(f"no songs folder of {iso3}")
+    discogs = _discogs_folder(data, discogs).resolve()
+    inside = discogs.is_relative_to(data.resolve())
+    catalog = paths.data_relative(data.resolve(), discogs) if inside else discogs.name
+    manifests.read_manifest(earlier)
+    with duckdb.connect() as connection:
+        songs = schemas.read_table(schemas.COUNTRY_SONGS, earlier, connection, fill_absent=True)
+        schemas.read_table(schemas.COUNTRY_LINKS, earlier, connection).filter(
+            "discogs_release_id IS NOT NULL"
+        ).project("song_id").create_view("linked")
+        waiting = songs.filter("year IS NULL AND song_id NOT IN (SELECT song_id FROM linked)").df()
+        roster = {
+            row[0]: row[1:]
+            for row in schemas.read_table(schemas.COUNTRY_ARTISTS, earlier, connection)
+            .project("artist_id, discogs_artist_id, country_tag")
+            .fetchall()
+        }
+    candidates = [
+        {
+            "source_song_id": song_id,
+            "class": "roster_new",
+            "song_name": title,
+            "roster_artist_ids": [artist_id],
+        }
+        for song_id, artist_id, title in zip(
+            waiting["song_id"], waiting["artist_id"], waiting["song_name"].fillna(""), strict=True
+        )
+        if name_key(title)
+    ]
+    matches = match_discogs(candidates, earlier, discogs, iso3, held=True)
+    chosen = {
+        row["source_song_id"]: row
+        for row in matches
+        if row["discogs_class"] in ADDED and row.get("year")
+    }
+    rejected = Counter(
+        "track_without_year" if row["discogs_class"] in ADDED else row["discogs_class"]
+        for row in matches
+        if row["source_song_id"] not in chosen
+    ) + Counter({"no_title_key": len(waiting) - len(candidates)})
+    if not chosen:
+        return {
+            "path": None,
+            "songs_attempted": len(waiting),
+            "songs_dated": 0,
+            "rejected": dict(rejected),
+        }
+    with run_records.record_run(
+        iso3,
+        HELD_ROUTE,
+        HELD_SOURCE,
+        countries=countries,
+        bulk_file=catalog,
+        repeat_reason=repeat_reason,
+    ) as record:
+        if earlier.name >= record.run_id:
+            raise ValueError(f"{earlier} is not older than this run ({record.run_id})")
+        dated = waiting[waiting["song_id"].isin(chosen)].drop(columns=["run_id", "collected_utc"])
+        found = [chosen[song_id] for song_id in dated["song_id"]]
+        dated = dated.assign(
+            year=[row["year"] for row in found],
+            year_source="discogs",
+            year_basis="discogs_earliest_release",
+            discogs_artist_id=[
+                roster[row["roster_artist_id"]][0] or row["discogs_artist_id"] for row in found
+            ],
+            country_tag=[roster[row["roster_artist_id"]][1] for row in found],
+        ).astype({"year": "Int64"})
+        new_links = dated[
+            ["country_iso3", "song_id", "artist_id", "source", "source_song_id", "song_url"]
+        ].assign(
+            discogs_release_id=[row["discogs_release_id"] for row in found],
+            discogs_track_index=[row["discogs_track_index"] for row in found],
+            discogs_title=[row["discogs_title"] for row in found],
+            source_title=list(dated["song_name"]),
+            match_method=[row["match_method"].replace("dump_", "held_", 1) for row in found],
+            match_score=[row["match_score"] for row in found],
+        )
+        out = paths.country_songs_dir(data, iso3, record.run_id)
+        out.mkdir(parents=True, exist_ok=False)
+        named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
+        counts = review_workbooks.write_country_songs(
+            dated,
+            earlier,
+            out,
+            record.run_id,
+            record.started_utc,
+            new_links,
+            _ids_of_earlier_links(earlier, named),
+            preserve_parent_hashes=True,
+        )
+        manifests.write_manifest(
+            data,
+            out,
+            "country_songs",
+            country_iso3=iso3,
+            run_id=record.run_id,
+            inputs=[paths.data_relative(data, earlier), *([catalog] if inside else [])],
+            counts=counts
+            | {"held_songs_with_no_year": len(waiting), "held_songs_dated": len(dated)}
+            | {f"held_songs_{name}": value for name, value in rejected.items()},
+            notes=(
+                "Songs that the country held with no year, matched to a Discogs track of "
+                f"their roster artist. Discogs tables: {catalog}."
+            ),
+        )
+        record.rows_added = counts["songs_added"]
+        record.requests_sent, record.limits_hit = 0, {}
+        record.songs_attempted = len(waiting)
+        record.songs_accepted = len(dated)
+        record.songs_rejected = dict(rejected)
+        record.artists_attempted = int(waiting["artist_id"].nunique())
+        record.notes = f"{len(dated)} songs that the country held got a year. No song was added."
+    return {
+        "path": out,
+        "songs_attempted": len(waiting),
+        "songs_dated": len(dated),
+        "rejected": dict(rejected),
+        **counts,
+    }

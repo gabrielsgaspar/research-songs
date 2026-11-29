@@ -179,6 +179,10 @@ A dump title and a Discogs title of one song can differ in script or in spelling
 
 A fold key or a skeleton key names a track only when one title of the artist has it. The link of such a song has the match method `dump_discogs_bridge_title` and the score 90. On 2026-11-28, a sample of 139 such songs (70 with an Arabic title, 12 Thai, 57 Latin to Ethiopic, Sinhala, Bengali or Devanagari) gave 135 right, 1 wrong and 3 doubtful. The wrong song had a skeleton of 4 letters. The key does not join artist names: in a test of 2026-11-27, 4 of 45 Arabic name pairs were right.
 
+### A year for songs that the country holds
+
+A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` looks up each song of the country with no year and no Discogs link in the Discogs tracks of its roster artist. It uses the title rules of an import: the exact key, the loose key and the bridge. A song gets the year of its track. The command writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song. The link of such a song has a match method that starts with `held_`.
+
 ### Limits of a campaign
 
 An audit on 2026-11-24 read the 978,744 songs that campaigns added to 74 countries. It found these limits. Read them before you report the result of a campaign.
@@ -318,6 +322,7 @@ Records of schema version 1 do not have the fields from `campaign_id` to `limits
 | `lrclib_local` | Match against a local copy of the LRCLIB database |
 | `archive` | Import from a whole-site archive collected earlier |
 | `dump_name` | Match by artist and title against a bulk file |
+| `held_title` | Match of the songs that the country holds with no year against the Discogs tracks of their artist. It adds no song |
 | `local_source` | Import from a dataset that someone gave to the project |
 | `manual_review` | Import of the songs that a person added to a country review workbook |
 | `old_layout` | Import of the state of a country from the files of the old pipeline. The old files do not record how each song was first collected |
