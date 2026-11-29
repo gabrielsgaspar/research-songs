@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 51,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/aghanilyrics/20261119/",
+  "campaign_id": "20261129T125145Z",
+  "code_commit": "403936f2edfb67d0b6e5423bfcc3ab3e36260e9d",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T12:55:11Z",
+  "iso3": "EGY",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 93 songs to add. 31 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 1 artists joined the roster by the Discogs home rule (country tag discogs_home_releases).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 93,
+  "run_id": "20261129T125442Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 93,
+  "songs_attempted": 79699,
+  "songs_rejected": {
+    "already_linked": 353,
+    "close": 1,
+    "held": 674,
+    "held_loose_title": 679,
+    "held_text": 5,
+    "no_track": 4814,
+    "not_roster": 67796,
+    "same_title": 5276,
+    "short_lyrics": 2,
+    "track_taken": 6
+  },
+  "source": "aghanilyrics",
+  "started_utc": "2026-11-29T12:54:42Z",
+  "state": "complete"
+}

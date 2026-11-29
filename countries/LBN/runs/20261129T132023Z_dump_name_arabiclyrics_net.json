@@ -1,0 +1,37 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 6,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/arabiclyrics_net/20261121/",
+  "campaign_id": "20261129T130900Z",
+  "code_commit": "403936f2edfb67d0b6e5423bfcc3ab3e36260e9d",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T13:20:49Z",
+  "iso3": "LBN",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 18 songs to add. 3 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 18,
+  "run_id": "20261129T132023Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 18,
+  "songs_attempted": 4094,
+  "songs_rejected": {
+    "already_linked": 56,
+    "close": 1,
+    "held": 26,
+    "held_loose_title": 3,
+    "no_track": 493,
+    "not_roster": 2852,
+    "out_of_scope": 645
+  },
+  "source": "arabiclyrics_net",
+  "started_utc": "2026-11-29T13:20:23Z",
+  "state": "complete"
+}
