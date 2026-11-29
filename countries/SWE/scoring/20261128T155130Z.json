@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 686,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 2470492,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 317594,
+    "reasoning_tokens": 172163,
+    "request_error": 0,
+    "requests": 686,
+    "songs_non_song": 1,
+    "songs_song_lyrics": 685
+  },
+  "collected_utc": "2026-11-28T16:42:01Z",
+  "decades": [],
+  "iso3": "SWE",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 99919,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 28495,
+    "requests": 686,
+    "reused": 0,
+    "scored": 70738,
+    "scores_folder": "lyrics/SWE/scores/20261125T141632Z/",
+    "songs": 118781,
+    "songs_folder": "lyrics/SWE/songs/20261128T001434Z/",
+    "songs_to_score": 686
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.087,
+  "run_id": "20261128T155130Z",
+  "run_requests": 9990,
+  "scores_folder": "lyrics/SWE/scores/20261128T164207Z/",
+  "usage_usd": 0.4376
+}

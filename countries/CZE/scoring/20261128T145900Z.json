@@ -1,0 +1,43 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 1725,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 6219860,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 824139,
+    "reasoning_tokens": 458481,
+    "request_error": 0,
+    "requests": 1725,
+    "songs_non_song": 41,
+    "songs_song_lyrics": 1683,
+    "songs_uncertain": 2
+  },
+  "collected_utc": "2026-11-28T15:56:16Z",
+  "decades": [],
+  "iso3": "CZE",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 45310,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 9560,
+    "requests": 1725,
+    "reused": 0,
+    "scored": 34024,
+    "scores_folder": "lyrics/CZE/scores/20261127T201505Z/",
+    "songs": 49699,
+    "songs_folder": "lyrics/CZE/songs/20261127T124227Z/",
+    "songs_to_score": 1726
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 1.7299,
+  "run_id": "20261128T145900Z",
+  "run_requests": 1725,
+  "scores_folder": "lyrics/CZE/scores/20261128T155616Z/",
+  "usage_usd": 1.1165
+}
