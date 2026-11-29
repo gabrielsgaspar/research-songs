@@ -21,6 +21,12 @@ no request for a song when another song of the country with the same text and de
 has a score that counts as scored. It copies that score, with its own prompt hash and
 model and the status `reused`, and writes a new scores folder for the country. This costs nothing.
 
+A song that represents a group of text copies (`kept_song_id` in the newest table of
+`songs.stage_10_clean.text_copies`) and has no score takes the score of a copy of the
+same decade, with the status `reused_copy`. The text of such a copy can differ in some
+lines. On 2026-11-29, the scores of two such songs of the USA differed by 3.9 points on
+average for each topic, and those of two random songs of one artist by 12.4 points.
+
 `status` counts, for each country, the eligible songs by the state of their score.
 `write_status` writes those counts to `docs/status/scoring.md`.
 
@@ -234,14 +240,17 @@ def _donors(
     folder: Path | None,
     songs: duckdb.DuckDBPyRelation,
     prompt: ScoringPrompt,
-) -> dict[tuple[str, str | None], dict[str, Any]]:
+    kept: dict[str, str],
+) -> tuple[dict[tuple[str, str | None], dict[str, Any]], dict[tuple[str, str | None], dict]]:
     """The score of each (lyrics hash, decade) that a song of `songs` has from this prompt.
 
     The decade is that of the scored song in `songs` now; a scored song that is not in
-    `songs`, or whose text changed, gives no score.
+    `songs`, or whose text changed, gives no score. The second result is the score of
+    each (kept song id, decade) that a text copy of that song has; `kept` maps a copy
+    to its kept song.
     """
     if folder is None:
-        return {}
+        return {}, {}
     provenance = schemas.read_table(schemas.SCORE_PROVENANCE, folder, connection)
     topics = schemas.read_table(schemas.SCORE_TOPICS, folder, connection)
     quoted = ", ".join(f'"{topic}"' for topic in TOPIC_IDS)
@@ -258,9 +267,24 @@ def _donors(
     )
     names = joined.columns[3:]
     donors: dict[tuple[str, str | None], dict[str, Any]] = {}
-    for _, lyrics_sha256, year, *values in joined.fetchall():
-        donors.setdefault((lyrics_sha256, _decade(year)), dict(zip(names, values, strict=True)))
-    return donors
+    of_copy: dict[tuple[str, str | None], dict[str, Any]] = {}
+    for song_id, lyrics_sha256, year, *values in joined.fetchall():
+        donor = dict(zip(names, values, strict=True))
+        donors.setdefault((lyrics_sha256, _decade(year)), donor)
+        if song_id in kept:
+            of_copy.setdefault((kept[song_id], _decade(year)), donor)
+    return donors, of_copy
+
+
+def _kept_songs(connection: duckdb.DuckDBPyConnection, data: Path, iso3: str) -> dict[str, str]:
+    """Map each text copy of the country to its kept song, from the newest table of copies."""
+    folder = paths.latest_clean_text_copies_dir(data)
+    if folder is None:
+        return {}
+    table = schemas.read_table(schemas.TEXT_COPIES, folder, connection)
+    return dict(
+        table.filter(f"country_iso3 = '{iso3}'").project("song_id, kept_song_id").fetchall()
+    )
 
 
 def _usd(input_tokens: int, output_tokens: int) -> float:
@@ -359,11 +383,13 @@ def prepare(
             "song_id, lyrics, lyrics_sha256, year"
         )
         scored = _scored(connection, scores_folder, prompt)
-        donors = _donors(connection, scores_folder, songs, prompt)
+        kept = _kept_songs(connection, data, code)
+        donors, of_copy = _donors(connection, scores_folder, songs, prompt, kept)
         groups: dict[str, dict[str, Any]] = {}
         total = songs.aggregate("count(*)").fetchall()[0][0]
         taken: Counter = Counter()
         counts = Counter(songs=total, eligible=0, scored=0, in_open_run=0, other_decade=0, reused=0)
+        counts["reused_copy"] = 0
         for song_id, lyrics, lyrics_sha256, year in eligible.order("song_id").fetchall():
             counts["eligible"] += 1
             if (song_id, lyrics_sha256) in scored:
@@ -384,13 +410,16 @@ def prepare(
                     counts["other_decade"] += 1
                     continue
                 taken[int(year)] += 1
+            status = "reused"
             donor = donors.get((lyrics_sha256, decade))
+            if donor is None:
+                status, donor = "reused_copy", of_copy.get((song_id, decade))
             if donor is not None:
-                counts["reused"] += 1
+                counts[status] += 1
                 reused.setdefault(code, []).append(
                     {"country_iso3": code, "song_id": song_id, "lyrics_sha256": lyrics_sha256}
                     | donor
-                    | {"status": "reused"}
+                    | {"status": status}
                 )
                 continue
             custom_id = _custom_id(code, lyrics_sha256, decade)
@@ -440,8 +469,9 @@ def prepare(
         _write_json(folder / PLAN_FILE, plan)
     notes = (
         f"Scores that `songs score prepare` (run {run_id}) copied from another song of the "
-        "country with the same lyric text and decade, from a prompt that counts as scored. No "
-        "request was sent. The scores of the earlier scores folder stay."
+        "country with the same lyric text and decade, or from a text copy of the song with "
+        "the same decade, from a prompt that counts as scored. "
+        "No request was sent. The scores of the earlier scores folder stay."
     )
     plan["reused_written"] = [
         paths.data_relative(

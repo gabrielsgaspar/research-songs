@@ -372,3 +372,33 @@ def test_a_score_of_an_accepted_prompt_counts_as_scored_and_is_copied_with_its_h
     folder = paths.latest_country_scores_dir(data, "TGO")
     provenance = schemas.read_table(schemas.SCORE_PROVENANCE, folder).filter("song_id = 's7'")
     assert provenance.project("prompt_sha256, status").fetchall() == [(combined, "reused")]
+
+
+def test_prepare_gives_a_kept_song_the_score_of_its_text_copy_of_the_same_decade(tmp_path):
+    data = tmp_path / "data"
+    songs = [
+        song("s5", lyrics_sha256=SHA["d"]),
+        # s7 represents s5 in the table of copies.
+        song("s7", lyrics_sha256=SHA["e"]),
+        # s8 and s9 have no copy.
+        song("s8", lyrics_sha256=SHA["a"], year=1975),
+        song("s9", lyrics_sha256=SHA["b"]),
+    ]
+    write_country(data, "TGO", songs, None)
+    write_scores(data, [("s5", SHA["d"], PROMPT.sha256)])
+    copies = paths.clean_text_copies_dir(data, "20260103")
+    copies.mkdir(parents=True)
+    rows = [{"country_iso3": "TGO", "song_id": "s5", "kept_song_id": "s7", "reason": "same_text"}]
+    schemas.write_table(schemas.TEXT_COPIES, frame(schemas.TEXT_COPIES, rows), copies)
+    manifests.write_manifest(data, copies, "clean_text_copies", inputs=["z"])
+    plan = prepared(data, tmp_path)
+    counts = plan["countries"]["TGO"]
+    assert (counts["reused_copy"], counts["reused"], counts["requests"]) == (1, 0, 2)
+    folder = paths.latest_country_scores_dir(data, "TGO")
+    provenance = schemas.read_table(schemas.SCORE_PROVENANCE, folder)
+    assert provenance.order("song_id").project("song_id, lyrics_sha256, status").fetchall() == [
+        ("s5", SHA["d"], "complete"),
+        ("s7", SHA["e"], "reused_copy"),
+    ]
+    topics = schemas.read_table(schemas.SCORE_TOPICS, folder).filter("song_id = 's7'")
+    assert topics.project(f'"{TOPIC_IDS[0]}"').fetchall() == [(7,)]
