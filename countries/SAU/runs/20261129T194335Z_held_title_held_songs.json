@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 48,
+  "backfilled": false,
+  "bulk_file": "clean/catalog/discogs/20260601/",
+  "campaign_id": "20261129T193930Z",
+  "code_commit": "184885690338040de72014a713422cd534a0de77",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T19:43:35Z",
+  "iso3": "SAU",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "3 songs that the country held got a year. No song was added.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "held_title",
+  "rows_added": 0,
+  "run_id": "20261129T194335Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 3,
+  "songs_attempted": 2556,
+  "songs_rejected": {
+    "already_linked": 11,
+    "no_title_key": 1660,
+    "no_track": 882
+  },
+  "source": "held_songs",
+  "started_utc": "2026-11-29T19:43:35Z",
+  "state": "complete"
+}
