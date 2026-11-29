@@ -521,6 +521,7 @@ ARTIST_COUNTRY = Table(
 
 # The reasons of `text_copies.parquet`.
 SAME_TEXT, SAME_ARTIST_START = "same_text", "same_artist_start"
+SAME_ARTIST_LINES = "same_artist_lines"
 
 TEXT_COPIES = Table(
     file="text_copies.parquet",
@@ -540,8 +541,9 @@ TEXT_COPIES = Table(
             "string",
             True,
             "The song of the same country that represents the group: a song that no other "
-            "rule for eligible songs leaves out; then an older song before a song of the "
-            "route `dump_name`; of the older songs, the earliest year, with no year last; "
+            "rule for eligible songs leaves out; then a song with a Discogs link before a "
+            "song with none; then an older song before a song of the route `dump_name`; "
+            "of the older songs, the earliest year, with no year last; "
             "then the smallest `run_id` and the smallest `song_id`",
         ),
         Column(
@@ -549,7 +551,8 @@ TEXT_COPIES = Table(
             "string",
             True,
             f"`{SAME_TEXT}`: the same `text_key` as the kept song (`songs.common.lyric_hash`). "
-            f"`{SAME_ARTIST_START}`: the same artist and the same `start_key`",
+            f"`{SAME_ARTIST_START}`: the same artist and the same `start_key`. "
+            f"`{SAME_ARTIST_LINES}`: the same artist and most long lines of the text",
         ),
     ),
 )

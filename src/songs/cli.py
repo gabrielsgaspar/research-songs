@@ -813,7 +813,7 @@ def lyrics_publish(countries: CountriesArgument) -> None:
 
 @lyrics_app.command("audit")
 def lyrics_audit() -> None:
-    """Compare the run records with the songs folders of the bucket. It takes about 3 minutes.
+    """Compare the run records with the songs folders of the bucket. It takes about 25 minutes.
 
     The command prints each run record with no complete songs folder in the bucket, and
     each complete songs folder with no run record. It exits with 1 when it finds one.
@@ -965,11 +965,11 @@ def lyrics_copy_check(
 ) -> None:
     """Mark the songs of every country whose text is a copy of another song.
 
-    The rule compares the letters and digits of each text. It takes about 3 minutes.
+    The rule compares the letters and digits of each text. It takes about 25 minutes.
     With --write, the command writes clean/quality/text_copies/<YYYYMMDD>/ in the data folder.
     """
     from songs.common.paths import data_root
-    from songs.common.schemas import SAME_ARTIST_START, SAME_TEXT
+    from songs.common.schemas import SAME_ARTIST_LINES, SAME_ARTIST_START, SAME_TEXT
     from songs.stage_10_clean import text_copies
 
     try:
@@ -982,7 +982,7 @@ def lyrics_copy_check(
     typer.echo(f"songs in: {counts['songs_in']}, campaign songs: {counts['campaign_songs']}")
     typer.echo(f"left out, text with no key: {counts['songs_no_key']}")
     typer.echo(f"copies (rows out): {counts['copies']}")
-    for reason in (SAME_TEXT, SAME_ARTIST_START):
+    for reason in (SAME_TEXT, SAME_ARTIST_START, SAME_ARTIST_LINES):
         typer.echo(f"  {reason}: {counts[reason]}")
     typer.echo(f"  campaign songs: {counts['campaign_copies']}")
     typer.echo(f"  older songs: {counts['copies'] - counts['campaign_copies']}")

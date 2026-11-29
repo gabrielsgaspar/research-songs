@@ -3,6 +3,7 @@
 from datetime import date
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 import pytest
 from typer.testing import CliRunner
@@ -113,6 +114,7 @@ def test_a_song_of_any_route_is_marked_and_the_order_chooses_the_kept_song(tmp_p
         "songs_no_key": 2,
         "same_text": 5,
         "same_artist_start": 1,
+        "same_artist_lines": 0,
         "campaign_copies": 4,
     }
 
@@ -173,6 +175,7 @@ def test_a_dry_check_writes_nothing_and_a_write_makes_one_folder(tmp_path):
         "songs_no_key": 2,
         "same_text": 5,
         "same_artist_start": 1,
+        "same_artist_lines": 0,
         "campaign_copies": 4,
         "copies": 6,
     }
@@ -208,3 +211,68 @@ def test_the_command_is_dry_without_write_and_prints_no_lyrics(tmp_path, monkeyp
     result = CliRunner().invoke(app, ["lyrics", "copy-check", "--write"])
     assert result.exit_code == 0, result.output
     assert paths.latest_clean_text_copies_dir(tmp_path) is not None
+
+
+LINES = [f"invented line number {number} of a long made up verse" for number in range(10)]
+
+
+def verse(*numbers: int, start: str = "") -> str:
+    return "\n".join([start, *(LINES[number] for number in numbers)])
+
+
+def write_links(folder: Path, song_ids: list[str], artist_ids: list[str]) -> None:
+    frames = (
+        (schemas.COUNTRY_LINKS, [{"song_id": song_id} for song_id in song_ids]),
+        (
+            schemas.COUNTRY_ARTISTS,
+            [{"artist_id": artist_id, "discogs_artist_id": "7"} for artist_id in artist_ids],
+        ),
+    )
+    for table, rows in frames:
+        frame = pd.DataFrame(rows)  # noqa: F841
+        duckdb.sql("SELECT * FROM frame").write_parquet(str(folder / table.file))
+
+
+def test_a_linked_song_represents_the_group_before_an_older_song(tmp_path):
+    rows = [
+        song("o1", "a1", ONE, OLD) | {"year": 1980},
+        song("c1", "a1", ONE, FIRST),
+        # The artist of c2 has no Discogs id, so its link does not count.
+        song("o2", "a2", TWO, OLD),
+        song("c2", "a2", TWO, FIRST),
+    ]
+    folder = make_country(tmp_path, "TGO", rows)
+    write_links(folder, ["c1", "c2"], ["a1"])
+    found, _ = text_copies.country_copies(folder, "TGO", tmp_path)
+    assert {song_id: kept for _, song_id, kept, _ in found} == {"o1": "c1", "c2": "o2"}
+
+
+def test_a_song_with_most_lines_of_another_song_of_its_artist_is_a_copy(tmp_path):
+    rows = [
+        song("o1", "a1", verse(0, 1, 2, 3, 4, start="one"), OLD),
+        # 4 of 5 long lines of o1, and another start.
+        song("o2", "a1", verse(0, 1, 2, 3, 5, start="two"), OLD),
+        # 2 of 5 long lines of o1: another song.
+        song("o3", "a1", verse(0, 1, 6, 7, 8, start="three"), OLD),
+        # The lines of o1, another artist: no copy.
+        song("o4", "a2", verse(0, 1, 2, 3, 5, start="four"), OLD),
+        # Fewer than 4 long lines: never such a copy.
+        song("o5", "a1", verse(0, 1, 2, start="five"), OLD),
+        # A chain: o7 has the lines of o6, and o8 has the lines of o7 but not of o6.
+        # o7 is a copy of o6. o8 stays, because the song with its lines does not stay.
+        song("o6", "a3", verse(0, 1, 2, 3, 4, start="six"), OLD),
+        song("o7", "a3", verse(2, 3, 4, 5, 6, start="seven"), OLD),
+        song("o8", "a3", verse(4, 5, 6, 7, 8, start="eight"), OLD),
+        # The campaign song has the link, so it stays.
+        song("o9", "a4", verse(0, 1, 2, 3, 4, start="nine"), OLD),
+        song("c1", "a4", verse(0, 1, 2, 3, 9, start="ten"), FIRST),
+    ]
+    folder = make_country(tmp_path, "TGO", rows)
+    write_links(folder, ["c1"], ["a4"])
+    found, counts = text_copies.country_copies(folder, "TGO", tmp_path)
+    assert found == [
+        ("TGO", "o2", "o1", "same_artist_lines"),
+        ("TGO", "o7", "o6", "same_artist_lines"),
+        ("TGO", "o9", "c1", "same_artist_lines"),
+    ]
+    assert (counts["same_artist_lines"], counts["campaign_copies"]) == (3, 0)
