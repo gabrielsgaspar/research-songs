@@ -1434,6 +1434,12 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
     )
     write(schemas.DUMP_ARTIST_NAMES, other, [])
     manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
+    # The source "third" prints a year too, but it is not in the list of sources.
+    third = paths.clean_dump_dir(data, "third", "20260102")
+    row = credit("t1", "Anna Jons", "Third Song", "k4") | {"source": "third", "year": 1970}
+    write(schemas.DUMP_SONGS, third, [row])
+    write(schemas.DUMP_ARTIST_NAMES, third, [])
+    manifests.write_manifest(data, third, "clean_dump", source="third", inputs=["raw/z/20260101/"])
     (country / schemas.COUNTRY_SONGS.file).unlink()
     from_other = {"source": "other"}
     write(
@@ -1448,6 +1454,8 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
             held("s3", "a1", "Anna Jons", "Undated Song", "h3")
             | from_other
             | {"source_song_id": "o3"},
+            held("s4", "a1", "Anna Jons", "Third Song", "h4")
+            | {"source": "third", "source_song_id": "t1"},
         ],
     )
     manifests.write_manifest(
@@ -1455,16 +1463,11 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
     )
     write_discogs(tmp_path / "discogs")
 
-    # The source "other" is not in the list of sources with a release year.
-    first = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
-    assert (first["songs_dated"], first["songs_dated_by_source_year"]) == (1, 0)
     monkeypatch.setattr(dump_match, "SOURCE_YEAR_SOURCES", frozenset({"other"}))
-    result = dump_match.date_held_songs(
-        data, "ISL", tmp_path / "discogs", countries=countries, repeat_reason="a new source list"
-    )
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
 
-    assert (result["songs_dated"], result["songs_dated_by_source_year"]) == (1, 1)
-    assert (result["links"], result["rejected"]) == (1, {"no_track": 1})
+    assert (result["songs_dated"], result["songs_dated_by_source_year"]) == (2, 1)
+    assert (result["links"], result["rejected"]) == (1, {"no_track": 2})
     songs = duckdb.sql(
         f"SELECT song_id, year, year_source, year_basis "
         f"FROM '{(result['path'] / 'songs.parquet').as_posix()}' ORDER BY 1"
@@ -1473,5 +1476,6 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
         ("s1", 1987, "other", "source_printed_unverified"),
         ("s2", 1990, "discogs", "discogs_earliest_release"),
         ("s3", None, None, None),
+        ("s4", None, None, None),
     ]
     assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
