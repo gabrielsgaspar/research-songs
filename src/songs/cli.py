@@ -334,7 +334,8 @@ def lyrics_date_held(
     else:
         typer.echo(
             f"wrote {result['path']} ({result['songs_attempted']} songs with no year read, "
-            f"{result['songs_dated']} got a year, {result['songs']} songs in the country)"
+            f"{result['songs_dated']} got a year, {result['songs_dated_by_source_year']} of them "
+            f"from the year that their source prints, {result['songs']} songs in the country)"
         )
     for name, value in result["rejected"].items():
         typer.echo(f"no year, {name}: {value}")
