@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 368,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 1322448,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 160819,
+    "reasoning_tokens": 82803,
+    "request_error": 0,
+    "requests": 368,
+    "songs_song_lyrics": 368
+  },
+  "collected_utc": "2026-11-27T20:14:56Z",
+  "decades": [],
+  "iso3": "CYP",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 946,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 14,
+    "requests": 368,
+    "reused": 0,
+    "scored": 564,
+    "scores_folder": "lyrics/CYP/scores/20261125T140007Z/",
+    "songs": 1646,
+    "songs_folder": "lyrics/CYP/songs/20261127T123355Z/",
+    "songs_to_score": 368
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0667,
+  "run_id": "20261127T161526Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/CYP/scores/20261127T201504Z/",
+  "usage_usd": 0.2287
+}

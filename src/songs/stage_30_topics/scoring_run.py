@@ -310,6 +310,7 @@ def prepare(
     *,
     run_id: str | None = None,
     decades: list[str] | None = None,
+    years: dict[str, dict[int, int | None]] | None = None,
     rule_files: dict[str, Path] | None = None,
     root: Path | None = None,
 ) -> dict[str, Any]:
@@ -318,6 +319,10 @@ def prepare(
     `max_requests` stops the run at that many requests; the songs that are left wait
     for the next run. `decades` (such as `["1980s"]`) takes only the songs of those
     decades; the other songs with no score wait and count as `other_decade`.
+    `years` maps a country to the years to take and the most songs of each year to take
+    (None for all), such as `{"VNM": {1965: None, 1971: 300}}`. The other songs of that
+    country wait and count as `other_decade` too. A country that `years` does not name
+    keeps all its years.
     `rule_files` overrides the files of the eligibility rule
     (the keyword arguments of `eligible_songs.load_rule`).
     """
@@ -337,6 +342,7 @@ def prepare(
         "prompt_sha256": prompt.sha256,
         "model": prompt.settings["model"],
         "decades": sorted(wanted),
+        "years": {code: sorted(found) for code, found in sorted((years or {}).items())},
         "countries": {},
     }
     requests: list[bytes] = []
@@ -356,6 +362,7 @@ def prepare(
         donors = _donors(connection, scores_folder, songs, prompt)
         groups: dict[str, dict[str, Any]] = {}
         total = songs.aggregate("count(*)").fetchall()[0][0]
+        taken: Counter = Counter()
         counts = Counter(songs=total, eligible=0, scored=0, in_open_run=0, other_decade=0, reused=0)
         for song_id, lyrics, lyrics_sha256, year in eligible.order("song_id").fetchall():
             counts["eligible"] += 1
@@ -366,9 +373,17 @@ def prepare(
                 counts["in_open_run"] += 1
                 continue
             decade = _decade(year)
-            if wanted and decade not in wanted:
+            caps = (years or {}).get(code)
+            if (wanted and decade not in wanted) or (
+                caps is not None and (pd.isna(year) or int(year) not in caps)
+            ):
                 counts["other_decade"] += 1
                 continue
+            if caps is not None and caps[int(year)] is not None:
+                if taken[int(year)] >= caps[int(year)]:
+                    counts["other_decade"] += 1
+                    continue
+                taken[int(year)] += 1
             donor = donors.get((lyrics_sha256, decade))
             if donor is not None:
                 counts["reused"] += 1
