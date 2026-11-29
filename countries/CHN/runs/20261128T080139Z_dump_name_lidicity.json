@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 11,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/lidicity/20261124/",
+  "campaign_id": "20261128T074553Z",
+  "code_commit": "8f46f1e5e897bf8a39974acd14bc8e7b9c8de3de",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T08:02:18Z",
+  "iso3": "CHN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "The survey estimates 16 songs to add. 3 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 16,
+  "run_id": "20261128T080139Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 16,
+  "songs_attempted": 1181,
+  "songs_rejected": {
+    "already_linked": 2,
+    "held": 2,
+    "no_track": 68,
+    "not_roster": 1081,
+    "same_title": 12
+  },
+  "source": "lidicity",
+  "started_utc": "2026-11-28T08:01:39Z",
+  "state": "complete"
+}
