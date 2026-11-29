@@ -1343,3 +1343,61 @@ def test_a_roster_name_with_a_homonym_mark_is_that_discogs_artist(tmp_path):
         for row in dump_match.match_dump(dump, tmp_path / "marked")["songs"]
     }
     assert rows["d3"]["roster_artist_ids"] == ["a1"]
+
+
+def test_a_held_song_with_no_year_gets_the_year_of_its_discogs_track(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            held("s1", "a1", "Anna Jons", "Old Song", "h1") | {"lyrics_text_hash": "stored"},
+            held("s2", "a1", "Anna Jons", "Sol sol", "h2"),
+            held("s3", "a1", "Anna Jons", "No Such Title", "h3"),
+            held("s4", "a2", "Bára", "Riverside", "h4"),
+            held("s5", "a1", "Anna Jons", "Riverside", "h5") | {"year": 2001},
+            # A title with no letter has no key, so it is not looked up.
+            held("s6", "a1", "Anna Jons", "?", "h6"),
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    out = result["path"]
+    assert (result["songs_attempted"], result["songs_dated"]) == (5, 2)
+    assert (result["songs"], result["songs_added"], result["links"]) == (6, 0, 2)
+    assert result["rejected"] == {"no_track": 1, "out_of_scope": 1, "no_title_key": 1}
+    songs = duckdb.sql(
+        f"SELECT song_id, year, year_source, route, coalesce(lyrics_text_hash, '') = 'stored' "
+        f"FROM '{(out / 'songs.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert songs[:3] == [
+        ("s1", 1990, "discogs", "old_layout", True),
+        ("s2", 1995, "discogs", "old_layout", False),
+        ("s3", None, None, "old_layout", False),
+    ]
+    # A song with a year stays as it was, and a song of an artist with no Discogs id too.
+    assert [row[:2] for row in songs[3:]] == [("s4", None), ("s5", 2001), ("s6", None)]
+    links = duckdb.sql(
+        f"SELECT song_id, discogs_release_id, match_method "
+        f"FROM '{(out / 'links.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert links == [
+        ("s1", "900", "held_discogs_exact_title"),
+        ("s2", "200", "held_discogs_exact_title"),
+    ]
+    manifests.read_manifest(out)
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert (record.route, record.source, record.rows_added) == ("held_title", "held_songs", 0)
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+
+    # The second run finds no song to date: it writes no folder and no record.
+    again = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+    assert (again["path"], again["songs_dated"]) == (None, 0)
+    assert len(run_records.read_run_records("ISL", countries)) == 1

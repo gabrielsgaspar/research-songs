@@ -27,6 +27,7 @@ ROUTES = (
     "lrclib_local",
     "archive",
     "dump_name",
+    "held_title",
     "local_source",
     "manual_review",
     "old_layout",

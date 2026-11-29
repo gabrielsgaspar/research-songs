@@ -25,7 +25,12 @@ NO_DUMP = "no dump"
 UNDER = "under the threshold"
 NOTHING = "nothing to add"
 # The routes whose run writes lyrics/<ISO3>/songs/<run id>/.
-SONGS_FOLDER_ROUTES = (old_layout.ROUTE, dump_match.ROUTE, review_workbooks.ROUTE)
+SONGS_FOLDER_ROUTES = (
+    old_layout.ROUTE,
+    dump_match.ROUTE,
+    dump_match.HELD_ROUTE,
+    review_workbooks.ROUTE,
+)
 # A songs folder whose run id is further ahead than this comes from a wrong clock.
 CLOCK_SECONDS = 5
 
