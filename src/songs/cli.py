@@ -813,7 +813,7 @@ def lyrics_publish(countries: CountriesArgument) -> None:
 
 @lyrics_app.command("audit")
 def lyrics_audit() -> None:
-    """Compare the run records with the songs folders of the bucket. It takes about 25 minutes.
+    """Compare the run records with the songs folders of the bucket. It takes about 3 minutes.
 
     The command prints each run record with no complete songs folder in the bucket, and
     each complete songs folder with no run record. It exits with 1 when it finds one.
