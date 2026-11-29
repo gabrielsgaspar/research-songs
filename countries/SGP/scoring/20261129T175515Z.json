@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 28,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 97227,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 10800,
+    "reasoning_tokens": 4864,
+    "request_error": 0,
+    "requests": 28,
+    "songs_song_lyrics": 28
+  },
+  "collected_utc": "2026-11-29T19:08:03Z",
+  "decades": [],
+  "iso3": "SGP",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 2319,
+    "in_open_run": 111,
+    "left_for_next_run": 0,
+    "other_decade": 112,
+    "requests": 28,
+    "reused": 0,
+    "scored": 2068,
+    "scores_folder": "lyrics/SGP/scores/20261125T140014Z/",
+    "songs": 2526,
+    "songs_folder": "lyrics/SGP/songs/20261128T140535Z/",
+    "songs_to_score": 28
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.05,
+  "run_id": "20261129T175515Z",
+  "run_requests": 9961,
+  "scores_folder": "lyrics/SGP/scores/20261129T190831Z/",
+  "usage_usd": 0.0162
+}
