@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 4561,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 16305387,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 2105757,
+    "reasoning_tokens": 1138840,
+    "request_error": 0,
+    "requests": 4561,
+    "songs_non_song": 13,
+    "songs_song_lyrics": 4548
+  },
+  "collected_utc": "2026-11-28T16:09:29Z",
+  "decades": [],
+  "iso3": "CHL",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 21662,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 4427,
+    "requests": 4561,
+    "reused": 0,
+    "scored": 12674,
+    "scores_folder": "lyrics/CHL/scores/20261127T201502Z/",
+    "songs": 24420,
+    "songs_folder": "lyrics/CHL/songs/20261126T105515Z/",
+    "songs_to_score": 4561
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 4.5906,
+  "run_id": "20261128T145839Z",
+  "run_requests": 4561,
+  "scores_folder": "lyrics/CHL/scores/20261128T160929Z/",
+  "usage_usd": 2.894
+}
