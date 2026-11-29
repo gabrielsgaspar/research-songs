@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 915,
+    "bad_answer": 0,
+    "cached_input_tokens": 40040,
+    "http_error": 0,
+    "input_tokens": 3540512,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 453826,
+    "reasoning_tokens": 259846,
+    "request_error": 0,
+    "requests": 915,
+    "songs_song_lyrics": 915
+  },
+  "collected_utc": "2026-11-27T20:57:32Z",
+  "decades": [],
+  "iso3": "KEN",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 4657,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 3041,
+    "requests": 915,
+    "reused": 0,
+    "scored": 701,
+    "scores_folder": "lyrics/KEN/scores/20261124T214204Z/",
+    "songs": 4854,
+    "songs_folder": "lyrics/KEN/songs/20261124T171105Z/",
+    "songs_to_score": 915
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0715,
+  "run_id": "20261127T164959Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/KEN/scores/20261127T205735Z/",
+  "usage_usd": 0.6263
+}

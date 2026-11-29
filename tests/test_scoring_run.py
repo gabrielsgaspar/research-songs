@@ -155,6 +155,26 @@ def test_prepare_takes_only_the_songs_of_the_decades_asked(data, tmp_path):
         prepared(data, tmp_path, decades=["1980"])
 
 
+def test_prepare_takes_only_the_years_asked_for_a_country(data, tmp_path):
+    plan = prepared(data, tmp_path, years={"TGO": {1975: None}})
+    counts = plan["countries"]["TGO"]
+    assert counts["requests"] == 1 and counts["songs_to_score"] == 1
+    assert counts["other_decade"] == 3
+    assert plan["years"] == {"TGO": [1975]}
+
+
+def test_a_country_that_years_does_not_name_keeps_all_its_years(data, tmp_path):
+    plan = prepared(data, tmp_path, years={"VNM": {1975: None}})
+    assert plan["countries"]["TGO"]["requests"] == 3
+
+
+def test_prepare_takes_at_most_the_songs_asked_for_a_year(data, tmp_path):
+    years = {"TGO": {1975: None, 1990: 1}}
+    plan = prepared(data, tmp_path, years=years)
+    counts = plan["countries"]["TGO"]
+    assert counts["songs_to_score"] == 2 and counts["other_decade"] == 2
+
+
 def test_submit_keeps_to_the_cost_limit_and_runs_one_time(data, tmp_path):
     plan = prepared(data, tmp_path)
     fake = FakeBatches()
