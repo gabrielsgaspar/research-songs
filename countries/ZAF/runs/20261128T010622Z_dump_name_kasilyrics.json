@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 18,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/kasilyrics/20261120/",
+  "campaign_id": "20261128T005623Z",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T01:07:23Z",
+  "iso3": "ZAF",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 31 songs to add. 17 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 2 artists joined the roster by the Discogs home rule (country tag discogs_home_releases). 12 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 31,
+  "run_id": "20261128T010622Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 31,
+  "songs_attempted": 10964,
+  "songs_rejected": {
+    "already_linked": 57,
+    "close": 1,
+    "held": 397,
+    "held_loose_title": 211,
+    "held_text": 1,
+    "no_track": 797,
+    "not_roster": 7080,
+    "out_of_scope": 495,
+    "same_title": 1893,
+    "track_taken": 1
+  },
+  "source": "kasilyrics",
+  "started_utc": "2026-11-28T01:06:22Z",
+  "state": "complete"
+}

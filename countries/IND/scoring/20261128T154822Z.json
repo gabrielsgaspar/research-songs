@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 4874,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 18176054,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 2248941,
+    "reasoning_tokens": 1215662,
+    "request_error": 0,
+    "requests": 4874,
+    "songs_non_song": 9,
+    "songs_song_lyrics": 4865
+  },
+  "collected_utc": "2026-11-28T17:08:36Z",
+  "decades": [],
+  "iso3": "IND",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 48508,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 6636,
+    "requests": 4874,
+    "reused": 0,
+    "scored": 36998,
+    "scores_folder": "lyrics/IND/scores/20261125T141632Z/",
+    "songs": 49910,
+    "songs_folder": "lyrics/IND/songs/20261126T081527Z/",
+    "songs_to_score": 4874
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.16,
+  "run_id": "20261128T154822Z",
+  "run_requests": 9994,
+  "scores_folder": "lyrics/IND/scores/20261128T170837Z/",
+  "usage_usd": 3.167
+}

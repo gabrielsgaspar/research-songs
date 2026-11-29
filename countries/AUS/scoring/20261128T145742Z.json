@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 551,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 1975256,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 240169,
+    "reasoning_tokens": 123361,
+    "request_error": 0,
+    "requests": 551,
+    "songs_non_song": 4,
+    "songs_song_lyrics": 547
+  },
+  "collected_utc": "2026-11-28T15:49:02Z",
+  "decades": [],
+  "iso3": "AUS",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 96965,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 25618,
+    "requests": 551,
+    "reused": 0,
+    "scored": 70796,
+    "scores_folder": "lyrics/AUS/scores/20261127T201458Z/",
+    "songs": 108397,
+    "songs_folder": "lyrics/AUS/songs/20261127T232830Z/",
+    "songs_to_score": 551
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 0.5561,
+  "run_id": "20261128T145742Z",
+  "run_requests": 551,
+  "scores_folder": "lyrics/AUS/scores/20261128T154903Z/",
+  "usage_usd": 0.3416
+}

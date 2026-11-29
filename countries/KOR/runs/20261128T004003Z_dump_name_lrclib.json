@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 479,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/lrclib/20261120/",
+  "campaign_id": "20261128T004003Z",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T00:44:23Z",
+  "iso3": "KOR",
+  "known_gaps": [
+    "close: 17 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 2697 songs to add. 816 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 213 artists joined the roster by the Discogs home rule (country tag discogs_home_releases). 176 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 2697,
+  "run_id": "20261128T004003Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 2697,
+  "songs_attempted": 29206785,
+  "songs_rejected": {
+    "already_linked": 7796,
+    "close": 17,
+    "held": 68720,
+    "held_loose_title": 17074,
+    "held_text": 290,
+    "no_artist_key": 1120,
+    "no_title_key": 839,
+    "no_track": 57658,
+    "not_roster": 29014945,
+    "out_of_scope": 696,
+    "same_title": 28600,
+    "short_lyrics": 46,
+    "track_taken": 6287
+  },
+  "source": "lrclib",
+  "started_utc": "2026-11-28T00:40:03Z",
+  "state": "complete"
+}
