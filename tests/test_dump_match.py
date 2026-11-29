@@ -1222,6 +1222,24 @@ def test_an_apostrophe_letter_is_an_apostrophe_in_a_key():
     assert {dump_match.name_key(name) for name in names} == {"sherali jo rayev"}
 
 
+def test_the_only_discogs_artist_of_a_long_name_gets_the_id_with_no_home_release(tmp_path):
+    country = tmp_path / "country"
+    write(
+        schemas.COUNTRY_ARTISTS,
+        country,
+        [artist("a1", "Hanna Gunnarsdottir"), artist("a2", "Hanna"), artist("a3", "Gunnhildur")],
+    )
+    # No release in Iceland credits one of the three Discogs artists.
+    write_named_discogs(
+        tmp_path / "discogs", "(81, 'Hanna Gunnarsdottir'), (82, 'Hanna'), (83, 'Gunnhildur (2)')"
+    )
+
+    found = dump_match.discogs_ids(country, tmp_path / "discogs", "ISL")
+
+    assert found["by_name"] == {"a1": (81, "Hanna Gunnarsdottir"), "a3": (83, "Gunnhildur (2)")}
+    assert (found["by_only_name"], found["no_home_release"]) == (2, 1)
+
+
 def test_a_title_meets_its_track_in_another_script_or_spelling(tmp_path):
     country = tmp_path / "country"
     write(

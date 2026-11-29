@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 2,
+  "backfilled": false,
+  "bulk_file": "raw/manual_review/BIH/20261128/BIH_shortlist_recovery_reviewed.xlsx",
+  "campaign_id": "20261128T161120Z",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T16:11:21Z",
+  "iso3": "BIH",
+  "known_gaps": [
+    "Web evidence without local lyric text and uncertain dates were left for review."
+  ],
+  "limits_hit": null,
+  "notes": "",
+  "request_delay_seconds": 0,
+  "requests_sent": 0,
+  "route": "manual_review",
+  "rows_added": 78,
+  "run_id": "20261128T161120Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 78,
+  "songs_attempted": 81,
+  "songs_rejected": {
+    "Artist and title already held": 3
+  },
+  "source": "review_workbook",
+  "started_utc": "2026-11-28T16:11:20Z",
+  "state": "complete"
+}
