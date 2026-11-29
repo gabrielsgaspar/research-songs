@@ -2029,7 +2029,9 @@ def date_held_songs(
     and gets a link whose match method starts with `held_`. No song is added or removed,
     and the stored text hash of a song stays. The run record has the route `HELD_ROUTE`,
     the songs read (`songs_attempted`), the songs that got a year (`songs_accepted`) and
-    every other song by reason. A song with no title key is not looked up. When no song
+    every other song by reason. A song with no title gets the title that the newest dump
+    of its source has for its `source_song_id`; a dated song keeps that title, and the
+    dump is an input of the manifest. A song with no title key is not looked up. When no song
     gets a year, the command writes no folder and no run record, and `path` is None. A second run
     with the same Discogs folder needs `repeat_reason`.
     """
@@ -2053,6 +2055,40 @@ def date_held_songs(
             .project("artist_id, discogs_artist_id, country_tag")
             .fetchall()
         }
+        # A song of the old pipeline can have no title. The dump of its source has it.
+        restored: dict[str, str] = {}
+        dumps: list[Path] = []
+        untitled = waiting[waiting["song_name"].isna() & waiting["source_song_id"].notna()]
+        for source, group in untitled.groupby("source"):
+            dump = (
+                paths.latest_clean_dump_dir(data, source)
+                if paths.SOURCE.fullmatch(source)
+                else None
+            )
+            if dump is None:
+                continue
+            _table(connection, "untitled", "str", sorted(set(group["source_song_id"])))
+            titles = dict(
+                connection.sql(
+                    f"SELECT source_song_id, any_value(song_name) FROM "
+                    f"{_quoted(dump / 'songs.parquet')} WHERE song_name IS NOT NULL AND "
+                    "source_song_id IN (SELECT value FROM untitled) GROUP BY 1"
+                ).fetchall()
+            )
+            connection.execute("DROP TABLE untitled")
+            found_here = {
+                song_id: titles[source_id]
+                for song_id, source_id in zip(
+                    group["song_id"], group["source_song_id"], strict=True
+                )
+                if source_id in titles
+            }
+            if found_here:
+                restored |= found_here
+                dumps.append(dump)
+    waiting["song_name"] = waiting["song_name"].where(
+        waiting["song_name"].notna(), waiting["song_id"].map(restored)
+    )
     candidates = [
         {
             "source_song_id": song_id,
@@ -2133,9 +2169,14 @@ def date_held_songs(
             "country_songs",
             country_iso3=iso3,
             run_id=record.run_id,
-            inputs=[paths.data_relative(data, earlier), *([catalog] if inside else [])],
+            inputs=[
+                paths.data_relative(data, earlier),
+                *([catalog] if inside else []),
+                *(paths.data_relative(data, dump) for dump in dumps),
+            ],
             counts=counts
             | {"held_songs_with_no_year": len(waiting), "held_songs_dated": len(dated)}
+            | {"held_songs_title_from_dump": int(dated["song_id"].isin(restored).sum())}
             | {f"held_songs_{name}": value for name, value in rejected.items()},
             notes=(
                 "Songs that the country held with no year, matched to a Discogs track of "
