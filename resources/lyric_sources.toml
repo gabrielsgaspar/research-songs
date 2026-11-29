@@ -50,6 +50,18 @@ checked = true
 notes = "A person adds missing songs to the workbook of a country. Each song keeps the link of the site it came from."
 
 [[source]]
+id = "held_songs"
+name = "Songs that a country holds with no year"
+kind = "internal"
+scope = "global"
+url = ""
+stored_path = ""
+routes = ["held_title"]
+access = "not_applicable"
+checked = true
+notes = "A match of the songs that a country holds with no year against the Discogs tracks of their artist. It adds no song."
+
+[[source]]
 id = "old_pipeline"
 name = "State of a country in the earlier pipeline"
 kind = "internal"

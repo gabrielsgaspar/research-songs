@@ -306,6 +306,40 @@ def lyrics_import_dump(
             typer.echo(f"not added, {name}: {value}")
 
 
+@lyrics_app.command("date-held")
+def lyrics_date_held(
+    iso3: Annotated[str, typer.Argument(help="Country code, three capital letters.")],
+    reason: Annotated[
+        str | None,
+        typer.Option(help="Why the match runs again with the same Discogs folder."),
+    ] = None,
+) -> None:
+    """Give a year to the songs of a country that have no year and no Discogs link.
+
+    The command looks up each such song in the Discogs tracks of its roster artist, with
+    the title rules of import-dump. It writes a new folder lyrics/<ISO3>/songs/<run id>/
+    and one run record with the route held_title. It adds no song.
+    """
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import dump_match
+
+    code = _country(iso3)
+    try:
+        result = dump_match.date_held_songs(data_root(), code, repeat_reason=reason)
+    except FileNotFoundError as error:
+        typer.echo(f"error: {error}", err=True)
+        raise typer.Exit(1) from error
+    if result["path"] is None:
+        typer.echo(f"wrote nothing: 0 of {result['songs_attempted']} songs with no year got a year")
+    else:
+        typer.echo(
+            f"wrote {result['path']} ({result['songs_attempted']} songs with no year read, "
+            f"{result['songs_dated']} got a year, {result['songs']} songs in the country)"
+        )
+    for name, value in result["rejected"].items():
+        typer.echo(f"no year, {name}: {value}")
+
+
 @lyrics_app.command("collect")
 def lyrics_collect(
     source: Annotated[str, typer.Argument(help="Source key of the site, lower case.")],
