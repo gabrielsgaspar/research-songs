@@ -41,9 +41,9 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [CHE](../../countries/CHE/) | 12 | 2026-11-28 | dump_name, old_layout | genius, lacoccinelle, lrclib, old_pipeline, paroles2chansons, parolesnet | 23164 |
 | [CHL](../../countries/CHL/) | 15 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 24420 |
 | [CHN](../../countries/CHN/) | 8 | 2026-11-28 | dump_name, old_layout | genius, kugeci, lidicity, lrclib, old_pipeline | 31090 |
-| [CIV](../../countries/CIV/) | 8 | 2026-11-27 | dump_name, manual_review, old_layout | afrikalyrics, genius, lrclib, old_pipeline, paroles2chansons, parolesnet, review_workbook | 2608 |
-| [CMR](../../countries/CMR/) | 6 | 2026-11-27 | dump_name, manual_review, old_layout | afrikalyrics, genius, lrclib, old_pipeline, review_workbook | 2090 |
-| [COD](../../countries/COD/) | 13 | 2026-11-28 | dump_name, manual_review, old_layout | afrikalyrics, genius, lingala_cd, lrclib, ndombolo, old_pipeline, review_workbook | 4142 |
+| [CIV](../../countries/CIV/) | 13 | 2026-11-29 | dump_name, manual_review, old_layout | afrikalyrics, genius, lacoccinelle, lrclib, old_pipeline, paroles2chansons, parolesnet, review_workbook | 2962 |
+| [CMR](../../countries/CMR/) | 9 | 2026-11-29 | dump_name, manual_review, old_layout | afrikalyrics, genius, lacoccinelle, lrclib, old_pipeline, review_workbook | 2123 |
+| [COD](../../countries/COD/) | 16 | 2026-11-29 | dump_name, manual_review, old_layout | afrikalyrics, genius, lingala_cd, lrclib, ndombolo, old_pipeline, parolesnet, review_workbook | 4375 |
 | [COG](../../countries/COG/) | 4 | 2026-11-24 | dump_name, old_layout | lrclib, ndombolo, old_pipeline | 410 |
 | [COL](../../countries/COL/) | 15 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 29449 |
 | [COM](../../countries/COM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 135 |
@@ -152,7 +152,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [NAM](../../countries/NAM/) | 3 | 2026-11-27 | manual_review, old_layout | old_pipeline, review_workbook | 122 |
 | [NCL](../../countries/NCL/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [NER](../../countries/NER/) | 2 | 2026-11-21 | old_layout | old_pipeline | 138 |
-| [NGA](../../countries/NGA/) | 13 | 2026-11-29 | dump_name, manual_review, old_layout | afrikalyrics, genius, lrclib, old_pipeline, review_workbook, tooxclusive | 16968 |
+| [NGA](../../countries/NGA/) | 15 | 2026-11-29 | dump_name, manual_review, old_layout | afrikalyrics, genius, lrclib, old_pipeline, review_workbook, tooxclusive | 17477 |
 | [NIC](../../countries/NIC/) | 10 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 640 |
 | [NIU](../../countries/NIU/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [NLD](../../countries/NLD/) | 6 | 2026-11-27 | dump_name, old_layout | genius, lrclib, old_pipeline | 91377 |
