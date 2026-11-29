@@ -48,6 +48,7 @@ SOURCES = (
     "afghansonglyrics",
     "gitimala",
     "hopamviet",
+    "kapanlagi",
     "loibaihat",
     "lyricslk",
     "musiburma",
