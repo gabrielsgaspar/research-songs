@@ -311,7 +311,8 @@ SCORE_PROVENANCE = Table(
             "string",
             True,
             "Result of the scoring request: `complete`, or `reused` when `songs score prepare` "
-            "copied the score of a song with the same text and decade",
+            "copied the score of a song with the same text and decade, or `reused_copy` when "
+            "it copied the score of a text copy of the song with the same decade",
         ),
         Column("scored_utc", "string", False, "When the song was scored"),
     ),
