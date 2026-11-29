@@ -2061,7 +2061,7 @@ def date_held_songs(
             "roster_artist_ids": [artist_id],
         }
         for song_id, artist_id, title in zip(
-            waiting["song_id"], waiting["artist_id"], waiting["song_name"], strict=True
+            waiting["song_id"], waiting["artist_id"], waiting["song_name"].fillna(""), strict=True
         )
         if name_key(title)
     ]
