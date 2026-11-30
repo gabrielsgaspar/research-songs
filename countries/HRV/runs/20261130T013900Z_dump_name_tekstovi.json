@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 8,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tekstovi/20261120/",
+  "campaign_id": "20261130T011704Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T01:41:08Z",
+  "iso3": "HRV",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 88 songs to add. 80 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 5 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 88,
+  "run_id": "20261130T013900Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 88,
+  "songs_attempted": 76036,
+  "songs_rejected": {
+    "already_linked": 289,
+    "close": 3,
+    "held": 1176,
+    "held_loose_title": 1203,
+    "held_text": 38,
+    "no_track": 1908,
+    "not_roster": 59943,
+    "same_title": 11384,
+    "short_lyrics": 2,
+    "track_taken": 2
+  },
+  "source": "tekstovi",
+  "started_utc": "2026-11-30T01:39:00Z",
+  "state": "complete"
+}
