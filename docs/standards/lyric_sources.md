@@ -222,11 +222,12 @@ A run record may name only a source on this page. To use a new source, add its e
 | Id | Name | Serves | Routes | Access | Stored copy | Checked | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `held_songs` | Songs that a country holds with no year | All countries | held_title | not_applicable | - | yes | A match of the songs that a country holds with no year against the Discogs tracks of their artist. It adds no song. |
+| `text_copies` | Table of text copies | All countries | drop_copies | not_applicable | - | yes | A new songs folder without the text copies of a song that has a Discogs link. It adds no song. |
 | `old_pipeline` | State of a country in the earlier pipeline | All countries | old_layout | not_applicable | - | yes | A one-time import of the songs that a country already had. Each song keeps its first source. |
 
 ## Sources by country
 
-These sources serve every country: `review_workbook`, `held_songs`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
+These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
 
 | Country | Sources |
 | --- | --- |

@@ -62,6 +62,18 @@ checked = true
 notes = "A match of the songs that a country holds with no year against the Discogs tracks of their artist. It adds no song."
 
 [[source]]
+id = "text_copies"
+name = "Table of text copies"
+kind = "internal"
+scope = "global"
+url = ""
+stored_path = ""
+routes = ["drop_copies"]
+access = "not_applicable"
+checked = true
+notes = "A new songs folder without the text copies of a song that has a Discogs link. It adds no song."
+
+[[source]]
 id = "old_pipeline"
 name = "State of a country in the earlier pipeline"
 kind = "internal"

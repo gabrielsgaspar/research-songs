@@ -53,6 +53,19 @@ has `MIN_SHARE` of its lines or more.
 The rule reads each text two times, on two threads, one country at a time. The data
 folders are write-once, so the rule marks the copies and deletes nothing; the rule
 for eligible songs leaves the marked songs out.
+
+`drop_copies` writes a new songs folder of one country with no copy of a linked song,
+so that a count of the rows of a songs folder does not count such a copy. The earlier
+folders keep every row. It leaves out a copy only when three conditions hold:
+
+1. The newest table of copies read the newest songs folder of the country.
+2. The kept song of the copy is in the folder and is a linked song.
+3. The kept song has a score of its text, or the copy has none. So no score is lost:
+   `songs score prepare` first gives the kept song the score of its copy.
+
+On 2026-11-29 a person checked 100 pairs of a copy with no link and its linked kept
+song, from 8 countries: 40 where the page address of the copy held the title of the
+kept song, 40 where it did not, and 20 with no page title. All 100 were the same song.
 """
 
 import tempfile
@@ -62,7 +75,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from songs.common import lyric_hash, manifests, paths, schemas
+from songs.common import lyric_hash, manifests, paths, run_records, schemas
 from songs.common.schemas import SAME_ARTIST_LINES, SAME_ARTIST_START, SAME_TEXT
 from songs.stage_50_analysis import eligible_songs
 
@@ -70,6 +83,9 @@ ROUTE = "dump_name"
 # The order of the songs of a group; `campaign` is true for the route `ROUTE`.
 ORDER = "left_out, NOT linked, campaign, old_year NULLS LAST, run_id, song_id"
 MIN_LINE_CHARS, MIN_LINES, MIN_SHARED, MIN_SHARE = 20, 4, 3, 0.6
+DROP_ROUTE, DROP_SOURCE = "drop_copies", "text_copies"
+# Why a copy stays in the new folder of `drop_copies`, in this order.
+STAYS = ("kept_song_absent", "kept_song_no_link", "score_only_on_copy")
 NO_COPIES = "SELECT NULL::VARCHAR AS country_iso3, NULL::VARCHAR AS song_id WHERE false"
 
 
@@ -256,3 +272,130 @@ def check_copies(data: Path, *, write: bool = False, today: date | None = None) 
         )
         result["folder"] = out
     return result
+
+
+def drop_copies(
+    data: Path,
+    iso3: str,
+    *,
+    write: bool = False,
+    countries: Path | None = None,
+    repeat_reason: str | None = None,
+) -> dict:
+    """Count, and with `write` leave out, the copies of a linked song of one country.
+
+    Return `copies` (the rows of the newest table of copies for the country), `dropped`,
+    `stays` (the copies that stay, by reason of `STAYS`), the `songs` before, and `path`:
+    the new folder `lyrics/<ISO3>/songs/<run id>/`, or None with no `write` or with no
+    copy to leave out. The new folder holds the songs and the links of the earlier folder
+    without the copies, and each artist with its new number of songs. The run record has
+    the route `DROP_ROUTE`. Raise FileNotFoundError with no songs folder or no table of
+    copies, and ValueError when the table did not read the newest songs folder.
+    """
+    code = paths.check_iso3(iso3)
+    earlier = paths.latest_country_songs_dir(data, code)
+    table = paths.latest_clean_text_copies_dir(data)
+    if earlier is None or table is None:
+        raise FileNotFoundError(f"no songs folder of {code}, or no table of text copies")
+    if paths.data_relative(data, earlier) not in manifests.read_manifest(table).inputs:
+        raise ValueError(
+            f"{table.name} did not read {earlier.name} of {code}: "
+            "run `songs lyrics copy-check --write` first"
+        )
+    scores = paths.latest_country_scores_dir(data, code)
+    with duckdb.connect() as connection:
+        connection.execute("SET preserve_insertion_order = false")
+        songs = schemas.read_table(schemas.COUNTRY_SONGS, earlier, connection, fill_absent=True)
+        songs.create_view("songs")
+        schemas.read_table(schemas.COUNTRY_LINKS, earlier, connection).create_view("links")
+        schemas.read_table(schemas.COUNTRY_ARTISTS, earlier, connection).create_view("artists")
+        schemas.read_table(schemas.TEXT_COPIES, table, connection).filter(
+            f"country_iso3 = '{code}'"
+        ).create_view("copies")
+        (
+            schemas.read_table(schemas.SCORE_TOPICS, scores, connection)
+            if scores
+            else schemas.empty_table(schemas.SCORE_TOPICS, connection)
+        ).project("song_id, lyrics_sha256").create_view("scores")
+        connection.execute(
+            f"""
+            CREATE TEMP TABLE state AS SELECT song_id, {_linked_sql(earlier)} AS linked,
+                EXISTS (SELECT 1 FROM scores WHERE scores.song_id = songs.song_id
+                    AND scores.lyrics_sha256 = songs.lyrics_sha256) AS scored
+            FROM songs
+            """
+        )
+        connection.execute(
+            """
+            CREATE TEMP TABLE decided AS SELECT c.song_id, CASE
+                WHEN k.song_id IS NULL THEN 'kept_song_absent'
+                WHEN NOT k.linked THEN 'kept_song_no_link'
+                WHEN s.scored AND NOT k.scored THEN 'score_only_on_copy' END AS stays
+            FROM copies AS c JOIN state AS s USING (song_id)
+            LEFT JOIN state AS k ON k.song_id = c.kept_song_id
+            """
+        )
+        stays = dict.fromkeys(STAYS, 0) | dict(
+            connection.execute(
+                "SELECT stays, count(*) FROM decided WHERE stays IS NOT NULL GROUP BY stays"
+            ).fetchall()
+        )
+        copies, dropped, before = connection.execute(
+            "SELECT (SELECT count(*) FROM copies), (SELECT count(*) FROM decided "
+            "WHERE stays IS NULL), (SELECT count(*) FROM songs)"
+        ).fetchall()[0]
+        result = {"copies": copies, "dropped": dropped, "stays": stays, "songs": before}
+        if not write or not dropped:
+            return result | {"path": None}
+        source = paths.data_relative(data, table)
+        with run_records.record_run(
+            code,
+            DROP_ROUTE,
+            DROP_SOURCE,
+            countries=countries,
+            bulk_file=source,
+            repeat_reason=repeat_reason,
+        ) as record:
+            if earlier.name >= record.run_id:
+                raise ValueError(f"{earlier} is not older than this run ({record.run_id})")
+            out = paths.country_songs_dir(data, code, record.run_id)
+            out.mkdir(parents=True, exist_ok=False)
+            gone = "ANTI JOIN (SELECT song_id FROM decided WHERE stays IS NULL) USING (song_id)"
+            connection.sql(f"SELECT * FROM songs {gone}").create_view("new_songs")
+            schemas.write_table(schemas.COUNTRY_SONGS, connection.table("new_songs"), out)
+            schemas.write_table(
+                schemas.COUNTRY_LINKS, connection.sql(f"SELECT * FROM links {gone}"), out
+            )
+            artists = connection.sql(
+                "SELECT a.* REPLACE (CAST(coalesce(n.songs, 0) AS INTEGER) AS songs) "
+                "FROM artists AS a LEFT JOIN (SELECT artist_id, count(*) AS songs "
+                "FROM new_songs GROUP BY artist_id) AS n USING (artist_id)"
+            )
+            schemas.write_table(schemas.COUNTRY_ARTISTS, artists, out)
+            manifests.write_manifest(
+                data,
+                out,
+                "country_songs",
+                country_iso3=code,
+                run_id=record.run_id,
+                inputs=[paths.data_relative(data, earlier), source],
+                counts={
+                    "songs_before": before,
+                    "songs": before - dropped,
+                    "songs_dropped": dropped,
+                    "copies": copies,
+                    **{f"copies_stay_{name}": number for name, number in stays.items()},
+                },
+                notes=(
+                    "The earlier folder without the text copies of a linked song "
+                    f"(songs.stage_10_clean.text_copies.drop_copies). Table of copies: {source}."
+                ),
+            )
+            record.rows_added, record.requests_sent, record.limits_hit = 0, 0, {}
+            record.songs_attempted, record.songs_accepted = copies, dropped
+            record.songs_rejected = stays
+            record.notes = (
+                f"{dropped} text copies of a linked song were left out of the new folder. "
+                "No song was added."
+            )
+    return result | {"path": out}

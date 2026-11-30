@@ -323,6 +323,7 @@ Records of schema version 1 do not have the fields from `campaign_id` to `limits
 | `archive` | Import from a whole-site archive collected earlier |
 | `dump_name` | Match by artist and title against a bulk file |
 | `held_title` | Match of the songs that the country holds with no year against the Discogs tracks of their artist. It adds no song |
+| `drop_copies` | A new songs folder without the text copies of a song that has a Discogs link (`uv run songs lyrics drop-copies <ISO3>`). It adds no song |
 | `local_source` | Import from a dataset that someone gave to the project |
 | `manual_review` | Import of the songs that a person added to a country review workbook |
 | `old_layout` | Import of the state of a country from the files of the old pipeline. The old files do not record how each song was first collected |
