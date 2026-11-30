@@ -2020,6 +2020,14 @@ def import_dump(
     return {"path": out, "songs_attempted": plan["songs_in"], "rejected": rejected, **counts}
 
 
+_PAGE_SQL = "rtrim(regexp_replace(lower(song_url), '^https?://[^/]+', ''), '/')"
+
+
+def _page(url: object) -> str:
+    """Return the path of a page address in small letters, as `_PAGE_SQL` does, or ""."""
+    return re.sub(r"^https?://[^/]+", "", url.lower()).rstrip("/") if isinstance(url, str) else ""
+
+
 def date_held_songs(
     data: Path,
     iso3: str,
@@ -2048,9 +2056,11 @@ def date_held_songs(
     `year_source` names the source. A song with a Discogs link and no year takes part in
     these lookups too, and keeps its link. A song with no title gets the title that the newest dump
     of its source has for its `source_song_id`; a dated song keeps that title, and the
-    dump is an input of the manifest. A song with no title key is not looked up. When no song
-    gets a year, the command writes no folder and no run record, and `path` is None. A second run
-    with the same Discogs folder needs `repeat_reason`.
+    dump is an input of the manifest. When the dump has no such id, the dump row of the
+    same page counts, for the title and for the year: the same path of `song_url`
+    (`_page`) and the same `name_key` of the artist. A song with no title key is not looked
+    up. When no song gets a year, the command writes no folder and no run record, and `path`
+    is None. A second run with the same Discogs folder needs `repeat_reason`.
 
     MusicBrainz can have the title under another artist with the name of the roster
     artist (`year_lookup.musicbrainz_years`). Such a song gets no year, with the reason
@@ -2110,11 +2120,30 @@ def date_held_songs(
                 ).fetchall()
             }
             connection.execute("DROP TABLE untitled")
+            # Some dumps keep other ids than the old pipeline did. The page address joins them.
+            absent = group[~group["source_song_id"].isin(list(known))]
+            _table(connection, "pages", "str", sorted(set(map(_page, absent["song_url"])) - {""}))
+            pages = {
+                (row[0], name_key(row[1])): row[2:]
+                for row in connection.sql(
+                    f"SELECT {_PAGE_SQL}, artist_name, song_name, year FROM "
+                    f"{_quoted(dump / 'songs.parquet')} WHERE {_PAGE_SQL} IN "
+                    "(SELECT value FROM pages)"
+                ).fetchall()
+            }
+            connection.execute("DROP TABLE pages")
             used = False
-            for song_id, source_id, title in zip(
-                group["song_id"], group["source_song_id"], group["song_name"], strict=True
+            for song_id, source_id, title, url, artist in zip(
+                group["song_id"],
+                group["source_song_id"],
+                group["song_name"],
+                group["song_url"],
+                group["artist_name"],
+                strict=True,
             ):
-                dump_title, dump_year = known.get(source_id, (None, None))
+                dump_title, dump_year = known.get(source_id) or pages.get(
+                    (_page(url), name_key(artist)), (None, None)
+                )
                 if pd.isna(title) and dump_title:
                     restored[song_id] = dump_title
                     used = True
