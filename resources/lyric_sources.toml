@@ -1422,7 +1422,7 @@ routes = ["live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "robots.txt allows the song pages. The Indonesian artists are under /id/<letter>/, 24 on a page, up to 19 pages for a letter. A pilot of 2026-11-29 read 753 pages of 72 artists and gave 274 songs; an import would add 2 of them. 130 were in the data already, 94 were of artists not on the roster, and 47 had no Discogs track."
 
 [[source]]
 id = "lirikid"

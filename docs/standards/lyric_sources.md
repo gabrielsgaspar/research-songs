@@ -178,7 +178,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `lyricscokr` | [Lyrics.co.kr](https://lyrics.co.kr) | Countries: KOR | live, roster_update, recover | allowed, 1 s between requests | - | yes | The site has an index only, with no artist pages. |
 | `kpoplyrics` | [K-Pop Lyrics](https://k-poplyrics.com) | Countries: KOR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `siamzone` | [SiamZone](https://www.siamzone.com) | Countries: THA | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `kapanlagi` | [KapanLagi](https://lirik.kapanlagi.com) | Countries: IDN, MYS | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `kapanlagi` | [KapanLagi](https://lirik.kapanlagi.com) | Countries: IDN, MYS | live, roster_update, recover | allowed, 1 s between requests | - | yes | robots.txt allows the song pages. The Indonesian artists are under /id/<letter>/, 24 on a page, up to 19 pages for a letter. A pilot of 2026-11-29 read 753 pages of 72 artists and gave 274 songs; an import would add 2 of them. 130 were in the data already, 94 were of artists not on the roster, and 47 had no Discogs track. |
 | `lirikid` | [Lirik.id](https://lirik.id) | Countries: IDN | live, roster_update, recover | allowed, 1 s between requests | - | no | The address and the country are inferred. |
 | `lyricvn` | [LyricVN](https://lyricvn.com) | Countries: VNM | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `lyricsvn` | [Lyrics.vn](https://lyrics.vn) | Countries: VNM | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |

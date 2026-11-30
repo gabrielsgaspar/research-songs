@@ -53,6 +53,7 @@ SITES = (
     "gitimala",
     "hopamchuan",
     "hopamviet",
+    "kapanlagi",
     "kyrgyzaudio",
     "loibaihat",
     "lyricslk",
