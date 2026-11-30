@@ -1417,3 +1417,65 @@ def test_a_held_song_with_no_year_gets_the_year_of_its_discogs_track(tmp_path):
     again = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
     assert (again["path"], again["songs_dated"]) == (None, 0)
     assert len(run_records.read_run_records("ISL", countries)) == 1
+
+
+def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path, monkeypatch):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    other = paths.clean_dump_dir(data, "other", "20260102")
+    write(
+        schemas.DUMP_SONGS,
+        other,
+        [
+            credit("o1", "Anna Jons", "No Track Song", "k1") | {"source": "other", "year": 1987},
+            credit("o2", "Anna Jons", "Old Song", "k2") | {"source": "other", "year": 2015},
+            credit("o3", "Anna Jons", "Undated Song", "k3") | {"source": "other"},
+        ],
+    )
+    write(schemas.DUMP_ARTIST_NAMES, other, [])
+    manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
+    # The source "third" prints a year too, but it is not in the list of sources.
+    third = paths.clean_dump_dir(data, "third", "20260102")
+    row = credit("t1", "Anna Jons", "Third Song", "k4") | {"source": "third", "year": 1970}
+    write(schemas.DUMP_SONGS, third, [row])
+    write(schemas.DUMP_ARTIST_NAMES, third, [])
+    manifests.write_manifest(data, third, "clean_dump", source="third", inputs=["raw/z/20260101/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    from_other = {"source": "other"}
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            held("s1", "a1", "Anna Jons", "No Track Song", "h1")
+            | from_other
+            | {"source_song_id": "o1"},
+            # The Discogs track wins over the year that the source prints.
+            held("s2", "a1", "Anna Jons", "Old Song", "h2") | from_other | {"source_song_id": "o2"},
+            held("s3", "a1", "Anna Jons", "Undated Song", "h3")
+            | from_other
+            | {"source_song_id": "o3"},
+            held("s4", "a1", "Anna Jons", "Third Song", "h4")
+            | {"source": "third", "source_song_id": "t1"},
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    monkeypatch.setattr(dump_match, "SOURCE_YEAR_SOURCES", frozenset({"other"}))
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    assert (result["songs_dated"], result["songs_dated_by_source_year"]) == (2, 1)
+    assert (result["links"], result["rejected"]) == (1, {"no_track": 2})
+    songs = duckdb.sql(
+        f"SELECT song_id, year, year_source, year_basis "
+        f"FROM '{(result['path'] / 'songs.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert songs == [
+        ("s1", 1987, "other", "source_printed_unverified"),
+        ("s2", 1990, "discogs", "discogs_earliest_release"),
+        ("s3", None, None, None),
+        ("s4", None, None, None),
+    ]
+    assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
