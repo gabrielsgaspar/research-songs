@@ -6,9 +6,9 @@ from pathlib import Path
 
 import duckdb
 import pytest
-from test_dump_match import RUN, credit, held, make_folders, write, write_discogs
+from test_dump_match import RUN, artist, credit, held, make_folders, write, write_discogs
 
-from songs.common import manifests, paths, schemas
+from songs.common import manifests, paths, run_records, schemas
 from songs.stage_00_ingest import dump_match, year_lookup
 
 SONGS = [
@@ -23,14 +23,19 @@ def write_musicbrainz(folder: Path) -> None:
     """Invented MusicBrainz tables with the column names of the catalog folder."""
     folder.mkdir(parents=True)
     tables = {
-        "artists": "SELECT * FROM (VALUES ('m1', 'A. Jons'), ('m2', 'Other Artist')) "
-        "AS t(artist_mbid, name)",
+        # m3 is another artist with the name of m1. Only m1 links to the Discogs artist 11.
+        "artists": "SELECT * FROM (VALUES ('m1', 'A. Jons'), ('m2', 'Other Artist'), "
+        "('m3', 'Anna Jons')) AS t(artist_mbid, name)",
         "artist_aliases": "SELECT * FROM (VALUES ('m1', 'Anna Jóns')) AS t(artist_mbid, alias)",
+        "artist_urls": "SELECT * FROM (VALUES ('m1', 'https://www.discogs.com/artist/11'), "
+        "('m1', 'https://example.test/artist/12'), ('m3', 'https://www.discogs.com/artist/77')) "
+        "AS t(artist_mbid, url)",
         "recording_artists": "SELECT * FROM (VALUES ('r1', 'm1'), ('r2', 'm1'), ('r3', 'm2'), "
-        "('r4', 'm1')) AS t(recording_mbid, artist_mbid)",
+        "('r4', 'm1'), ('r5', 'm3'), ('r6', 'm1')) AS t(recording_mbid, artist_mbid)",
         "recordings": "SELECT * FROM (VALUES ('r1', 'Night Train', '1984-03-01'), "
         "('r2', 'Night Train (Remix)', '1979'), ('r3', 'Riverside', '1960'), "
-        "('r4', 'Riverside', NULL)) AS t(recording_mbid, title, first_release_date)",
+        "('r4', 'Riverside', NULL), ('r5', 'Harbour Song', '1950'), ('r6', 'Lantern', '1988')) "
+        "AS t(recording_mbid, title, first_release_date)",
     }
     for name, sql in tables.items():
         duckdb.sql(sql).write_parquet(str(folder / f"{name}.parquet"))
@@ -41,7 +46,21 @@ def test_musicbrainz_gives_the_earliest_year_of_the_artist_and_title(tmp_path):
 
     # The alias names the artist, and the title matches without its part in brackets.
     # "Riverside" of the artist has no date, and the dated one is of another artist.
-    assert year_lookup.musicbrainz_years(tmp_path / "mb", SONGS) == {"s1": 1979}
+    assert year_lookup.musicbrainz_years(tmp_path / "mb", SONGS) == ({"s1": 1979}, set())
+
+
+def test_musicbrainz_takes_only_the_artist_with_a_link_to_the_discogs_artist(tmp_path):
+    write_musicbrainz(tmp_path / "mb")
+    songs = [("s1", "Anna Jons", "Night Train"), ("s5", "Anna Jons", "Harbour Song")]
+
+    # By the name, the title of the other artist gives a year.
+    by_name = year_lookup.musicbrainz_years(tmp_path / "mb", songs)
+    assert by_name == ({"s1": 1979, "s5": 1950}, set())
+    # m1 links to the Discogs artist 11: the song of the other artist gets no year.
+    linked = year_lookup.musicbrainz_years(tmp_path / "mb", songs, {"s1": 11, "s5": 11})
+    assert linked == ({"s1": 1979}, {"s5"})
+    # No artist with the name links to the Discogs artist 12: the name decides.
+    assert year_lookup.musicbrainz_years(tmp_path / "mb", songs, {"s5": 12}) == by_name
 
 
 def test_musicbrainz_states_the_tables_that_a_folder_lacks(tmp_path):
@@ -234,3 +253,56 @@ def test_a_held_song_takes_the_year_of_the_first_source_that_has_it(tmp_path):
     ]
     inputs = manifests.read_manifest(result["path"]).inputs
     assert {"clean/catalog/musicbrainz/20260103/", "raw/itunes/20260105/"} <= set(inputs)
+
+
+def test_a_recheck_takes_back_the_year_of_a_song_of_another_artist(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    catalog = paths.clean_catalog_dir(data, "musicbrainz", "20260103")
+    write_musicbrainz(catalog)
+    manifests.write_manifest(
+        data, catalog, "clean_catalog", source="musicbrainz", inputs=["raw/musicbrainz/20260103/"]
+    )
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    (country / schemas.COUNTRY_ARTISTS.file).unlink()
+    write(
+        schemas.COUNTRY_ARTISTS, country, [artist("a1", "Anna Jons") | {"discogs_artist_id": "11"}]
+    )
+    by_name = {"year_source": "musicbrainz", "year_basis": "artist_title_match"}
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            # An earlier run gave these years by the name of the artist.
+            held("s1", "a1", "Anna Jons", "Harbour Song", "h1") | by_name | {"year": 1950},
+            held("s2", "a1", "Anna Jons", "Lantern", "h2") | by_name | {"year": 1988},
+            held("s3", "a1", "Anna Jons", "Harbour Song (Live)", "h3"),
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    # Without the recheck only s3 is read: it is a song of the other artist with the name.
+    plain = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+    assert (plain["path"], plain["rejected"]) == (None, {"other_artist_of_name": 1})
+
+    result = dump_match.date_held_songs(
+        data, "ISL", tmp_path / "discogs", countries=countries, recheck=True
+    )
+
+    # s2 gets the same year again: it is not read as a song of this run.
+    assert (result["songs_attempted"], result["songs_dated"], result["songs_undated"]) == (2, 0, 1)
+    assert result["rejected"] == {"other_artist_of_name": 2}
+    songs = duckdb.sql(
+        f"SELECT song_id, year, year_source, year_basis, run_id = '{RUN}' "
+        f"FROM '{(result['path'] / 'songs.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert songs == [
+        ("s1", None, None, None, False),
+        ("s2", 1988, "musicbrainz", "artist_title_match", True),
+        ("s3", None, None, None, True),
+    ]
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
