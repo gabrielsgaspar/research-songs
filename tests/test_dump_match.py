@@ -1434,7 +1434,7 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
     )
     write(schemas.DUMP_ARTIST_NAMES, other, [])
     manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
-    # The source "third" prints a year too, but it is not in the list of sources.
+    # The source "third" prints a year too, but it prints the year of composition.
     third = paths.clean_dump_dir(data, "third", "20260102")
     row = credit("t1", "Anna Jons", "Third Song", "k4") | {"source": "third", "year": 1970}
     write(schemas.DUMP_SONGS, third, [row])
@@ -1463,7 +1463,7 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
     )
     write_discogs(tmp_path / "discogs")
 
-    monkeypatch.setattr(dump_match, "SOURCE_YEAR_SOURCES", frozenset({"other"}))
+    monkeypatch.setattr(dump_match, "COMPOSITION_YEAR_SOURCES", frozenset({"third"}))
     result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
 
     assert (result["songs_dated"], result["songs_dated_by_source_year"]) == (2, 1)
