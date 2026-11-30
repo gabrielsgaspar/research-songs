@@ -1479,3 +1479,52 @@ def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path
         ("s4", None, None, None),
     ]
     assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
+
+
+def test_a_held_song_with_no_title_gets_the_title_of_the_same_page(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    other = paths.clean_dump_dir(data, "other", "20260102")
+    page = "https://www.other.test/anna-jons/"
+    write(
+        schemas.DUMP_SONGS,
+        other,
+        [
+            credit("k1", "Anna Jons", "Old Song", "k1")
+            | {"source": "other", "song_url": page + "11/"},
+            # The page is of another artist: the old pipeline took it by a part of the name.
+            credit("k2", "Anna Jonsdottir", "Sol sol", "k2")
+            | {"source": "other", "song_url": page + "12/"},
+        ],
+    )
+    write(schemas.DUMP_ARTIST_NAMES, other, [])
+    manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            # The dump has other ids. The address differs in host, capitals and the last slash.
+            held(f"s{n}", "a1", "Anna Jons", None, f"h{n}")
+            | {
+                "source": "other",
+                "source_song_id": str(n),
+                "song_url": f"http://other.test/Anna-Jons/{n}",
+            }
+            for n in (11, 12)
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    assert (result["songs_dated"], result["rejected"]) == (1, {"no_title_key": 1})
+    songs = duckdb.sql(
+        f"SELECT song_id, song_name, year FROM '{(result['path'] / 'songs.parquet').as_posix()}' "
+        "ORDER BY 1"
+    ).fetchall()
+    assert songs == [("s11", "Old Song", 1990), ("s12", None, None)]
+    assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
