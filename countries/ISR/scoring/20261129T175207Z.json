@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 63,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 219970,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 34712,
+    "reasoning_tokens": 21356,
+    "request_error": 0,
+    "requests": 63,
+    "songs_song_lyrics": 63
+  },
+  "collected_utc": "2026-11-29T19:07:05Z",
+  "decades": [],
+  "iso3": "ISR",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 26288,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 7453,
+    "requests": 63,
+    "reused": 0,
+    "scored": 18772,
+    "scores_folder": "lyrics/ISR/scores/20261128T162353Z/",
+    "songs": 28128,
+    "songs_folder": "lyrics/ISR/songs/20261129T165329Z/",
+    "songs_to_score": 63
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0185,
+  "run_id": "20261129T175207Z",
+  "run_requests": 9986,
+  "scores_folder": "lyrics/ISR/scores/20261129T190706Z/",
+  "usage_usd": 0.0428
+}
