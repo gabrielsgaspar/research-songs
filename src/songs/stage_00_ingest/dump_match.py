@@ -2035,6 +2035,7 @@ def date_held_songs(
     *,
     countries: Path | None = None,
     repeat_reason: str | None = None,
+    recheck: bool = False,
 ) -> dict:
     """Give a year to the songs of a country that have no year.
 
@@ -2060,7 +2061,15 @@ def date_held_songs(
     (`_page`) and the same `name_key` of the artist. A song with no title key is not looked
     up. When no song gets a year, the command writes no folder and no run record, and `path`
     is None. A second run with the same Discogs folder needs `repeat_reason`.
+
+    MusicBrainz can have the title under another artist with the name of the roster
+    artist (`year_lookup.musicbrainz_years`). Such a song gets no year, with the reason
+    `other_artist_of_name`. With `recheck`, each song that has a MusicBrainz year with the
+    basis `TITLE_BASIS` is looked up again: a song that gets no year now loses its year, and
+    a song that gets the same year again is not written and not counted.
     """
+    from songs.stage_00_ingest import year_lookup
+
     paths.check_iso3(iso3)
     earlier = paths.latest_country_songs_dir(data, iso3)
     if earlier is None:
@@ -2074,7 +2083,8 @@ def date_held_songs(
         schemas.read_table(schemas.COUNTRY_LINKS, earlier, connection).filter(
             "discogs_release_id IS NOT NULL"
         ).project("song_id").create_view("linked")
-        waiting = songs.filter("year IS NULL").df()
+        again = f"year_source = '{year_lookup.MUSICBRAINZ}' AND year_basis = '{TITLE_BASIS}'"
+        waiting = songs.filter(f"year IS NULL OR ({again})" if recheck else "year IS NULL").df()
         linked = {row[0] for row in connection.sql("SELECT song_id FROM linked").fetchall()}
         with_year = (
             songs.filter("year_source = 'discogs' AND year IS NOT NULL AND song_name IS NOT NULL")
@@ -2163,8 +2173,6 @@ def date_held_songs(
         for row in matches
         if row["discogs_class"] in ADDED and row.get("year")
     }
-    from songs.stage_00_ingest import year_lookup
-
     left = [
         row
         for row in zip(
@@ -2172,28 +2180,54 @@ def date_held_songs(
         )
         if row[0] not in chosen
     ]
-    printed, read = year_lookup.fallback_years(data, left, printed, with_year)
+    named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
+    ids = {}
+    for song_id, artist_id in zip(waiting["song_id"], waiting["artist_id"], strict=True):
+        known_id = roster[artist_id][0]
+        if known_id is None or pd.isna(known_id):
+            known_id = named.get(artist_id, (None,))[0]
+        if known_id is not None:
+            ids[song_id] = int(known_id)
+    printed, read, other = year_lookup.fallback_years(data, left, printed, with_year, ids)
     dumps += [folder for folder in read if folder not in dumps]
-    by_source = Counter(source for _, source, basis in printed.values() if basis == TITLE_BASIS)
-    reasons = {
-        song_id: "linked_track_without_year" if song_id in linked else "no_title_key"
-        for song_id in waiting["song_id"]
-    } | {
-        row["source_song_id"]: (
-            "track_without_year" if row["discogs_class"] in ADDED else row["discogs_class"]
-        )
-        for row in matches
+    before = {
+        song_id: int(year)
+        for song_id, year in zip(waiting["song_id"], waiting["year"], strict=True)
+        if not pd.isna(year)
     }
+    same = {
+        song_id
+        for song_id, year in before.items()
+        if printed.get(song_id) == (year, year_lookup.MUSICBRAINZ, TITLE_BASIS)
+    }
+    waiting = waiting[~waiting["song_id"].isin(same)]
+    printed = {song_id: value for song_id, value in printed.items() if song_id not in same}
+    lost = before.keys() - same - chosen.keys() - printed.keys()
+    by_source = Counter(source for _, source, basis in printed.values() if basis == TITLE_BASIS)
+    reasons = (
+        {
+            song_id: "linked_track_without_year" if song_id in linked else "no_title_key"
+            for song_id in waiting["song_id"]
+        }
+        | {
+            row["source_song_id"]: (
+                "track_without_year" if row["discogs_class"] in ADDED else row["discogs_class"]
+            )
+            for row in matches
+        }
+        | dict.fromkeys(other, "other_artist_of_name")
+    )
     rejected = Counter(
         reason
         for song_id, reason in reasons.items()
-        if song_id not in chosen and song_id not in printed
+        if song_id not in chosen and song_id not in printed and song_id not in same
     )
-    if not chosen and not printed:
+    if not chosen and not printed and not lost:
         return {
             "path": None,
             "songs_attempted": len(waiting),
             "songs_dated": 0,
+            "songs_undated": 0,
             "songs_dated_by_source_year": 0,
             "songs_dated_by_title": {},
             "rejected": dict(rejected),
@@ -2208,23 +2242,21 @@ def date_held_songs(
     ) as record:
         if earlier.name >= record.run_id:
             raise ValueError(f"{earlier} is not older than this run ({record.run_id})")
-        dated = waiting[waiting["song_id"].isin(chosen.keys() | printed.keys())].drop(
+        dated = waiting[waiting["song_id"].isin(chosen.keys() | printed.keys() | lost)].drop(
             columns=["run_id", "collected_utc"]
         )
         by_track = [song_id in chosen for song_id in dated["song_id"]]
+        # (year, year source, year basis) of each row; a song that lost its year has none.
+        new = [
+            (chosen[song_id]["year"], "discogs", "discogs_earliest_release")
+            if song_id in chosen
+            else printed.get(song_id, (None, None, None))
+            for song_id in dated["song_id"]
+        ]
         dated = dated.assign(
-            year=[
-                chosen[song_id]["year"] if song_id in chosen else printed[song_id][0]
-                for song_id in dated["song_id"]
-            ],
-            year_source=[
-                "discogs" if song_id in chosen else printed[song_id][1]
-                for song_id in dated["song_id"]
-            ],
-            year_basis=[
-                "discogs_earliest_release" if song_id in chosen else printed[song_id][2]
-                for song_id in dated["song_id"]
-            ],
+            year=[value[0] for value in new],
+            year_source=[value[1] for value in new],
+            year_basis=[value[2] for value in new],
             discogs_artist_id=[
                 roster[artist_id][0]
                 or (chosen[song_id]["discogs_artist_id"] if song_id in chosen else None)
@@ -2246,7 +2278,6 @@ def date_held_songs(
         )
         out = paths.country_songs_dir(data, iso3, record.run_id)
         out.mkdir(parents=True, exist_ok=False)
-        named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
         counts = review_workbooks.write_country_songs(
             dated,
             earlier,
@@ -2269,7 +2300,8 @@ def date_held_songs(
                 *(paths.data_relative(data, dump) for dump in dumps),
             ],
             counts=counts
-            | {"held_songs_with_no_year": len(waiting), "held_songs_dated": len(dated)}
+            | {"held_songs_with_no_year": len(waiting) - len(lost)}
+            | {"held_songs_dated": len(dated) - len(lost), "held_songs_year_lost": len(lost)}
             | {"held_songs_year_from_source": len(printed) - sum(by_source.values())}
             | {f"held_songs_year_from_{name}_title": n for name, n in by_source.items()}
             | {"held_songs_title_from_dump": int(dated["song_id"].isin(restored).sum())}
@@ -2282,20 +2314,22 @@ def date_held_songs(
         record.rows_added = counts["songs_added"]
         record.requests_sent, record.limits_hit = 0, {}
         record.songs_attempted = len(waiting)
-        record.songs_accepted = len(dated)
+        record.songs_accepted = len(dated) - len(lost)
         record.songs_rejected = dict(rejected)
         record.artists_attempted = int(waiting["artist_id"].nunique())
         record.notes = (
-            f"{len(dated)} songs that the country held got a year: {len(chosen)} from a "
-            f"Discogs track, {dict(by_source)} from a song of the same artist and title "
+            f"{len(dated) - len(lost)} songs that the country held got a year: {len(chosen)} "
+            f"from a Discogs track, {dict(by_source)} from a song of the same artist and title "
             f"(year_basis {TITLE_BASIS}) and {len(printed) - sum(by_source.values())} from "
             f"the year that their source prints (year_basis {SOURCE_YEAR_BASIS}). "
+            f"{len(lost)} songs lost a MusicBrainz year: the lookup gives them none now. "
             "No song was added."
         )
     return {
         "path": out,
         "songs_attempted": len(waiting),
-        "songs_dated": len(dated),
+        "songs_dated": len(dated) - len(lost),
+        "songs_undated": len(lost),
         "songs_dated_by_source_year": len(printed) - sum(by_source.values()),
         "songs_dated_by_title": dict(by_source),
         "rejected": dict(rejected),

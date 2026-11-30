@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from urllib.parse import quote
 
@@ -39,7 +39,8 @@ Song = tuple[str, str, str]
 
 MUSICBRAINZ = "musicbrainz"
 GENIUS = "genius"
-MUSICBRAINZ_TABLES = ("artists", "artist_aliases", "recording_artists", "recordings")
+MUSICBRAINZ_TABLES = ("artists", "artist_aliases", "artist_urls", "recording_artists", "recordings")
+DISCOGS_ARTIST_URL = "discogs[.]com/artist/([0-9]+)"
 
 ITUNES = "itunes"
 ITUNES_BASE = "https://itunes.apple.com/search"
@@ -126,15 +127,25 @@ def _musicbrainz_keys(connection: duckdb.DuckDBPyConnection, folder: Path) -> st
     return _quoted(cache / "artist_keys.parquet")
 
 
-def musicbrainz_years(folder: Path, songs: Iterable[Song]) -> dict[str, int]:
+def musicbrainz_years(
+    folder: Path, songs: Iterable[Song], discogs_ids: Mapping[str, int] | None = None
+) -> tuple[dict[str, int], set[str]]:
     """Return the first release year of each song that MusicBrainz has by artist and title.
 
     A MusicBrainz artist matches by its name or by one of its aliases. The year is the
     earliest `first_release_date` of the recordings of the artist with the title.
+
+    A name can belong to more than one artist. `discogs_ids` gives the Discogs id of the
+    roster artist of a song (song id -> id). When a MusicBrainz artist with the name has
+    a link to that Discogs artist, only the recordings of such an artist count. With no
+    such link, and for a song with no id, the name decides.
+
+    The second value holds the songs of another artist: MusicBrainz has the title under
+    an artist with the name, and not under the artist with the link.
     """
     wanted = _keys(songs)
     if not wanted:
-        return {}
+        return {}, set()
     missing = [name for name in MUSICBRAINZ_TABLES if not (folder / f"{name}.parquet").is_file()]
     if missing:
         raise FileNotFoundError(f"the MusicBrainz folder lacks {', '.join(missing)}")
@@ -147,18 +158,43 @@ def musicbrainz_years(folder: Path, songs: Iterable[Song]) -> dict[str, int]:
             f"FROM {_musicbrainz_keys(connection, folder)} WHERE key IN (SELECT value FROM wanted)"
         )
         connection.execute(
-            f"CREATE TEMP TABLE credited AS SELECT DISTINCT r.recording_mbid, n.key "
+            f"CREATE TEMP TABLE credited AS SELECT DISTINCT r.recording_mbid, n.key, n.artist_mbid "
             f"FROM {_quoted(folder / 'recording_artists.parquet')} AS r "
             "JOIN named AS n USING (artist_mbid)"
         )
         rows = connection.sql(
-            f"SELECT c.key, r.title, TRY_CAST(left(r.first_release_date, 4) AS INTEGER) "
+            f"SELECT c.key, c.artist_mbid, r.title, "
+            f"TRY_CAST(left(r.first_release_date, 4) AS INTEGER) "
             f"FROM {_quoted(folder / 'recordings.parquet')} AS r "
             "JOIN credited AS c USING (recording_mbid) "
             "WHERE r.first_release_date IS NOT NULL "
             "AND r.recording_mbid IN (SELECT recording_mbid FROM credited)"
         ).fetchall()
-    return _years(wanted, ((artist, loose_key(title), year) for artist, title, year in rows))
+        links = connection.sql(
+            f"SELECT n.key, TRY_CAST(regexp_extract(u.url, '{DISCOGS_ARTIST_URL}', 1) AS BIGINT), "
+            f"n.artist_mbid FROM {_quoted(folder / 'artist_urls.parquet')} AS u "
+            "JOIN named AS n USING (artist_mbid) WHERE u.url LIKE '%discogs.com/artist/%'"
+        ).fetchall()
+    own: dict[tuple[str, int], set[str]] = {}
+    for key, discogs_id, mbid in links:
+        own.setdefault((key, discogs_id), set()).add(mbid)
+    years: dict[tuple[str, str], dict[str, int]] = {}
+    for key, mbid, title, year in rows:
+        if is_admissible_year(year):
+            of_title = years.setdefault((key, loose_key(title)), {})
+            of_title[mbid] = min(int(year), of_title.get(mbid, int(year)))
+    found: dict[str, int] = {}
+    other: set[str] = set()
+    for pair, song_ids in wanted.items():
+        of_title = years.get(pair, {})
+        for song_id in song_ids:
+            linked = own.get((pair[0], (discogs_ids or {}).get(song_id)))
+            chosen = [year for mbid, year in of_title.items() if not linked or mbid in linked]
+            if chosen:
+                found[song_id] = min(chosen)
+            elif of_title:
+                other.add(song_id)
+    return found, other
 
 
 def fallback_years(
@@ -166,7 +202,8 @@ def fallback_years(
     songs: list[Song],
     printed: dict[str, tuple[int, str]],
     known: list[tuple[str, str, int]],
-) -> tuple[dict[str, tuple[int, str, str]], list[Path]]:
+    discogs_ids: Mapping[str, int] | None = None,
+) -> tuple[dict[str, tuple[int, str, str]], list[Path], set[str]]:
     """Return the year of each song from the first source that has it, and the folders read.
 
     The value of a song is (year, year source, year basis). The order of the sources is:
@@ -174,9 +211,14 @@ def fallback_years(
     the song prints (`printed`: year and source key by song id), then the kept iTunes
     answers, which `itunes_years` checks against `known`. A source with no folder in the
     data folder is left out.
+
+    The third value holds the songs that MusicBrainz gives to another artist with the
+    name (`musicbrainz_years`, with `discogs_ids`). Such a song gets no year from any
+    source: the other sources know an artist only by the name.
     """
     years: dict[str, tuple[int, str, str]] = {}
     read: list[Path] = []
+    other: set[str] = set()
 
     def take(found: dict[str, int], source: str, folders: list[Path]) -> None:
         new = {song_id: year for song_id, year in found.items() if song_id not in years}
@@ -185,11 +227,12 @@ def fallback_years(
             read.extend(folders)
 
     def left() -> list[Song]:
-        return [song for song in songs if song[0] not in years]
+        return [song for song in songs if song[0] not in years and song[0] not in other]
 
     musicbrainz = paths.latest_clean_catalog_dir(data, MUSICBRAINZ)
     if musicbrainz is not None:
-        take(musicbrainz_years(musicbrainz, left()), MUSICBRAINZ, [musicbrainz])
+        found, other = musicbrainz_years(musicbrainz, left(), discogs_ids)
+        take(found, MUSICBRAINZ, [musicbrainz])
     genius = paths.latest_clean_dump_dir(data, GENIUS)
     if genius is not None:
         take(dump_years(genius, left()), GENIUS, [genius])
@@ -198,7 +241,7 @@ def fallback_years(
             years[song_id] = (*printed[song_id], SOURCE_YEAR_BASIS)
     folders = sorted({file.parent for file in _itunes_files(data)})
     take(itunes_years(data, left(), known), ITUNES, folders)
-    return years, read
+    return years, read, other
 
 
 def artists_without_year(data: Path, iso3: str) -> list[str]:
