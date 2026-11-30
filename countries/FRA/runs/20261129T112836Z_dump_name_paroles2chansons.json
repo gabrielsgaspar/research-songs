@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 4,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/paroles2chansons/20261119/",
+  "campaign_id": "20261129T110351Z",
+  "code_commit": "57d3d3488b4ba6337f33c171171881523664d417",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T11:29:50Z",
+  "iso3": "FRA",
+  "known_gaps": [
+    "close: 5 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 8 songs to add.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 8,
+  "run_id": "20261129T112836Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 8,
+  "songs_attempted": 82019,
+  "songs_rejected": {
+    "already_linked": 148,
+    "close": 5,
+    "held": 248,
+    "held_loose_title": 411,
+    "held_text": 92,
+    "no_title_key": 5,
+    "no_track": 5044,
+    "not_roster": 71764,
+    "out_of_scope": 2,
+    "same_title": 4290,
+    "track_taken": 2
+  },
+  "source": "paroles2chansons",
+  "started_utc": "2026-11-29T11:28:36Z",
+  "state": "complete"
+}
