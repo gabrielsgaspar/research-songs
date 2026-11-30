@@ -314,11 +314,14 @@ def lyrics_date_held(
         typer.Option(help="Why the match runs again with the same Discogs folder."),
     ] = None,
 ) -> None:
-    """Give a year to the songs of a country that have no year and no Discogs link.
+    """Give a year to the songs of a country that have no year.
 
-    The command looks up each such song in the Discogs tracks of its roster artist, with
-    the title rules of import-dump. It writes a new folder lyrics/<ISO3>/songs/<run id>/
-    and one run record with the route held_title. It adds no song.
+    The command looks up each such song with no Discogs link in the Discogs tracks of its
+    roster artist, with the title rules of import-dump. A song with no such track takes
+    the year of a song with the same artist and title in MusicBrainz, then in the Genius
+    dump, then the year that its own source prints, then the year of iTunes. The command
+    writes a new folder lyrics/<ISO3>/songs/<run id>/ and one run record with the route
+    held_title. It adds no song.
     """
     from songs.common.paths import data_root
     from songs.stage_00_ingest import dump_match
@@ -337,8 +340,50 @@ def lyrics_date_held(
             f"{result['songs_dated']} got a year, {result['songs_dated_by_source_year']} of them "
             f"from the year that their source prints, {result['songs']} songs in the country)"
         )
+        for name, value in result["songs_dated_by_title"].items():
+            typer.echo(f"year from a song of {name} with the same artist and title: {value}")
     for name, value in result["rejected"].items():
         typer.echo(f"no year, {name}: {value}")
+
+
+@lyrics_app.command("itunes-years")
+def lyrics_itunes_years(
+    iso3: Annotated[list[str], typer.Argument(help="Country codes, three capital letters each.")],
+    day: Annotated[
+        str | None,
+        typer.Option(
+            "--day", help="Date of the new folder, YYYYMMDD. The default is today in UTC."
+        ),
+    ] = None,
+) -> None:
+    """Ask iTunes for the songs of each artist that has a song with a title and no year.
+
+    The command sends one request for each artist name, 3.1 seconds apart, and keeps each
+    answer in a new raw/itunes/<YYYYMMDD>/. It asks no name twice. It gives no year:
+    date-held reads the answers.
+    """
+    from datetime import UTC, datetime
+
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import year_lookup
+
+    data = data_root()
+    codes = [_country(code) for code in iso3]
+    try:
+        artists = {code: year_lookup.artists_without_year(data, code) for code in codes}
+        result = year_lookup.fetch_itunes(
+            data, artists, day or datetime.now(UTC).strftime("%Y%m%d")
+        )
+    except (FileExistsError, FileNotFoundError, ValueError) as error:
+        typer.echo(f"error: {error}", err=True)
+        raise typer.Exit(1) from error
+    path, stopped = result.pop("path"), result.pop("stopped")
+    for name, number in result.items():
+        typer.echo(f"{name}: {number}")
+    typer.echo(f"wrote {path}" if path else "wrote nothing: no artist name is new")
+    if stopped:
+        typer.echo(stopped, err=True)
+        raise typer.Exit(1)
 
 
 @lyrics_app.command("collect")
