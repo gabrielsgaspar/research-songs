@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 130,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 503579,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 67847,
+    "reasoning_tokens": 40287,
+    "request_error": 0,
+    "requests": 130,
+    "songs_song_lyrics": 130
+  },
+  "collected_utc": "2026-11-30T13:31:44Z",
+  "decades": [],
+  "iso3": "AZE",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 876,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 0,
+    "requests": 130,
+    "reused": 0,
+    "scored": 746,
+    "scores_folder": "lyrics/AZE/scores/20261125T140004Z/",
+    "songs": 914,
+    "songs_folder": "lyrics/AZE/songs/20261125T124758Z/",
+    "songs_to_score": 130
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.1724,
+  "run_id": "20261125T172340Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/AZE/scores/20261130T133144Z/",
+  "usage_usd": 0.0911
+}

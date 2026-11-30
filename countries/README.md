@@ -179,6 +179,19 @@ A dump title and a Discogs title of one song can differ in script or in spelling
 
 A fold key or a skeleton key names a track only when one title of the artist has it. The link of such a song has the match method `dump_discogs_bridge_title` and the score 90. On 2026-11-28, a sample of 139 such songs (70 with an Arabic title, 12 Thai, 57 Latin to Ethiopic, Sinhala, Bengali or Devanagari) gave 135 right, 1 wrong and 3 doubtful. The wrong song had a skeleton of 4 letters. The key does not join artist names: in a test of 2026-11-27, 4 of 45 Arabic name pairs were right.
 
+### A song with no Discogs track
+
+Discogs lacks many tracks, mostly of releases since 2010 that have no physical record. A dump song of a roster artist with no Discogs track of its title has the class `no_track`, and an import did not add it. An import now looks for such a song in MusicBrainz (`dump_match._musicbrainz_class`). It adds the song when all of these hold:
+
+1. The roster artist has a Discogs id.
+2. A MusicBrainz artist with the name key of the roster artist has a link to that Discogs artist.
+3. That MusicBrainz artist has a recording with the loose title key of the song and a first release year.
+4. No other MusicBrainz artist with the name has a recording with that title.
+
+The name of the artist alone never adds a song. The song gets the first release year, the `year_source` `musicbrainz` and the `year_basis` `artist_title_match`. Its link has the match method `dump_musicbrainz_title`, the score 95 and no Discogs release. The other rules of an import stay: an artist of another country and a text copy are left out, and an artist gets one song for each loose title key.
+
+The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
+
 ### A year for songs that the country holds
 
 A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` gives a year to such songs. It writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song.

@@ -31,10 +31,12 @@ def write_musicbrainz(folder: Path) -> None:
         "('m1', 'https://example.test/artist/12'), ('m3', 'https://www.discogs.com/artist/77')) "
         "AS t(artist_mbid, url)",
         "recording_artists": "SELECT * FROM (VALUES ('r1', 'm1'), ('r2', 'm1'), ('r3', 'm2'), "
-        "('r4', 'm1'), ('r5', 'm3'), ('r6', 'm1')) AS t(recording_mbid, artist_mbid)",
+        "('r4', 'm1'), ('r5', 'm3'), ('r6', 'm1'), ('r7', 'm1'), ('r8', 'm3')) "
+        "AS t(recording_mbid, artist_mbid)",
         "recordings": "SELECT * FROM (VALUES ('r1', 'Night Train', '1984-03-01'), "
         "('r2', 'Night Train (Remix)', '1979'), ('r3', 'Riverside', '1960'), "
-        "('r4', 'Riverside', NULL), ('r5', 'Harbour Song', '1950'), ('r6', 'Lantern', '1988')) "
+        "('r4', 'Riverside', NULL), ('r5', 'Harbour Song', '1950'), ('r6', 'Lantern', '1988'), "
+        "('r7', 'Shared Song', '1970'), ('r8', 'Shared Song', '1990')) "
         "AS t(recording_mbid, title, first_release_date)",
     }
     for name, sql in tables.items():
@@ -61,6 +63,26 @@ def test_musicbrainz_takes_only_the_artist_with_a_link_to_the_discogs_artist(tmp
     assert linked == ({"s1": 1979}, {"s5"})
     # No artist with the name links to the Discogs artist 12: the name decides.
     assert year_lookup.musicbrainz_years(tmp_path / "mb", songs, {"s5": 12}) == by_name
+
+
+def test_musicbrainz_with_linked_only_never_decides_by_the_name(tmp_path):
+    write_musicbrainz(tmp_path / "mb")
+    songs = [
+        ("s1", "Anna Jons", "Night Train"),
+        ("s5", "Anna Jons", "Harbour Song"),
+        ("s6", "Anna Jons", "Shared Song"),
+        ("s7", "Anna Jons", "Lantern"),
+    ]
+
+    def years(ids):
+        return year_lookup.musicbrainz_years(tmp_path / "mb", songs, ids, linked_only=True)[0]
+
+    # Both artists with the name have "Shared Song": the name does not say whose song it is.
+    assert years(dict.fromkeys(("s1", "s5", "s6", "s7"), 11)) == {"s1": 1979, "s7": 1988}
+    # No artist with the name links to the Discogs artist 12, and s7 has no id.
+    assert years({"s1": 12, "s5": 12, "s6": 12}) == {}
+    # Without the option, the artist with the link gives the year of the shared title.
+    assert year_lookup.musicbrainz_years(tmp_path / "mb", songs, {"s6": 11})[0]["s6"] == 1970
 
 
 def test_musicbrainz_states_the_tables_that_a_folder_lacks(tmp_path):
@@ -306,3 +328,52 @@ def test_a_recheck_takes_back_the_year_of_a_song_of_another_artist(tmp_path):
     ]
     (record,) = run_records.read_run_records("ISL", countries)
     assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+
+
+def test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    lyrics = paths.clean_dump_dir(data, "kasilyrics", "20260102")
+    rows = [
+        # No Discogs track has these titles. m1 has "Lantern" and links to the Discogs artist 11.
+        credit("o1", "Anna Jons", "Lantern (Live)", "k1"),
+        credit("o2", "Anna Jons", "Lantern", "k2"),
+        # Only m3 has this title: another artist with the name.
+        credit("o3", "Anna Jons", "Harbour Song", "k3"),
+    ]
+    write(schemas.DUMP_SONGS, lyrics, [row | {"source": "kasilyrics"} for row in rows])
+    write(schemas.DUMP_ARTIST_NAMES, lyrics, [])
+    manifests.write_manifest(
+        data, lyrics, "clean_dump", source="kasilyrics", inputs=["raw/y/20260101/"]
+    )
+    catalog = paths.clean_catalog_dir(data, "musicbrainz", "20260103")
+    write_musicbrainz(catalog)
+    manifests.write_manifest(
+        data, catalog, "clean_catalog", source="musicbrainz", inputs=["raw/musicbrainz/20260103/"]
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.import_dump(
+        data, "kasilyrics", "ISL", tmp_path / "discogs", countries=countries
+    )
+
+    assert (result["songs_added"], result["links"]) == (1, 1)
+    assert result["rejected"]["held_loose_title"] == result["rejected"]["no_track"] == 1
+    out = result["path"]
+    added = duckdb.sql(
+        f"SELECT source_song_id, song_name, year, year_source, year_basis "
+        f"FROM '{(out / 'songs.parquet').as_posix()}' WHERE route = 'dump_name'"
+    ).fetchall()
+    assert added == [("o2", "Lantern", 1988, "musicbrainz", "artist_title_match")]
+    links = duckdb.sql(
+        f"SELECT source_song_id, discogs_release_id, match_method "
+        f"FROM '{(out / 'links.parquet').as_posix()}'"
+    ).fetchall()
+    assert links == [("o2", None, "dump_musicbrainz_title")]
+    assert "clean/catalog/musicbrainz/20260103/" in manifests.read_manifest(out).inputs
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+    assert "dump_musicbrainz_title" in record.notes
