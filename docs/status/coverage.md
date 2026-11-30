@@ -63,7 +63,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [DOM](../../countries/DOM/) | 14 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 7625 |
 | [DZA](../../countries/DZA/) | 12 | 2026-11-29 | dump_name, old_layout | aghanilyrics, genius, lrclib, old_pipeline | 6527 |
 | [ECU](../../countries/ECU/) | 14 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 4781 |
-| [EGY](../../countries/EGY/) | 22 | 2026-11-29 | dump_name, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, genius, lrclib, old_pipeline, review_workbook, songnu, tarab_hf | 20697 |
+| [EGY](../../countries/EGY/) | 24 | 2026-11-29 | dump_name, held_title, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, genius, held_songs, lrclib, old_pipeline, review_workbook, songnu, tarab_hf | 20697 |
 | [ERI](../../countries/ERI/) | 2 | 2026-11-21 | old_layout | old_pipeline | 116 |
 | [ESH](../../countries/ESH/) | 2 | 2026-11-21 | old_layout | old_pipeline | 31 |
 | [ESP](../../countries/ESP/) | 17 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 160344 |
@@ -85,7 +85,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [GMB](../../countries/GMB/) | 2 | 2026-11-21 | old_layout | old_pipeline | 68 |
 | [GNB](../../countries/GNB/) | 5 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, old_pipeline | 253 |
 | [GNQ](../../countries/GNQ/) | 2 | 2026-11-21 | old_layout | old_pipeline | 16 |
-| [GRC](../../countries/GRC/) | 8 | 2026-11-28 | dump_name, manual_review, old_layout | genius, lrclib, old_pipeline, stixoi | 203558 |
+| [GRC](../../countries/GRC/) | 10 | 2026-11-29 | dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, stixoi | 203558 |
 | [GRD](../../countries/GRD/) | 2 | 2026-11-21 | old_layout | old_pipeline | 579 |
 | [GRL](../../countries/GRL/) | 2 | 2026-11-21 | old_layout | old_pipeline | 223 |
 | [GTM](../../countries/GTM/) | 12 | 2026-11-26 | dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline | 2131 |
@@ -101,7 +101,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IND](../../countries/IND/) | 12 | 2026-11-29 | dump_name, old_layout | genius, giitaayan, gitimala, lrclib, old_pipeline | 50339 |
 | [IRL](../../countries/IRL/) | 6 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 28933 |
 | [IRN](../../countries/IRN/) | 14 | 2026-11-28 | dump_name, old_layout | genius, lrclib, musicdel, mustext, old_pipeline, ritmahang, zibamatn | 12150 |
-| [IRQ](../../countries/IRQ/) | 8 | 2026-11-29 | dump_name, old_layout | aghanilyrics, fnanen, genius, lrclib, old_pipeline | 4749 |
+| [IRQ](../../countries/IRQ/) | 10 | 2026-11-29 | dump_name, held_title, old_layout | aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline | 4749 |
 | [ISL](../../countries/ISL/) | 8 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 6538 |
 | [ISR](../../countries/ISR/) | 13 | 2026-11-27 | dump_name, old_layout | genius, hebrew_lyrics_hf, hngn, jyrics, lrclib, old_pipeline, zemereshet | 27562 |
 | [ITA](../../countries/ITA/) | 6 | 2026-11-27 | dump_name, old_layout | genius, lrclib, old_pipeline | 164182 |
@@ -118,7 +118,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [KOR](../../countries/KOR/) | 7 | 2026-11-28 | dump_name, manual_review, old_layout | genius, lrclib, old_pipeline | 62477 |
 | [KWT](../../countries/KWT/) | 10 | 2026-11-29 | dump_name, old_layout | aama, aghanilyrics, genius, lrclib, old_pipeline, tarab_hf | 2825 |
 | [LAO](../../countries/LAO/) | 2 | 2026-11-21 | old_layout | old_pipeline | 19 |
-| [LBN](../../countries/LBN/) | 23 | 2026-11-29 | dump_name, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, fnanen, genius, lrclib, old_pipeline, review_workbook, songnu, tarab_hf | 15881 |
+| [LBN](../../countries/LBN/) | 25 | 2026-11-29 | dump_name, held_title, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, fnanen, genius, held_songs, lrclib, old_pipeline, review_workbook, songnu, tarab_hf | 15881 |
 | [LBR](../../countries/LBR/) | 3 | 2026-11-27 | manual_review, old_layout | old_pipeline, review_workbook | 77 |
 | [LBY](../../countries/LBY/) | 5 | 2026-11-27 | dump_name, old_layout | aghanilyrics, genius, lrclib, old_pipeline | 195 |
 | [LCA](../../countries/LCA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 15 |
@@ -129,7 +129,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [LUX](../../countries/LUX/) | 6 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 361 |
 | [LVA](../../countries/LVA/) | 11 | 2026-11-26 | dump_name, old_layout | genius, geniusru, lrclib, old_pipeline, textpesenok | 5259 |
 | [MAC](../../countries/MAC/) | 2 | 2026-11-21 | old_layout | old_pipeline | 282 |
-| [MAR](../../countries/MAR/) | 21 | 2026-11-29 | dump_name, old_layout | aama, aghanilyrics, aghanylyrics, fnanen, genius, lrclib, old_pipeline, songnu, tarab_hf | 7567 |
+| [MAR](../../countries/MAR/) | 23 | 2026-11-29 | dump_name, held_title, old_layout | aama, aghanilyrics, aghanylyrics, fnanen, genius, held_songs, lrclib, old_pipeline, songnu, tarab_hf | 7567 |
 | [MCO](../../countries/MCO/) | 2 | 2026-11-21 | old_layout | old_pipeline | 54 |
 | [MDA](../../countries/MDA/) | 11 | 2026-11-26 | dump_name, old_layout | genius, geniusru, lrclib, old_pipeline, textpesenok | 960 |
 | [MDG](../../countries/MDG/) | 9 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline, tononkira | 1528 |
@@ -177,7 +177,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [ROU](../../countries/ROU/) | 6 | 2026-11-27 | dump_name, old_layout | genius, lrclib, old_pipeline | 20082 |
 | [RUS](../../countries/RUS/) | 15 | 2026-11-27 | dump_name, manual_review, old_layout | genius, geniusru, lrclib, old_pipeline, tekstpesni, textpesenok | 86509 |
 | [RWA](../../countries/RWA/) | 3 | 2026-11-27 | manual_review, old_layout | old_pipeline, review_workbook | 2120 |
-| [SAU](../../countries/SAU/) | 17 | 2026-11-29 | dump_name, live, manual_review, old_layout | aama, aghanilyrics, fnanen, genius, lrclib, old_pipeline, review_workbook, tarab_hf | 7565 |
+| [SAU](../../countries/SAU/) | 19 | 2026-11-29 | dump_name, held_title, live, manual_review, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, review_workbook, tarab_hf | 7565 |
 | [SDN](../../countries/SDN/) | 4 | 2026-11-27 | dump_name, old_layout | aghanilyrics, lrclib, old_pipeline | 1300 |
 | [SEN](../../countries/SEN/) | 9 | 2026-11-28 | dump_name, old_layout | afrikalyrics, genius, lacoccinelle, lrclib, old_pipeline, parolesnet | 1424 |
 | [SGP](../../countries/SGP/) | 8 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 2526 |
