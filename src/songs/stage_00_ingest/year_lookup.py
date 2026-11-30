@@ -7,8 +7,11 @@ admissible year of its matching rows.
 """
 
 import gzip
+import http.client
 import json
 import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -242,13 +245,32 @@ def _itunes_lines(data: Path) -> Iterable[dict]:
                 yield json.loads(line)
 
 
+def itunes_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+    """Send one GET that asks for a compressed answer. Return the status and the answer.
+
+    An answer is about 300 KB as text and a tenth of it compressed. Status 0 means no answer.
+    """
+    headers = {"User-Agent": site_crawl.USER_AGENT, "Accept-Encoding": "gzip"}
+    try:
+        request = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(request, timeout=site_crawl.TIMEOUT_SECONDS) as response:
+            body = response.read()
+            if response.headers.get("Content-Encoding") == "gzip":
+                body = gzip.decompress(body)
+            return response.status, {}, body
+    except urllib.error.HTTPError as error:
+        return error.code, {}, b""
+    except OSError, http.client.HTTPException, EOFError:
+        return 0, {}, b""
+
+
 def fetch_itunes(
     data: Path,
     artists: dict[str, list[str]],
     day: str,
     *,
     delay: float = ITUNES_MIN_DELAY,
-    fetch: site_crawl.Fetch = site_crawl.http_fetch,
+    fetch: site_crawl.Fetch = itunes_fetch,
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict:
     """Ask iTunes for the songs of each artist name, and keep each answer as received.
