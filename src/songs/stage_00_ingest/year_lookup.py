@@ -128,7 +128,11 @@ def _musicbrainz_keys(connection: duckdb.DuckDBPyConnection, folder: Path) -> st
 
 
 def musicbrainz_years(
-    folder: Path, songs: Iterable[Song], discogs_ids: Mapping[str, int] | None = None
+    folder: Path,
+    songs: Iterable[Song],
+    discogs_ids: Mapping[str, int] | None = None,
+    *,
+    linked_only: bool = False,
 ) -> tuple[dict[str, int], set[str]]:
     """Return the first release year of each song that MusicBrainz has by artist and title.
 
@@ -138,7 +142,10 @@ def musicbrainz_years(
     A name can belong to more than one artist. `discogs_ids` gives the Discogs id of the
     roster artist of a song (song id -> id). When a MusicBrainz artist with the name has
     a link to that Discogs artist, only the recordings of such an artist count. With no
-    such link, and for a song with no id, the name decides.
+    such link, and for a song with no id, the name decides. With `linked_only`, the name
+    never decides: such a song gets no year. A song whose title is also under another
+    artist with the name gets no year either, because the name does not say whose song
+    it is.
 
     The second value holds the songs of another artist: MusicBrainz has the title under
     an artist with the name, and not under the artist with the link.
@@ -189,6 +196,8 @@ def musicbrainz_years(
         of_title = years.get(pair, {})
         for song_id in song_ids:
             linked = own.get((pair[0], (discogs_ids or {}).get(song_id)))
+            if linked_only and (not linked or any(mbid not in linked for mbid in of_title)):
+                continue
             chosen = [year for mbid, year in of_title.items() if not linked or mbid in linked]
             if chosen:
                 found[song_id] = min(chosen)

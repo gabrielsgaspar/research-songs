@@ -275,6 +275,10 @@ def lyrics_import_dump(
     the full tables of the country and a manifest, and one run record with the route
     dump_name. Only exact and loose title matches are added. It never changes an earlier
     folder.
+
+    A song with no Discogs track is added too when MusicBrainz has its title under the
+    artist that links to the Discogs artist of the roster. The name alone never adds a
+    song.
     """
     import os
 
