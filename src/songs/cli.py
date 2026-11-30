@@ -313,6 +313,13 @@ def lyrics_date_held(
         str | None,
         typer.Option(help="Why the match runs again with the same Discogs folder."),
     ] = None,
+    recheck: Annotated[
+        bool,
+        typer.Option(
+            "--recheck",
+            help="Look up again each song that has a year of MusicBrainz by artist and title.",
+        ),
+    ] = False,
 ) -> None:
     """Give a year to the songs of a country that have no year.
 
@@ -322,13 +329,19 @@ def lyrics_date_held(
     dump, then the year that its own source prints, then the year of iTunes. The command
     writes a new folder lyrics/<ISO3>/songs/<run id>/ and one run record with the route
     held_title. It adds no song.
+
+    A song that MusicBrainz has under another artist with the same name gets no year. With
+    --recheck, a song that got a MusicBrainz year in an earlier run and gets none now
+    loses that year.
     """
     from songs.common.paths import data_root
     from songs.stage_00_ingest import dump_match
 
     code = _country(iso3)
     try:
-        result = dump_match.date_held_songs(data_root(), code, repeat_reason=reason)
+        result = dump_match.date_held_songs(
+            data_root(), code, repeat_reason=reason, recheck=recheck
+        )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
@@ -342,6 +355,7 @@ def lyrics_date_held(
         )
         for name, value in result["songs_dated_by_title"].items():
             typer.echo(f"year from a song of {name} with the same artist and title: {value}")
+        typer.echo(f"lost a MusicBrainz year: {result['songs_undated']}")
     for name, value in result["rejected"].items():
         typer.echo(f"no year, {name}: {value}")
 
