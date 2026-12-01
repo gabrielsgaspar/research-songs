@@ -1185,6 +1185,25 @@ MIN_VARIANT_CHARS = 4
 
 
 @functools.lru_cache(maxsize=8)
+def _dump_spellings(dump: Path) -> tuple[tuple[str, str], ...]:
+    """Return `spelling_key` and `name_key` of each credited name of the dump with a spelling key.
+
+    Only a name of two words or more can have a spelling key. The result stays in
+    memory for each dump folder, because the keys of a large dump take minutes and each
+    country of a campaign asks for the same dump. A dump folder is write-once
+    (`schemas.write_table`), so the result does not go out of date.
+    """
+    with duckdb.connect() as connection:
+        credited = connection.sql(
+            f"SELECT DISTINCT artist_name FROM {_quoted(dump / 'songs.parquet')} "
+            "WHERE artist_name LIKE '% %'"
+        ).fetchall()
+    return tuple(
+        (spelling, name_key(name)) for (name,) in credited if (spelling := spelling_key(name))
+    )
+
+
+@functools.lru_cache(maxsize=8)
 def variant_keys(
     country: Path, discogs: Path, iso3: str, dump: Path | None = None
 ) -> dict[str, str]:
@@ -1252,13 +1271,8 @@ def variant_keys(
         for key, numbers in found.items():
             spelled.setdefault(spelling_key(key), set()).update(numbers)
         spelled.pop("", None)
-        with duckdb.connect() as connection:
-            credited = connection.sql(
-                f"SELECT DISTINCT artist_name FROM {_quoted(dump / 'songs.parquet')} "
-                "WHERE artist_name LIKE '% %'"
-            ).fetchall()
-        for (name,) in credited:
-            numbers, key = spelled.get(spelling_key(name), set()), name_key(name)
+        for spelling, key in _dump_spellings(dump):
+            numbers = spelled.get(spelling, set())
             if len(numbers) == 1 and key not in found:
                 found[key] = set(numbers)
     found = {
