@@ -23,7 +23,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [BES](../../countries/BES/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [BFA](../../countries/BFA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 86 |
 | [BGD](../../countries/BGD/) | 11 | 2026-12-01 | drop_copies, dump_name, held_title, live, old_layout | genius, gitimala, held_songs, lrclib, old_pipeline, text_copies | 403 |
-| [BGR](../../countries/BGR/) | 24 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | bgtekstove, genius, held_songs, lrclib, old_pipeline, pevcheskipodsetnik, text_copies, textovenapesni | 22788 |
+| [BGR](../../countries/BGR/) | 25 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | bgtekstove, genius, held_songs, lrclib, old_pipeline, pevcheskipodsetnik, text_copies, textovenapesni | 22788 |
 | [BHR](../../countries/BHR/) | 9 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 785 |
 | [BHS](../../countries/BHS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 406 |
 | [BIH](../../countries/BIH/) | 29 | 2026-11-30 | drop_copies, dump_name, held_title, manual_review, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, text_copies | 12918 |
@@ -59,7 +59,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [DEU](../../countries/DEU/) | 19 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lieder_net, lrclib, old_pipeline, text_copies | 319685 |
 | [DJI](../../countries/DJI/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [DMA](../../countries/DMA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 56 |
-| [DNK](../../countries/DNK/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 39576 |
+| [DNK](../../countries/DNK/) | 16 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 39576 |
 | [DOM](../../countries/DOM/) | 23 | 2026-12-01 | drop_copies, dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 8933 |
 | [DZA](../../countries/DZA/) | 19 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, text_copies | 6821 |
 | [ECU](../../countries/ECU/) | 22 | 2026-12-01 | drop_copies, dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 4956 |
@@ -94,7 +94,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [GUY](../../countries/GUY/) | 2 | 2026-11-21 | old_layout | old_pipeline | 70 |
 | [HKG](../../countries/HKG/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, kugeci, lrclib, old_pipeline, text_copies | 35872 |
 | [HND](../../countries/HND/) | 9 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, lrclib, musica, old_pipeline, text_copies | 330 |
-| [HRV](../../countries/HRV/) | 36 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies | 28108 |
+| [HRV](../../countries/HRV/) | 37 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies | 28108 |
 | [HTI](../../countries/HTI/) | 12 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, lrclib, old_pipeline, text_copies, wikimizik | 2056 |
 | [HUN](../../countries/HUN/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 27657 |
 | [IDN](../../countries/IDN/) | 15 | 2026-12-01 | dump_name, held_title, live, old_layout | genius, held_songs, kapanlagi, lrclib, old_pipeline | 26989 |
@@ -103,7 +103,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IRN](../../countries/IRN/) | 25 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, musicdel, mustext, old_pipeline, ritmahang, text_copies, zibamatn | 13711 |
 | [IRQ](../../countries/IRQ/) | 18 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 4812 |
 | [ISL](../../countries/ISL/) | 13 | 2026-12-01 | drop_copies, dump_name, old_layout | genius, lrclib, old_pipeline, text_copies | 6984 |
-| [ISR](../../countries/ISR/) | 26 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 30352 |
+| [ISR](../../countries/ISR/) | 27 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 30352 |
 | [ITA](../../countries/ITA/) | 16 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 174637 |
 | [JAM](../../countries/JAM/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 42679 |
 | [JEY](../../countries/JEY/) | 2 | 2026-11-21 | old_layout | old_pipeline | 24 |
@@ -115,7 +115,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [KHM](../../countries/KHM/) | 5 | 2026-11-30 | dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline | 151 |
 | [KIR](../../countries/KIR/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [KNA](../../countries/KNA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 1 |
-| [KOR](../../countries/KOR/) | 13 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 70235 |
+| [KOR](../../countries/KOR/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 70235 |
 | [KWT](../../countries/KWT/) | 17 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 2866 |
 | [LAO](../../countries/LAO/) | 5 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, lrclib, old_pipeline, text_copies | 127 |
 | [LBN](../../countries/LBN/) | 36 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, fnanen, genius, held_songs, lrclib, old_pipeline, review_workbook, songnu, tarab_hf, text_copies | 16288 |
@@ -155,8 +155,8 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [NGA](../../countries/NGA/) | 23 | 2026-12-01 | drop_copies, dump_name, held_title, manual_review, old_layout | afrikalyrics, genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies, tooxclusive | 17862 |
 | [NIC](../../countries/NIC/) | 11 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 640 |
 | [NIU](../../countries/NIU/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
-| [NLD](../../countries/NLD/) | 12 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 93187 |
-| [NOR](../../countries/NOR/) | 13 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 48933 |
+| [NLD](../../countries/NLD/) | 13 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 93187 |
+| [NOR](../../countries/NOR/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 48933 |
 | [NPL](../../countries/NPL/) | 6 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 161 |
 | [NZL](../../countries/NZL/) | 12 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 15154 |
 | [OMN](../../countries/OMN/) | 2 | 2026-11-21 | old_layout | old_pipeline | 37 |
@@ -193,7 +193,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [SUR](../../countries/SUR/) | 2 | 2026-11-21 | old_layout | old_pipeline | 141 |
 | [SVK](../../countries/SVK/) | 19 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, karaoketexty, lrclib, old_pipeline, text_copies, zoznam_hudba | 14032 |
 | [SVN](../../countries/SVN/) | 18 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, tekstomanija, tekstovi, tekstovipesama, text_copies | 8236 |
-| [SWE](../../countries/SWE/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 128289 |
+| [SWE](../../countries/SWE/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 128289 |
 | [SWZ](../../countries/SWZ/) | 2 | 2026-11-21 | old_layout | old_pipeline | 38 |
 | [SXM](../../countries/SXM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [SYC](../../countries/SYC/) | 2 | 2026-11-21 | old_layout | old_pipeline | 4 |
