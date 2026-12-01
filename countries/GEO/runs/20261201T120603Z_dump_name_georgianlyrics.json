@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/georgianlyrics/20261125/",
+  "campaign_id": "20261201T120147Z",
+  "code_commit": "3dc931814c2493f1bf33000103a97838be0b81d8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-01T12:06:21Z",
+  "iso3": "GEO",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "The survey estimates 1 songs to add. 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261201T120603Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 413,
+  "songs_rejected": {
+    "held": 19,
+    "held_loose_title": 24,
+    "held_text": 1,
+    "no_track": 107,
+    "not_roster": 261
+  },
+  "source": "georgianlyrics",
+  "started_utc": "2026-12-01T12:06:03Z",
+  "state": "complete"
+}
