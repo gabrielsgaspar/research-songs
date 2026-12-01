@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 42,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tekstovipesama/20261120/",
+  "campaign_id": "20261201T110553Z",
+  "code_commit": "3dc931814c2493f1bf33000103a97838be0b81d8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-01T11:09:34Z",
+  "iso3": "HRV",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 78 songs to add. 37 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 30 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 4 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 78,
+  "run_id": "20261201T110858Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 78,
+  "songs_attempted": 81465,
+  "songs_rejected": {
+    "already_linked": 397,
+    "close": 3,
+    "held": 3898,
+    "held_loose_title": 1240,
+    "held_text": 6,
+    "no_track": 1889,
+    "not_roster": 65903,
+    "out_of_scope": 6,
+    "same_title": 8042,
+    "short_lyrics": 2,
+    "track_taken": 1
+  },
+  "source": "tekstovipesama",
+  "started_utc": "2026-12-01T11:08:58Z",
+  "state": "complete"
+}
