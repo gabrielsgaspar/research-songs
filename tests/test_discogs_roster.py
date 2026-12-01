@@ -404,3 +404,18 @@ def test_a_marked_roster_name_with_no_id_has_the_id_of_that_discogs_artist(tmp_p
     assert discogs_roster._rosters(data, discogs=discogs) == {
         "ISL": [("Stated (2)", "5"), ("Other (3)", None), ("Plain", None)]
     }
+
+
+def test_the_names_of_a_dump_are_read_once(tmp_path):
+    dump = write_dump(tmp_path, {"Sherali Juraev": 10, "Rare Name": 9})
+
+    first = discogs_roster._dump_names(dump)
+
+    # A name with fewer than MIN_DUMP_SONGS songs is left out.
+    assert first == {"sherali juraev": ("Sherali Juraev", 10, "sheralijuraev", "shrli jrv")}
+    assert discogs_roster._dump_names(dump) is first
+    assert dump_match._dump_spellings(dump) is dump_match._dump_spellings(dump)
+    assert set(dump_match._dump_spellings(dump)) == {
+        ("shrli jrv", "sherali juraev"),
+        ("rre nme", "rare name"),
+    }
