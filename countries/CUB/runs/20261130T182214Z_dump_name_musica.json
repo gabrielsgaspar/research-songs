@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 14,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/musica/20261120/",
+  "campaign_id": "20261130T173909Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T18:28:48Z",
+  "iso3": "CUB",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 42 songs to add. 32 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 42,
+  "run_id": "20261130T182214Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 42,
+  "songs_attempted": 1036356,
+  "songs_rejected": {
+    "already_linked": 170,
+    "close": 1,
+    "held": 1112,
+    "held_loose_title": 115,
+    "held_text": 213,
+    "no_title_key": 27,
+    "no_track": 3754,
+    "not_roster": 1030103,
+    "out_of_scope": 38,
+    "same_title": 769,
+    "short_lyrics": 9,
+    "track_taken": 3
+  },
+  "source": "musica",
+  "started_utc": "2026-11-30T18:22:14Z",
+  "state": "complete"
+}
