@@ -374,7 +374,7 @@ The keys are those of `songs.common.lyric_hash`: the text in lower case with onl
 
 1. `same_text`: A and B have the same `text_key`, for any two artists.
 2. `same_artist_start`: A and B have the same `artist_id` and the same `start_key`, the key of the first 300 kept characters.
-3. `same_artist_lines`: A and B have the same `artist_id` and share most of their long lines. A long line has 20 kept characters or more, and each song counts a line one time. The two songs share 3 long lines or more, and 60% or more of the long lines of the song with fewer of them. A song with fewer than 4 long lines is never such a copy. This finds a live version or a second release of a song, whose text differs in some lines.
+3. `same_artist_lines`: A and B have the same `artist_id` and share most of their long lines. A long line has 20 kept characters or more, and each song counts a line one time. The two songs share 3 long lines or more, 60% or more of the long lines of the song with fewer of them, and 40% or more of the long lines of the song with more of them. A song with fewer than 4 long lines is never such a copy. This finds a live version or a second release of a song, whose text differs in some lines. A song is not a copy of a medley that holds it. On 2026-12-02, 15,245 of 412,527 such pairs had less than 40% of the lines of the longer song. Of those with two titles, 52.5% had the same title, against 72.0% for the other pairs.
 
 A song of any route can be a copy. The songs of one key are a group. One song represents the group, in this order:
 
