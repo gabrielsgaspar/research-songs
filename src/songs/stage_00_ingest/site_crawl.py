@@ -51,6 +51,8 @@ SOURCES = (
     "loibaihat",
     "lyricslk",
     "musiburma",
+    "paroles2chansons",
+    "parolesnet",
     "pesninet",
     "tekstpesnionline",
 )
