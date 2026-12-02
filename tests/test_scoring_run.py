@@ -226,7 +226,9 @@ def test_collect_writes_the_new_scores_over_the_old_ones_and_counts_each_failure
     with pytest.raises(ValueError, match="collected"):
         scoring_run.collect(data, run, FakeBatches(lines=lines), countries)
     again = prepared(data, tmp_path, run_id="20260203T000000Z")
-    assert again["countries"]["TGO"]["scored"] == 4 and again["requests"] == 1
+    # s6 got `non_song`: the rule for eligible songs now leaves it out.
+    assert again["countries"]["TGO"]["eligible"] == plan["countries"]["TGO"]["eligible"] - 1
+    assert again["countries"]["TGO"]["scored"] == 3 and again["requests"] == 1
 
 
 @pytest.mark.parametrize(

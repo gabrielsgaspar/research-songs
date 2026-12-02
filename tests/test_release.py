@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from songs.common import campaigns, manifests, paths, run_records, schemas
+from songs.stage_30_topics import scoring_run
 from songs.stage_30_topics.topic_ids import TOPIC_IDS
 from songs.stage_50_analysis import eligible_songs, release
 from songs.stage_50_analysis.countries_panel import COUNTRY_COLUMNS
@@ -98,6 +99,7 @@ def all_lists(tmp_path: Path) -> dict[str, duckdb.DuckDBPyRelation]:
     artists = artist_files(tmp_path, "a_out,spoken_word\n", "a_moved,GHA\n")
     lists = hashes | eligible_songs.load_artist_lists(connection, *artists)
     lists |= eligible_songs.load_held_countries(connection, held_countries(tmp_path))
+    lists |= eligible_songs.load_text_kinds(connection, tmp_path)
     return lists | eligible_songs.load_text_copies(connection, tmp_path)
 
 
@@ -204,6 +206,7 @@ def test_the_table_of_artist_countries_leaves_out_an_artist_of_another_country(
         connection, *artist_files(tmp_path, countries="a_moved,GHA\n"), data
     )
     lists |= eligible_songs.load_text_copies(connection, data)
+    lists |= eligible_songs.load_text_kinds(connection, data)
     lists |= eligible_songs.load_held_countries(connection, tmp_path)
     songs = frame(schemas.COUNTRY_SONGS, [song(song_id, **over)])
     result = eligible_songs.classify(songs, [], lists)
@@ -242,6 +245,7 @@ def test_the_newest_table_of_text_copies_leaves_out_a_listed_song(tmp_path, song
     lists = eligible_songs.load_hash_lists(connection, *list_files(tmp_path))
     lists |= eligible_songs.load_artist_lists(connection, *artist_files(tmp_path), data)
     lists |= eligible_songs.load_text_copies(connection, data)
+    lists |= eligible_songs.load_text_kinds(connection, data)
     lists |= eligible_songs.load_held_countries(connection, tmp_path)
     songs = frame(schemas.COUNTRY_SONGS, [song(song_id, **over)])
     result = eligible_songs.classify(songs, [], lists)
@@ -279,6 +283,7 @@ def test_the_newest_table_of_uncredited_songs_leaves_out_a_listed_song(
     lists = eligible_songs.load_hash_lists(connection, *list_files(tmp_path))
     lists |= eligible_songs.load_artist_lists(connection, *artist_files(tmp_path), data)
     lists |= eligible_songs.load_text_copies(connection, data)
+    lists |= eligible_songs.load_text_kinds(connection, data)
     lists |= eligible_songs.load_held_countries(connection, tmp_path)
     songs = frame(schemas.COUNTRY_SONGS, [song(song_id, **over)])
     result = eligible_songs.classify(songs, [], lists)
@@ -358,6 +363,7 @@ def test_with_no_group_a_song_by_hand_is_left_out(tmp_path):
     lists = eligible_songs.load_hash_lists(connection, *list_files(tmp_path))
     lists |= eligible_songs.load_artist_lists(connection, *artist_files(tmp_path))
     lists |= eligible_songs.load_text_copies(connection, tmp_path)
+    lists |= eligible_songs.load_text_kinds(connection, tmp_path)
     lists |= eligible_songs.load_held_countries(connection, tmp_path)
     result = eligible_songs.classify(songs, [], lists).project("ineligible_reason, by_exception")
     assert result.fetchall() == [("entered_by_hand", False)]
@@ -455,8 +461,12 @@ def write_country(data: Path, iso3: str, songs: list[dict], scores: list[dict] |
     folder = paths.country_scores_dir(data, iso3, SCORES_RUN)
     folder.mkdir(parents=True)
     schemas.write_table(schemas.SCORE_TOPICS, frame(schemas.SCORE_TOPICS, scores), folder)
+    provenance = [
+        {"prompt_sha256": "p", "model": "m", "text_kind": "song_lyrics", "status": "complete"} | row
+        for row in scores
+    ]
     schemas.write_table(
-        schemas.SCORE_PROVENANCE, schemas.empty_table(schemas.SCORE_PROVENANCE), folder
+        schemas.SCORE_PROVENANCE, frame(schemas.SCORE_PROVENANCE, provenance), folder
     )
     manifests.write_manifest(
         data, folder, "country_scores", country_iso3=iso3, run_id=SCORES_RUN, inputs=["y/"]
@@ -483,8 +493,43 @@ def write_panel(data: Path, codes: list[str]) -> None:
     eligible_songs.import_old_song_quarantine(old_quarantine(data, ""), data, date(2026, 1, 1))
 
 
-def score(song_id: str, first: int, sha: str = "0" * 64) -> dict:
-    return {"country_iso3": "TGO", "song_id": song_id, "lyrics_sha256": sha, FIRST: first}
+def score(song_id: str, first: int | None, sha: str = "0" * 64, **over) -> dict:
+    """One invented score; `over` can give the `text_kind` of its provenance row."""
+    return {"country_iso3": "TGO", "song_id": song_id, "lyrics_sha256": sha, FIRST: first} | over
+
+
+NOT_LYRICS = [
+    ("lyrics", {}, None),
+    ("not_a_song", {}, "not_song_lyrics"),
+    ("uncertain", {}, "not_song_lyrics"),
+    ("text_changed", {"lyrics_sha256": "1" * 64}, None),  # the score is of other lyric text
+    ("not_scored", {}, None),
+    ("not_a_song", {"country_iso3": "BEN"}, None),  # the score is of a song of another country
+    ("not_a_song", {"re_release": True}, "re_release"),  # the rule is checked last
+    ("not_a_song", {"year": 1899}, "year_out_of_range"),
+]
+
+
+@pytest.mark.parametrize(("song_id", "over", "reason"), NOT_LYRICS)
+def test_a_score_that_is_not_of_song_lyrics_leaves_out_its_song(tmp_path, song_id, over, reason):
+    data = tmp_path / "data"
+    scores = [
+        score("lyrics", 10),
+        score("not_a_song", None, text_kind="non_song"),
+        score("uncertain", None, text_kind="uncertain"),
+        score("text_changed", None, text_kind="non_song"),
+    ]
+    write_country(data, "TGO", [song("s")], scores)
+    connection = duckdb.default_connection()
+    lists = all_lists(tmp_path) | eligible_songs.load_text_kinds(connection, data)
+    songs = frame(schemas.COUNTRY_SONGS, [song(song_id, **over)])
+    result = eligible_songs.classify(songs, [], lists)
+    assert result.project("ineligible_reason").fetchall() == [(reason,)]
+
+
+def test_the_rule_is_checked_last_and_names_a_text_kind_of_the_scoring_run():
+    assert eligible_songs.REASONS[-1] == eligible_songs.SCORE_LIST
+    assert eligible_songs.SONG_LYRICS in scoring_run.TEXT_KINDS
 
 
 @pytest.fixture
@@ -507,8 +552,18 @@ def built(tmp_path):
             song("t9", artist_id="a_moved"),
             song("t10", artist_id="a_checked"),
             song("t11"),
+            song("t12"),
+            song("t13"),
         ],
-        [score("t1", 10), score("t2", 20), score("t3", 30), score("gone", 40), score("t4", 50)],
+        [
+            score("t1", 10),
+            score("t2", 20),
+            score("t3", 30, text_kind="non_song"),  # of other lyric text: t3 stays eligible
+            score("gone", 40),
+            score("t4", 50),
+            score("t12", None, text_kind="non_song"),
+            score("t13", None, text_kind="uncertain"),
+        ],
     )
     write_country(
         data,
@@ -550,7 +605,7 @@ def test_the_manifest_counts_songs_in_out_and_left_out(built):
         f"lyrics/TGO/scores/{SCORES_RUN}/",
     ]
     assert manifest.counts == {
-        "songs": 14,
+        "songs": 16,
         "eligible_songs": 6,
         "songs_by_exception": 1,
         "songs_by_exception_BEN": 1,
@@ -558,10 +613,10 @@ def test_the_manifest_counts_songs_in_out_and_left_out(built):
         "songs_in_country_year": 4,
         "country_year_left_out_no_year": 1,
         "songs_outside_panel": 1,
-        "scores": 5,
+        "scores": 7,
         "scores_other_lyrics": 1,
         "scores_no_song": 1,
-        "scores_ineligible_song": 1,
+        "scores_ineligible_song": 3,
         "left_out_quality_quarantine": 1,
         "left_out_suspect_text": 1,
         "left_out_quarantined_song": 1,
@@ -575,6 +630,7 @@ def test_the_manifest_counts_songs_in_out_and_left_out(built):
         "left_out_uncredited_song": 0,
         "left_out_entered_by_hand": 0,
         "left_out_year_out_of_range": 0,
+        "left_out_not_song_lyrics": 2,
         "countries": 2,
         "country_years": 9,
     }
