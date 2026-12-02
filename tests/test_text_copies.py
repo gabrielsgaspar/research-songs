@@ -278,6 +278,21 @@ def test_a_song_with_most_lines_of_another_song_of_its_artist_is_a_copy(tmp_path
     assert (counts["same_artist_lines"], counts["campaign_copies"]) == (3, 0)
 
 
+def test_a_song_is_not_a_copy_of_a_medley_that_holds_it(tmp_path):
+    more = [f"another invented long line number {number} of a medley" for number in range(2)]
+    rows = [
+        # 4 of the 10 long lines of the longer song: a copy.
+        song("o1", "a1", verse(*range(10), start="one"), OLD),
+        song("o2", "a1", verse(0, 1, 2, 3, start="two"), OLD),
+        # 4 of the 12 long lines of the medley: not a copy.
+        song("o3", "a2", "\n".join([verse(*range(10), start="three"), *more]), OLD),
+        song("o4", "a2", verse(0, 1, 2, 3, start="four"), OLD),
+    ]
+    folder = make_country(tmp_path, "TGO", rows)
+    found, _ = text_copies.country_copies(folder, "TGO", tmp_path)
+    assert found == [("TGO", "o2", "o1", "same_artist_lines")]
+
+
 def scores_folder(data: Path, rows: list[tuple[str, str]]) -> None:
     folder = paths.country_scores_dir(data, "TGO", LATER)
     folder.mkdir(parents=True)

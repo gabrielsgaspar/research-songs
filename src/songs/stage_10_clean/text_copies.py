@@ -12,9 +12,11 @@ holds (the keys are those of `songs.common.lyric_hash`):
 3. `same_artist_lines`: A and B have the same `artist_id` and share most of their long
    lines. A long line has `MIN_LINE_CHARS` kept characters or more, and each song
    counts a line one time. The two songs share `MIN_SHARED` long lines or more, and
-   `MIN_SHARE` or more of the long lines of the song with fewer of them. A song with
-   fewer than `MIN_LINES` long lines is never such a copy. This finds a live version
-   or a second release of a song, whose text differs in some lines.
+   `MIN_SHARE` or more of the long lines of the song with fewer of them, and
+   `MIN_SHARE_LONGER` or more of the long lines of the song with more of them. A song
+   with fewer than `MIN_LINES` long lines is never such a copy. This finds a live
+   version or a second release of a song, whose text differs in some lines. A song is
+   not a copy of a medley that holds it: the medley has many other lines.
 
 A text with no key is never a copy. A song of any route can be marked: a campaign
 song (route `dump_name`) or an older song. The duplicate decisions of the old
@@ -47,8 +49,7 @@ marked, so each text keeps one song.
 
 The condition `same_artist_lines` reads only the songs that the two keys did not
 mark. It makes no chain: the songs are read in `ORDER`, and a song is a copy only
-when a song that stays shares its lines directly. So the kept song of each such copy
-has `MIN_SHARE` of its lines or more.
+when a song that stays shares its lines directly.
 
 The rule reads each text two times, on two threads, one country at a time. The data
 folders are write-once, so the rule marks the copies and deletes nothing; the rule
@@ -82,7 +83,7 @@ from songs.stage_50_analysis import eligible_songs
 ROUTE = "dump_name"
 # The order of the songs of a group; `campaign` is true for the route `ROUTE`.
 ORDER = "left_out, NOT linked, campaign, old_year NULLS LAST, run_id, song_id"
-MIN_LINE_CHARS, MIN_LINES, MIN_SHARED, MIN_SHARE = 20, 4, 3, 0.6
+MIN_LINE_CHARS, MIN_LINES, MIN_SHARED, MIN_SHARE, MIN_SHARE_LONGER = 20, 4, 3, 0.6, 0.4
 DROP_ROUTE, DROP_SOURCE = "drop_copies", "text_copies"
 # Why a copy stays in the new folder of `drop_copies`, in this order.
 STAYS = ("kept_song_absent", "kept_song_no_link", "score_only_on_copy")
@@ -133,6 +134,7 @@ def _line_copies(connection: duckdb.DuckDBPyConnection) -> list[tuple]:
         JOIN sizes x ON x.rank = a.rank JOIN sizes y ON y.rank = b.rank
         GROUP BY a.rank, b.rank, x.size, y.size
         HAVING count(*) >= {MIN_SHARED} AND count(*) >= {MIN_SHARE} * least(x.size, y.size)
+            AND count(*) >= {MIN_SHARE_LONGER} * greatest(x.size, y.size)
         ORDER BY a.rank, b.rank
         """
     ).fetchall()
