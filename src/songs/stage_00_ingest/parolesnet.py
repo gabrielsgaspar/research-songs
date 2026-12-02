@@ -310,7 +310,7 @@ def _featured(header: Element, source: str) -> list[tuple[str | None, str]]:
         if "href" not in anchor.attrs or not anchor.text():
             continue
         target = canonicalize(urljoin(source, anchor.attrs["href"]))
-        slug = target[len(BASE) + 1 :] if _kind(target) == "artist" else None
+        slug = target[len(BASE) + 1 :] if target and _kind(target) == "artist" else None
         found.append((slug, anchor.text()))
     rest = _FEATURING.sub("", box.text(lambda element: element.tag == "a")).strip()
     if rest and not _NAME_GLUE.fullmatch(rest):
@@ -373,10 +373,10 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
         link = next(
             (a for a in heading.find_all("a", "song-header-artist") if "href" in a.attrs), None
         )
-    if header is None or link is None:
+    if header is None or heading is None or link is None:
         return None, [], "no_heading"
     artist_url = canonicalize(urljoin(source, link.attrs["href"]))
-    if _kind(artist_url) != "artist" or not link.text():
+    if artist_url is None or _kind(artist_url) != "artist" or not link.text():
         return None, [], "no_artist"
     title = _HEADING.fullmatch(heading.text(lambda element: element is link))
     if title is None:

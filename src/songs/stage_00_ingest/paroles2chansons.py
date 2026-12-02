@@ -183,9 +183,16 @@ def is_artist_page(url: str) -> bool:
     return _page_kind(canonicalize(url)) == "artist"
 
 
-def _artist_id(url: str) -> str:
-    """Return the slug of an artist page URL."""
-    return _ARTIST.fullmatch(urlsplit(url).path)[1]
+def _artist_id(url: str | None) -> str | None:
+    """Return the slug of an artist page URL, or None for another page."""
+    found = _ARTIST.fullmatch(urlsplit(url).path) if url and _page_kind(url) == "artist" else None
+    return found[1] if found else None
+
+
+def _song_slug(url: str | None) -> str | None:
+    """Return the song slug of a song page URL, or None for another page."""
+    found = _SONG.fullmatch(url[len(BASE) :]) if url and url.startswith(BASE) else None
+    return found[2] if found else None
 
 
 def _path_artist(url: str) -> str | None:
@@ -319,7 +326,8 @@ def _lyric_blocks(main: Element) -> tuple[Element | None, Element | None, str]:
     original = translation = None
     held = ""
     after_heading = False
-    for child in first.parent.children:
+    column = first.parent
+    for child in column.children if column else ():
         if not isinstance(child, Element) or child.tag in _COLUMN_SKIPPED:
             continue
         if child.tag == "p" and child.classes() == ["text-center"]:
@@ -361,7 +369,8 @@ def _lyric(main: Element, recording: dict) -> tuple[str, str]:
 def _featured(heading: Element, source: str) -> list[tuple[str | None, str]]:
     """Return the featured artists (artist id or None, name) of the lines next to the `h1`."""
     found: list[tuple[str | None, str]] = []
-    for line in heading.parent.children:
+    block = heading.parent
+    for line in block.children if block else ():
         if not isinstance(line, Element) or line.tag != "p":
             continue
         text = line.text()
@@ -371,9 +380,9 @@ def _featured(heading: Element, source: str) -> list[tuple[str | None, str]]:
         for anchor in line.find_all("a"):
             if "href" not in anchor.attrs or not anchor.text():
                 continue
-            target = canonicalize(urljoin(source, anchor.attrs["href"]))
-            if _page_kind(target) == "artist":
-                found.append((_artist_id(target), anchor.text()))
+            artist_id = _artist_id(canonicalize(urljoin(source, anchor.attrs["href"])))
+            if artist_id:
+                found.append((artist_id, anchor.text()))
                 linked.append(anchor.text())
         rest = _FEATURING_WORD.sub("", text)
         for name in linked:
@@ -403,18 +412,16 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
     if main is None:
         return None, [], "error_page"
     other = _form(canonical) if canonical else source
-    if other != source:
-        found = _SONG.fullmatch(other[len(BASE) :]) if other else None
-        if found is None or found[2] != _SONG.fullmatch(source[len(BASE) :])[2]:
-            return None, [], "other_page"
+    if other != source and _song_slug(other) != _song_slug(source):
+        return None, [], "other_page"
     heading = main.find("h1")
     if heading is None:
         return None, [], "no_heading"
     link = next((a for a in heading.find_all("a") if "href" in a.attrs), None)
     if link is None or not link.text():
         return None, [], "no_artist"
-    artist_url = canonicalize(urljoin(source, link.attrs["href"]))
-    if _page_kind(artist_url) != "artist":
+    artist = _artist_id(canonicalize(urljoin(source, link.attrs["href"])))
+    if artist is None:
         return None, [], "no_artist"
     artist_name = link.text()
     printed = heading.text()
@@ -431,8 +438,7 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
         return None, [], reason
     album = recording.get("inAlbum")
     album_name = " ".join(str(album.get("name") or "").split()) if isinstance(album, dict) else ""
-    artist = _artist_id(artist_url)
-    artists = [(artist, artist_name)]
+    artists: list[tuple[str | None, str]] = [(artist, artist_name)]
     artists += [item for item in _featured(heading, source) if item[0] != artist]
     return song_row(
         sys.modules[__name__],

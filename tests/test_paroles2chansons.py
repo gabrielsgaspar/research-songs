@@ -98,7 +98,7 @@ def test_page_addresses_keep_one_form():
 def test_a_song_split_by_ads_with_a_translation():
     html = _song_page(SPLIT_BY_ADS, lines=FEATURED)
     row, artists, reason = paroles2chansons.parse_song(html, SONG)
-    assert reason == ""
+    assert reason == "" and row is not None
     assert row["lyrics"] == "A blue jar\non a green shelf\nA red door"
     assert row["song_name"] == "Blue Jar"
     assert row["artist_name"] == "Invented Band" and row["artist_url"] == ARTIST
@@ -117,7 +117,7 @@ def test_a_block_without_line_breaks_keeps_the_source_lines():
     row, _artists, reason = paroles2chansons.parse_song(
         _song_page(column, album="Album inconnu"), SONG
     )
-    assert reason == ""
+    assert reason == "" and row is not None
     assert row["lyrics"] == "First line\nSecond line\n\nThird line"
     assert row["album_name"] is None
 
@@ -126,7 +126,7 @@ def test_a_copy_under_a_second_artist_is_its_own_song():
     lines = "<p>feat. <a href='/paroles-invented-band'>Invented Band</a></p>"
     html = _song_page(SPLIT_BY_ADS, canonical=COPY, lines=lines)
     row, artists, reason = paroles2chansons.parse_song(html, SONG)
-    assert reason == ""
+    assert reason == "" and row is not None
     assert row["provider_song_id"] == "invented-band/blue-jar"
     assert artists == [("invented-band", "Invented Band")]
     assert COPY in paroles2chansons.crawl_urls(html, SONG)
@@ -209,10 +209,10 @@ def test_a_crawl_saves_the_song_and_the_parser_reads_it(tmp_path):
     assert parsed["songs_out"] == 1 and parsed["credits_out"] == 4
     folder = data / "raw" / "paroles2chansons" / "20261202"
     with duckdb.connect() as connection:
-        lyric, album = connection.execute(
+        [(lyric, album)] = connection.execute(
             "SELECT lyrics, album_name FROM read_parquet(?)",
             [(folder / "paroles2chansons_lyrics.parquet").as_posix()],
-        ).fetchone()
+        ).fetchall()
         credits = connection.execute(
             "SELECT provider_artist_id, artist_name FROM read_parquet(?) ORDER BY credit_position",
             [(folder / "paroles2chansons_artist_songs.parquet").as_posix()],

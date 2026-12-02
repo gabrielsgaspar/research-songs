@@ -248,7 +248,7 @@ class Element:
 
     def classes(self) -> list[str]:
         """Return the class names of the element."""
-        return (self.attrs.get("class") or "").split()
+        return self.attrs.get("class", "").split()
 
     def elements(self) -> Iterator[Element]:
         """Return every element below this one, in page order."""

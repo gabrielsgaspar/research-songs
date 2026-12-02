@@ -68,7 +68,7 @@ def test_page_addresses_keep_one_form():
 
 def test_a_song_split_by_ads():
     row, artists, reason = parolesnet.parse_song(_song_page(SPLIT_BY_ADS, header=FEATURED), SONG)
-    assert reason == ""
+    assert reason == "" and row is not None
     assert row["lyrics"] == "A blue jar\non a green shelf\nA red door"
     assert row["song_name"] == "Blue Jar"
     assert row["artist_name"] == "Invented Band" and row["artist_url"] == ARTIST
@@ -85,7 +85,7 @@ def test_a_song_split_by_ads():
 def test_a_song_without_ad_slots():
     article = "<h2 class='t'>Title</h2>First line<br>Second <b>bold</b> line<br><br>Third line"
     row, _artists, reason = parolesnet.parse_song(_song_page(article), SONG)
-    assert reason == ""
+    assert reason == "" and row is not None
     assert row["lyrics"] == "First line\nSecond bold line\n\nThird line"
 
 
@@ -165,10 +165,10 @@ def test_a_crawl_saves_the_song_and_the_parser_reads_it(tmp_path):
     assert parsed["songs_out"] == 1 and parsed["credits_out"] == 3
     folder = data / "raw" / "parolesnet" / "20261202"
     with duckdb.connect() as connection:
-        lyric, album = connection.execute(
+        [(lyric, album)] = connection.execute(
             "SELECT lyrics, album_name FROM read_parquet(?)",
             [(folder / "parolesnet_lyrics.parquet").as_posix()],
-        ).fetchone()
+        ).fetchall()
         names = connection.execute(
             "SELECT artist_name FROM read_parquet(?) ORDER BY credit_position",
             [(folder / "parolesnet_artist_songs.parquet").as_posix()],
