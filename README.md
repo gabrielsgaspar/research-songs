@@ -38,7 +38,7 @@ flowchart LR
   I["Issue from a template"]:::human
   B["Branch and commits"]:::human
   P["Pull request"]:::human
-  C["CI: ruff check, ruff format, pytest"]:::auto
+  C["CI: ruff check, ruff format, ty check, pytest"]:::auto
   M["Gabriel reads the diff and merges"]:::human
   I --> B --> P --> C --> M
 ```

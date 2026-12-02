@@ -16,6 +16,7 @@ complete folders of the bucket from a listing of the manifests only.
 """
 
 import base64
+import builtins
 import hashlib
 import json
 import os
@@ -71,9 +72,9 @@ class Transport(Protocol):
 
     def versioning_enabled(self, bucket: str) -> bool: ...
 
-    def list(self, bucket: str, prefix: str) -> list[RemoteObject]: ...
+    def list(self, bucket: str, prefix: str) -> builtins.list[RemoteObject]: ...
 
-    def glob(self, bucket: str, pattern: str) -> list[RemoteObject]:
+    def glob(self, bucket: str, pattern: str) -> builtins.list[RemoteObject]:
         """Return the objects that match `pattern`. A `*` matches inside one part of a name."""
         ...
 
@@ -123,11 +124,11 @@ class GcloudTransport:
         output = self._run("buckets", "describe", f"gs://{bucket}", "--format=json")
         return json.loads(output).get("versioning_enabled") is True
 
-    def list(self, bucket: str, prefix: str) -> list[RemoteObject]:
+    def list(self, bucket: str, prefix: str) -> builtins.list[RemoteObject]:
         output = self._run("objects", "list", f"gs://{bucket}/{prefix}**", "--format=json")
         return [_remote(record) for record in json.loads(output or b"[]")]
 
-    def glob(self, bucket: str, pattern: str) -> list[RemoteObject]:
+    def glob(self, bucket: str, pattern: str) -> builtins.list[RemoteObject]:
         output = self._run(
             "objects",
             "list",
