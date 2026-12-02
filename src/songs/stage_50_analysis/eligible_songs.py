@@ -50,6 +50,12 @@ filter. The rules, in the order that they are checked:
 12. `entered_by_hand`: a person collected the song (route `manual_review`), and its
    country has no group in the exceptions file.
 13. `year_out_of_range`: the year is outside `MIN_SONG_YEAR` to `MAX_SONG_YEAR`.
+14. `not_song_lyrics`: the score of the song says that its text is not song lyrics.
+   The newest complete scores folder of the country has a score of the song with the
+   same `lyrics_sha256`, and its `text_kind` is not `song_lyrics` (`non_song` or
+   `uncertain`). Such a score has no topic value. A song with no score, or with a
+   score of other text only, is not left out. The rule is checked last, so it changes
+   the count of no other reason.
 
 A song with no year is eligible. An analysis by year cannot use it, and reports
 how many such songs it leaves out.
@@ -78,7 +84,8 @@ names. `load_artist_lists` reads them, and the table of artist countries, which
 `load_text_copies` reads the table of text copies, which
 `songs.stage_10_clean.text_copies` writes, and the table of uncredited songs, which
 `songs.stage_10_clean.uncredited_songs` writes. `load_held_countries` reads the held
-countries from the campaign records.
+countries from the campaign records. `load_text_kinds` reads the scores that say that a
+text is not song lyrics.
 
 `country_folders` and `read_country_tables` read the songs of every country, and
 `year_counts` and `reason_counts` count the songs that `classify` lets in and
@@ -132,19 +139,26 @@ MATCHES = {
     "held_country": f"q.country_iso3 = s.country_iso3 AND s.route = '{CAMPAIGN_ROUTE}'",
     "text_copy": "q.country_iso3 = s.country_iso3 AND q.song_id = s.song_id",
     "uncredited_song": "q.country_iso3 = s.country_iso3 AND q.song_id = s.song_id",
+    "not_song_lyrics": "q.country_iso3 = s.country_iso3 AND q.song_id = s.song_id "
+    "AND q.lyrics_sha256 = s.lyrics_sha256",
 }
 # The lists that `load_text_copies` reads; their rules come after `re_release`.
 SONG_TABLES = ("text_copy", "uncredited_song")
+# The list that `load_text_kinds` reads; its rule comes last.
+SCORE_LIST = "not_song_lyrics"
+# The `text_kind` of a score of song lyrics; a score with another kind has no topic value.
+SONG_LYRICS = "song_lyrics"
 # Reason -> the condition on a song row that leaves it out. The order is the order of the check.
 RULES = {
     "quality_quarantine": "quality_status = 'quarantine'",
-    **{name: f"on_{name}" for name in MATCHES if name not in SONG_TABLES},
+    **{name: f"on_{name}" for name in MATCHES if name not in (*SONG_TABLES, SCORE_LIST)},
     "suppressed_duplicate": "duplicate_decision = 'suppress_duplicate'",
     "not_canonical": "canonical_song_id IS NOT NULL AND canonical_song_id <> song_id",
     "re_release": "re_release",
     **{name: f"on_{name}" for name in SONG_TABLES},
     "entered_by_hand": "{manual} AND NOT {named}",
     "year_out_of_range": f"year NOT BETWEEN {MIN_SONG_YEAR} AND {MAX_SONG_YEAR}",
+    SCORE_LIST: f"on_{SCORE_LIST}",
 }
 REASONS = tuple(RULES)
 COLUMNS = (
@@ -152,6 +166,7 @@ COLUMNS = (
     "artist_id",
     "source",
     "lyrics_text_hash",
+    "lyrics_sha256",
     "route",
     "quality_status",
     "duplicate_decision",
@@ -313,6 +328,30 @@ def load_text_copies(
     return lists
 
 
+def load_text_kinds(
+    connection: duckdb.DuckDBPyConnection, data: Path | None = None
+) -> dict[str, duckdb.DuckDBPyRelation]:
+    """Read the scores that say that a text is not song lyrics into `connection`.
+
+    A row is a score of the newest complete scores folder of a country whose
+    `text_kind` is not `song_lyrics`: the country, the song and the hash of the scored
+    text. The default is the data folder of `data_root`. With no scores, the list is empty.
+    """
+    columns = ["country_iso3", "song_id", "lyrics_sha256"]
+    rows = []
+    for _, _, scores in country_folders(data or data_root()):
+        if scores is not None:
+            rows += (
+                schemas.read_table(schemas.SCORE_PROVENANCE, scores, connection)
+                .filter(f"text_kind <> '{SONG_LYRICS}'")
+                .project(", ".join(columns))
+                .fetchall()
+            )
+    frame = pd.DataFrame(rows, columns=columns, dtype="string")
+    text = ", ".join(f"CAST({column} AS VARCHAR) AS {column}" for column in columns)
+    return {SCORE_LIST: connection.from_df(frame).project(text)}
+
+
 def load_held_countries(
     connection: duckdb.DuckDBPyConnection, countries: Path | None = None
 ) -> dict[str, duckdb.DuckDBPyRelation]:
@@ -355,13 +394,15 @@ def load_rule(
     in quarantine to the newest complete quarantine folder of `data`. The tables of
     artist countries, of text copies and of uncredited songs are the newest complete ones
     of `data`, when
-    `data` has them. The held countries come from the campaign records in
+    `data` has them. The text kinds come from the newest complete scores folder of each
+    country of `data`. The held countries come from the campaign records in
     `countries`, by default the tracked `countries/` folder.
     """
     lists = (
         load_hash_lists(connection, suspect, quarantine or quarantine_file(data))
         | load_artist_lists(connection, excluded_artists, artist_countries, data)
         | load_text_copies(connection, data)
+        | load_text_kinds(connection, data)
         | load_held_countries(connection, countries)
     )
     return load_exceptions(exceptions), lists
@@ -378,8 +419,8 @@ def classify(
     song is eligible. `by_exception` is true for an eligible song that entered
     through a group of the exceptions file. The songs need `country_iso3` and the
     columns in `COLUMNS`. `lists` joins the results of `load_hash_lists`,
-    `load_artist_lists`, `load_text_copies` and `load_held_countries` on the
-    connection of the songs.
+    `load_artist_lists`, `load_text_copies`, `load_text_kinds` and
+    `load_held_countries` on the connection of the songs.
     """
     for name, condition in MATCHES.items():
         hits = songs.set_alias("s").join(lists[name].set_alias("q"), condition, how="semi")

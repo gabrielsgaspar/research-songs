@@ -28,7 +28,8 @@ The songs of one key are a group, and one song represents the group, in this ord
 
 1. A song that the rule for eligible songs lets in before a song that it leaves
    out for another reason than `text_copy`
-   (`songs.stage_50_analysis.eligible_songs.classify`, with no text copies). A song
+   (`songs.stage_50_analysis.eligible_songs.classify`, with no text copies and no
+   text kinds of the scores, so a later score does not change which song is kept). A song
    left out that represents a group would leave out the whole text. The rule reads
    its lists as `eligible_songs.load_rule` does: the tracked files in
    `resources/lyrics/`, the newest song quarantine folder of the data folder (it
@@ -88,6 +89,10 @@ DROP_ROUTE, DROP_SOURCE = "drop_copies", "text_copies"
 # Why a copy stays in the new folder of `drop_copies`, in this order.
 STAYS = ("kept_song_absent", "kept_song_no_link", "score_only_on_copy")
 NO_COPIES = "SELECT NULL::VARCHAR AS country_iso3, NULL::VARCHAR AS song_id WHERE false"
+NO_SCORES = (
+    "SELECT NULL::VARCHAR AS country_iso3, NULL::VARCHAR AS song_id, "
+    "NULL::VARCHAR AS lyrics_sha256 WHERE false"
+)
 
 
 def _linked_sql(folder: Path) -> str:
@@ -164,6 +169,7 @@ def country_copies(folder: Path, iso3: str, data: Path) -> tuple[list[tuple], di
         songs = schemas.read_table(schemas.COUNTRY_SONGS, folder, connection, fill_absent=True)
         exceptions, lists = eligible_songs.load_rule(connection, data)
         lists["text_copy"] = connection.sql(NO_COPIES)
+        lists[eligible_songs.SCORE_LIST] = connection.sql(NO_SCORES)
         eligible_songs.classify(songs, exceptions, lists).create_view("songs")
         connection.execute(
             "CREATE TEMP TABLE keyed AS SELECT song_id, artist_id, run_id, "

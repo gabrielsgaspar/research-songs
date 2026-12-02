@@ -311,6 +311,17 @@ def scores_folder(data: Path, rows: list[tuple[str, str]]) -> None:
     )
 
 
+def test_a_score_does_not_change_which_song_represents_the_group(tmp_path):
+    rows = [
+        song("o1", "a1", ONE, OLD) | {"year": 1950},
+        song("o2", "a1", ONE, OLD) | {"year": 1970},
+    ]
+    folder = make_country(tmp_path, "TGO", rows)
+    scores_folder(tmp_path, [("o1", "o1")])  # a score of o1 whose text kind is not `song_lyrics`
+    found, _ = text_copies.country_copies(folder, "TGO", tmp_path)
+    assert found == [("TGO", "o2", "o1", "same_text")]
+
+
 def test_drop_copies_leaves_out_only_a_copy_of_a_linked_song_that_loses_no_score(tmp_path):
     data, countries = tmp_path / "data", tmp_path / "countries"
     rows = [
