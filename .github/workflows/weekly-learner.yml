@@ -135,7 +135,7 @@ jobs:
             --model ${{ steps.role.outputs.model }}
             --max-turns ${{ steps.role.outputs.max_turns }}
             --tools "Read,Grep,Glob,Edit,Write,Bash"
-            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv run ruff *)" "Bash(uv run pytest *)" "Bash(uv run python -m songs.common.rules --write)" "Bash(uv run python -m songs.common.weekly_learner check)" "Bash(git status)" "Bash(git diff *)" "Bash(git log *)" "Bash(git show *)"
+            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv run ruff *)" "Bash(uv run ty *)" "Bash(uv run pytest *)" "Bash(uv run python -m songs.common.rules --write)" "Bash(uv run python -m songs.common.weekly_learner check)" "Bash(git status)" "Bash(git diff *)" "Bash(git log *)" "Bash(git show *)"
             --disallowedTools "mcp__*" "NotebookEdit" "WebFetch" "WebSearch" "Edit(./.git/**)" "Edit(./.agent-learner/**)" "Edit(./.github/**)" "Edit(./.claude/**)" "Edit(./src/**)" "Edit(./prompts/**)" "Edit(./countries/**)" "Edit(./docs/decisions/**)" "Edit(./docs/status/**)" "Edit(./pyproject.toml)" "Edit(./uv.lock)" "Bash(* --output*)" "Bash(* --no-index*)" "Read(./.git/config)" "Read(//proc/**)" "Read(//etc/**)" "Read(//root/**)" "Read(//tmp/**)" "Read(//home/runner/.*)" "Read(//home/runner/.*/**)" "Read(//home/runner/work/_temp/**)" "Read(//home/runner/work/_actions/**)" "Read(//home/runner/work/_tool/**)" "Read(//home/runner/runners/**)"
             --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["changes","nothing","blocked"]},"summary":{"type":"string"}},"required":["status","summary"]}'
           prompt: ${{ steps.role.outputs.prompt }}
@@ -258,7 +258,7 @@ jobs:
           uv sync --locked --all-groups
           uv run python -m songs.common.weekly_learner check ../work
 
-      - name: Rebuild the rules page, then ruff and pytest
+      - name: Rebuild the rules page, then ruff, ty and pytest
         working-directory: work
         run: |
           set -euo pipefail
@@ -266,6 +266,7 @@ jobs:
           uv run python -m songs.common.rules --write
           uv run ruff check .
           uv run ruff format --check .
+          uv run ty check
           uv run pytest
           git -c core.fsmonitor=false -c core.hooksPath=/dev/null add --all
           git -c core.fsmonitor=false -c core.hooksPath=/dev/null diff --cached --binary HEAD > "${RUNNER_TEMP}/learner-in/final.patch"

@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 22,
+  "backfilled": false,
+  "bulk_file": "clean/catalog/discogs/20260601/",
+  "campaign_id": "20261130T094052Z",
+  "code_commit": "c06f22cf1a470faf27f6234d1c7b5b0bcb56f0f3",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T09:41:00Z",
+  "iso3": "BEN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "70 songs that the country held got a year: 51 from a Discogs track, {'musicbrainz': 16, 'genius': 3} from a song of the same artist and title (year_basis artist_title_match) and 0 from the year that their source prints (year_basis source_printed_unverified). No song was added.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "held_title",
+  "rows_added": 0,
+  "run_id": "20261130T094059Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 70,
+  "songs_attempted": 119,
+  "songs_rejected": {
+    "already_linked": 2,
+    "close": 3,
+    "no_title_key": 3,
+    "no_track": 22,
+    "out_of_scope": 19
+  },
+  "source": "held_songs",
+  "started_utc": "2026-11-30T09:40:59Z",
+  "state": "complete"
+}

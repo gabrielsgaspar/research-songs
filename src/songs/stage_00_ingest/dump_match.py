@@ -157,6 +157,10 @@ _ARTIST_ORDER = (
 )
 # The Discogs classes that the import adds, and the route of its run.
 ADDED = ("exact", "loose", "bridge")
+# The class of a song with no Discogs track that MusicBrainz has under its roster artist
+# (`_musicbrainz_class`), and the match method of its link. The import adds it.
+MUSICBRAINZ_CLASS = "musicbrainz"
+MUSICBRAINZ_METHOD = "dump_musicbrainz_title"
 # The class of a song that the import would add, of a roster artist of another country.
 ARTIST_OTHER_COUNTRY = "artist_other_country"
 # The class of a song that the import would add, whose text the country holds or the import adds.
@@ -165,6 +169,14 @@ ROUTE = "dump_name"
 # The run that gives a year to songs that a country holds, and the source key of its record.
 HELD_ROUTE = "held_title"
 HELD_SOURCE = "held_songs"
+# The `year_basis` of a year that a lyric source prints and no catalog confirms.
+SOURCE_YEAR_BASIS = "source_printed_unverified"
+# The `year_basis` of a year of a song with the same artist key and title key in another source.
+TITLE_BASIS = "artist_title_match"
+# The sources that print the year of composition, not of a release. On 2026-11-29 their
+# year was within 1 year of the Discogs year for 5% and 0% of the songs that have both.
+# The year of every other source was within 1 year for 76% to 93%.
+COMPOSITION_YEAR_SOURCES = frozenset({"todotango", "zemereshet"})
 # A person's decision on a close match wins over `same_numbers`.
 REVIEWED_FILE = Path("resources") / "lyrics" / "reviewed_close_matches.csv"
 # The tracked country of an artist; it wins over the table of artist countries.
@@ -1173,6 +1185,25 @@ MIN_VARIANT_CHARS = 4
 
 
 @functools.lru_cache(maxsize=8)
+def _dump_spellings(dump: Path) -> tuple[tuple[str, str], ...]:
+    """Return `spelling_key` and `name_key` of each credited name of the dump with a spelling key.
+
+    Only a name of two words or more can have a spelling key. The result stays in
+    memory for each dump folder, because the keys of a large dump take minutes and each
+    country of a campaign asks for the same dump. A dump folder is write-once
+    (`schemas.write_table`), so the result does not go out of date.
+    """
+    with duckdb.connect() as connection:
+        credited = connection.sql(
+            f"SELECT DISTINCT artist_name FROM {_quoted(dump / 'songs.parquet')} "
+            "WHERE artist_name LIKE '% %'"
+        ).fetchall()
+    return tuple(
+        (spelling, name_key(name)) for (name,) in credited if (spelling := spelling_key(name))
+    )
+
+
+@functools.lru_cache(maxsize=8)
 def variant_keys(
     country: Path, discogs: Path, iso3: str, dump: Path | None = None
 ) -> dict[str, str]:
@@ -1240,13 +1271,8 @@ def variant_keys(
         for key, numbers in found.items():
             spelled.setdefault(spelling_key(key), set()).update(numbers)
         spelled.pop("", None)
-        with duckdb.connect() as connection:
-            credited = connection.sql(
-                f"SELECT DISTINCT artist_name FROM {_quoted(dump / 'songs.parquet')} "
-                "WHERE artist_name LIKE '% %'"
-            ).fetchall()
-        for (name,) in credited:
-            numbers, key = spelled.get(spelling_key(name), set()), name_key(name)
+        for spelling, key in _dump_spellings(dump):
+            numbers = spelled.get(spelling, set())
             if len(numbers) == 1 and key not in found:
                 found[key] = set(numbers)
     found = {
@@ -1407,6 +1433,7 @@ def match_discogs(
             continue
         artist_id, kind, hits, score = min(looked, key=lambda one: _ARTIST_ORDER.index(one[1]))
         row |= {"discogs_artist_id": str(discogs_of[artist_id]), "roster_artist_id": artist_id}
+        row["artist_by_name"] = artist_id in by_name
         if not hits:
             row["discogs_class"] = kind
             continue
@@ -1432,6 +1459,59 @@ def match_discogs(
         }
         taken.add((release_id, index))
     return rows
+
+
+def _musicbrainz_class(
+    found: list[dict], titles: dict[str, str], country: Path, musicbrainz: Path, new_artists: dict
+) -> None:
+    """Give the class `MUSICBRAINZ_CLASS` to the `no_track` songs that MusicBrainz confirms.
+
+    `found` holds the rows of `match_discogs`, and the function changes them. A song is
+    confirmed when a MusicBrainz artist with the name key of its roster artist has a link
+    to the Discogs id of that artist, and has a recording with the loose title key of the
+    song and a first release year (`year_lookup.musicbrainz_years` with `linked_only`).
+    The name alone never confirms a song. The row gets that year and the match method
+    `MUSICBRAINZ_METHOD`, and no Discogs track. Of the songs of an artist with one loose
+    title key, the song with the shortest title is confirmed and the others get the class
+    `held_loose_title`, as in `match_discogs`.
+    """
+    from songs.stage_00_ingest import year_lookup
+
+    with duckdb.connect() as connection:
+        names = dict(
+            schemas.read_table(schemas.COUNTRY_ARTISTS, country, connection)
+            .project("artist_id, artist_name")
+            .fetchall()
+        ) | {key: name for key, (name, _) in new_artists.items()}
+    waiting = [row for row in found if row["discogs_class"] == "no_track"]
+    years, _ = year_lookup.musicbrainz_years(
+        musicbrainz,
+        [
+            (row["source_song_id"], roster_key(names[row["roster_artist_id"]]), title)
+            for row in waiting
+            if (title := titles[row["source_song_id"]])
+        ],
+        {row["source_song_id"]: int(row["discogs_artist_id"]) for row in waiting},
+        linked_only=True,
+    )
+    confirmed: set[tuple[str, str]] = set()
+    for row in sorted(waiting, key=lambda row: len(titles[row["source_song_id"]] or "")):
+        if row["source_song_id"] not in years:
+            continue
+        key = (row["roster_artist_id"], loose_key(titles[row["source_song_id"]]))
+        if key in confirmed:
+            row["discogs_class"] = "held_loose_title"
+            continue
+        confirmed.add(key)
+        row |= {
+            "discogs_class": MUSICBRAINZ_CLASS,
+            "discogs_release_id": None,
+            "discogs_track_index": None,
+            "discogs_title": None,
+            "year": years[row["source_song_id"]],
+            "match_method": MUSICBRAINZ_METHOD + BY_NAME * row["artist_by_name"],
+            "match_score": DISCOGS_METHODS["loose"][1],
+        }
 
 
 def _added_frames(
@@ -1468,6 +1548,11 @@ def _added_frames(
     song_rows, link_rows = [], []
     for song_id, url, title, lyrics, sha, language in dumped:
         match = chosen[song_id]
+        by_title = (
+            ("musicbrainz", TITLE_BASIS)
+            if match["discogs_class"] == MUSICBRAINZ_CLASS
+            else ("discogs", "discogs_earliest_release")
+        )
         artist_id = match["roster_artist_id"]
         roster_name, discogs_id, tag = roster[artist_id]
         discogs_id = discogs_id or match["discogs_artist_id"]
@@ -1489,8 +1574,8 @@ def _added_frames(
                 "lyrics_sha256": sha,
                 "language": language,
                 "year": match["year"],
-                "year_source": "discogs" if match["year"] else None,
-                "year_basis": "discogs_earliest_release" if match["year"] else None,
+                "year_source": by_title[0] if match["year"] else None,
+                "year_basis": by_title[1] if match["year"] else None,
                 "route": ROUTE,
                 "discogs_artist_id": discogs_id,
                 "country_tag": tag,
@@ -1660,6 +1745,7 @@ def would_add(
     reviewed: dict[tuple[str, ...], str] | None = None,
     other_country: frozenset[str] = frozenset(),
     new_artists: dict | None = None,
+    musicbrainz: Path | None = None,
 ) -> dict:
     """Decide which songs of the dump folder `dump` an import adds to the folder `country`.
 
@@ -1677,6 +1763,10 @@ def would_add(
     songs and the rejected songs add up to `songs_in`. The artists of `new_artists`
     (`discogs_roster.new_artists`) count as roster artists; `new_artists` of the result
     holds those of them that get a song.
+
+    With a MusicBrainz folder `musicbrainz`, a song with no Discogs track is added too
+    when `_musicbrainz_class` confirms it. Such a song has the class `MUSICBRAINZ_CLASS`,
+    and `by_musicbrainz` of the result counts the chosen ones.
     """
     result = match_dump(
         dump, country, new_artists=new_artists, variants=variant_keys(country, discogs, iso3, dump)
@@ -1685,6 +1775,8 @@ def would_add(
     reviewed = load_reviewed_matches() if reviewed is None else reviewed
 
     titles = {song["source_song_id"]: song["song_name"] for song in result["songs"]}
+    if musicbrainz is not None:
+        _musicbrainz_class(found, titles, country, musicbrainz, new_artists or {})
 
     def track_decision(row: dict) -> str | None:
         key = (source, iso3, row["source_song_id"], row.get("discogs_release_id", ""))
@@ -1697,7 +1789,9 @@ def would_add(
         return same_numbers(titles[row["source_song_id"]], row.get("discogs_title", ""))
 
     def adds(row: dict) -> bool:
-        return row["discogs_class"] in ADDED or (row["discogs_class"] == "close" and accepted(row))
+        if row["discogs_class"] in (*ADDED, MUSICBRAINZ_CLASS):
+            return True
+        return row["discogs_class"] == "close" and accepted(row)
 
     for row in found:
         if row["discogs_class"] in ADDED and track_decision(row) == "reject":
@@ -1724,6 +1818,7 @@ def would_add(
         "chosen": chosen,
         "close_accepted": close_accepted,
         "by_name": sum(row["artist_by_name"] for row in chosen.values()),
+        "by_musicbrainz": sum(row["discogs_class"] == MUSICBRAINZ_CLASS for row in chosen.values()),
         "new_artists": {
             row["roster_artist_id"]: new_artists[row["roster_artist_id"]]
             for row in chosen.values()
@@ -1769,7 +1864,9 @@ def survey(data: Path, iso3: str, sources: list[str], discogs: Path | None = Non
     folder has `dump` None and no counts. Every other row has the dump folder, the
     songs read (`songs_in`), the songs that `import_dump` would add (`would_add`),
     how many of them have an artist whose Discogs id was found by name
-    (`would_add_by_name`), the artists of `discogs_roster.new_artists` that would join
+    (`would_add_by_name`), how many have no Discogs track and a MusicBrainz recording of
+    their roster artist (`would_add_by_musicbrainz`), the artists of
+    `discogs_roster.new_artists` that would join
     the roster (`would_add_new_artists`), those songs by year (`by_year`, `no_year`),
     every other song by class (`rejected`), and the seconds that the estimate took.
     `discogs` defaults to the newest complete `clean/catalog/discogs/<YYYYMMDD>/`.
@@ -1787,7 +1884,17 @@ def survey(data: Path, iso3: str, sources: list[str], discogs: Path | None = Non
             continue
         start = time.monotonic()
         new_artists = discogs_roster.new_artists(data, discogs, iso3, dump=dump)
-        plan = would_add(dump, country, discogs, source, iso3, None, other_country, new_artists)
+        plan = would_add(
+            dump,
+            country,
+            discogs,
+            source,
+            iso3,
+            None,
+            other_country,
+            new_artists,
+            paths.latest_clean_catalog_dir(data, "musicbrainz"),
+        )
         rows.append(
             {
                 "source": source,
@@ -1795,6 +1902,7 @@ def survey(data: Path, iso3: str, sources: list[str], discogs: Path | None = Non
                 "songs_in": plan["songs_in"],
                 "would_add": len(plan["chosen"]),
                 "would_add_by_name": plan["by_name"],
+                "would_add_by_musicbrainz": plan["by_musicbrainz"],
                 "would_add_new_artists": len(plan["new_artists"]),
                 "by_year": plan["by_year"],
                 "no_year": plan["no_year"],
@@ -1913,7 +2021,10 @@ def import_dump(
     `discogs_label` names it in the manifest notes. `reviewed` replaces the
     decisions of `REVIEWED_FILE` (for tests). Every other song of the dump is
     counted in the run record with its class. The manifest notes name the table of
-    artist countries that the import read (`other_country_artists`). A second run of
+    artist countries that the import read (`other_country_artists`). With a complete
+    `clean/catalog/musicbrainz/<YYYYMMDD>/` in the data folder, the import also adds the
+    songs that `would_add` gives the class `MUSICBRAINZ_CLASS`; that folder is then an
+    input of the manifest. A second run of
     the same dump for the same country needs `repeat_reason`; the reason goes to the
     notes of the record.
     """
@@ -1944,7 +2055,13 @@ def import_dump(
         manifests.read_manifest(earlier)
         table, other_country = other_country_artists(data, iso3)
         new_artists = discogs_roster.new_artists(data, discogs, iso3, dump=dump)
-        plan = would_add(dump, earlier, discogs, source, iso3, reviewed, other_country, new_artists)
+        musicbrainz = paths.latest_clean_catalog_dir(data, "musicbrainz")
+        plan = would_add(
+            dump, earlier, discogs, source, iso3, reviewed, other_country, new_artists, musicbrainz
+        )
+        by_musicbrainz = plan["by_musicbrainz"]
+        if by_musicbrainz:
+            catalog = [*catalog, paths.data_relative(data, musicbrainz)]
         rejected, close_accepted, by_name = (
             plan["rejected"],
             plan["close_accepted"],
@@ -1976,6 +2093,7 @@ def import_dump(
             | {f"dump_songs_{name}": value for name, value in rejected.items()}
             | {"dump_songs_close_accepted": close_accepted}
             | {"dump_songs_added_artist_by_name": by_name}
+            | {"dump_songs_added_by_musicbrainz": by_musicbrainz}
             | {"artists_added_by_discogs_home_rule": len(plan["new_artists"])},
             notes=(
                 f"Songs of {bulk_file} that match a Discogs track of their roster artist. "
@@ -1994,6 +2112,13 @@ def import_dump(
                 f"close: {rejected['close']} songs match a Discogs title by close "
                 "spelling, but the numbers of the titles differ or a person rejected them"
             )
+        if by_musicbrainz:
+            record.notes = (
+                f"{record.notes} {by_musicbrainz} songs added with no Discogs track: "
+                "MusicBrainz has their title under the artist that links to the Discogs "
+                f"artist of the roster (match method {MUSICBRAINZ_METHOD}, year_basis "
+                f"{TITLE_BASIS})."
+            ).strip()
         if by_name:
             record.notes = (
                 f"{record.notes} {by_name} songs added for artists whose Discogs id was "
@@ -2012,6 +2137,14 @@ def import_dump(
     return {"path": out, "songs_attempted": plan["songs_in"], "rejected": rejected, **counts}
 
 
+_PAGE_SQL = "rtrim(regexp_replace(lower(song_url), '^https?://[^/]+', ''), '/')"
+
+
+def _page(url: object) -> str:
+    """Return the path of a page address in small letters, as `_PAGE_SQL` does, or ""."""
+    return re.sub(r"^https?://[^/]+", "", url.lower()).rstrip("/") if isinstance(url, str) else ""
+
+
 def date_held_songs(
     data: Path,
     iso3: str,
@@ -2019,20 +2152,41 @@ def date_held_songs(
     *,
     countries: Path | None = None,
     repeat_reason: str | None = None,
+    recheck: bool = False,
 ) -> dict:
-    """Give a year to the songs of a country that have no year and no Discogs link.
+    """Give a year to the songs of a country that have no year.
 
-    Each such song is looked up in the Discogs tracks of its roster artist with
+    Each such song with no Discogs link is looked up in the Discogs tracks of its roster artist with
     `match_discogs`, as a dump song is. A song gets the year of its track when the class
     is one of `ADDED` and the track has a year. The command writes a new folder
     `lyrics/<ISO3>/songs/<run id>/`: each song that got a year replaces its earlier row
     and gets a link whose match method starts with `held_`. No song is added or removed,
     and the stored text hash of a song stays. The run record has the route `HELD_ROUTE`,
     the songs read (`songs_attempted`), the songs that got a year (`songs_accepted`) and
-    every other song by reason. A song with no title key is not looked up. When no song
-    gets a year, the command writes no folder and no run record, and `path` is None. A second run
-    with the same Discogs folder needs `repeat_reason`.
+    every other song by reason. A song with no such track gets the year that the newest
+    dump of its source prints for its `source_song_id`, when the dump prints one and the
+    source is not one of `COMPOSITION_YEAR_SOURCES`: the
+    `year_source` is then the source key, the `year_basis` is `SOURCE_YEAR_BASIS`, and the
+    song gets no link. `year_lookup.fallback_years` states the other sources of a year
+    and their order: MusicBrainz and the Genius dump come before the year that the source
+    prints, and iTunes comes after it. Their `year_basis` is `TITLE_BASIS`, and the
+    `year_source` names the source. A song with a Discogs link and no year takes part in
+    these lookups too, and keeps its link. A song with no title gets the title that the newest dump
+    of its source has for its `source_song_id`; a dated song keeps that title, and the
+    dump is an input of the manifest. When the dump has no such id, the dump row of the
+    same page counts, for the title and for the year: the same path of `song_url`
+    (`_page`) and the same `name_key` of the artist. A song with no title key is not looked
+    up. When no song gets a year, the command writes no folder and no run record, and `path`
+    is None. A second run with the same Discogs folder needs `repeat_reason`.
+
+    MusicBrainz can have the title under another artist with the name of the roster
+    artist (`year_lookup.musicbrainz_years`). Such a song gets no year, with the reason
+    `other_artist_of_name`. With `recheck`, each song that has a MusicBrainz year with the
+    basis `TITLE_BASIS` is looked up again: a song that gets no year now loses its year, and
+    a song that gets the same year again is not written and not counted.
     """
+    from songs.stage_00_ingest import year_lookup
+
     paths.check_iso3(iso3)
     earlier = paths.latest_country_songs_dir(data, iso3)
     if earlier is None:
@@ -2046,13 +2200,78 @@ def date_held_songs(
         schemas.read_table(schemas.COUNTRY_LINKS, earlier, connection).filter(
             "discogs_release_id IS NOT NULL"
         ).project("song_id").create_view("linked")
-        waiting = songs.filter("year IS NULL AND song_id NOT IN (SELECT song_id FROM linked)").df()
+        again = f"year_source = '{year_lookup.MUSICBRAINZ}' AND year_basis = '{TITLE_BASIS}'"
+        waiting = songs.filter(f"year IS NULL OR ({again})" if recheck else "year IS NULL").df()
+        linked = {row[0] for row in connection.sql("SELECT song_id FROM linked").fetchall()}
+        with_year = (
+            songs.filter("year_source = 'discogs' AND year IS NOT NULL AND song_name IS NOT NULL")
+            .project("artist_name, song_name, year")
+            .fetchall()
+        )
         roster = {
             row[0]: row[1:]
             for row in schemas.read_table(schemas.COUNTRY_ARTISTS, earlier, connection)
             .project("artist_id, discogs_artist_id, country_tag")
             .fetchall()
         }
+        # A song of the old pipeline can have no title. The dump of its source has it,
+        # and some dumps print a year.
+        restored: dict[str, str] = {}
+        printed: dict[str, tuple[int, str]] = {}
+        dumps: list[Path] = []
+        for source, group in waiting[waiting["source_song_id"].notna()].groupby("source"):
+            dump = (
+                paths.latest_clean_dump_dir(data, source)
+                if paths.SOURCE.fullmatch(source)
+                else None
+            )
+            if dump is None:
+                continue
+            _table(connection, "untitled", "str", sorted(set(group["source_song_id"])))
+            known = {
+                row[0]: row[1:]
+                for row in connection.sql(
+                    f"SELECT source_song_id, any_value(song_name), any_value(year) FROM "
+                    f"{_quoted(dump / 'songs.parquet')} WHERE source_song_id IN "
+                    "(SELECT value FROM untitled) GROUP BY 1"
+                ).fetchall()
+            }
+            connection.execute("DROP TABLE untitled")
+            # Some dumps keep other ids than the old pipeline did. The page address joins them.
+            absent = group[~group["source_song_id"].isin(list(known))]
+            _table(connection, "pages", "str", sorted(set(map(_page, absent["song_url"])) - {""}))
+            pages = {
+                (row[0], name_key(row[1])): row[2:]
+                for row in connection.sql(
+                    f"SELECT {_PAGE_SQL}, artist_name, song_name, year FROM "
+                    f"{_quoted(dump / 'songs.parquet')} WHERE {_PAGE_SQL} IN "
+                    "(SELECT value FROM pages)"
+                ).fetchall()
+            }
+            connection.execute("DROP TABLE pages")
+            used = False
+            for song_id, source_id, title, url, artist in zip(
+                group["song_id"],
+                group["source_song_id"],
+                group["song_name"],
+                group["song_url"],
+                group["artist_name"],
+                strict=True,
+            ):
+                dump_title, dump_year = known.get(source_id) or pages.get(
+                    (_page(url), name_key(artist)), (None, None)
+                )
+                if pd.isna(title) and dump_title:
+                    restored[song_id] = dump_title
+                    used = True
+                if source not in COMPOSITION_YEAR_SOURCES and is_admissible_year(dump_year):
+                    printed[song_id] = (round(float(dump_year)), source)
+                    used = True
+            if used:
+                dumps.append(dump)
+    waiting["song_name"] = waiting["song_name"].where(
+        waiting["song_name"].notna(), waiting["song_id"].map(restored)
+    )
     candidates = [
         {
             "source_song_id": song_id,
@@ -2063,7 +2282,7 @@ def date_held_songs(
         for song_id, artist_id, title in zip(
             waiting["song_id"], waiting["artist_id"], waiting["song_name"].fillna(""), strict=True
         )
-        if name_key(title)
+        if name_key(title) and song_id not in linked
     ]
     matches = match_discogs(candidates, earlier, discogs, iso3, held=True)
     chosen = {
@@ -2071,16 +2290,63 @@ def date_held_songs(
         for row in matches
         if row["discogs_class"] in ADDED and row.get("year")
     }
+    left = [
+        row
+        for row in zip(
+            waiting["song_id"], waiting["artist_name"], waiting["song_name"].fillna(""), strict=True
+        )
+        if row[0] not in chosen
+    ]
+    named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
+    ids = {}
+    for song_id, artist_id in zip(waiting["song_id"], waiting["artist_id"], strict=True):
+        known_id = roster[artist_id][0]
+        if known_id is None or pd.isna(known_id):
+            known_id = named.get(artist_id, (None,))[0]
+        if known_id is not None:
+            ids[song_id] = int(known_id)
+    printed, read, other = year_lookup.fallback_years(data, left, printed, with_year, ids)
+    dumps += [folder for folder in read if folder not in dumps]
+    before = {
+        song_id: int(year)
+        for song_id, year in zip(waiting["song_id"], waiting["year"], strict=True)
+        if not pd.isna(year)
+    }
+    same = {
+        song_id
+        for song_id, year in before.items()
+        if printed.get(song_id) == (year, year_lookup.MUSICBRAINZ, TITLE_BASIS)
+    }
+    waiting = waiting[~waiting["song_id"].isin(same)]
+    printed = {song_id: value for song_id, value in printed.items() if song_id not in same}
+    lost = before.keys() - same - chosen.keys() - printed.keys()
+    by_source = Counter(source for _, source, basis in printed.values() if basis == TITLE_BASIS)
+    reasons = (
+        {
+            song_id: "linked_track_without_year" if song_id in linked else "no_title_key"
+            for song_id in waiting["song_id"]
+        }
+        | {
+            row["source_song_id"]: (
+                "track_without_year" if row["discogs_class"] in ADDED else row["discogs_class"]
+            )
+            for row in matches
+        }
+        | dict.fromkeys(other, "other_artist_of_name")
+    )
     rejected = Counter(
-        "track_without_year" if row["discogs_class"] in ADDED else row["discogs_class"]
-        for row in matches
-        if row["source_song_id"] not in chosen
-    ) + Counter({"no_title_key": len(waiting) - len(candidates)})
-    if not chosen:
+        reason
+        for song_id, reason in reasons.items()
+        if song_id not in chosen and song_id not in printed and song_id not in same
+    )
+    if not chosen and not printed and not lost:
         return {
             "path": None,
             "songs_attempted": len(waiting),
             "songs_dated": 0,
+            "songs_undated": 0,
+            "songs_dated_by_source_year": 0,
+            "songs_dated_by_title": {},
             "rejected": dict(rejected),
         }
     with run_records.record_run(
@@ -2093,30 +2359,42 @@ def date_held_songs(
     ) as record:
         if earlier.name >= record.run_id:
             raise ValueError(f"{earlier} is not older than this run ({record.run_id})")
-        dated = waiting[waiting["song_id"].isin(chosen)].drop(columns=["run_id", "collected_utc"])
-        found = [chosen[song_id] for song_id in dated["song_id"]]
+        dated = waiting[waiting["song_id"].isin(chosen.keys() | printed.keys() | lost)].drop(
+            columns=["run_id", "collected_utc"]
+        )
+        by_track = [song_id in chosen for song_id in dated["song_id"]]
+        # (year, year source, year basis) of each row; a song that lost its year has none.
+        new = [
+            (chosen[song_id]["year"], "discogs", "discogs_earliest_release")
+            if song_id in chosen
+            else printed.get(song_id, (None, None, None))
+            for song_id in dated["song_id"]
+        ]
         dated = dated.assign(
-            year=[row["year"] for row in found],
-            year_source="discogs",
-            year_basis="discogs_earliest_release",
+            year=[value[0] for value in new],
+            year_source=[value[1] for value in new],
+            year_basis=[value[2] for value in new],
             discogs_artist_id=[
-                roster[row["roster_artist_id"]][0] or row["discogs_artist_id"] for row in found
+                roster[artist_id][0]
+                or (chosen[song_id]["discogs_artist_id"] if song_id in chosen else None)
+                for song_id, artist_id in zip(dated["song_id"], dated["artist_id"], strict=True)
             ],
-            country_tag=[roster[row["roster_artist_id"]][1] for row in found],
+            country_tag=[roster[artist_id][1] for artist_id in dated["artist_id"]],
         ).astype({"year": "Int64"})
-        new_links = dated[
+        linked_rows = dated[by_track]
+        found = [chosen[song_id] for song_id in linked_rows["song_id"]]
+        new_links = linked_rows[
             ["country_iso3", "song_id", "artist_id", "source", "source_song_id", "song_url"]
         ].assign(
             discogs_release_id=[row["discogs_release_id"] for row in found],
             discogs_track_index=[row["discogs_track_index"] for row in found],
             discogs_title=[row["discogs_title"] for row in found],
-            source_title=list(dated["song_name"]),
+            source_title=list(linked_rows["song_name"]),
             match_method=[row["match_method"].replace("dump_", "held_", 1) for row in found],
             match_score=[row["match_score"] for row in found],
         )
         out = paths.country_songs_dir(data, iso3, record.run_id)
         out.mkdir(parents=True, exist_ok=False)
-        named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
         counts = review_workbooks.write_country_songs(
             dated,
             earlier,
@@ -2133,9 +2411,17 @@ def date_held_songs(
             "country_songs",
             country_iso3=iso3,
             run_id=record.run_id,
-            inputs=[paths.data_relative(data, earlier), *([catalog] if inside else [])],
+            inputs=[
+                paths.data_relative(data, earlier),
+                *([catalog] if inside else []),
+                *(paths.data_relative(data, dump) for dump in dumps),
+            ],
             counts=counts
-            | {"held_songs_with_no_year": len(waiting), "held_songs_dated": len(dated)}
+            | {"held_songs_with_no_year": len(waiting) - len(lost)}
+            | {"held_songs_dated": len(dated) - len(lost), "held_songs_year_lost": len(lost)}
+            | {"held_songs_year_from_source": len(printed) - sum(by_source.values())}
+            | {f"held_songs_year_from_{name}_title": n for name, n in by_source.items()}
+            | {"held_songs_title_from_dump": int(dated["song_id"].isin(restored).sum())}
             | {f"held_songs_{name}": value for name, value in rejected.items()},
             notes=(
                 "Songs that the country held with no year, matched to a Discogs track of "
@@ -2145,14 +2431,24 @@ def date_held_songs(
         record.rows_added = counts["songs_added"]
         record.requests_sent, record.limits_hit = 0, {}
         record.songs_attempted = len(waiting)
-        record.songs_accepted = len(dated)
+        record.songs_accepted = len(dated) - len(lost)
         record.songs_rejected = dict(rejected)
         record.artists_attempted = int(waiting["artist_id"].nunique())
-        record.notes = f"{len(dated)} songs that the country held got a year. No song was added."
+        record.notes = (
+            f"{len(dated) - len(lost)} songs that the country held got a year: {len(chosen)} "
+            f"from a Discogs track, {dict(by_source)} from a song of the same artist and title "
+            f"(year_basis {TITLE_BASIS}) and {len(printed) - sum(by_source.values())} from "
+            f"the year that their source prints (year_basis {SOURCE_YEAR_BASIS}). "
+            f"{len(lost)} songs lost a MusicBrainz year: the lookup gives them none now. "
+            "No song was added."
+        )
     return {
         "path": out,
         "songs_attempted": len(waiting),
-        "songs_dated": len(dated),
+        "songs_dated": len(dated) - len(lost),
+        "songs_undated": len(lost),
+        "songs_dated_by_source_year": len(printed) - sum(by_source.values()),
+        "songs_dated_by_title": dict(by_source),
         "rejected": dict(rejected),
         **counts,
     }

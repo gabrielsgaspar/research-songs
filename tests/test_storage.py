@@ -1,6 +1,7 @@
 """Upload, download and check of version folders, with a fake bucket in memory."""
 
 import base64
+import builtins
 import hashlib
 import json
 import re
@@ -43,10 +44,10 @@ class FakeBucket:
     def versioning_enabled(self, bucket: str) -> bool:
         return self.versioning
 
-    def list(self, bucket: str, prefix: str) -> list[RemoteObject]:
+    def list(self, bucket: str, prefix: str) -> builtins.list[RemoteObject]:
         return [self._object(name) for name in sorted(self.objects) if name.startswith(prefix)]
 
-    def glob(self, bucket: str, pattern: str) -> list[RemoteObject]:
+    def glob(self, bucket: str, pattern: str) -> builtins.list[RemoteObject]:
         match = re.compile("[^/]*".join(map(re.escape, pattern.split("*")))).fullmatch
         return [self._object(name) for name in sorted(self.objects) if match(name)]
 

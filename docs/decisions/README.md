@@ -33,3 +33,4 @@ Then three sections: **Context** (the problem), **Decision** (what we do), **Con
 | 0011 | [Combined-prompt topic scores count as scored](0011-combined-prompt-scores.md) | accepted | 2026-11-25 |
 | 0012 | [Each topic scoring run leaves a tracked record per country](0012-scoring-run-records.md) | accepted | 2026-11-25 |
 | 0013 | [A weekly learner keeps the rules and the documentation current](0013-weekly-learner.md) | accepted | 2026-11-26 |
+| 0014 | [ty checks types in CI, against a baseline of old errors](0014-ty-type-checker.md) | accepted | 2026-12-02 |

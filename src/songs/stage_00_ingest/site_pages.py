@@ -30,7 +30,7 @@ import json
 import re
 import tarfile
 from collections import Counter
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -54,6 +54,7 @@ SITES = (
     "gitimala",
     "hopamchuan",
     "hopamviet",
+    "kapanlagi",
     "kyrgyzaudio",
     "loibaihat",
     "lyricslk",
@@ -102,14 +103,14 @@ def decode(body: bytes, content_type: str | None) -> str | None:
         return None
 
 
-def song_row(
+def song_row[Id: str | None](
     site: ModuleType,
     url: str,
     title: str,
-    artists: list[tuple[str, str]],
+    artists: Sequence[tuple[Id, str]],
     lines: list[str],
     **columns: str | None,
-) -> tuple[dict | None, list[tuple[str, str]], str]:
+) -> tuple[dict | None, list[tuple[Id, str]], str]:
     """Return the row, the performers and '' of a song page, or None, [] and the reason.
 
     `lines` are the text lines as the page shows them; the text squeezes spaces and keeps

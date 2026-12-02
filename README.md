@@ -38,7 +38,7 @@ flowchart LR
   I["Issue from a template"]:::human
   B["Branch and commits"]:::human
   P["Pull request"]:::human
-  C["CI: ruff check, ruff format, pytest"]:::auto
+  C["CI: ruff check, ruff format, ty check, pytest"]:::auto
   M["Gabriel reads the diff and merges"]:::human
   I --> B --> P --> C --> M
 ```
@@ -54,9 +54,9 @@ flowchart LR
 | Data layout (paths, table schemas, manifests) | Working: [data layout](docs/standards/data_layout.md). The songs of all 226 countries were imported from the old pipeline (`songs lyrics import-old`). The undated inputs of the country-year table still have the old layout |
 | Version folders in the bucket | Working: `songs data upload`, `songs data download`, `songs data check` and `songs data pull`. `songs lyrics publish` and `songs lyrics audit` upload and check the songs folders of the countries. On 2026-11-24 the objects from before the layout were deleted by list, except 267.941 GiB that stay by choice ([known gaps](docs/standards/data_layout.md#known-gaps)) |
 | Country folders, run records and campaigns | Working: `songs lyrics history`, `songs lyrics plan`, `songs lyrics campaign`, and [coverage by country](docs/status/coverage.md) |
-| Lyric collection and matching | Working for lyric dumps: `songs lyrics survey`, `songs lyrics import-dump`, and the campaign ladder (`songs lyrics campaign run`) in [countries/README.md](countries/README.md). For web sites: `songs lyrics collect` collects one site (`dainutekstai`), and `songs dumps parse` reads the saved pages of eight sites into a lyric table that `songs dumps build` reads |
+| Lyric collection and matching | Working for lyric dumps: `songs lyrics survey`, `songs lyrics import-dump`, and the campaign ladder (`songs lyrics campaign run`) in [countries/README.md](countries/README.md). For web sites: `songs lyrics collect` collects `dainutekstai` and the sites in `site_crawl.SOURCES`, and `songs dumps parse` reads the saved pages of the sites in `site_pages.SITES` into a lyric table that `songs dumps build` reads. `songs lyrics date-held` gives a year to held songs with no year, and `songs lyrics itunes-years` keeps the iTunes answers that it reads |
 | Country-year panel | Working: `songs panel countries` builds `clean/countries/<YYYYMMDD>/` from current files. The song counts, artist counts and analysis tier come from the eligible songs. Populism, banking crises, `in_wvs`, `in_evs` and the Discogs columns have no input yet, so they are empty and the build reports them absent |
-| Topic scoring | Working: `songs score prepare`, `songs score submit` (a person only) and `songs score collect` score new songs through the Batch API. `songs lyrics import-scores` imports the scores of the old pipeline |
+| Topic scoring | Working: `songs score prepare`, `songs score submit` (a person only) and `songs score collect` score new songs through the Batch API. `songs score status` shows the state of the scores, and `songs score agreement` compares two prompts at no cost. `songs lyrics import-scores` imports the scores of the old pipeline |
 | Figure and topic standards | Working: [figures](docs/standards/figures.md), [topics](docs/standards/topics.md) |
 | Analysis release | Working: `songs analysis release` writes `analysis/<YYYYMMDD>/` from the eligible songs. No estimation code and no figure for the paper yet |
 | Agent workflows on GitHub (planner, builder, reviewer) | Workflow files are in `.github/workflows/`. A person starts each stage with a label |

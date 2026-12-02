@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 16,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261201T110553Z",
+  "code_commit": "3dc931814c2493f1bf33000103a97838be0b81d8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-01T11:15:30Z",
+  "iso3": "HRV",
+  "known_gaps": [
+    "close: 4 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 30 songs to add. 15 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 7 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 30,
+  "run_id": "20261201T111433Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 30,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 112,
+    "artist_other_country": 2,
+    "close": 4,
+    "held": 1217,
+    "held_loose_title": 196,
+    "held_text": 14,
+    "no_title_key": 705,
+    "no_track": 8557,
+    "not_roster": 5039517,
+    "out_of_scope": 1,
+    "same_title": 2641,
+    "short_lyrics": 3,
+    "track_taken": 2
+  },
+  "source": "genius",
+  "started_utc": "2026-12-01T11:14:33Z",
+  "state": "complete"
+}

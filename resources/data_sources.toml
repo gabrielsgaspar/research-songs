@@ -376,4 +376,16 @@ version = "2026-06-24"
 url = "https://metabrainz.org/datasets"
 raw_path = "clean/catalog/musicbrainz/20260624/"
 checked = false
-notes = "Used for artist names in other scripts and for country rosters. The version is read from a folder name."
+notes = "Used for artist names in other scripts and for country rosters. `songs lyrics date-held` also reads the first release date of a recording, for a song with no Discogs year. The version is read from a folder name."
+
+[[source]]
+id = "catalog_itunes"
+concept = "Release year of a song with no catalog year"
+status = "supplementary"
+columns = []
+source = "iTunes Search API, one search for each artist name"
+version = "not stated"
+url = "https://itunes.apple.com/search"
+raw_path = "raw/itunes/"
+checked = false
+notes = "`songs lyrics itunes-years` writes one dated folder for each download. `songs lyrics date-held` reads every folder. A search returns at most 200 songs of an artist. The release date is often the date of a later release."

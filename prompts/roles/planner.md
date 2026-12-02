@@ -26,7 +26,7 @@ For `plan`, write `comment` in Markdown with these sections:
 - **Summary**: two or three sentences.
 - **Steps**: numbered, small, in order.
 - **Risks**: what could go wrong or is uncertain, including anything you could not verify from the repository.
-- **Done when**: a checklist (`- [ ]`). Every item must be checkable by an agent by reading code or running a free local command, such as `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest` or `git diff --stat`. No item may need the network, cloud storage, a model, a secret or the local data folder. Tests use small invented fixtures in `tests/fixtures/`.
+- **Done when**: a checklist (`- [ ]`). Every item must be checkable by an agent by reading code or running a free local command, such as `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check`, `uv run pytest` or `git diff --stat`. No item may need the network, cloud storage, a model, a secret or the local data folder. Tests use small invented fixtures in `tests/fixtures/`.
 
 Do not write a "Files to change" section in `comment`. Instead, for `plan`, return `files`: every file the build may touch, tests and deletions included, each as {"path": "<full path from the repository root>", "change": "add" | "modify" | "delete", "why": "<one line>"}. One object per file: no braces, wildcards or directories. The workflow prints this list in the comment, and the build's checks enforce exactly this list.
 

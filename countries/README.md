@@ -179,9 +179,40 @@ A dump title and a Discogs title of one song can differ in script or in spelling
 
 A fold key or a skeleton key names a track only when one title of the artist has it. The link of such a song has the match method `dump_discogs_bridge_title` and the score 90. On 2026-11-28, a sample of 139 such songs (70 with an Arabic title, 12 Thai, 57 Latin to Ethiopic, Sinhala, Bengali or Devanagari) gave 135 right, 1 wrong and 3 doubtful. The wrong song had a skeleton of 4 letters. The key does not join artist names: in a test of 2026-11-27, 4 of 45 Arabic name pairs were right.
 
+### A song with no Discogs track
+
+Discogs lacks many tracks, mostly of releases since 2010 that have no physical record. A dump song of a roster artist with no Discogs track of its title has the class `no_track`, and an import did not add it. An import now looks for such a song in MusicBrainz (`dump_match._musicbrainz_class`). It adds the song when all of these hold:
+
+1. The roster artist has a Discogs id.
+2. A MusicBrainz artist with the name key of the roster artist has a link to that Discogs artist.
+3. That MusicBrainz artist has a recording with the loose title key of the song and a first release year.
+4. No other MusicBrainz artist with the name has a recording with that title.
+
+The name of the artist alone never adds a song. The song gets the first release year, the `year_source` `musicbrainz` and the `year_basis` `artist_title_match`. Its link has the match method `dump_musicbrainz_title`, the score 95 and no Discogs release. The other rules of an import stay: an artist of another country and a text copy are left out, and an artist gets one song for each loose title key.
+
+The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
+
 ### A year for songs that the country holds
 
-A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` looks up each song of the country with no year and no Discogs link in the Discogs tracks of its roster artist. It uses the title rules of an import: the exact key, the loose key and the bridge. A song gets the year of its track. The command writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song. The link of such a song has a match method that starts with `held_`.
+A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` gives a year to such songs. It writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song.
+
+A song takes the year of the first source in this list that has it. The columns `year_source` and `year_basis` of the song state the source.
+
+| Order | Source of the year | `year_source` | `year_basis` | Agreement with the Discogs year |
+| --- | --- | --- | --- | --- |
+| 1 | A Discogs track of the roster artist, by the title rules of an import: the exact key, the loose key and the bridge. Only for a song with no Discogs link. The song gets a link with a match method that starts with `held_` | `discogs` | `discogs_earliest_release` | It is the Discogs year |
+| 2 | A MusicBrainz recording of an artist with the same name key, or alias key, and the same loose title key: the earliest first release date. When a MusicBrainz artist with the name has a link to the Discogs artist of the roster, only that artist counts | `musicbrainz` | `artist_title_match` | Within 1 year for 86% of 32,369 songs in 53 countries, same decade for 89% |
+| 3 | A song of the Genius dump with the same artist key and loose title key: the earliest year that the dump prints | `genius` | `artist_title_match` | Within 1 year for 82% of 6,145 songs in 53 countries, same decade for 86% |
+| 4 | The year that the dump of the own source of the song prints for its `source_song_id` | the source key, for example `songnu` | `source_printed_unverified` | Within 1 year for 76% (`karaoketexty`, `nashe_com_ua`, `pisni_org_ua`) to 93% (`stixoi`) |
+| 5 | A song of the same artist and title in the kept iTunes answers: the earliest release date. Only for an artist that iTunes dates well | `itunes` | `artist_title_match` | See below |
+
+The agreement was measured on 2026-11-30 (sources 2, 3 and 5) and on 2026-11-29 (source 4), on the songs that have a Discogs year and a year of the source. A song with a Discogs link whose track has no year takes part in sources 2 to 5 and keeps its link. The sources `todotango` and `zemereshet` print the year of composition (`dump_match.COMPOSITION_YEAR_SOURCES`), so source 4 does not read them. Every analysis reads these years as it reads a Discogs year. An analysis that needs sure years can leave out the songs with the `year_basis` `source_printed_unverified` or `artist_title_match`.
+
+A song from the old pipeline can also have no title, and a song with no title gets no year from sources 1, 2, 3 and 5. The command takes the title from the newest dump of the source of the song: the dump row with the same `source_song_id`. Some dumps keep other ids than the old pipeline did (`letras`, `fnanen`, `musica`, `parolesnet`). For them the dump row of the same page counts: the same path of `song_url` and the same name key of the artist. On 2026-11-30, 53,951 songs had no year and no title, and the page gave a title to 6,984 of them (`letras` 3,463, `fnanen` 3,073, `musica` 216, `parolesnet` 212). For 2,277 of 5,740 `letras` pages the artist of the page had another name key than the roster artist: such a song gets no title.
+
+A name can belong to two artists, and the old pipeline took a song by the name of its artist. So source 2 checks the artist: MusicBrainz links an artist to its Discogs artist, and the roster has the Discogs id of most artists. When MusicBrainz has the title only under another artist with the name, the song gets no year from any source. Its reason in the run record is `other_artist_of_name`. `uv run songs lyrics date-held <ISO3> --recheck` also looks up again each song that has a MusicBrainz year: a song that gets no year now loses its year. On 2026-11-30, 22,790 songs in 87 countries had a MusicBrainz year by the name alone. For 18,191 of them an artist with the name had a link to the Discogs artist of the roster. The check took the year from 1,304 songs (ITA 893): for example, ITA held the songs of two Korean groups under Italian artists with the same names. On 181,017 songs with a Discogs year in 10 countries, the check kept 180,582 MusicBrainz years, and the agreement within 1 year was 88.5% without the check and 88.6% with it. Sources 3 and 5 know an artist only by the name.
+
+`uv run songs lyrics itunes-years <ISO3> [<ISO3> ...]` asks the iTunes search service for the songs of each artist that has a song with a title and no year. It sends one request for each artist name, 3.1 seconds apart, and keeps each answer in a new `raw/itunes/<YYYYMMDD>/`. It asks no name twice. One answer has at most 200 songs. iTunes often has the date of a later release: in a test with 360 artists of 8 countries, its year was within 1 year of the Discogs year for 64% of 5,611 songs. So iTunes gives a year only for an artist that it dates well: iTunes has 5 or more songs of the artist that have a Discogs year, and its year is within 1 year for 80% of them or more (`year_lookup.ITUNES_MIN_KNOWN`, `ITUNES_MIN_SHARE`). With each song left out in turn, this rule kept 2,098 of the 5,611 songs. The year was within 1 year for 91% of them and in the same decade for 94%.
 
 ### Limits of a campaign
 
@@ -322,7 +353,8 @@ Records of schema version 1 do not have the fields from `campaign_id` to `limits
 | `lrclib_local` | Match against a local copy of the LRCLIB database |
 | `archive` | Import from a whole-site archive collected earlier |
 | `dump_name` | Match by artist and title against a bulk file |
-| `held_title` | Match of the songs that the country holds with no year against the Discogs tracks of their artist. It adds no song |
+| `held_title` | A year for the songs that the country holds with no year: from the Discogs tracks of their artist, then from MusicBrainz, the Genius dump, their own source and iTunes. It adds no song |
+| `drop_copies` | A new songs folder without the text copies of a song that has a Discogs link (`uv run songs lyrics drop-copies <ISO3>`). It adds no song |
 | `local_source` | Import from a dataset that someone gave to the project |
 | `manual_review` | Import of the songs that a person added to a country review workbook |
 | `old_layout` | Import of the state of a country from the files of the old pipeline. The old files do not record how each song was first collected |

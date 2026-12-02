@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 4,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/musiburma/20261128/",
+  "campaign_id": "20261130T033033Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T03:31:22Z",
+  "iso3": "MMR",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "The survey estimates 25 songs to add. 25 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 25,
+  "run_id": "20261130T033033Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 25,
+  "songs_attempted": 677,
+  "songs_rejected": {
+    "no_track": 88,
+    "not_roster": 563,
+    "same_title": 1
+  },
+  "source": "musiburma",
+  "started_utc": "2026-11-30T03:30:33Z",
+  "state": "complete"
+}

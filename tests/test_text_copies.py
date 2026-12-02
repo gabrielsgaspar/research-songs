@@ -9,7 +9,7 @@ import pytest
 from typer.testing import CliRunner
 
 from songs.cli import app
-from songs.common import manifests, paths, schemas, sync
+from songs.common import manifests, paths, run_records, schemas, sync
 from songs.common.paths import DATA_ROOT_ENV
 from songs.stage_10_clean import text_copies
 from songs.stage_50_analysis import eligible_songs
@@ -276,3 +276,97 @@ def test_a_song_with_most_lines_of_another_song_of_its_artist_is_a_copy(tmp_path
         ("TGO", "o9", "c1", "same_artist_lines"),
     ]
     assert (counts["same_artist_lines"], counts["campaign_copies"]) == (3, 0)
+
+
+def scores_folder(data: Path, rows: list[tuple[str, str]]) -> None:
+    folder = paths.country_scores_dir(data, "TGO", LATER)
+    folder.mkdir(parents=True)
+    for table in (schemas.SCORE_TOPICS, schemas.SCORE_PROVENANCE):
+        names = [column.name for column in table.all_columns]
+        frame = pd.DataFrame(
+            [
+                {"country_iso3": "TGO", "song_id": song_id, "lyrics_sha256": sha}
+                | {"prompt_sha256": "p", "model": "m", "text_kind": "k", "status": "complete"}
+                for song_id, sha in rows
+            ]
+        ).reindex(columns=names)
+        schemas.write_table(table, schemas.cast_to_schema(table, frame), folder)
+    manifests.write_manifest(
+        data, folder, "country_scores", country_iso3="TGO", run_id=LATER, inputs=["y/"]
+    )
+
+
+def test_drop_copies_leaves_out_only_a_copy_of_a_linked_song_that_loses_no_score(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    rows = [
+        # c1 has the link. o1 and o2 are its copies; only o2 has a score.
+        song("c1", "a1", ONE, FIRST),
+        song("o1", "a1", ONE, OLD),
+        song("o2", "a1", ONE + "!", OLD),
+        # o3 represents o4, and o3 has no link.
+        song("o3", "a2", TWO, OLD),
+        song("o4", "a2", TWO, OLD),
+        # c2 has the link and a score, so its scored copy o5 goes.
+        song("c2", "a3", THREE, FIRST),
+        song("o5", "a3", THREE, OLD),
+    ]
+    folder = make_country(data, "TGO", rows)
+    artists = [
+        {"country_iso3": "TGO", "artist_id": f"a{number}", "artist_name": f"Invented {number}"}
+        | {"discogs_artist_id": "7", "attempted": False, "songs": 9}
+        for number in (1, 2, 3, 4)
+    ]
+    links = [
+        {"country_iso3": "TGO", "song_id": song_id, "artist_id": artist_id, "source": "invented"}
+        | {"source_song_id": song_id, "match_method": "m", "run_id": FIRST}
+        for song_id, artist_id in (("c1", "a1"), ("c2", "a3"))
+    ]
+    for table, found in ((schemas.COUNTRY_ARTISTS, artists), (schemas.COUNTRY_LINKS, links)):
+        names = [column.name for column in table.all_columns]
+        frame = pd.DataFrame(found).reindex(columns=names)
+        schemas.write_table(table, schemas.cast_to_schema(table, frame), folder)
+    scores_folder(data, [("o2", "o2"), ("c2", "c2"), ("o5", "o5")])
+
+    with pytest.raises(FileNotFoundError, match="no table of text copies"):
+        text_copies.drop_copies(data, "TGO", countries=countries)
+    text_copies.check_copies(data, write=True, today=date(2026, 1, 4))
+    expected = {
+        "copies": 4,
+        "dropped": 2,
+        "stays": {"kept_song_absent": 0, "kept_song_no_link": 1, "score_only_on_copy": 1},
+        "songs": 7,
+    }
+    assert text_copies.drop_copies(data, "TGO", countries=countries) == expected | {"path": None}
+    assert paths.latest_country_songs_dir(data, "TGO") == folder
+
+    result = text_copies.drop_copies(data, "TGO", write=True, countries=countries)
+    out = paths.latest_country_songs_dir(data, "TGO")
+    assert result == expected | {"path": out} and out != folder
+    songs = schemas.read_table(schemas.COUNTRY_SONGS, out)
+    assert [row[0] for row in songs.project("song_id").order("song_id").fetchall()] == [
+        "c1",
+        "c2",
+        "o2",
+        "o3",
+        "o4",
+    ]
+    links = schemas.read_table(schemas.COUNTRY_LINKS, out)
+    assert sorted(links.project("song_id").fetchall()) == [("c1",), ("c2",)]
+    artists = schemas.read_table(schemas.COUNTRY_ARTISTS, out)
+    assert artists.project("artist_id, songs").order("artist_id").fetchall() == [
+        ("a1", 2),
+        ("a2", 2),
+        ("a3", 1),
+        ("a4", 0),
+    ]
+    manifest = manifests.read_manifest(out)
+    assert (manifest.counts["songs"], manifest.counts["songs_dropped"]) == (5, 2)
+    assert schemas.read_table(schemas.COUNTRY_SONGS, folder).aggregate("count(*)").fetchall() == [
+        (7,)
+    ]
+    (record,) = run_records.read_run_records("TGO", countries)
+    assert (record.route, record.source, record.rows_added) == ("drop_copies", "text_copies", 0)
+    assert (record.songs_accepted, record.songs_rejected) == (2, expected["stays"])
+    # The table of copies did not read the new folder, so a second run stops.
+    with pytest.raises(ValueError, match="copy-check --write"):
+        text_copies.drop_copies(data, "TGO", write=True, countries=countries)

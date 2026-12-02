@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": null,
+  "backfilled": false,
+  "bulk_file": "clean/quality/text_copies/20261130/",
+  "campaign_id": null,
+  "code_commit": "fbede727aa38c38d1748910a047f02b4c04031e0",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T16:06:04Z",
+  "iso3": "DZA",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "223 text copies of a linked song were left out of the new folder. No song was added.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "drop_copies",
+  "rows_added": 0,
+  "run_id": "20261130T160604Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 223,
+  "songs_attempted": 931,
+  "songs_rejected": {
+    "kept_song_absent": 0,
+    "kept_song_no_link": 670,
+    "score_only_on_copy": 38
+  },
+  "source": "text_copies",
+  "started_utc": "2026-11-30T16:06:04Z",
+  "state": "complete"
+}

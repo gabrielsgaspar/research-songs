@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 6,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tononkira/20261119/",
+  "campaign_id": "20261129T202827Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T20:28:58Z",
+  "iso3": "MDG",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 25 songs to add. 3 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 25,
+  "run_id": "20261129T202827Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 25,
+  "songs_attempted": 17549,
+  "songs_rejected": {
+    "already_linked": 7,
+    "close": 1,
+    "held": 1378,
+    "held_loose_title": 8,
+    "held_text": 2,
+    "no_track": 976,
+    "not_roster": 15072,
+    "out_of_scope": 15,
+    "same_title": 61,
+    "short_lyrics": 4
+  },
+  "source": "tononkira",
+  "started_utc": "2026-11-29T20:28:27Z",
+  "state": "complete"
+}

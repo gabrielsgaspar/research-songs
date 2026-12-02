@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 42,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261130T064726Z",
+  "code_commit": "57d3d3488b4ba6337f33c171171881523664d417",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T07:04:44Z",
+  "iso3": "KOR",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 346 songs to add. 298 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 13 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 346,
+  "run_id": "20261130T070039Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 346,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 504,
+    "artist_other_country": 2,
+    "close": 1,
+    "held": 4910,
+    "held_loose_title": 937,
+    "held_text": 76,
+    "no_title_key": 705,
+    "no_track": 16741,
+    "not_roster": 5023848,
+    "out_of_scope": 147,
+    "same_title": 4781,
+    "short_lyrics": 2,
+    "track_taken": 1
+  },
+  "source": "genius",
+  "started_utc": "2026-11-30T07:00:39Z",
+  "state": "complete"
+}

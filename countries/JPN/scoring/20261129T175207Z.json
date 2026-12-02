@@ -1,0 +1,43 @@
+{
+  "batch_status": "completed",
+  "code_commit": "63a294fee55e1f032baab9899b59eae30cdc1725",
+  "collected": {
+    "answers": 2547,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 9109563,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 1222266,
+    "reasoning_tokens": 682304,
+    "request_error": 0,
+    "requests": 2547,
+    "songs_non_song": 1,
+    "songs_song_lyrics": 2545,
+    "songs_uncertain": 1
+  },
+  "collected_utc": "2026-11-29T19:07:05Z",
+  "decades": [],
+  "iso3": "JPN",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 178919,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 48992,
+    "requests": 2547,
+    "reused": 0,
+    "scored": 127380,
+    "scores_folder": "lyrics/JPN/scores/20261128T164204Z/",
+    "songs": 235638,
+    "songs_folder": "lyrics/JPN/songs/20261129T131424Z/",
+    "songs_to_score": 2547
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0185,
+  "run_id": "20261129T175207Z",
+  "run_requests": 9986,
+  "scores_folder": "lyrics/JPN/scores/20261129T190708Z/",
+  "usage_usd": 1.6443
+}

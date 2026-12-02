@@ -275,6 +275,10 @@ def lyrics_import_dump(
     the full tables of the country and a manifest, and one run record with the route
     dump_name. Only exact and loose title matches are added. It never changes an earlier
     folder.
+
+    A song with no Discogs track is added too when MusicBrainz has its title under the
+    artist that links to the Discogs artist of the roster. The name alone never adds a
+    song.
     """
     import os
 
@@ -313,19 +317,35 @@ def lyrics_date_held(
         str | None,
         typer.Option(help="Why the match runs again with the same Discogs folder."),
     ] = None,
+    recheck: Annotated[
+        bool,
+        typer.Option(
+            "--recheck",
+            help="Look up again each song that has a year of MusicBrainz by artist and title.",
+        ),
+    ] = False,
 ) -> None:
-    """Give a year to the songs of a country that have no year and no Discogs link.
+    """Give a year to the songs of a country that have no year.
 
-    The command looks up each such song in the Discogs tracks of its roster artist, with
-    the title rules of import-dump. It writes a new folder lyrics/<ISO3>/songs/<run id>/
-    and one run record with the route held_title. It adds no song.
+    The command looks up each such song with no Discogs link in the Discogs tracks of its
+    roster artist, with the title rules of import-dump. A song with no such track takes
+    the year of a song with the same artist and title in MusicBrainz, then in the Genius
+    dump, then the year that its own source prints, then the year of iTunes. The command
+    writes a new folder lyrics/<ISO3>/songs/<run id>/ and one run record with the route
+    held_title. It adds no song.
+
+    A song that MusicBrainz has under another artist with the same name gets no year. With
+    --recheck, a song that got a MusicBrainz year in an earlier run and gets none now
+    loses that year.
     """
     from songs.common.paths import data_root
     from songs.stage_00_ingest import dump_match
 
     code = _country(iso3)
     try:
-        result = dump_match.date_held_songs(data_root(), code, repeat_reason=reason)
+        result = dump_match.date_held_songs(
+            data_root(), code, repeat_reason=reason, recheck=recheck
+        )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
@@ -334,10 +354,54 @@ def lyrics_date_held(
     else:
         typer.echo(
             f"wrote {result['path']} ({result['songs_attempted']} songs with no year read, "
-            f"{result['songs_dated']} got a year, {result['songs']} songs in the country)"
+            f"{result['songs_dated']} got a year, {result['songs_dated_by_source_year']} of them "
+            f"from the year that their source prints, {result['songs']} songs in the country)"
         )
+        for name, value in result["songs_dated_by_title"].items():
+            typer.echo(f"year from a song of {name} with the same artist and title: {value}")
+        typer.echo(f"lost a MusicBrainz year: {result['songs_undated']}")
     for name, value in result["rejected"].items():
         typer.echo(f"no year, {name}: {value}")
+
+
+@lyrics_app.command("itunes-years")
+def lyrics_itunes_years(
+    iso3: Annotated[list[str], typer.Argument(help="Country codes, three capital letters each.")],
+    day: Annotated[
+        str | None,
+        typer.Option(
+            "--day", help="Date of the new folder, YYYYMMDD. The default is today in UTC."
+        ),
+    ] = None,
+) -> None:
+    """Ask iTunes for the songs of each artist that has a song with a title and no year.
+
+    The command sends one request for each artist name, 3.1 seconds apart, and keeps each
+    answer in a new raw/itunes/<YYYYMMDD>/. It asks no name twice. It gives no year:
+    date-held reads the answers.
+    """
+    from datetime import UTC, datetime
+
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import year_lookup
+
+    data = data_root()
+    codes = [_country(code) for code in iso3]
+    try:
+        artists = {code: year_lookup.artists_without_year(data, code) for code in codes}
+        result = year_lookup.fetch_itunes(
+            data, artists, day or datetime.now(UTC).strftime("%Y%m%d")
+        )
+    except (FileExistsError, FileNotFoundError, ValueError) as error:
+        typer.echo(f"error: {error}", err=True)
+        raise typer.Exit(1) from error
+    path, stopped = result.pop("path"), result.pop("stopped")
+    for name, number in result.items():
+        typer.echo(f"{name}: {number}")
+    typer.echo(f"wrote {path}" if path else "wrote nothing: no artist name is new")
+    if stopped:
+        typer.echo(stopped, err=True)
+        raise typer.Exit(1)
 
 
 @lyrics_app.command("collect")
@@ -1025,6 +1089,42 @@ def lyrics_copy_check(
     for code, (copies, songs) in by_share[:15]:
         typer.echo(f"{code}	{copies}	{songs}	{100 * copies / songs:.1f}%")
     typer.echo(f"wrote {result['folder']}" if write else "dry run: nothing written")
+
+
+@lyrics_app.command("drop-copies")
+def lyrics_drop_copies(
+    countries: Annotated[list[str], typer.Argument(help="Country codes, three capital letters.")],
+    write: Annotated[
+        bool,
+        typer.Option("--write", help="Write the folders. Without it, the command only prints."),
+    ] = False,
+    reason: Annotated[
+        str | None, typer.Option(help="Why the run repeats with the same table of copies.")
+    ] = None,
+) -> None:
+    """Write a songs folder of each country without the text copies of a linked song.
+
+    A copy stays when its kept song has no Discogs link, or when only the copy has a score.
+    The earlier folders keep every row. Run `songs lyrics copy-check --write` first.
+    """
+    from songs.common.paths import data_root
+    from songs.stage_10_clean import text_copies
+
+    typer.echo("country	songs	copies	dropped	stay: " + ", ".join(text_copies.STAYS))
+    for code in map(_country, countries):
+        try:
+            found = text_copies.drop_copies(data_root(), code, write=write, repeat_reason=reason)
+        except (FileNotFoundError, ValueError) as error:
+            typer.echo(f"error: {error}", err=True)
+            raise typer.Exit(1) from error
+        stays = ", ".join(str(found["stays"][name]) for name in text_copies.STAYS)
+        typer.echo(
+            f"{code}	{found['songs']}	{found['copies']}	{found['dropped']}	{stays}"
+        )
+        if found["path"] is not None:
+            typer.echo(f"wrote {found['path']}")
+    if not write:
+        typer.echo("dry run: nothing written")
 
 
 @lyrics_app.command("credit-check")

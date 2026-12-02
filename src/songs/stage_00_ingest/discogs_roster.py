@@ -257,11 +257,16 @@ def served_countries(source: str, root: Path | None = None) -> frozenset[str] | 
     return None
 
 
-def _dump_names(dump: Path) -> dict[str, tuple[str, int]]:
-    """Return the most common spelling and the songs of each name key of the dump.
+@functools.lru_cache(maxsize=8)
+def _dump_names(dump: Path) -> dict[str, tuple[str, int, str, str]]:
+    """Return, for each name key of the dump, its most common spelling, songs and two more keys.
 
-    Only a key with `MIN_DUMP_SONGS` or more songs is in the result. Only the credited
-    names and the song ids are read.
+    The two keys are `loose_key` and `dump_match.spelling_key` of the spelling. Only a
+    key with `MIN_DUMP_SONGS` or more songs is in the result. Only the credited names
+    and the song ids are read. The result stays in memory for each dump folder, because
+    the keys of a large dump take minutes and each country of a campaign asks for the
+    same dump. A dump folder is write-once (`schemas.write_table`), so the result does
+    not go out of date.
     """
     with duckdb.connect() as connection:
         connection.create_function(
@@ -283,7 +288,10 @@ def _dump_names(dump: Path) -> dict[str, tuple[str, int]]:
             HAVING count(DISTINCT source_song_id) >= {int(MIN_DUMP_SONGS)}
             """
         ).fetchall()
-    return {key: (name, songs) for key, name, songs in rows}
+    return {
+        key: (name, songs, loose_key(name), dump_match.spelling_key(name))
+        for key, name, songs in rows
+    }
 
 
 def _country_of(
@@ -334,18 +342,19 @@ def dump_artists(
                 taken_ids.add(str(number))
                 if near:
                     keys_with_id.add(dump_match.name_key(name))
+    names = _dump_names(dump)
     free = {
-        key: (name, songs, loose_key(name))
-        for key, (name, songs) in _dump_names(dump).items()
-        if key not in held and loose_key(name) not in held
+        key: (name, songs, loose)
+        for key, (name, songs, loose, _) in names.items()
+        if key not in held and loose not in held
     }
     if not free or not (discogs / "artists.parquet").is_file():
         return {}
     by_loose, by_spelling = defaultdict(set), defaultdict(set)
-    for key, (name, _, loose) in free.items():
+    for key, (_, _, loose) in free.items():
         if loose:
             by_loose[loose].add(key)
-        by_spelling[dump_match.spelling_key(name)].add(key)
+        by_spelling[names[key][3]].add(key)
     by_spelling = {key: keys for key, keys in by_spelling.items() if key and len(keys) == 1}
     table = {
         name: dump_match._quoted(discogs / f"{name}.parquet")

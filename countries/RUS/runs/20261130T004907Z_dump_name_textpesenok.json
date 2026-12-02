@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 9,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/textpesenok/20261125/",
+  "campaign_id": "20261130T002017Z",
+  "code_commit": "57d3d3488b4ba6337f33c171171881523664d417",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T00:52:37Z",
+  "iso3": "RUS",
+  "known_gaps": [
+    "close: 4 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 34 songs to add. 8 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 1 artists joined the roster by the Discogs home rule (country tag discogs_home_releases).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 34,
+  "run_id": "20261130T004907Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 34,
+  "songs_attempted": 203135,
+  "songs_rejected": {
+    "already_linked": 123,
+    "close": 4,
+    "held": 2866,
+    "held_loose_title": 783,
+    "held_text": 432,
+    "no_title_key": 3,
+    "no_track": 5501,
+    "not_roster": 189595,
+    "out_of_scope": 24,
+    "same_title": 3761,
+    "track_taken": 9
+  },
+  "source": "textpesenok",
+  "started_utc": "2026-11-30T00:49:07Z",
+  "state": "complete"
+}

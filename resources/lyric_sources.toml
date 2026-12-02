@@ -62,6 +62,18 @@ checked = true
 notes = "A match of the songs that a country holds with no year against the Discogs tracks of their artist. It adds no song."
 
 [[source]]
+id = "text_copies"
+name = "Table of text copies"
+kind = "internal"
+scope = "global"
+url = ""
+stored_path = ""
+routes = ["drop_copies"]
+access = "not_applicable"
+checked = true
+notes = "A new songs folder without the text copies of a song that has a Discogs link. It adds no song."
+
+[[source]]
 id = "old_pipeline"
 name = "State of a country in the earlier pipeline"
 kind = "internal"
@@ -1410,7 +1422,7 @@ routes = ["live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "robots.txt allows the song pages. The Indonesian artists are under /id/<letter>/, 24 on a page, up to 19 pages for a letter. A pilot of 2026-11-29 read 753 pages of 72 artists and gave 274 songs; an import would add 2 of them. 130 were in the data already, 94 were of artists not on the roster, and 47 had no Discogs track."
 
 [[source]]
 id = "lirikid"

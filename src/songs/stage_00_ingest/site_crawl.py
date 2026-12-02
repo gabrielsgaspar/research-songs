@@ -48,6 +48,7 @@ SOURCES = (
     "afghansonglyrics",
     "gitimala",
     "hopamviet",
+    "kapanlagi",
     "loibaihat",
     "lyricslk",
     "musiburma",
@@ -249,7 +250,7 @@ class _Session:
             self.retries += 1
             self.sleep(wait)
 
-    def read_robots(self, site, fetch_robots: Callable[[str], None]) -> None:
+    def read_robots(self, site, fetch_robots: Callable[[str, bytes], None]) -> None:
         from urllib.robotparser import RobotFileParser
 
         self.robots = RobotFileParser()

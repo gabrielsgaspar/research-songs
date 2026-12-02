@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 4,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/lrclib/20261120/",
+  "campaign_id": "20261129T221346Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-29T22:18:52Z",
+  "iso3": "GEO",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 15 songs to add.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 15,
+  "run_id": "20261129T221346Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 15,
+  "songs_attempted": 29206785,
+  "songs_rejected": {
+    "already_linked": 50,
+    "close": 1,
+    "held": 201,
+    "held_loose_title": 100,
+    "held_text": 3,
+    "no_artist_key": 1121,
+    "no_title_key": 843,
+    "no_track": 419,
+    "not_roster": 29203732,
+    "out_of_scope": 94,
+    "same_title": 171,
+    "track_taken": 35
+  },
+  "source": "lrclib",
+  "started_utc": "2026-11-29T22:13:46Z",
+  "state": "complete"
+}
