@@ -19,10 +19,11 @@ Out of scope for agents, always: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md
 ```bash
 uv sync --all-groups                     # install dependencies
 uv run ruff check . && uv run ruff format .
+uv run ty check                          # type check against ty-baseline.json
 uv run pytest                            # never touches the network, cloud storage or a model
 ```
 
-Run `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest` before you say a task is done.
+Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check` and `uv run pytest` before you say a task is done. Fix a new ty error in the code. Do not add it to `ty-baseline.json`.
 
 ## Layout
 

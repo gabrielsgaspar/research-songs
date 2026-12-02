@@ -38,7 +38,7 @@ Before you finish:
 
 1. Run `uv run python -m songs.common.rules --write` if you changed `AGENTS.md` or `resources/rules.toml`.
 2. Run `uv run python -m songs.common.weekly_learner check`. Fix every problem it shows.
-3. Run `uv run ruff format .`, `uv run ruff check .` and `uv run pytest`. All must pass.
+3. Run `uv run ruff format .`, `uv run ruff check .`, `uv run ty check` and `uv run pytest`. All must pass.
 4. Do not commit. The workflow takes the change from the working tree.
 
 Return the structured result and nothing else:

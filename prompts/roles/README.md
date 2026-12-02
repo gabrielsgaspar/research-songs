@@ -5,7 +5,7 @@ Three agents work on GitHub issues in this repository, and a fourth runs once a 
 | Role | Instructions | Starts when | May | May not |
 | --- | --- | --- | --- | --- |
 | planner | `planner.md`, loaded by `.github/workflows/agent-plan.yml` | A person with write access adds the label `agent-plan` to an issue | Read the repository and `git log`. Return one plan with its file list. | Change a file, label, issue or setting. Plan work that `AGENTS.md` puts out of scope. |
-| builder | `builder.md`, loaded by `.github/workflows/agent-build.yml` | A person with write access adds the label `agent-build` to an issue that has a plan | Edit the files the plan lists. Run `uv sync --all-groups`, ruff, pytest and a few git commands. Commit. | Touch a file outside the plan. Push, use the network, or add a dependency. |
+| builder | `builder.md`, loaded by `.github/workflows/agent-build.yml` | A person with write access adds the label `agent-build` to an issue that has a plan | Edit the files the plan lists. Run `uv sync --all-groups`, ruff, ty, pytest and a few git commands. Commit. | Touch a file outside the plan. Push, use the network, or add a dependency. |
 | reviewer | `reviewer.md`, loaded by `.github/workflows/agent-review.yml` | CI passes on a pull request that the builder opened | Read the diff, the checkout of `main` and `git log`. Return a verdict and a list of items to fix. | Change anything, run the code, approve or merge. |
 | learner | `learner.md`, loaded by `.github/workflows/weekly-learner.yml` | Every Monday at 09:17 UTC, or by hand from the Actions tab. It stops before the model runs when the last 7 days had no merged pull request and no commit. | Read the last 7 days of work. Fix stale text in `README.md`, `CONTRIBUTING.md` and `docs/standards/`. Add at most 5 rules to `AGENTS.md`, each with a test in `tests/` and an entry in `resources/rules.toml`. | Change any other file, delete a file or a test line, or change the Scope section or the rules on public data, Git and agents. `songs.common.weekly_learner check` refuses such a change before anything is pushed. |
 
@@ -14,7 +14,7 @@ Three agents work on GitHub issues in this repository, and a fourth runs once a 
 1. Write an issue. Say what must be true when the work is done.
 2. Add the label `agent-plan`. The planner writes one comment: a plan, a list of questions, or "out of scope".
 3. Read the plan. If it is right, add the label `agent-build`. If it is wrong, edit the issue and add `agent-plan` again.
-4. The builder writes the code on the branch `agent/issue-<number>`. Plain checks then test every commit: only files from the plan, no secrets, ruff, pytest. The `songs-agent` App pushes the branch and opens a pull request.
+4. The builder writes the code on the branch `agent/issue-<number>`. Plain checks then test every commit: only files from the plan, no secrets, ruff, ty, pytest. The `songs-agent` App pushes the branch and opens a pull request.
 5. CI runs. When it passes, the reviewer writes one comment on the pull request. If it asks for changes, the builder gets up to 3 fix rounds.
 6. The pull request gets the label `agent-approved` or `needs-human`. A person reviews and merges. No workflow merges.
 
