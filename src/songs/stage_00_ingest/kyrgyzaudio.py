@@ -124,7 +124,7 @@ def song_id(url: str) -> str | None:
     return found[1] if found else None
 
 
-def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str | None]], str]:
+def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None, str]], str]:
     """Return the row and the performers (id, name) of a song post and '', or None, [] and why.
 
     The artist id is the section and slug of the artist page (`muzyka/<slug>`). An artist
