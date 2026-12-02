@@ -61,7 +61,10 @@ reason and the date of the decision. The file names countries with hand-collecte
 A review that only corrects existing fields preserves the collection route of every song.
 
 The two lists come from the old pipeline. They hold hashes, ids and the id of the
-check that put each row on the list, and no lyric text. The list of suspect texts is
+check that put each row on the list, and no lyric text. The list of suspect texts also
+has rows of the check `shared_short_text_not_a_song_20261202`: a text of 5 lines or
+fewer that 3 or more artists share, and that the scoring model calls `non_song` for
+80% or more of its scored songs. The list of suspect texts is
 tracked; the list of songs in quarantine is too large for Git and is a version
 folder of the data folder, written by `import_old_song_quarantine`. `load_hash_lists`
 reads them into the connection of the songs.
