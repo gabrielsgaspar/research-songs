@@ -389,8 +389,6 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
     text, reason = _lyric(holder)
     if reason:
         return None, [], reason
-    date = recordings[0].get("datePublished") if recordings else None
-    year = re.match(r"(\d{4})", date) if isinstance(date, str) else None
     artists = [(artist_url[len(BASE) + 1 :], link.text()), *_featured(header, source)]
     return song_row(
         sys.modules[__name__],
@@ -399,5 +397,4 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
         artists,
         text.split("\n"),
         album_name=_album(header, source),
-        release_year_raw=year[1] if year else None,
     )
