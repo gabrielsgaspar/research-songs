@@ -34,3 +34,5 @@ Then three sections: **Context** (the problem), **Decision** (what we do), **Con
 | 0012 | [Each topic scoring run leaves a tracked record per country](0012-scoring-run-records.md) | accepted | 2026-11-25 |
 | 0013 | [A weekly learner keeps the rules and the documentation current](0013-weekly-learner.md) | accepted | 2026-11-26 |
 | 0014 | [ty checks types in CI, against a baseline of old errors](0014-ty-type-checker.md) | accepted | 2026-12-02 |
+| 0016 | [A song with the text of another song of its country leaves the analysis](0016-text-copies-leave-the-analysis.md) | accepted | 2026-12-03 |
+| 0017 | [A kept song with no score takes the score of its text copy](0017-a-kept-song-takes-the-score-of-its-copy.md) | accepted | 2026-12-03 |
