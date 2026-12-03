@@ -1251,6 +1251,10 @@ def score_prepare(
     max_requests: Annotated[
         int, typer.Option(help="Most requests in the batch. The other songs wait.")
     ] = 1_000,
+    max_runs: Annotated[
+        int,
+        typer.Option(help="Most runs to write. Each run has at most --max-requests requests."),
+    ] = 1,
     decade: Annotated[
         list[str] | None,
         typer.Option(help="Take only the songs of this decade, such as 1980s. Repeat for more."),
@@ -1277,23 +1281,36 @@ def score_prepare(
                 take = row.get("take") or None
                 years.setdefault(row["iso3"].upper(), {})[int(row["year"])] = take and int(take)
     plan = scoring_run.prepare(
-        data_root(), countries, max_requests, decades=decade, years=years or None
+        data_root(),
+        countries,
+        max_requests,
+        max_runs=max_runs,
+        decades=decade,
+        years=years or None,
     )
+    plans = [plan, *plan["more_runs"]]
     for code, counts in plan["countries"].items():
+        later = sum(other["countries"][code]["songs_to_score"] for other in plans[1:])
+        counts = counts | {
+            "requests": sum(found["countries"][code]["requests"] for found in plans),
+            "songs_to_score": counts["songs_to_score"] + later,
+            "left_for_next_run": counts["left_for_next_run"] - later,
+        }
         typer.echo(
             f"{code}: "
             + ", ".join(f"{key} {value}" for key, value in counts.items() if isinstance(value, int))
         )
     for folder in plan["reused_written"]:
         typer.echo(f"wrote {folder} with the reused scores")
-    estimate = plan["estimate"]
     if not plan["requests"]:
         typer.echo("nothing to score; no run was written")
         return
-    typer.echo(
-        f"run {plan['run_id']}: {plan['requests']} requests, about {estimate['usd']} USD "
-        f"({estimate['input_tokens']} input and {estimate['output_tokens']} output tokens)"
-    )
+    for found in plans:
+        estimate = found["estimate"]
+        typer.echo(
+            f"run {found['run_id']}: {found['requests']} requests, about {estimate['usd']} USD "
+            f"({estimate['input_tokens']} input and {estimate['output_tokens']} output tokens)"
+        )
 
 
 @score_app.command("status")

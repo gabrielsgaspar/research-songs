@@ -6,7 +6,8 @@ A scoring run has three steps. Each one is a command of `songs score`.
              folder. Take the eligible songs that have no score for their current
              lyric text from this prompt and model or from `ACCEPTED_PROMPTS`, and
              write one batch file. Songs with the same lyric text and decade share
-             one request. Nothing is sent.
+             one request. Nothing is sent. With `max_runs`, one `prepare` reads
+             the countries one time and writes more runs, each with its own batch file.
              `decades` limits the run to the songs of those decades.
     submit   Upload the batch file and start the batch, below a cost limit in US
              dollars. Only a person runs this step: it costs money.
@@ -45,6 +46,7 @@ import urllib.error
 import urllib.request
 import uuid
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -327,11 +329,23 @@ def _estimate(input_bytes: int, requests: int) -> dict[str, float | int]:
     }
 
 
+def _write_run(
+    data: Path, run_id: str, requests: list[bytes], assignments: list[dict[str, Any]]
+) -> None:
+    """Write the batch file and the assignments of one run. `prepare` writes its plan last."""
+    folder = run_dir(data, run_id)
+    folder.mkdir(parents=True)
+    (folder / REQUESTS_FILE).write_bytes(b"".join(requests))
+    with (folder / ASSIGNMENTS_FILE).open("x", encoding="utf-8", newline="\n") as handle:
+        handle.writelines(json.dumps(item) + "\n" for item in assignments)
+
+
 def prepare(
     data: Path,
     countries: list[str],
     max_requests: int,
     *,
+    max_runs: int = 1,
     run_id: str | None = None,
     decades: list[str] | None = None,
     years: dict[str, dict[int, int | None]] | None = None,
@@ -341,7 +355,12 @@ def prepare(
     """Write the batch file of a new run and return its plan. Nothing is sent.
 
     `max_requests` stops the run at that many requests; the songs that are left wait
-    for the next run. `decades` (such as `["1980s"]`) takes only the songs of those
+    for the next run. A run also stops before its batch file passes `MAX_BATCH_BYTES`.
+    `max_runs` writes that many runs at most, each with its own batch file and plan.
+    The run ids are one second apart, and `run_id` is the first one. The plans of the
+    runs after the first are in `more_runs` of the plan that returns. In the plan of a
+    run, `left_for_next_run` counts the songs of the country that are not in that run.
+    `decades` (such as `["1980s"]`) takes only the songs of those
     decades; the other songs with no score wait and count as `other_decade`.
     `years` maps a country to the years to take and the most songs of each year to take
     (None for all), such as `{"VNM": {1965: None, 1971: 300}}`. The other songs of that
@@ -352,26 +371,29 @@ def prepare(
     """
     if not 1 <= max_requests <= MAX_REQUESTS:
         raise ValueError(f"max_requests must be from 1 to {MAX_REQUESTS}")
+    if max_runs < 1:
+        raise ValueError("max_runs must be 1 or more")
     wanted = set(decades or ())
     if bad := sorted(d for d in wanted if not re.fullmatch(r"\d{3}0s", d)):
         raise ValueError(f"a decade is written like 1980s, not {', '.join(bad)}")
     prompt = load_scoring_prompt(root)
     run_id = paths.check_run_id(run_id) if run_id else run_records.new_run_id()
-    folder = run_dir(data, run_id)
+    first = datetime.strptime(run_id, "%Y%m%dT%H%M%SZ")
     reserved = _reserved(data)
     connection = duckdb.connect()
     exceptions, lists = eligible_songs.load_rule(connection, data, **(rule_files or {}))
-    plan: dict[str, Any] = {
-        "run_id": run_id,
+    shared: dict[str, Any] = {
         "prompt_sha256": prompt.sha256,
         "model": prompt.settings["model"],
         "decades": sorted(wanted),
         "years": {code: sorted(found) for code, found in sorted((years or {}).items())},
-        "countries": {},
     }
+    runs: list[dict[str, Any]] = []
+    scanned: dict[str, dict[str, Any]] = {}
     requests: list[bytes] = []
     assignments: list[dict[str, Any]] = []
     reused: dict[str, list[dict[str, Any]]] = {}
+    full = False
     for code in dict.fromkeys(paths.check_iso3(code.upper()) for code in countries):
         songs_folder = paths.latest_country_songs_dir(data, code)
         if songs_folder is None:
@@ -427,11 +449,9 @@ def prepare(
                 custom_id, {"lyrics": lyrics, "lyrics_sha256": lyrics_sha256, "decade": decade}
             )
             group.setdefault("song_ids", []).append(song_id)
-        counts["requests"] = counts["songs_to_score"] = counts["left_for_next_run"] = 0
         for custom_id, group in sorted(groups.items()):
-            if len(requests) >= max_requests:
-                counts["left_for_next_run"] += len(group["song_ids"])
-                continue
+            if full:
+                break
             body = prompt.request_body(prompt.render(code, group["decade"], group["lyrics"]))
             line = {
                 "custom_id": custom_id,
@@ -439,7 +459,23 @@ def prepare(
                 "url": prompt.settings["endpoint"],
                 "body": body,
             }
-            requests.append((json.dumps(line, ensure_ascii=False) + "\n").encode("utf-8"))
+            request = (json.dumps(line, ensure_ascii=False) + "\n").encode("utf-8")
+            if not requests or (
+                len(requests) >= max_requests or runs[-1]["bytes"] + len(request) > MAX_BATCH_BYTES
+            ):
+                if requests:
+                    _write_run(data, runs[-1]["run_id"], requests, assignments)
+                    requests, assignments = [], []
+                if len(runs) == max_runs:
+                    full = True
+                    break
+                next_id = run_records.new_run_id(first + timedelta(seconds=len(runs)))
+                runs.append({"run_id": next_id, "bytes": 0, "countries": {}})
+            requests.append(request)
+            runs[-1]["bytes"] += len(request)
+            mine = runs[-1]["countries"].setdefault(code, Counter())
+            mine["requests"] += 1
+            mine["songs_to_score"] += len(group["song_ids"])
             assignments.append(
                 {
                     "custom_id": custom_id,
@@ -449,24 +485,39 @@ def prepare(
                     "decade": group["decade"],
                 }
             )
-            counts["requests"] += 1
-            counts["songs_to_score"] += len(group["song_ids"])
-        plan["countries"][code] = {
+        scanned[code] = {
             "songs_folder": paths.data_relative(data, songs_folder),
             "scores_folder": scores_folder and paths.data_relative(data, scores_folder),
             **counts,
+            "to_score": sum(len(group["song_ids"]) for group in groups.values()),
         }
-    size = sum(len(line) for line in requests)
-    if size > MAX_BATCH_BYTES:
-        raise ValueError(f"the batch file would have {size} bytes; lower max_requests")
-    plan["requests"] = len(requests)
-    plan["estimate"] = _estimate(size, len(requests))
     if requests:
-        folder.mkdir(parents=True)
-        (folder / REQUESTS_FILE).write_bytes(b"".join(requests))
-        with (folder / ASSIGNMENTS_FILE).open("x", encoding="utf-8", newline="\n") as handle:
-            handle.writelines(json.dumps(item) + "\n" for item in assignments)
-        _write_json(folder / PLAN_FILE, plan)
+        _write_run(data, runs[-1]["run_id"], requests, assignments)
+    plans: list[dict[str, Any]] = []
+    for run in runs or [{"run_id": run_id, "bytes": 0, "countries": {}}]:
+        in_run = {code: run["countries"].get(code, Counter()) for code in scanned}
+        number = sum(mine["requests"] for mine in in_run.values())
+        plans.append(
+            shared
+            | {
+                "run_id": run["run_id"],
+                "requests": number,
+                "estimate": _estimate(run["bytes"], number),
+                "countries": {
+                    code: {key: value for key, value in found.items() if key != "to_score"}
+                    | {
+                        "requests": in_run[code]["requests"],
+                        "songs_to_score": in_run[code]["songs_to_score"],
+                        "left_for_next_run": found["to_score"] - in_run[code]["songs_to_score"],
+                    }
+                    for code, found in scanned.items()
+                },
+            }
+        )
+        if number:
+            _write_json(run_dir(data, run["run_id"]) / PLAN_FILE, plans[-1])
+    plan = plans[0]
+    plan["more_runs"] = plans[1:]
     notes = (
         f"Scores that `songs score prepare` (run {run_id}) copied from another song of the "
         "country with the same lyric text and decade, or from a text copy of the song with "

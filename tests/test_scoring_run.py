@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from test_release import artist_files, exceptions_file, frame, list_files, song, write_country
@@ -76,8 +77,8 @@ def data(tmp_path):
 
 
 def prepared(data: Path, tmp_path: Path, **options) -> dict:
-    options = {"max_requests": 10, "run_id": "20260201T000000Z"} | options
-    return scoring_run.prepare(data, ["tgo"], rule_files=rule_files(tmp_path), **options)
+    merged: dict[str, Any] = {"max_requests": 10, "run_id": "20260201T000000Z"} | options
+    return scoring_run.prepare(data, ["tgo"], rule_files=rule_files(tmp_path), **merged)
 
 
 def answer(kind: str = "song_lyrics", value: str = "40") -> dict:
@@ -143,6 +144,31 @@ def test_a_song_in_an_open_run_and_a_song_over_the_limit_wait(data, tmp_path):
     assert second["requests"] == 2
     with pytest.raises(ValueError, match="max_requests"):
         prepared(data, tmp_path, max_requests=0)
+
+
+def test_prepare_writes_more_runs_when_a_run_is_full(data, tmp_path, monkeypatch):
+    plan = prepared(data, tmp_path, max_requests=1, max_runs=2)
+    second = plan["more_runs"][0]
+    assert (plan["run_id"], second["run_id"]) == ("20260201T000000Z", "20260201T000001Z")
+    for found in (plan, second):
+        folder = scoring_run.run_dir(data, found["run_id"])
+        assert len(scoring_run._read_lines(folder / "requests.jsonl")) == found["requests"] == 1
+        assert scoring_run.read_plan(data, found["run_id"])["countries"] == found["countries"]
+    counts, later = plan["countries"]["TGO"], second["countries"]["TGO"]
+    assert counts["left_for_next_run"] == 4 - counts["songs_to_score"]
+    # The song that fits in no run waits, and the next prepare takes only that song.
+    rest = prepared(data, tmp_path, run_id="20260202T000000Z")
+    assert rest["countries"]["TGO"]["in_open_run"] == (
+        counts["songs_to_score"] + later["songs_to_score"]
+    )
+    assert rest["requests"] == 1 and rest["more_runs"] == []
+    with pytest.raises(ValueError, match="max_runs"):
+        prepared(data, tmp_path, max_runs=0)
+    # A run also closes before its batch file passes the size limit.
+    monkeypatch.setattr(scoring_run, "MAX_BATCH_BYTES", 1)
+    monkeypatch.setattr(scoring_run, "_reserved", lambda data: set())
+    by_size = prepared(data, tmp_path, max_runs=5, run_id="20260203T000000Z")
+    assert [found["requests"] for found in (by_size, *by_size["more_runs"])] == [1, 1, 1]
 
 
 def test_prepare_takes_only_the_songs_of_the_decades_asked(data, tmp_path):
