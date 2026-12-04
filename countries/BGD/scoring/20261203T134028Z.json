@@ -1,0 +1,43 @@
+{
+  "batch_status": "completed",
+  "code_commit": "b4309f89092a45c17394d5fb206117f2ae507ef3",
+  "collected": {
+    "answers": 167,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 609097,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 86178,
+    "reasoning_tokens": 50776,
+    "request_error": 0,
+    "requests": 167,
+    "songs_non_song": 2,
+    "songs_song_lyrics": 165
+  },
+  "collected_utc": "2026-12-03T21:53:02Z",
+  "decades": [],
+  "iso3": "BGD",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 375,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 0,
+    "requests": 167,
+    "reused": 0,
+    "reused_copy": 2,
+    "scored": 206,
+    "scores_folder": "lyrics/BGD/scores/20261129T190804Z/",
+    "songs": 402,
+    "songs_folder": "lyrics/BGD/songs/20261201T014416Z/",
+    "songs_to_score": 167
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 11.2747,
+  "run_id": "20261203T134028Z",
+  "run_requests": 11000,
+  "scores_folder": "lyrics/BGD/scores/20261203T215303Z/",
+  "usage_usd": 0.1126
+}
