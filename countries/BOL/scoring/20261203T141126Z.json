@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "488dbbe56df578914d0dc9ed46edfa40a8820c47",
+  "collected": {
+    "answers": 80,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 284124,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 35386,
+    "reasoning_tokens": 18426,
+    "request_error": 0,
+    "requests": 80,
+    "songs_song_lyrics": 80
+  },
+  "collected_utc": "2026-12-03T16:47:03Z",
+  "decades": [],
+  "iso3": "BOL",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 1916,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 0,
+    "requests": 80,
+    "reused": 0,
+    "reused_copy": 0,
+    "scored": 1836,
+    "scores_folder": "lyrics/BOL/scores/20261203T135455Z/",
+    "songs": 2290,
+    "songs_folder": "lyrics/BOL/songs/20261201T153707Z/",
+    "songs_to_score": 80
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 4.1232,
+  "run_id": "20261203T141126Z",
+  "run_requests": 4049,
+  "scores_folder": "lyrics/BOL/scores/20261203T164705Z/",
+  "usage_usd": 0.0496
+}
