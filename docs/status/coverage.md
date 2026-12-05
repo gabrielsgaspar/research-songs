@@ -160,7 +160,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [NPL](../../countries/NPL/) | 8 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 178 |
 | [NZL](../../countries/NZL/) | 13 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 15154 |
 | [OMN](../../countries/OMN/) | 2 | 2026-11-21 | old_layout | old_pipeline | 37 |
-| [PAK](../../countries/PAK/) | 12 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 2796 |
+| [PAK](../../countries/PAK/) | 14 | 2026-12-05 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 3089 |
 | [PAN](../../countries/PAN/) | 24 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 3746 |
 | [PER](../../countries/PER/) | 24 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 13981 |
 | [PHL](../../countries/PHL/) | 12 | 2026-11-30 | drop_copies, dump_name, manual_review, old_layout, roster_update | genius, lrclib, old_pipeline, text_copies | 14930 |
