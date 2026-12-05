@@ -2007,6 +2007,7 @@ def import_dump(
     discogs: Path | None = None,
     *,
     discogs_label: str | None = None,
+    discogs_only: bool = False,
     countries: Path | None = None,
     reviewed: dict[tuple[str, ...], str] | None = None,
     repeat_reason: str | None = None,
@@ -2055,7 +2056,7 @@ def import_dump(
         manifests.read_manifest(earlier)
         table, other_country = other_country_artists(data, iso3)
         new_artists = discogs_roster.new_artists(data, discogs, iso3, dump=dump)
-        musicbrainz = paths.latest_clean_catalog_dir(data, "musicbrainz")
+        musicbrainz = None if discogs_only else paths.latest_clean_catalog_dir(data, "musicbrainz")
         plan = would_add(
             dump, earlier, discogs, source, iso3, reviewed, other_country, new_artists, musicbrainz
         )

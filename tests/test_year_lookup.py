@@ -330,7 +330,10 @@ def test_a_recheck_takes_back_the_year_of_a_song_of_another_artist(tmp_path):
     assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
 
 
-def test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist(tmp_path):
+@pytest.mark.parametrize("discogs_only", [False, True])
+def test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist(
+    tmp_path, discogs_only
+):
     data, countries = tmp_path / "data", tmp_path / "countries"
     _, country = make_folders(data)
     lyrics = paths.clean_dump_dir(data, "kasilyrics", "20260102")
@@ -357,8 +360,20 @@ def test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist(tm
     write_discogs(tmp_path / "discogs")
 
     result = dump_match.import_dump(
-        data, "kasilyrics", "ISL", tmp_path / "discogs", countries=countries
+        data,
+        "kasilyrics",
+        "ISL",
+        tmp_path / "discogs",
+        countries=countries,
+        discogs_only=discogs_only,
     )
+    if discogs_only:
+        assert result["songs_added"] == 0
+        assert (
+            "clean/catalog/musicbrainz/20260103/"
+            not in manifests.read_manifest(result["path"]).inputs
+        )
+        return
 
     assert (result["songs_added"], result["links"]) == (1, 1)
     assert result["rejected"]["held_loose_title"] == result["rejected"]["no_track"] == 1

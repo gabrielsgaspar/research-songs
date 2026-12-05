@@ -268,6 +268,10 @@ def lyrics_import_dump(
             help="Folder of Discogs tables. The default is the newest clean/catalog/discogs/."
         ),
     ] = None,
+    discogs_only: Annotated[bool, typer.Option(help="Use only the Discogs catalog.")] = False,
+    repeat_reason: Annotated[
+        str | None, typer.Option(help="Why this source needs another run.")
+    ] = None,
 ) -> None:
     """Add the songs of the newest dump that match a Discogs track of their roster artist.
 
@@ -297,7 +301,15 @@ def lyrics_import_dump(
             else folder.name
         )
     try:
-        result = dump_match.import_dump(data_root(), source, code, discogs, discogs_label=label)
+        result = dump_match.import_dump(
+            data_root(),
+            source,
+            code,
+            discogs,
+            discogs_label=label,
+            discogs_only=discogs_only,
+            repeat_reason=repeat_reason,
+        )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
