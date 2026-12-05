@@ -138,7 +138,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [MKD](../../countries/MKD/) | 31 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, pevcheskipodsetnik, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies, textovenapesni | 2083 |
 | [MLI](../../countries/MLI/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lacoccinelle, lrclib, old_pipeline, paroles2chansons, parolesnet, text_copies | 1282 |
 | [MLT](../../countries/MLT/) | 8 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 502 |
-| [MMR](../../countries/MMR/) | 6 | 2026-11-30 | dump_name, held_title, live, old_layout | held_songs, lrclib, musiburma, old_pipeline | 47 |
+| [MMR](../../countries/MMR/) | 7 | 2026-12-05 | dump_name, held_title, live, old_layout | held_songs, lrclib, musiburma, old_pipeline | 112 |
 | [MNE](../../countries/MNE/) | 19 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, tekstomanija, tekstovi, tekstovipesama, text_copies | 1428 |
 | [MNG](../../countries/MNG/) | 3 | 2026-11-28 | dump_name, old_layout | lrclib, old_pipeline | 216 |
 | [MOZ](../../countries/MOZ/) | 9 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, letras, lrclib, old_pipeline, text_copies | 258 |
