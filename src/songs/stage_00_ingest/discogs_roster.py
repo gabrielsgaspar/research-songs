@@ -608,7 +608,10 @@ def secondary_artists(
                 )
                 result.added[artist] = (name, str(dg) if dg else None)
                 result.artist_ids[artist] = mbid
-        by_mb = {mbid: artist for artist, mbid in result.artist_ids.items()}
+        multiplicity = Counter(result.artist_ids.values())
+        by_mb = {
+            mbid: artist for artist, mbid in result.artist_ids.items() if multiplicity[mbid] == 1
+        }
         dump_match._table(con, "local_mb", "str", list(by_mb))
         keys = con.sql(f"""SELECT k.key,min(k.artist_mbid) FROM {name_keys} k WHERE k.key<>'' AND
             k.key IN (SELECT key FROM {name_keys} WHERE artist_mbid IN (SELECT value FROM local_mb))

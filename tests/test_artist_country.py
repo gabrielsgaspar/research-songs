@@ -319,3 +319,26 @@ def test_roster_check_reads_the_current_musicbrainz_area(tmp_path):
     result = artist_country.check_rosters(tmp_path)
     assert result["counts"]["artists_checked_from_musicbrainz"] == 1
     assert result["counts"]["other_country_songs"] == 4
+
+
+def test_later_discogs_country_takes_priority_over_a_musicbrainz_area(tmp_path):
+    from test_discogs_roster import area_catalog, roster, write_discogs
+
+    mb = tmp_path / "mb"
+    dg = tmp_path / "dg"
+    area_catalog(tmp_path, mb)
+    write_discogs(dg, [(19, "North Wood", "Norwegian singer.", "Pop")], {19: ["Norway"] * 5})
+    folder = roster(tmp_path, "ISL", [("North Wood", None)])
+    artists = schemas.read_table(schemas.COUNTRY_ARTISTS, folder).df()
+    artists["country_tag"] = "musicbrainz_artist_area"
+    artists["musicbrainz_artist_id"] = "other"
+    schemas.cast_to_schema(schemas.COUNTRY_ARTISTS, artists).write_parquet(
+        str(folder / "artists.parquet")
+    )
+    rows, _, _ = artist_country.country_rows(folder, dg, "ISL", {"other": "ISL"}, mb)
+    assert len(rows) == 1
+    assert (rows[0]["discogs_artist_id"], rows[0]["stated_country"], rows[0]["decision"]) == (
+        "19",
+        "NOR",
+        OTHER_COUNTRY,
+    )

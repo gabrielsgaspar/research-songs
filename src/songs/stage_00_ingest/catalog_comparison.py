@@ -118,6 +118,7 @@ def dump_country_ids(con: duckdb.DuckDBPyConnection, data: Path, keys: str) -> N
         AND key<>'' GROUP BY key HAVING count(DISTINCT artist_id)=1""")
     con.execute("CREATE TEMP TABLE frequent(dg BIGINT PRIMARY KEY)")
     con.create_function("credit_key", dump_match.name_key, ["VARCHAR"], "VARCHAR")
+    version = dump_match._keys_version()
     for manifest in sorted((data / "clean" / "dumps").glob("*/*/_MANIFEST.json")):
         dump = manifest.parent
         cache = (
@@ -126,7 +127,7 @@ def dump_country_ids(con: duckdb.DuckDBPyConnection, data: Path, keys: str) -> N
             / "dump_keys"
             / dump.parent.name
             / dump.name
-            / dump_match._keys_version()
+            / version
             / "credits.parquet"
         )
         raw = dump_match._quoted(dump / "songs.parquet")

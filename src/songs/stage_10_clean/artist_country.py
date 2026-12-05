@@ -224,7 +224,11 @@ def _release_countries(discogs: Path, numbers: list[int]) -> tuple[dict, dict]:
 
 
 def country_rows(
-    folder: Path, discogs: Path, iso3: str, areas: dict[str, str] | None = None
+    folder: Path,
+    discogs: Path,
+    iso3: str,
+    areas: dict[str, str] | None = None,
+    musicbrainz: Path | None = None,
 ) -> tuple[list[dict], dict[str, int], int]:
     """Return the rows of the table for one country folder.
 
@@ -249,6 +253,20 @@ def country_rows(
             .project("artist_id,musicbrainz_artist_id")
             .fetchall()
         )
+        if secondary and musicbrainz is not None:
+            from songs.stage_00_ingest import catalog_comparison
+
+            catalog_comparison.artist_links(connection, musicbrainz)
+            dump_match._table(connection, "entrants", "str", list(secondary.values()))
+            bridges = dict(
+                connection.sql("""SELECT artist_mbid,dg FROM catalog_ids
+                WHERE artist_mbid IN (FROM entrants)""").fetchall()
+            )
+            ids = ids | {
+                artist: bridges[mb]
+                for artist, mb in secondary.items()
+                if artist not in ids and mb in bridges
+            }
         artists = len(roster_names)
     by_country, profiles = _release_countries(discogs, sorted({int(n) for n in ids.values()}))
     home_names = dump_match.load_home_countries().get(iso3, frozenset())
@@ -376,7 +394,7 @@ def check_rosters(data: Path, *, write: bool = False, today: date | None = None)
         )
         if folder is None:
             continue
-        found, songs, artists = country_rows(folder, discogs, parent.name, areas)
+        found, songs, artists = country_rows(folder, discogs, parent.name, areas, mb)
         other = [row["artist_id"] for row in found if row["decision"] == OTHER_COUNTRY]
         other_songs = sum(songs.get(artist_id, 0) for artist_id in other)
         counts["countries"] += 1
