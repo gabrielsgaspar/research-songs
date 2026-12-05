@@ -178,7 +178,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [RUS](../../countries/RUS/) | 29 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, geniusru, held_songs, lrclib, old_pipeline, tekstpesni, text_copies, textpesenok | 95109 |
 | [RWA](../../countries/RWA/) | 4 | 2026-11-30 | held_title, manual_review, old_layout | held_songs, old_pipeline, review_workbook | 2120 |
 | [SAU](../../countries/SAU/) | 27 | 2026-12-01 | drop_copies, dump_name, held_title, live, manual_review, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, review_workbook, tarab_hf, text_copies | 7635 |
-| [SDN](../../countries/SDN/) | 5 | 2026-11-30 | drop_copies, dump_name, old_layout | aghanilyrics, lrclib, old_pipeline, text_copies | 1300 |
+| [SDN](../../countries/SDN/) | 9 | 2026-12-05 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, songnu, text_copies | 1315 |
 | [SEN](../../countries/SEN/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | afrikalyrics, genius, held_songs, lacoccinelle, lrclib, old_pipeline, parolesnet, text_copies | 1457 |
 | [SGP](../../countries/SGP/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 2710 |
 | [SHN](../../countries/SHN/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
