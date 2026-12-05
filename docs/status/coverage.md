@@ -211,7 +211,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [TUR](../../countries/TUR/) | 26 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, repertukul, sarkisozum, text_copies | 53589 |
 | [TWN](../../countries/TWN/) | 17 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, kugeci, lrclib, old_pipeline, text_copies | 65631 |
 | [TZA](../../countries/TZA/) | 8 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 3576 |
-| [UGA](../../countries/UGA/) | 8 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, howwe, lrclib, old_pipeline, text_copies | 986 |
+| [UGA](../../countries/UGA/) | 11 | 2026-12-05 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, howwe, lrclib, old_pipeline, text_copies | 1022 |
 | [UKR](../../countries/UKR/) | 38 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, geniusru, held_songs, lrclib, nashe_com_ua, old_pipeline, pisni_org_ua, review_workbook, tekstpesni, text_copies, textpesenok | 24135 |
 | [URY](../../countries/URY/) | 30 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies, todotango | 9359 |
 | [USA](../../countries/USA/) | 21 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, text_copies | 1976668 |
