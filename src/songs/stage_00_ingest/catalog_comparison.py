@@ -38,7 +38,7 @@ def artist_areas(con: duckdb.DuckDBPyConnection, data: Path, catalog: Path) -> N
             WHERE length(ISO3_code)=3 AND length(ISO2_code)=2),
         evidence AS (
             SELECT artist_mbid, country AS code FROM {tables["artists"]}
-            UNION ALL SELECT l.artist_mbid, unnest(a.iso_3166_1) 
+            UNION ALL SELECT l.artist_mbid, unnest(a.iso_3166_1)
             FROM {tables["artist_area_links"]} l
             JOIN {tables["areas"]} a USING(area_mbid) WHERE l.link_type='area')
         SELECT artist_mbid, min(ISO3_code) iso FROM evidence LEFT JOIN codes ON code=ISO2_code
