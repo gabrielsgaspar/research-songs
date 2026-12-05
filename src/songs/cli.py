@@ -268,17 +268,16 @@ def lyrics_import_dump(
             help="Folder of Discogs tables. The default is the newest clean/catalog/discogs/."
         ),
     ] = None,
+    discogs_only: Annotated[bool, typer.Option(help="Use only the Discogs catalog.")] = False,
+    repeat_reason: Annotated[
+        str | None, typer.Option(help="Why this source needs another run.")
+    ] = None,
 ) -> None:
-    """Add the songs of the newest dump that match a Discogs track of their roster artist.
+    """Import songs from the newest held dump using the country roster and track rules.
 
-    The command writes a new folder lyrics/<ISO3>/songs/<run id>/ in the data folder, with
-    the full tables of the country and a manifest, and one run record with the route
-    dump_name. Only exact and loose title matches are added. It never changes an earlier
-    folder.
-
-    A song with no Discogs track is added too when MusicBrainz has its title under the
-    artist that links to the Discogs artist of the roster. The name alone never adds a
-    song.
+    Use Discogs first for artist country, track and year. MusicBrainz can supply a
+    missing answer unless --discogs-only is set. The import writes one country
+    version and one run record.
     """
     import os
 
@@ -297,7 +296,15 @@ def lyrics_import_dump(
             else folder.name
         )
     try:
-        result = dump_match.import_dump(data_root(), source, code, discogs, discogs_label=label)
+        result = dump_match.import_dump(
+            data_root(),
+            source,
+            code,
+            discogs,
+            discogs_label=label,
+            discogs_only=discogs_only,
+            repeat_reason=repeat_reason,
+        )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
@@ -1014,6 +1021,24 @@ def lyrics_gaps(
     )
 
 
+@lyrics_app.command("catalog-agreement")
+def lyrics_catalog_agreement(day: str) -> None:
+    """Compare catalog countries and years against a dated analysis release."""
+    from songs.common import paths
+    from songs.stage_00_ingest import catalog_comparison
+
+    data = paths.data_root()
+    tables = catalog_comparison.agreement(data, paths.analysis_dir(data, day))
+    for name, columns in [
+        ("countries", "country pairs agree conflict"),
+        ("conflicts", "artist discogs_id discogs_country musicbrainz_country eligible_songs"),
+        ("years", "country discogs_years paired exact within_one"),
+    ]:
+        typer.echo("\t".join(columns.split()))
+        for row in tables[name]:
+            typer.echo("\t".join(str(v or 0) for v in row))
+
+
 @lyrics_app.command("roster-check")
 def lyrics_roster_check(
     write: Annotated[
@@ -1038,7 +1063,9 @@ def lyrics_roster_check(
     typer.echo(f"countries: {counts['countries']}")
     typer.echo(f"roster artists in: {counts['artists_in']}")
     typer.echo(f"with a Discogs id (rows out): {counts['artists_with_discogs_id']}")
-    typer.echo(f"left out, no Discogs id: {counts['left_out_no_discogs_id']}")
+    typer.echo(f"checked from MusicBrainz: {counts['artists_checked_from_musicbrainz']}")
+    typer.echo(f"unresolved MusicBrainz area: {counts['unresolved_musicbrainz_area']}")
+    typer.echo(f"left out, no catalog id: {counts['left_out_no_catalog_id']}")
     typer.echo(
         f"other_country: {counts['other_country_artists']} artists, "
         f"{counts['other_country_artists_with_songs']} of them with songs"

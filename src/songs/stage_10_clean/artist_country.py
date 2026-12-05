@@ -223,7 +223,13 @@ def _release_countries(discogs: Path, numbers: list[int]) -> tuple[dict, dict]:
     return by_country, profiles
 
 
-def country_rows(folder: Path, discogs: Path, iso3: str) -> tuple[list[dict], dict[str, int], int]:
+def country_rows(
+    folder: Path,
+    discogs: Path,
+    iso3: str,
+    areas: dict[str, str] | None = None,
+    musicbrainz: Path | None = None,
+) -> tuple[list[dict], dict[str, int], int]:
     """Return the rows of the table for one country folder.
 
     The second value is the songs of the folder by `artist_id`, and the third is the
@@ -241,6 +247,26 @@ def country_rows(folder: Path, discogs: Path, iso3: str) -> tuple[list[dict], di
             .project("artist_id, artist_name")
             .fetchall()
         )
+        secondary = dict(
+            schemas.read_table(schemas.COUNTRY_ARTISTS, folder, connection)
+            .filter("country_tag='musicbrainz_artist_area' AND musicbrainz_artist_id IS NOT NULL")
+            .project("artist_id,musicbrainz_artist_id")
+            .fetchall()
+        )
+        if secondary and musicbrainz is not None:
+            from songs.stage_00_ingest import catalog_comparison
+
+            catalog_comparison.artist_links(connection, musicbrainz)
+            dump_match._table(connection, "entrants", "str", list(secondary.values()))
+            bridges = dict(
+                connection.sql("""SELECT artist_mbid,dg FROM catalog_ids
+                WHERE artist_mbid IN (FROM entrants)""").fetchall()
+            )
+            ids = ids | {
+                artist: bridges[mb]
+                for artist, mb in secondary.items()
+                if artist not in ids and mb in bridges
+            }
         artists = len(roster_names)
     by_country, profiles = _release_countries(discogs, sorted({int(n) for n in ids.values()}))
     home_names = dump_match.load_home_countries().get(iso3, frozenset())
@@ -268,6 +294,45 @@ def country_rows(folder: Path, discogs: Path, iso3: str) -> tuple[list[dict], di
                 "decision": decide(stated, home_word, total, at_home, top in home_names),
             }
         )
+    primary_country = {}
+    numbers = [int(ids[a]) for a in secondary if a in ids]
+    if numbers:
+        from songs.stage_00_ingest import catalog_comparison
+
+        with duckdb.connect() as con:
+            dump_match._table(con, "wanted", "int64", numbers)
+            con.execute("CREATE TEMP TABLE wanted_ids AS SELECT value dg FROM wanted")
+            catalog_comparison.discogs_countries(con, discogs)
+            catalog_comparison.dump_country_ids(
+                con, folder.parents[3], dump_match._discogs_keys(con, discogs)
+            )
+            primary_country = dict(
+                con.sql("""SELECT dg,coalesce(home,nullif(stated,''),
+                CASE WHEN dg IN (FROM frequent) THEN market END) FROM discogs_evidence
+                WHERE NOT excluded""").fetchall()
+            )
+    evidence = {r["artist_id"]: r for r in rows}
+    for artist, mb in secondary.items():
+        area = (areas or {}).get(mb)
+        row = evidence.get(artist)
+        if row is None:
+            row = {
+                "country_iso3": iso3,
+                "artist_id": artist,
+                "discogs_artist_id": None,
+                "stated_country": "",
+                "home_word": False,
+                "releases": 0,
+                "releases_home": 0,
+                "top_release_country": "",
+                "decision": KEEP,
+            }
+            rows.append(row)
+        row["musicbrainz_artist_id"] = mb
+        number = ids.get(artist)
+        decided = (primary_country.get(int(number)) if number else None) or area
+        row["stated_country"] = decided or ""
+        row["decision"] = (KEEP if decided in home else OTHER_COUNTRY) if decided else "unresolved"
     return rows, songs, artists
 
 
@@ -280,7 +345,7 @@ def check_rosters(data: Path, *, write: bool = False, today: date | None = None)
     has no Discogs catalog folder, and FileExistsError when the folder of the day exists.
 
     `counts` holds the rows in (`artists_in`), the rows out (`artists_with_discogs_id`),
-    the rows left out (`left_out_no_discogs_id`), the artists with `other_country`,
+    the rows left out (`left_out_no_catalog_id`), the artists with `other_country`,
     those of them that have a song, the songs of all the countries (`songs_in`) and
     the songs of the artists with `other_country`. `by_country` gives, for each
     country with such a song, those songs and all its songs.
@@ -296,7 +361,9 @@ def check_rosters(data: Path, *, write: bool = False, today: date | None = None)
             "countries",
             "artists_in",
             "artists_with_discogs_id",
-            "left_out_no_discogs_id",
+            "artists_checked_from_musicbrainz",
+            "unresolved_musicbrainz_area",
+            "left_out_no_catalog_id",
             "other_country_artists",
             "other_country_artists_with_songs",
             "songs_in",
@@ -305,6 +372,20 @@ def check_rosters(data: Path, *, write: bool = False, today: date | None = None)
         0,
     )
     rows, inputs, by_country = [], [paths.data_relative(data, discogs)], {}
+    from songs.stage_00_ingest import catalog_comparison
+
+    mb = paths.latest_clean_catalog_dir(data, "musicbrainz")
+    areas = {}
+    if mb and (mb / "artist_area_links.parquet").is_file() and (mb / "areas.parquet").is_file():
+        with duckdb.connect() as con:
+            catalog_comparison.artist_areas(con, data, mb)
+            areas = dict(con.sql("FROM catalog_areas").fetchall())
+        inputs.extend(
+            [
+                paths.data_relative(data, mb),
+                paths.data_relative(data, catalog_comparison.codes_file(data).parent),
+            ]
+        )
     for parent in sorted((data / "lyrics").glob("*")):
         folder = (
             paths.latest_country_songs_dir(data, parent.name)
@@ -313,13 +394,17 @@ def check_rosters(data: Path, *, write: bool = False, today: date | None = None)
         )
         if folder is None:
             continue
-        found, songs, artists = country_rows(folder, discogs, parent.name)
+        found, songs, artists = country_rows(folder, discogs, parent.name, areas, mb)
         other = [row["artist_id"] for row in found if row["decision"] == OTHER_COUNTRY]
         other_songs = sum(songs.get(artist_id, 0) for artist_id in other)
         counts["countries"] += 1
         counts["artists_in"] += artists
-        counts["artists_with_discogs_id"] += len(found)
-        counts["left_out_no_discogs_id"] += artists - len(found)
+        counts["artists_with_discogs_id"] += sum(bool(r["discogs_artist_id"]) for r in found)
+        counts["artists_checked_from_musicbrainz"] += sum(
+            bool(r.get("musicbrainz_artist_id")) for r in found
+        )
+        counts["unresolved_musicbrainz_area"] += sum(r["decision"] == "unresolved" for r in found)
+        counts["left_out_no_catalog_id"] += artists - len(found)
         counts["other_country_artists"] += len(other)
         counts["other_country_artists_with_songs"] += sum(a in songs for a in other)
         counts["songs_in"] += sum(songs.values())

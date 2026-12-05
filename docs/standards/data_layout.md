@@ -229,10 +229,11 @@ Folder: `lyrics/<ISO3>/songs/<run id>/`. Key: `artist_id`.
 | Column | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `country_iso3` | string | yes | Country of the folder, upper case |
-| `artist_id` | string | yes | Project id of the artist. For an artist with a Discogs id it is `uuid5(NAMESPACE_URL, "https://www.discogs.com/artist/<id>")`, the same value as in the old data. For an artist with no Discogs id it is `uuid5(NAMESPACE_URL, "https://research-songs.invalid/artist/<ISO3>/<artist_name>")` |
+| `artist_id` | string | yes | Project id of the artist. For an artist with a Discogs id it is `uuid5(NAMESPACE_URL, "https://www.discogs.com/artist/<id>")`, the same value as in the old data. For an artist admitted through MusicBrainz alone, use the MusicBrainz artist URL. For other artists without a Discogs id it is `uuid5(NAMESPACE_URL, "https://research-songs.invalid/artist/<ISO3>/<artist_name>")` |
 | `artist_name` | string | yes | Name as the roster has it |
 | `discogs_artist_id` | string | no | Discogs id |
-| `country_tag` | string | no | Why the artist belongs to the country, as recorded (the old `country_basis`, the "Nationality / country in our file" value of a review workbook, or `discogs_home_releases` for an artist that a campaign added from Discogs) |
+| `musicbrainz_artist_id` | string | no | MusicBrainz artist MBID |
+| `country_tag` | string | no | Why the artist belongs to the country, as recorded (the old `country_basis`, the "Nationality / country in our file" value of a review workbook, or `discogs_home_releases` for a Discogs admission or `musicbrainz_artist_area` for a MusicBrainz admission) |
 | `attempted` | boolean | yes | True when a collection run tried this artist |
 | `last_attempt_utc` | string | no | Time of the last attempt |
 | `songs` | int32 | yes | Number of rows of this artist in `songs.parquet` of the same folder |
@@ -280,6 +281,7 @@ Folder: `lyrics/<ISO3>/songs/<run id>/`. Key: `song_id`, `discogs_release_id`, `
 | `discogs_release_id` | string | no | Release on the catalog side. Empty when the link has no catalog track |
 | `discogs_track_index` | string | no | Position of the track in the release. Empty when the link has no catalog track |
 | `discogs_title` | string | no | Track title in the catalog |
+| `musicbrainz_recording_id` | string | no | MusicBrainz recording MBID |
 | `source` | string | yes | Same meaning as in `songs.parquet` |
 | `source_song_id` | string | no | Id of the song at the source |
 | `source_title` | string | no | Title at the source (the old `provider_title`) |
@@ -416,7 +418,7 @@ The rule for eligible songs leaves out a song that the newest complete table lis
 <!-- generated:quality_tables:start -->
 <!-- Do not edit by hand. To rebuild, run: python -m songs.common.schemas --write -->
 
-### `artist_country.parquet`: one row per roster artist with a Discogs id
+### `artist_country.parquet`: one row per roster artist checked against a catalog
 
 Folder: `clean/quality/artist_country/<YYYYMMDD>/`. Key: `country_iso3`, `artist_id`.
 
@@ -424,13 +426,14 @@ Folder: `clean/quality/artist_country/<YYYYMMDD>/`. Key: `country_iso3`, `artist
 | --- | --- | --- | --- |
 | `country_iso3` | string | yes | Country of the roster |
 | `artist_id` | string | yes | Joins to `artists.parquet` of the country |
-| `discogs_artist_id` | string | yes | Discogs id of the roster, or the id that `dump_match.discogs_ids` found by name |
-| `stated_country` | string | yes | Country that the start of the Discogs profile states for the artist, as a code. Empty text when it states none |
+| `discogs_artist_id` | string | no | Discogs id of the roster, or the id that `dump_match.discogs_ids` found by name |
+| `musicbrainz_artist_id` | string | no | MBID of an artist checked by area |
+| `stated_country` | string | yes | Country code from the Discogs profile or the current MusicBrainz area. Empty text when it states none |
 | `home_word` | boolean | yes | True when the start of the profile holds a word of a home country |
 | `releases` | int64 | yes | Releases that credit the artist and have a country |
 | `releases_home` | int64 | yes | Those releases in a home release country |
 | `top_release_country` | string | yes | Release country of Discogs with the most of those releases. Empty text when `releases` is 0 |
-| `decision` | string | yes | `other_country` when the artist belongs to another country, or `keep` |
+| `decision` | string | yes | `other_country` for a foreign artist, `keep` for a kept artist, or `unresolved` for a MusicBrainz entrant with no current country |
 
 ### `text_copies.parquet`: one row per song that is a text copy of another song of its country
 

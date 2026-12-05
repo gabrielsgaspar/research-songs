@@ -220,9 +220,21 @@ def verse(*numbers: int, start: str = "") -> str:
     return "\n".join([start, *(LINES[number] for number in numbers)])
 
 
-def write_links(folder: Path, song_ids: list[str], artist_ids: list[str]) -> None:
+def write_links(folder: Path, links: dict[str, str], artist_ids: list[str]) -> None:
     frames = (
-        (schemas.COUNTRY_LINKS, [{"song_id": song_id} for song_id in song_ids]),
+        (
+            schemas.COUNTRY_LINKS,
+            [
+                {
+                    "song_id": song_id,
+                    "artist_id": artist,
+                    "discogs_release_id": "10",
+                    "discogs_track_index": "1",
+                    "match_method": "exact",
+                }
+                for song_id, artist in links.items()
+            ],
+        ),
         (
             schemas.COUNTRY_ARTISTS,
             [{"artist_id": artist_id, "discogs_artist_id": "7"} for artist_id in artist_ids],
@@ -242,7 +254,7 @@ def test_a_linked_song_represents_the_group_before_an_older_song(tmp_path):
         song("c2", "a2", TWO, FIRST),
     ]
     folder = make_country(tmp_path, "TGO", rows)
-    write_links(folder, ["c1", "c2"], ["a1"])
+    write_links(folder, {"c1": "a1", "c2": "a2"}, ["a1"])
     found, _ = text_copies.country_copies(folder, "TGO", tmp_path)
     assert {song_id: kept for _, song_id, kept, _ in found} == {"o1": "c1", "c2": "o2"}
 
@@ -268,7 +280,7 @@ def test_a_song_with_most_lines_of_another_song_of_its_artist_is_a_copy(tmp_path
         song("c1", "a4", verse(0, 1, 2, 3, 9, start="ten"), FIRST),
     ]
     folder = make_country(tmp_path, "TGO", rows)
-    write_links(folder, ["c1"], ["a4"])
+    write_links(folder, {"c1": "a4"}, ["a4"])
     found, counts = text_copies.country_copies(folder, "TGO", tmp_path)
     assert found == [
         ("TGO", "o2", "o1", "same_artist_lines"),
@@ -344,7 +356,13 @@ def test_drop_copies_leaves_out_only_a_copy_of_a_linked_song_that_loses_no_score
     ]
     links = [
         {"country_iso3": "TGO", "song_id": song_id, "artist_id": artist_id, "source": "invented"}
-        | {"source_song_id": song_id, "match_method": "m", "run_id": FIRST}
+        | {
+            "source_song_id": song_id,
+            "match_method": "m",
+            "run_id": FIRST,
+            "discogs_release_id": "10",
+            "discogs_track_index": "1",
+        }
         for song_id, artist_id in (("c1", "a1"), ("c2", "a3"))
     ]
     for table, found in ((schemas.COUNTRY_ARTISTS, artists), (schemas.COUNTRY_LINKS, links)):
@@ -396,3 +414,28 @@ def test_drop_copies_leaves_out_only_a_copy_of_a_linked_song_that_loses_no_score
     # The table of copies did not read the new folder, so a second run stops.
     with pytest.raises(ValueError, match="copy-check --write"):
         text_copies.drop_copies(data, "TGO", write=True, countries=countries)
+
+
+def test_discogs_then_musicbrainz_then_source_only_decides_which_copy_to_keep(tmp_path):
+    rows = [
+        song(s, "a", text, run)
+        for s, text, run in (
+            ("source", ONE, OLD),
+            ("mb", ONE, FIRST),
+            ("dg", ONE, LATER),
+            ("unknown", TWO, OLD),
+            ("recording", TWO, LATER),
+        )
+    ]
+    folder = make_country(tmp_path, "TGO", rows)
+    duckdb.default_connection().sql(
+        "SELECT 'a' artist_id,'42' discogs_artist_id,'identified' musicbrainz_artist_id"
+    ).write_parquet(str(folder / "artists.parquet"))
+    duckdb.default_connection().sql("""SELECT *, 'a' artist_id,'match' match_method FROM (VALUES
+        ('source',NULL,NULL,NULL),('mb',NULL,NULL,'r1'),('dg','10','1',NULL),
+        ('unknown',NULL,NULL,NULL),('recording',NULL,NULL,'r2'))
+        t(song_id,discogs_release_id,discogs_track_index,musicbrainz_recording_id)""").write_parquet(
+        str(folder / "links.parquet")
+    )
+    copies, _ = text_copies.country_copies(folder, "TGO", tmp_path)
+    assert {s: k for _, s, k, _ in copies} == {"source": "dg", "mb": "dg", "unknown": "recording"}

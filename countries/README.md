@@ -179,16 +179,17 @@ A dump title and a Discogs title of one song can differ in script or in spelling
 
 A fold key or a skeleton key names a track only when one title of the artist has it. The link of such a song has the match method `dump_discogs_bridge_title` and the score 90. On 2026-11-28, a sample of 139 such songs (70 with an Arabic title, 12 Thai, 57 Latin to Ethiopic, Sinhala, Bengali or Devanagari) gave 135 right, 1 wrong and 3 doubtful. The wrong song had a skeleton of 4 letters. The key does not join artist names: in a test of 2026-11-27, 4 of 45 Arabic name pairs were right.
 
-### A song with no Discogs track
+### MusicBrainz as the secondary catalog
 
-Discogs lacks many tracks, mostly of releases since 2010 that have no physical record. A dump song of a roster artist with no Discogs track of its title has the class `no_track`, and an import did not add it. An import now looks for such a song in MusicBrainz (`dump_match._musicbrainz_class`). It adds the song when all of these hold:
+Use Discogs first for each of three decisions.
 
-1. The roster artist has a Discogs id.
-2. A MusicBrainz artist with the name key of the roster artist has a link to that Discogs artist.
-3. That MusicBrainz artist has a recording with the loose title key of the song and a first release year.
-4. No other MusicBrainz artist with the name has a recording with that title.
+| Decision | Use MusicBrainz when Discogs gives no answer |
+| --- | --- |
+| Artist country | Use one country from the current artist area. Ignore birth, formation, and end areas. Store the artist MBID and the country tag `musicbrainz_artist_area`. A one-to-one Discogs artist URL joins the two catalog names under the same roster ID. |
+| Track | Match one recording of the identified artist by its loose title key. Reject ambiguous recordings and titles shared by artists of the same name. Store the recording MBID and the method `dump_musicbrainz_recording`. A recording can have no year. Existing text, artist, and track exclusions still apply. |
+| Year | Use the first release year of the identified recording. Store `year_source=musicbrainz` and `year_basis=artist_title_match`. Keep the Discogs release and track index when only the year comes from MusicBrainz. |
 
-The name of the artist alone never adds a song. The song gets the first release year, the `year_source` `musicbrainz` and the `year_basis` `artist_title_match`. Its link has the match method `dump_musicbrainz_title`, the score 95 and no Discogs release. The other rules of an import stay: an artist of another country and a text copy are left out, and an artist gets one song for each loose title key.
+Use `--discogs-only` for a dump import that must use Discogs alone. The roster check also reads the current area of MusicBrainz entrants. It reports unresolved areas separately. For text copies, the strongest verified link wins after the shared eligibility checks. A Discogs track ranks first, a verified MusicBrainz recording ranks second, and a source-only link ranks last. [Decision 0018](../docs/decisions/0018-discogs-first-musicbrainz-second.md)
 
 The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
 
@@ -201,7 +202,7 @@ A song takes the year of the first source in this list that has it. The columns 
 | Order | Source of the year | `year_source` | `year_basis` | Agreement with the Discogs year |
 | --- | --- | --- | --- | --- |
 | 1 | A Discogs track of the roster artist, by the title rules of an import: the exact key, the loose key and the bridge. Only for a song with no Discogs link. The song gets a link with a match method that starts with `held_` | `discogs` | `discogs_earliest_release` | It is the Discogs year |
-| 2 | A MusicBrainz recording of an artist with the same name key, or alias key, and the same loose title key: the earliest first release date. When a MusicBrainz artist with the name has a link to the Discogs artist of the roster, only that artist counts | `musicbrainz` | `artist_title_match` | Within 1 year for 86% of 32,369 songs in 53 countries, same decade for 89% |
+| 2 | The first release date of one recording under the identified MusicBrainz artist | `musicbrainz` | `artist_title_match` | See the comparison in decision 0018 |
 | 3 | A song of the Genius dump with the same artist key and loose title key: the earliest year that the dump prints | `genius` | `artist_title_match` | Within 1 year for 82% of 6,145 songs in 53 countries, same decade for 86% |
 | 4 | The year that the dump of the own source of the song prints for its `source_song_id` | the source key, for example `songnu` | `source_printed_unverified` | Within 1 year for 76% (`karaoketexty`, `nashe_com_ua`, `pisni_org_ua`) to 93% (`stixoi`) |
 | 5 | A song of the same artist and title in the kept iTunes answers: the earliest release date. Only for an artist that iTunes dates well | `itunes` | `artist_title_match` | See below |

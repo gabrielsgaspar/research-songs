@@ -34,9 +34,8 @@ The songs of one key are a group, and one song represents the group, in this ord
    its lists as `eligible_songs.load_rule` does: the tracked files in
    `resources/lyrics/`, the newest song quarantine folder of the data folder (it
    must exist), and the newest artist country table when the data folder has one.
-2. A linked song before a song with no link. A linked song has a row in
-   `links.parquet` of the folder, and its artist has a Discogs artist id. Discogs
-   confirms its title and its year.
+2. A complete Discogs track link before a verified MusicBrainz recording. Either
+   link comes before a source-only or missing link.
 3. An older song before a campaign song.
 4. Of the older songs, the song with the earliest year, and a song with no year
    last. An analysis by country and year cannot use a song with no year, and the
@@ -83,7 +82,7 @@ from songs.stage_50_analysis import eligible_songs
 
 ROUTE = "dump_name"
 # The order of the songs of a group; `campaign` is true for the route `ROUTE`.
-ORDER = "left_out, NOT linked, campaign, old_year NULLS LAST, run_id, song_id"
+ORDER = "left_out, linked DESC, campaign, old_year NULLS LAST, run_id, song_id"
 MIN_LINE_CHARS, MIN_LINES, MIN_SHARED, MIN_SHARE, MIN_SHARE_LONGER = 20, 4, 3, 0.6, 0.4
 DROP_ROUTE, DROP_SOURCE = "drop_copies", "text_copies"
 # Why a copy stays in the new folder of `drop_copies`, in this order.
@@ -96,15 +95,27 @@ NO_SCORES = (
 
 
 def _linked_sql(folder: Path) -> str:
-    """Return the SQL test of a linked song: a Discogs track link and a Discogs artist id."""
+    """Rank a song by its strongest verified track link."""
     links = folder / schemas.COUNTRY_LINKS.file
     artists = folder / schemas.COUNTRY_ARTISTS.file
     if not (links.exists() and artists.exists()):
-        return "false"
-    return (
-        f"(song_id IN (SELECT song_id FROM '{links.as_posix()}') AND artist_id IN ("
-        f"SELECT artist_id FROM '{artists.as_posix()}' WHERE discogs_artist_id IS NOT NULL))"
-    )
+        return "0"
+    return f"""CASE WHEN (song_id, artist_id) IN (
+        SELECT l.song_id, l.artist_id FROM '{links.as_posix()}' l
+        JOIN '{artists.as_posix()}' a USING (artist_id)
+        WHERE a.discogs_artist_id IS NOT NULL AND l.discogs_release_id IS NOT NULL
+        AND l.discogs_track_index IS NOT NULL
+    ) THEN 2 WHEN (song_id, artist_id) IN (
+        SELECT l.song_id, l.artist_id FROM (
+            FROM '{links.as_posix()}' UNION ALL BY NAME
+            SELECT NULL::VARCHAR AS musicbrainz_recording_id WHERE false
+        ) l JOIN (
+            FROM '{artists.as_posix()}' UNION ALL BY NAME
+            SELECT NULL::VARCHAR AS musicbrainz_artist_id WHERE false
+        ) a USING (artist_id)
+        WHERE (l.musicbrainz_recording_id IS NOT NULL AND a.musicbrainz_artist_id IS NOT NULL)
+        OR l.match_method IN ('dump_musicbrainz_title','dump_musicbrainz_title_artist_by_name')
+    ) THEN 1 ELSE 0 END"""
 
 
 def _line_copies(connection: duckdb.DuckDBPyConnection) -> list[tuple]:
@@ -337,7 +348,7 @@ def drop_copies(
             """
             CREATE TEMP TABLE decided AS SELECT c.song_id, CASE
                 WHEN k.song_id IS NULL THEN 'kept_song_absent'
-                WHEN NOT k.linked THEN 'kept_song_no_link'
+                WHEN k.linked = 0 THEN 'kept_song_no_link'
                 WHEN s.scored AND NOT k.scored THEN 'score_only_on_copy' END AS stays
             FROM copies AS c JOIN state AS s USING (song_id)
             LEFT JOIN state AS k ON k.song_id = c.kept_song_id
