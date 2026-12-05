@@ -88,6 +88,7 @@ This file holds the rules. The details live in the files below. Read the one tha
 - Before a run, read the plan: `uv run songs lyrics plan <ISO3>`. It shows the last run of each source and what the last campaign said to try next.
 - A campaign is an effort with a goal for one country. Open it before its first run (`uv run songs lyrics campaign open <ISO3> --goal "..."`) and close it after its last run with `--next-time`: what the next campaign must try.
 - One country and route runs in one place at a time.
+- Use Discogs first for each artist country, track link and song year. Use MusicBrainz only when Discogs gives no answer at that level. Keep the catalog IDs and the source of each answer. Check each new rule against ID-linked records. Give a verified Discogs link priority over a verified MusicBrainz link when selecting a text copy to keep. Check MusicBrainz roster artists for a conflicting country.
 
 ### Code
 

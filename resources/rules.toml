@@ -108,6 +108,22 @@ tests = [
 ]
 part = "a record written through `record_run` is complete, every committed record is valid, and its source is in `resources/lyric_sources.toml`; a command that writes no record is not found"
 
+[[check]]
+rule = "Use Discogs first for each artist country, track link and song year."
+tests = [
+    "tests/test_discogs_roster.py::test_musicbrainz_admits_only_a_current_area_and_reuses_a_linked_roster_artist",
+    "tests/test_year_lookup.py::test_recording_requires_a_unique_artist_id_and_title",
+    "tests/test_year_lookup.py::test_import_keeps_the_discogs_link_and_fills_its_year_and_adds_an_undated_recording",
+    "tests/test_year_lookup.py::test_a_held_song_takes_the_year_of_the_first_source_that_has_it",
+    "tests/test_year_lookup.py::test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist",
+    "tests/test_artist_country.py::test_roster_check_reads_the_current_musicbrainz_area",
+    "tests/test_artist_country.py::test_later_discogs_country_takes_priority_over_a_musicbrainz_area",
+    "tests/test_text_copies.py::test_discogs_then_musicbrainz_then_source_only_decides_which_copy_to_keep",
+    "tests/test_schemas.py::test_older_catalog_tables_supply_a_typed_null_id",
+    "tests/test_cli.py::test_catalog_agreement_counts_paired_years_and_conflicts_without_writing_data",
+]
+part = "tests check the catalog rules and the agreement counts on invented records. Each new rule also needs a comparison on the held catalogs."
+
 # --- Code ---------------------------------------------------------------------------
 
 [[check]]

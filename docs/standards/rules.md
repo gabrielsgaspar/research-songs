@@ -9,7 +9,7 @@ It answers one question: what fails when someone breaks a rule? A rule that is "
 | Status | Rules |
 | --- | --- |
 | Checked | 8 |
-| Partly checked | 23 |
+| Partly checked | 24 |
 | Not checked | 24 |
 
 When you add a rule to `AGENTS.md`, add a test for it and name the test in `resources/rules.toml`. If no test can check the rule, it stays not checked.
@@ -45,6 +45,7 @@ When you add a rule to `AGENTS.md`, add a test for it and name the test in `reso
 | Before a run, read the plan: `uv run songs lyrics plan <ISO3>`. It shows the last run of each source and what the last campaign said to try next. | Partly: the command exists as the documents write it; that a person reads the plan is not checked<br>`tests/test_docs_commands.py::test_every_documented_command_exists` |
 | A campaign is an effort with a goal for one country. Open it before its first run (`uv run songs lyrics campaign open <ISO3> --goal "..."`) and close it after its last run with `--next-time`: what the next campaign must try. | Partly: the commands and options exist as the documents write them; that a person opens and closes each campaign is not checked<br>`tests/test_docs_commands.py::test_every_documented_command_exists` |
 | One country and route runs in one place at a time. | not checked |
+| Use Discogs first for each artist country, track link and song year. Use MusicBrainz only when Discogs gives no answer at that level. Keep the catalog IDs and the source of each answer. Check each new rule against ID-linked records. Give a verified Discogs link priority over a verified MusicBrainz link when selecting a text copy to keep. Check MusicBrainz roster artists for a conflicting country. | Partly: tests check the catalog rules and the agreement counts on invented records. Each new rule also needs a comparison on the held catalogs.<br>`tests/test_discogs_roster.py::test_musicbrainz_admits_only_a_current_area_and_reuses_a_linked_roster_artist`<br>`tests/test_year_lookup.py::test_recording_requires_a_unique_artist_id_and_title`<br>`tests/test_year_lookup.py::test_import_keeps_the_discogs_link_and_fills_its_year_and_adds_an_undated_recording`<br>`tests/test_year_lookup.py::test_a_held_song_takes_the_year_of_the_first_source_that_has_it`<br>`tests/test_year_lookup.py::test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist`<br>`tests/test_artist_country.py::test_roster_check_reads_the_current_musicbrainz_area`<br>`tests/test_artist_country.py::test_later_discogs_country_takes_priority_over_a_musicbrainz_area`<br>`tests/test_text_copies.py::test_discogs_then_musicbrainz_then_source_only_decides_which_copy_to_keep`<br>`tests/test_schemas.py::test_older_catalog_tables_supply_a_typed_null_id`<br>`tests/test_cli.py::test_catalog_agreement_counts_paired_years_and_conflicts_without_writing_data` |
 
 ## Code
 
