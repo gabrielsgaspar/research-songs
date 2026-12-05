@@ -123,7 +123,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [LBY](../../countries/LBY/) | 8 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, text_copies | 195 |
 | [LCA](../../countries/LCA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 15 |
 | [LIE](../../countries/LIE/) | 5 | 2026-12-01 | drop_copies, dump_name, old_layout | genius, lrclib, old_pipeline, text_copies | 124 |
-| [LKA](../../countries/LKA/) | 11 | 2026-11-30 | drop_copies, dump_name, live, old_layout | genius, lrclib, lyricslk, old_pipeline, text_copies | 740 |
+| [LKA](../../countries/LKA/) | 12 | 2026-12-05 | drop_copies, dump_name, live, old_layout | genius, lrclib, lyricslk, old_pipeline, text_copies | 807 |
 | [LSO](../../countries/LSO/) | 3 | 2026-11-30 | drop_copies, old_layout | old_pipeline, text_copies | 45 |
 | [LTU](../../countries/LTU/) | 30 | 2026-12-03 | drop_copies, dump_name, held_title, live, old_layout | dainutekstai, dainuzodziai, genius, geniusru, held_songs, lrclib, old_pipeline, text_copies, textpesenok | 6161 |
 | [LUX](../../countries/LUX/) | 8 | 2026-11-30 | dump_name, old_layout | genius, lrclib, old_pipeline | 573 |
