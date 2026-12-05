@@ -389,6 +389,7 @@ def _write_country(
             artist_id,
             coalesce(l.roster_name, e.artist_name, l.song_name) AS artist_name,
             coalesce(d.discogs_artist_id, e.discogs_artist_id) AS discogs_artist_id,
+            e.musicbrainz_artist_id,
             coalesce(l.country_tag, e.country_tag) AS country_tag,
             coalesce(l.attempted OR coalesce(e.attempted, false), e.attempted, true) AS attempted,
             CASE

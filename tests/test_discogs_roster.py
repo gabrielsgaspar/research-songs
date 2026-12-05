@@ -176,7 +176,7 @@ def test_a_campaign_adds_the_song_of_a_new_artist_and_the_artist_joins_the_roste
     ]
     assert manifests.read_manifest(out).counts["artists_added_by_discogs_home_rule"] == 1
     (record,) = run_records.read_run_records("ISL", countries)
-    assert "1 artists joined the roster by the Discogs home rule" in record.notes
+    assert "New roster artists from Discogs: 1" in record.notes
     # On the roster now, the artist is no new artist of a later campaign.
     assert discogs_roster.new_artists(data, discogs, "ISL") == {}
 
@@ -419,3 +419,69 @@ def test_the_names_of_a_dump_are_read_once(tmp_path):
         ("shrli jrv", "sherali juraev"),
         ("rre nme", "rare name"),
     }
+
+
+def area_catalog(data: Path, mb: Path) -> None:
+    import gzip
+
+    from songs.stage_00_ingest import catalog_comparison
+
+    mb.mkdir(parents=True, exist_ok=True)
+    pairs = catalog_comparison.codes_file(data)
+    pairs.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(pairs, "wt", encoding="utf-8") as fh:
+        fh.write("ISO2_code,ISO3_code\nIS,ISL\nNO,NOR\n")
+    tables = {
+        "artists": """SELECT * FROM (VALUES
+            ('local','Falling Light','IS','Group'),
+            ('other','North Wood','IS','Person'),
+            ('linked','North Elm',NULL,'Person'),
+            ('conflict','Cloud Song','IS','Person'),
+            ('begin','Silent Wood',NULL,'Person'))
+            t(artist_mbid,name,country,type)""",
+        "artist_area_links": """SELECT * FROM (VALUES
+            ('local','is','area'),
+            ('linked','is','area'),
+            ('conflict','no','area'),
+            ('begin','is','begin_area'))
+            t(artist_mbid,area_mbid,link_type)""",
+        "areas": """SELECT * FROM (VALUES
+            ('no',['NO']),
+            ('is',['IS']))
+            t(area_mbid,iso_3166_1)""",
+        "artist_urls": """SELECT * FROM (VALUES
+            ('other','https://www.discogs.com/artist/19'),
+            ('linked','https://www.discogs.com/artist/11-Elm'))
+            t(artist_mbid,url)""",
+        "artist_aliases": """SELECT * FROM (VALUES
+            ('local','Fallen Light'),
+            ('linked','Northern Elm'))
+            t(artist_mbid,alias)""",
+        "recording_artists": """SELECT * FROM (VALUES
+            ('r','local'),
+            ('elm','linked'))
+            t(recording_mbid,artist_mbid)""",
+        "recordings": """SELECT * FROM (VALUES
+            ('r','Still Water',NULL),
+            ('elm','Night Song','1963'))
+            t(recording_mbid,title,first_release_date)""",
+    }
+    for name, query in tables.items():
+        duckdb.default_connection().sql(query).write_parquet(str(mb / f"{name}.parquet"))
+
+
+def test_musicbrainz_admits_only_a_current_area_and_reuses_a_linked_roster_artist(tmp_path):
+    dg = tmp_path / "dg"
+    mb = tmp_path / "mb"
+    area_catalog(tmp_path, mb)
+    country = roster(tmp_path, "ISL", [("Different Name", "11")])
+    write_discogs(
+        dg,
+        [(11, "Different Name", None, "Pop"), (19, "North Wood", "Norwegian singer.", "Pop")],
+        {11: ["Iceland"], 19: ["Norway"] * 5},
+    )
+    result = discogs_roster.secondary_artists(tmp_path, country, "ISL", dg, mb, {})
+    assert list(result.added.values()) == [("Falling Light", None)]
+    assert result.artist_ids["ISL0"] == "linked"
+    assert result.variants["northern elm"] == "ISL0"
+    assert result.artist_ids[result.variants["fallen light"]] == "local"

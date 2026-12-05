@@ -36,3 +36,4 @@ Then three sections: **Context** (the problem), **Decision** (what we do), **Con
 | 0014 | [ty checks types in CI, against a baseline of old errors](0014-ty-type-checker.md) | accepted | 2026-12-02 |
 | 0016 | [A song with the text of another song of its country leaves the analysis](0016-text-copies-leave-the-analysis.md) | accepted | 2026-12-03 |
 | 0017 | [A kept song with no score takes the score of its text copy](0017-a-kept-song-takes-the-score-of-its-copy.md) | accepted | 2026-12-03 |
+| 0018 | [Use Discogs first and MusicBrainz second](0018-discogs-first-musicbrainz-second.md) | accepted | 2026-12-04 |

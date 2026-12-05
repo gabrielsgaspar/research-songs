@@ -134,7 +134,9 @@ def test_a_dry_check_writes_nothing_and_a_write_makes_one_folder(tmp_path):
         "countries": 1,
         "artists_in": 9,
         "artists_with_discogs_id": 8,
-        "left_out_no_discogs_id": 1,
+        "left_out_no_catalog_id": 1,
+        "artists_checked_from_musicbrainz": 0,
+        "unresolved_musicbrainz_area": 0,
         "other_country_artists": 2,
         "other_country_artists_with_songs": 1,
         "songs_in": 5,
@@ -297,3 +299,23 @@ def test_a_role_of_another_person_is_no_statement():
     assert profile_evidence("Orchestra founded by the German composer", frozenset())[0] == ""
     assert profile_evidence("The German composer and pianist", frozenset())[0] == ""
     assert profile_evidence("German composer and pianist", frozenset())[0] == "DEU"
+
+
+def test_roster_check_reads_the_current_musicbrainz_area(tmp_path):
+    from test_discogs_roster import area_catalog
+
+    folder = make_data(tmp_path)
+    mb = paths.clean_catalog_dir(tmp_path, "musicbrainz", "20260105")
+    area_catalog(tmp_path, mb)
+    (mb / paths.MANIFEST_NAME).write_text("{}\n", encoding="utf-8")
+    artists = schemas.read_table(schemas.COUNTRY_ARTISTS, folder).df()
+    artists.loc[artists.artist_id == "a9", ["musicbrainz_artist_id", "country_tag"]] = [
+        "local",
+        "musicbrainz_artist_area",
+    ]
+    schemas.cast_to_schema(schemas.COUNTRY_ARTISTS, artists).write_parquet(
+        str(folder / "artists.parquet")
+    )
+    result = artist_country.check_rosters(tmp_path)
+    assert result["counts"]["artists_checked_from_musicbrainz"] == 1
+    assert result["counts"]["other_country_songs"] == 4

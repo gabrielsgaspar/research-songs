@@ -238,14 +238,16 @@ def _write_country_songs(
         for column in schemas.COUNTRY_SONGS.columns
         if column.name not in (*reviewed.columns, "run_id", "collected_utc")
     ]
-    rows = reviewed.drop(columns=["discogs_artist_id", "country_tag"]).assign(
-        run_id=run_id, collected_utc=collected_utc, **dict.fromkeys(absent)
-    )
+    if "musicbrainz_artist_id" not in reviewed:
+        reviewed = reviewed.assign(musicbrainz_artist_id=None)
+    rows = reviewed.drop(
+        columns=["discogs_artist_id", "musicbrainz_artist_id", "country_tag"]
+    ).assign(run_id=run_id, collected_utc=collected_utc, **dict.fromkeys(absent))
     schemas.cast_to_schema(schemas.COUNTRY_SONGS, rows, connection).create_view("added_songs")
     # Two names with one Discogs id are one artist; the first name in the workbook stays.
-    review_artists = reviewed.drop_duplicates("artist_id")[list(ARTIST_FIELDS)].assign(
-        attempt_utc=collected_utc
-    )
+    review_artists = reviewed.drop_duplicates("artist_id")[
+        [*ARTIST_FIELDS, "musicbrainz_artist_id"]
+    ].assign(attempt_utc=collected_utc)
     # A frame with no rows has no column types, so each column is cast to text.
     text = ", ".join(f"CAST({name} AS VARCHAR) AS {name}" for name in review_artists.columns)
     connection.from_df(review_artists).project(text).create_view("review_artists")
@@ -262,6 +264,7 @@ def _write_country_songs(
             coalesce(
                 old.discogs_artist_id, new.discogs_artist_id, filled.discogs_artist_id
             ) AS discogs_artist_id,
+            coalesce(old.musicbrainz_artist_id, new.musicbrainz_artist_id) AS musicbrainz_artist_id,
             coalesce(old.country_tag, new.country_tag) AS country_tag,
             coalesce(old.attempted, false) OR new.attempt_utc IS NOT NULL AS attempted,
             coalesce(new.attempt_utc, old.last_attempt_utc) AS last_attempt_utc,

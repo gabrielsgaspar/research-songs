@@ -1,9 +1,8 @@
 """Years for songs with no Discogs track: from MusicBrainz, a lyric dump and iTunes.
 
 Each lookup takes songs as (song id, artist name, title) and returns {song id: year}.
-A song matches a row of the source when the two have the same `name_key` of the
-artist name and the same `loose_key` of the title. The year of a song is the earliest
-admissible year of its matching rows.
+MusicBrainz requires an identified artist and one recording. The other sources use
+the artist and title keys and the earliest admissible year of the matching rows.
 """
 
 import gzip
@@ -40,7 +39,6 @@ Song = tuple[str, str, str]
 MUSICBRAINZ = "musicbrainz"
 GENIUS = "genius"
 MUSICBRAINZ_TABLES = ("artists", "artist_aliases", "artist_urls", "recording_artists", "recordings")
-DISCOGS_ARTIST_URL = "discogs[.]com/artist/([0-9]+)"
 
 ITUNES = "itunes"
 ITUNES_BASE = "https://itunes.apple.com/search"
@@ -127,83 +125,65 @@ def _musicbrainz_keys(connection: duckdb.DuckDBPyConnection, folder: Path) -> st
     return _quoted(cache / "artist_keys.parquet")
 
 
-def musicbrainz_years(
+def musicbrainz_recordings(
     folder: Path,
     songs: Iterable[Song],
-    discogs_ids: Mapping[str, int] | None = None,
-    *,
-    linked_only: bool = False,
-) -> tuple[dict[str, int], set[str]]:
-    """Return the first release year of each song that MusicBrainz has by artist and title.
+    discogs_ids: Mapping[str, int],
+    artist_ids: Mapping[str, str],
+) -> tuple[dict[str, tuple[str, str, int | None]], set[str]]:
+    """Return one recording of the identified artist. Reject homonyms and ambiguous titles."""
+    from songs.stage_00_ingest import catalog_comparison
 
-    A MusicBrainz artist matches by its name or by one of its aliases. The year is the
-    earliest `first_release_date` of the recordings of the artist with the title.
-
-    A name can belong to more than one artist. `discogs_ids` gives the Discogs id of the
-    roster artist of a song (song id -> id). When a MusicBrainz artist with the name has
-    a link to that Discogs artist, only the recordings of such an artist count. With no
-    such link, and for a song with no id, the name decides. With `linked_only`, the name
-    never decides: such a song gets no year. A song whose title is also under another
-    artist with the name gets no year either, because the name does not say whose song
-    it is.
-
-    The second value holds the songs of another artist: MusicBrainz has the title under
-    an artist with the name, and not under the artist with the link.
-    """
-    wanted = _keys(songs)
+    wanted = list(songs)
     if not wanted:
         return {}, set()
     missing = [name for name in MUSICBRAINZ_TABLES if not (folder / f"{name}.parquet").is_file()]
     if missing:
         raise FileNotFoundError(f"the MusicBrainz folder lacks {', '.join(missing)}")
-    with duckdb.connect() as connection:
-        # Each step is a small table, so DuckDB never builds a hash table of a whole table.
-        connection.execute("SET memory_limit = '4GB'")
-        _table(connection, "wanted", "str", sorted({pair[0] for pair in wanted}))
-        connection.execute(
-            f"CREATE TEMP TABLE named AS SELECT artist_mbid, key "
-            f"FROM {_musicbrainz_keys(connection, folder)} WHERE key IN (SELECT value FROM wanted)"
+    with duckdb.connect() as con:
+        con.execute("SET memory_limit='4GB'")
+        catalog_comparison.artist_links(con, folder)
+        keys = _musicbrainz_keys(con, folder)
+        con.create_function("loose_title", loose_key, ["VARCHAR"], "VARCHAR")
+        con.execute(
+            "CREATE TEMP TABLE wanted(song VARCHAR, name VARCHAR, title VARCHAR, "
+            "dg BIGINT, mb VARCHAR)"
         )
-        connection.execute(
-            f"CREATE TEMP TABLE credited AS SELECT DISTINCT r.recording_mbid, n.key, n.artist_mbid "
-            f"FROM {_quoted(folder / 'recording_artists.parquet')} AS r "
-            "JOIN named AS n USING (artist_mbid)"
+        con.executemany(
+            "INSERT INTO wanted VALUES (?,?,?,?,?)",
+            [
+                (
+                    song,
+                    name_key(name),
+                    loose_key(title),
+                    discogs_ids.get(song),
+                    artist_ids.get(song),
+                )
+                for song, name, title in wanted
+            ],
         )
-        rows = connection.sql(
-            f"SELECT c.key, c.artist_mbid, r.title, "
-            f"TRY_CAST(left(r.first_release_date, 4) AS INTEGER) "
-            f"FROM {_quoted(folder / 'recordings.parquet')} AS r "
-            "JOIN credited AS c USING (recording_mbid) "
-            "WHERE r.first_release_date IS NOT NULL "
-            "AND r.recording_mbid IN (SELECT recording_mbid FROM credited)"
-        ).fetchall()
-        links = connection.sql(
-            f"SELECT n.key, TRY_CAST(regexp_extract(u.url, '{DISCOGS_ARTIST_URL}', 1) AS BIGINT), "
-            f"n.artist_mbid FROM {_quoted(folder / 'artist_urls.parquet')} AS u "
-            "JOIN named AS n USING (artist_mbid) WHERE u.url LIKE '%discogs.com/artist/%'"
-        ).fetchall()
-    own: dict[tuple[str, int], set[str]] = {}
-    for key, discogs_id, mbid in links:
-        own.setdefault((key, discogs_id), set()).add(mbid)
-    years: dict[tuple[str, str], dict[str, int]] = {}
-    for key, mbid, title, year in rows:
-        if is_admissible_year(year):
-            of_title = years.setdefault((key, loose_key(title)), {})
-            of_title[mbid] = min(int(year), of_title.get(mbid, int(year)))
-    found: dict[str, int] = {}
-    other: set[str] = set()
-    for pair, song_ids in wanted.items():
-        of_title = years.get(pair, {})
-        for song_id in song_ids:
-            linked = own.get((pair[0], (discogs_ids or {}).get(song_id)))
-            if linked_only and (not linked or any(mbid not in linked for mbid in of_title)):
-                continue
-            chosen = [year for mbid, year in of_title.items() if not linked or mbid in linked]
-            if chosen:
-                found[song_id] = min(chosen)
-            elif of_title:
-                other.add(song_id)
-    return found, other
+        con.execute("""CREATE TEMP TABLE identities AS SELECT w.*, coalesce(w.mb,x.artist_mbid) own
+            FROM wanted w LEFT JOIN catalog_ids x USING(dg) WHERE title<>''
+            AND (w.dg IS NULL OR w.mb IS NULL OR w.mb=x.artist_mbid)""")
+        con.execute(f"""CREATE TEMP TABLE candidates AS SELECT song,title,own,own artist_mbid
+            FROM identities WHERE own IS NOT NULL UNION SELECT i.song,i.title,i.own,k.artist_mbid
+            FROM identities i JOIN {keys} k ON i.name=k.key WHERE i.own IS NOT NULL""")
+        con.execute(f"""CREATE TEMP TABLE credits AS SELECT DISTINCT artist_mbid,recording_mbid
+            FROM {_quoted(folder / "recording_artists.parquet")}
+            SEMI JOIN candidates USING(artist_mbid)""")
+        rows = con.sql(f"""WITH recordings AS (SELECT a.artist_mbid,r.recording_mbid,
+            loose_title(r.title) title,try_cast(left(r.first_release_date,4) AS INTEGER) yr
+            FROM {_quoted(folder / "recordings.parquet")} r JOIN credits a USING(recording_mbid))
+            SELECT c.song,c.own,c.artist_mbid,r.recording_mbid,r.yr FROM recordings r
+            JOIN candidates c USING(artist_mbid,title)""").fetchall()
+    found = {}
+    blocked = set()
+    for song, own, artist, record, year in rows:
+        if own != artist or (song in found and found[song][1] != record):
+            blocked.add(song)
+        else:
+            found[song] = (own, record, year if is_admissible_year(year) else None)
+    return {song: value for song, value in found.items() if song not in blocked}, blocked
 
 
 def fallback_years(
@@ -211,8 +191,11 @@ def fallback_years(
     songs: list[Song],
     printed: dict[str, tuple[int, str]],
     known: list[tuple[str, str, int]],
-    discogs_ids: Mapping[str, int] | None = None,
-) -> tuple[dict[str, tuple[int, str, str]], list[Path], set[str]]:
+    discogs_ids: Mapping[str, int],
+    artist_ids: Mapping[str, str],
+) -> tuple[
+    dict[str, tuple[int, str, str]], list[Path], set[str], dict[str, tuple[str, str, int | None]]
+]:
     """Return the year of each song from the first source that has it, and the folders read.
 
     The value of a song is (year, year source, year basis). The order of the sources is:
@@ -222,7 +205,7 @@ def fallback_years(
     data folder is left out.
 
     The third value holds the songs that MusicBrainz gives to another artist with the
-    name (`musicbrainz_years`, with `discogs_ids`). Such a song gets no year from any
+    name (`musicbrainz_recordings`, with `discogs_ids`). Such a song gets no year from any
     source: the other sources know an artist only by the name.
     """
     years: dict[str, tuple[int, str, str]] = {}
@@ -238,10 +221,16 @@ def fallback_years(
     def left() -> list[Song]:
         return [song for song in songs if song[0] not in years and song[0] not in other]
 
+    recordings = {}
     musicbrainz = paths.latest_clean_catalog_dir(data, MUSICBRAINZ)
     if musicbrainz is not None:
-        found, other = musicbrainz_years(musicbrainz, left(), discogs_ids)
-        take(found, MUSICBRAINZ, [musicbrainz])
+        recordings, other = musicbrainz_recordings(musicbrainz, left(), discogs_ids, artist_ids)
+        take(
+            {song: year for song, (_, _, year) in recordings.items() if year is not None},
+            MUSICBRAINZ,
+            [],
+        )
+        read.append(musicbrainz)
     genius = paths.latest_clean_dump_dir(data, GENIUS)
     if genius is not None:
         take(dump_years(genius, left()), GENIUS, [genius])
@@ -250,7 +239,7 @@ def fallback_years(
             years[song_id] = (*printed[song_id], SOURCE_YEAR_BASIS)
     folders = sorted({file.parent for file in _itunes_files(data)})
     take(itunes_years(data, left(), known), ITUNES, folders)
-    return years, read, other
+    return years, read, other, recordings
 
 
 def artists_without_year(data: Path, iso3: str) -> list[str]:

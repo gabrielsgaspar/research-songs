@@ -222,3 +222,63 @@ def test_campaign_run_goes_on_after_a_country_fails_and_exits_1(bucket, monkeypa
     assert "absent_one" not in result.output
     assert "# Report LUX 20261122T100000Z (1965, 1965)" in result.output
     assert "failed: MNE, PRY" in result.output
+
+
+def test_catalog_agreement_counts_paired_years_and_conflicts_without_writing_data(
+    tmp_path, monkeypatch
+):
+    import duckdb
+    from test_discogs_roster import area_catalog, roster, write_discogs
+
+    from songs.common import manifests, paths
+
+    monkeypatch.setenv(DATA_ROOT_ENV, str(tmp_path))
+    mb = paths.clean_catalog_dir(tmp_path, "musicbrainz", "20260102")
+    area_catalog(tmp_path, mb)
+    dg = paths.clean_catalog_dir(tmp_path, "discogs", "20260102")
+    write_discogs(
+        dg,
+        [(11, "Different Name", None, "Pop"), (19, "North Wood", "Norwegian singer.", "Pop")],
+        {11: ["Iceland"] * 5, 19: ["Norway"] * 5},
+    )
+    for folder in (mb, dg):
+        manifests.write_manifest(
+            tmp_path,
+            folder,
+            "clean_catalog",
+            source=folder.parent.name,
+            inputs=["raw/example/20260101/"],
+        )
+    folder = roster(tmp_path, "ISL", [("Different Name", "11")])
+    quality = paths.clean_artist_country_dir(tmp_path, "20260102")
+    release = paths.analysis_dir(tmp_path, "20260102")
+    quality.mkdir(parents=True)
+    release.mkdir(parents=True)
+    con = duckdb.default_connection()
+    con.sql("SELECT 'ISL' country_iso3,'ISL0' artist_id,'11' discogs_artist_id").write_parquet(
+        str(quality / "artist_country.parquet")
+    )
+    song = con.sql("""SELECT 'ISL' country_iso3,'ISL0' artist_id,'s' song_id,'Night Song' song_name,
+                    1964 AS year,'discogs' year_source""")
+    song.write_parquet(str(folder / "songs.parquet"))
+    song.write_parquet(str(release / "songs.parquet"))
+    con.sql("SELECT 'ISL' country_iso3,1964 AS year").write_parquet(
+        str(release / "country_year.parquet")
+    )
+    con.sql("""SELECT 'ISL' country_iso3,'ISL0' artist_id,'s' song_id,
+               '11000' discogs_release_id,'1' discogs_track_index""").write_parquet(
+        str(folder / "links.parquet")
+    )
+    manifests.write_manifest(
+        tmp_path,
+        release,
+        "analysis",
+        inputs=[paths.data_relative(tmp_path, p) for p in (folder, quality)],
+    )
+    before = set(tmp_path.rglob("*"))
+    result = CliRunner().invoke(cli.app, ["lyrics", "catalog-agreement", "20260102"])
+    assert result.exit_code == 0, result.exception
+    assert "ALL\t2\t1\t1" in result.output
+    assert "North Wood\t19\tNOR\tISL\t0" in result.output
+    assert "ALL\t1\t1\t0\t1" in result.output
+    assert set(tmp_path.rglob("*")) == before
