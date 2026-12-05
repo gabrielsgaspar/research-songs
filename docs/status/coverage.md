@@ -5,7 +5,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | Country | Runs | Last run | Routes | Sources | Rows added |
 | --- | --- | --- | --- | --- | --- |
 | [ABW](../../countries/ABW/) | 2 | 2026-11-21 | old_layout | old_pipeline | 20 |
-| [AFG](../../countries/AFG/) | 3 | 2026-11-27 | live, old_layout | afghansonglyrics, old_pipeline | 59 |
+| [AFG](../../countries/AFG/) | 7 | 2026-12-05 | dump_name, held_title, live, old_layout | afghansonglyrics, genius, held_songs, lrclib, old_pipeline | 67 |
 | [AGO](../../countries/AGO/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, old_pipeline, text_copies | 2184 |
 | [AIA](../../countries/AIA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 1 |
 | [ALB](../../countries/ALB/) | 9 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 1001 |
