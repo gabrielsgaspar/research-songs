@@ -22,7 +22,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [BEN](../../countries/BEN/) | 8 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lacoccinelle, lrclib, old_pipeline, text_copies | 1031 |
 | [BES](../../countries/BES/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [BFA](../../countries/BFA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 86 |
-| [BGD](../../countries/BGD/) | 11 | 2026-12-01 | drop_copies, dump_name, held_title, live, old_layout | genius, gitimala, held_songs, lrclib, old_pipeline, text_copies | 403 |
+| [BGD](../../countries/BGD/) | 12 | 2026-12-05 | drop_copies, dump_name, held_title, live, old_layout | genius, gitimala, held_songs, lrclib, old_pipeline, text_copies | 604 |
 | [BGR](../../countries/BGR/) | 27 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | bgtekstove, genius, held_songs, lrclib, old_pipeline, pevcheskipodsetnik, text_copies, textovenapesni | 22788 |
 | [BHR](../../countries/BHR/) | 9 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 785 |
 | [BHS](../../countries/BHS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 406 |
