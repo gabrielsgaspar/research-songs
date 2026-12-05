@@ -168,7 +168,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [PNG](../../countries/PNG/) | 2 | 2026-11-21 | old_layout | old_pipeline | 8 |
 | [POL](../../countries/POL/) | 17 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 68150 |
 | [PRI](../../countries/PRI/) | 28 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 35468 |
-| [PRK](../../countries/PRK/) | 2 | 2026-11-21 | old_layout | old_pipeline | 53 |
+| [PRK](../../countries/PRK/) | 5 | 2026-12-05 | dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline | 58 |
 | [PRT](../../countries/PRT/) | 22 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, old_pipeline, text_copies | 36110 |
 | [PRY](../../countries/PRY/) | 13 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 720 |
 | [PSE](../../countries/PSE/) | 4 | 2026-11-30 | drop_copies, dump_name, old_layout | lrclib, old_pipeline, text_copies | 1319 |
