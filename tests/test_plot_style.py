@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import pytest
 
 from songs.common import plot_style as ps
+from songs.stage_10_clean import world_bank_countries
 from songs.stage_30_topics import topic_ids
 
 FIGURES_PAGE = Path(__file__).resolve().parents[1] / "docs" / "standards" / "figures.md"
@@ -79,3 +80,60 @@ def test_figures_page_matches_module():
     for marker in ps.FAMILY_MARKERS.values():
         assert f"`{marker}`" in page
     assert str(ps.DPI) in page
+    for region in ps.REGION_COLORS:
+        assert f"| {region} | `{ps.REGION_COLORS[region]}` |" in page
+    assert f"`{ps.REGION_MARKER}` (`REGION_MARKER`)" in page
+    assert "`legend_below(ax)`" in page
+    assert "`save_note(path, note)`" in page
+    assert f"`{ps.POINT_LABEL_COLOR}` (`POINT_LABEL_COLOR`)" in page
+    assert f"{ps.POINT_LABEL_FONT_SIZE} pt (`POINT_LABEL_FONT_SIZE`)" in page
+
+
+def test_every_region_has_a_color():
+    assert len(ps.REGION_COLORS) == 7
+    assert len(set(ps.REGION_COLORS.values())) == 7
+    named = {*world_bank_countries.REGION_SHORT_NAMES.values()}
+    named |= {*world_bank_countries.REGION_OVERRIDES.values()}
+    assert named <= set(ps.REGION_COLORS)
+
+
+def test_figure_note_states_the_sample_and_the_countries_left_out():
+    note = ps.figure_note(
+        data="Each point is one country.",
+        source="Invented source",
+        countries=120,
+        first_year=1950,
+        last_year=2019,
+        songs=1234567,
+        by_exception=12,
+        left_out={"no region": ["XKX", "ANT"], "fewer than 100 songs": []},
+        more=["Robust standard errors."],
+    )
+    assert note == (
+        "Notes: Each point is one country. Source: Invented source. "
+        "Sample: 120 countries, 1950 to 2019, 1,234,567 songs, "
+        "of which 12 entered by exception. "
+        "Left out, no region (2): ANT, XKX. Robust standard errors."
+    )
+    kept = ps.figure_note(
+        data="A.", source="B", countries=1, first_year=2000, last_year=2001, songs=5, by_exception=0
+    )
+    assert kept.endswith("No country is left out.")
+
+
+def test_legend_below_is_under_the_x_axis():
+    fig, ax = plt.subplots(figsize=ps.SIZE_STANDARD, layout="constrained")
+    ax.plot([0, 1], [0, 1], label="invented")
+    ax.set_xlabel("invented")
+    legend = ps.legend_below(ax)
+    fig.draw_without_rendering()
+    assert legend.get_window_extent().y1 < ax.xaxis.label.get_window_extent().y0
+    assert legend.get_window_extent().y0 >= 0
+    plt.close(fig)
+
+
+def test_save_note_writes_latex_text_next_to_the_figure(tmp_path):
+    target = ps.save_note(tmp_path / "new" / "a.png", "Europe & Central Asia: 50% of song_id.")
+    assert target == tmp_path / "new" / "a.tex"
+    text = target.read_text(encoding="utf-8")
+    assert text == "Europe \\& Central Asia: 50\\% of song\\_id.\n"

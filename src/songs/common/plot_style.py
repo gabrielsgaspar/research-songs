@@ -5,7 +5,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import warnings
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -56,6 +56,28 @@ CATEGORICAL: tuple[str, ...] = (
     "#e87ba4",
     "#008300",
 )
+
+# One color per World Bank region (`region_name` of the country table), the same in every
+# figure. Every region has the same marker.
+REGION_COLORS: dict[str, str] = {
+    "East Asia & Pacific": "#1f77b4",
+    "Europe & Central Asia": "#ff7f0e",
+    "Latin America & Caribbean": "#2ca02c",
+    "Middle East & North Africa": "#d62728",
+    "North America": "#9467bd",
+    "South Asia": "#8c564b",
+    "Sub-Saharan Africa": "#e377c2",
+}
+REGION_MARKER = "o"
+
+# Distance from the x-axis to the top of the legend under it.
+LEGEND_OFFSET_POINTS = 36
+
+# The ISO3 code next to each point of a scatter with one point for each country.
+POINT_LABEL_FONT_SIZE = 6
+POINT_LABEL_COLOR = "#8c8c8c"
+
+LATEX_ESCAPES = str.maketrans({"&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#", "$": r"\$"})
 
 PAPER_MATPLOTLIB_RCPARAMS: dict[str, Any] = {
     "font.family": PAPER_FONT_FAMILY,
@@ -149,6 +171,63 @@ def thousands(value: float) -> str:
 def percent(value: float) -> str:
     """Format a fraction as a whole percent: 0%, 10%, 100%."""
     return f"{round(value * 100)}%"
+
+
+def figure_note(
+    *,
+    data: str,
+    source: str,
+    countries: int,
+    first_year: int,
+    last_year: int,
+    songs: int,
+    by_exception: int,
+    left_out: Mapping[str, Iterable[str]] | None = None,
+    more: Iterable[str] = (),
+) -> str:
+    """Return the note of a figure: the data, the source, the sample and the countries left out.
+
+    `data` and each item of `more` are full sentences. `left_out` maps a reason to the
+    ISO3 codes of the countries left out for it. The caller counts every number from
+    the data at run time.
+    """
+    parts = [
+        f"Notes: {data}",
+        f"Source: {source}.",
+        f"Sample: {thousands(countries)} countries, {first_year} to {last_year}, "
+        f"{thousands(songs)} songs, of which {thousands(by_exception)} entered by exception.",
+    ]
+    reasons = {reason: sorted(codes) for reason, codes in (left_out or {}).items()}
+    for reason, codes in reasons.items():
+        if codes:
+            parts.append(f"Left out, {reason} ({thousands(len(codes))}): {', '.join(codes)}.")
+    if not any(reasons.values()):
+        parts.append("No country is left out.")
+    return " ".join([*parts, *more])
+
+
+def save_note(path: str | Path, note: str) -> Path:
+    """Write the note of the figure at `path` as LaTeX text, to the same name with `.tex`.
+
+    The note is not drawn in the PNG. The paper and the slides put it under the image.
+    """
+    target = Path(path).with_suffix(".tex")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(note.translate(LATEX_ESCAPES) + "\n", encoding="utf-8", newline="\n")
+    return target
+
+
+def legend_below(ax: Any, *, columns: int = 4) -> Any:
+    """Draw the legend of `ax` under its x-axis, centered and outside the plot area."""
+    from matplotlib.transforms import ScaledTranslation
+
+    shift = ScaledTranslation(0, -LEGEND_OFFSET_POINTS / 72, ax.figure.dpi_scale_trans)
+    return ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0),
+        bbox_transform=ax.transAxes + shift,
+        ncol=columns,
+    )
 
 
 def save_png(fig: Any, path: str | Path) -> Path:
