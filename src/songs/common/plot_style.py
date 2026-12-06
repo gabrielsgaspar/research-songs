@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import shutil
 import subprocess
-import textwrap
 import warnings
 from collections.abc import Iterable, Mapping
 from functools import lru_cache
@@ -58,7 +57,8 @@ CATEGORICAL: tuple[str, ...] = (
     "#008300",
 )
 
-# One color and one marker per World Bank region (`region_name` of the country table).
+# One color per World Bank region (`region_name` of the country table), the same in every
+# figure. Every region has the same marker.
 REGION_COLORS: dict[str, str] = {
     "East Asia & Pacific": "#1f77b4",
     "Europe & Central Asia": "#ff7f0e",
@@ -68,14 +68,16 @@ REGION_COLORS: dict[str, str] = {
     "South Asia": "#8c564b",
     "Sub-Saharan Africa": "#e377c2",
 }
-REGION_MARKERS: dict[str, str] = dict(zip(REGION_COLORS, FAMILY_MARKERS.values(), strict=True))
+REGION_MARKER = "o"
+
+# Distance from the x-axis to the top of the legend under it.
+LEGEND_OFFSET_POINTS = 36
 
 # The ISO3 code next to each point of a scatter with one point for each country.
 POINT_LABEL_FONT_SIZE = 6
 POINT_LABEL_COLOR = "#8c8c8c"
 
-NOTE_FONT_SIZE = 8
-NOTE_CHARACTERS_PER_INCH = 15
+LATEX_ESCAPES = str.maketrans({"&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#", "$": r"\$"})
 
 PAPER_MATPLOTLIB_RCPARAMS: dict[str, Any] = {
     "font.family": PAPER_FONT_FAMILY,
@@ -204,13 +206,27 @@ def figure_note(
     return " ".join([*parts, *more])
 
 
-def add_note(fig: Any, note: str) -> None:
-    """Write the note under the figure, left-aligned and wrapped to the figure width."""
-    # shortcut: wraps by character count, not by measured width; measure the text with
-    # the renderer if a note runs past the right edge.
-    width = int(fig.get_figwidth() * NOTE_CHARACTERS_PER_INCH)
-    fig.text(
-        0.0, -0.01, textwrap.fill(note, width=width), ha="left", va="top", fontsize=NOTE_FONT_SIZE
+def save_note(path: str | Path, note: str) -> Path:
+    """Write the note of the figure at `path` as LaTeX text, to the same name with `.tex`.
+
+    The note is not drawn in the PNG. The paper and the slides put it under the image.
+    """
+    target = Path(path).with_suffix(".tex")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(note.translate(LATEX_ESCAPES) + "\n", encoding="utf-8", newline="\n")
+    return target
+
+
+def legend_below(ax: Any, *, columns: int = 4) -> Any:
+    """Draw the legend of `ax` under its x-axis, centered and outside the plot area."""
+    from matplotlib.transforms import ScaledTranslation
+
+    shift = ScaledTranslation(0, -LEGEND_OFFSET_POINTS / 72, ax.figure.dpi_scale_trans)
+    return ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0),
+        bbox_transform=ax.transAxes + shift,
+        ncol=columns,
     )
 
 
