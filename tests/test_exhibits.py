@@ -44,7 +44,25 @@ def test_copy_takes_the_presentation_folders_and_touches_no_other_file(tmp_path)
     (target / "a").mkdir(parents=True)
     (target / "a" / "a.png").write_bytes(b"old")
     (target / "other.txt").write_bytes(b"keep")
+    record = {
+        "note": "Notes: Each point is one country. The line is a fit. Source: Invented.",
+        "sample": {
+            "countries": 2,
+            "first_year": 1990,
+            "last_year": 2000,
+            "songs": 1234,
+            "by_exception": 1,
+            "left_out": {"no region": ["ZZZ"], "no GDP": []},
+        },
+    }
+    (tmp_path / "exhibits" / "figures" / "a" / "a.json").write_text(
+        json.dumps(record), encoding="utf-8"
+    )
     assert exhibits.copy_to_presentation(target, tmp_path) == [target / "a"]
     assert (target / "a" / "a.png").read_bytes() == b"a"
+    assert (target / "a" / "a_slide.tex").read_text(encoding="utf-8") == (
+        "Notes: Each point is one country. The line is a fit. Sample: 2 countries, 1990 to 2000, "
+        "1,234 songs, of which 1 entered by exception. Left out: no region (1).\n"
+    )
     assert (target / "other.txt").read_bytes() == b"keep"
     assert not (target / "b").exists()

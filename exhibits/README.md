@@ -20,6 +20,6 @@ The paper and the presentation live in `overleaf/`, which is local and not in Gi
 
 [`exhibits.csv`](exhibits.csv) lists each exhibit: the folder or file, the command that makes it, and the document that uses it. A test checks that the list and the folders agree, and that each figure folder holds its three files.
 
-`uv run songs figures to-presentation` copies the folder of each presentation figure to `overleaf/00_resources/figures/`. The slides load `figures/<name>/<name>.png` and read the note from `figures/<name>/<name>.tex`. The command writes only in that folder.
+`uv run songs figures to-presentation` copies the folder of each presentation figure to `overleaf/00_resources/figures/`. The slides load `figures/<name>/<name>.png` and read the short note `figures/<name>/<name>_slide.tex`, which the command writes from the data file. The command writes only in that folder.
 
 To write text about a figure, read its `.json` file. It holds the note, the sample and every number that the image shows.

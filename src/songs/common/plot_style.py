@@ -83,6 +83,9 @@ POINT_LABEL_COLOR = "#8c8c8c"
 # gives the count and the data file of the figure holds the names.
 LEFT_OUT_NAMES_LIMIT = 50
 
+# The first sentences of a note that a slide shows have this number of characters or fewer.
+SLIDE_NOTE_CHARACTERS = 330
+
 # The keys of the sample of a figure, and the keys of its data file.
 SAMPLE_KEYS = ("countries", "first_year", "last_year", "songs", "by_exception", "left_out")
 FIGURE_KEYS = ("figure", "note", "source", "sample", "values")
@@ -204,8 +207,7 @@ def figure_note(
     parts = [
         f"Notes: {data}",
         f"Source: {source}.",
-        f"Sample: {thousands(countries)} countries, {first_year} to {last_year}, "
-        f"{thousands(songs)} songs, of which {thousands(by_exception)} entered by exception.",
+        _sample_sentence(countries, first_year, last_year, songs, by_exception),
     ]
     reasons = {reason: sorted(codes) for reason, codes in (left_out or {}).items()}
     for reason, codes in reasons.items():
@@ -219,6 +221,39 @@ def figure_note(
     if not any(reasons.values()):
         parts.append("No country is left out.")
     return " ".join([*parts, *more])
+
+
+def _sample_sentence(
+    countries: int, first_year: int, last_year: int, songs: int, by_exception: int
+) -> str:
+    return (
+        f"Sample: {thousands(countries)} countries, {first_year} to {last_year}, "
+        f"{thousands(songs)} songs, of which {thousands(by_exception)} entered by exception."
+    )
+
+
+def slide_note(record: Mapping[str, Any]) -> str:
+    """Return the short note of a figure for a slide, from the data file of the figure.
+
+    It has the first sentences of the note (what the figure shows, up to
+    `SLIDE_NOTE_CHARACTERS`), the sample, and the number of countries left out for
+    each reason. The full note names the countries.
+    """
+    shows = record["note"].split(" Source: ")[0].split(". ")
+    text = shows[0]
+    for sentence in shows[1:]:
+        if len(text) + len(sentence) + 2 > SLIDE_NOTE_CHARACTERS:
+            break
+        text += ". " + sentence
+    sample = record["sample"]
+    reasons = [
+        f"{reason} ({thousands(len(codes))})"
+        for reason, codes in sample["left_out"].items()
+        if codes
+    ]
+    left_out = f"Left out: {'; '.join(reasons)}." if reasons else "No country is left out."
+    numbers = {key: sample[key] for key in SAMPLE_KEYS if key != "left_out"}
+    return " ".join([text.rstrip(".") + ".", _sample_sentence(**numbers), left_out])
 
 
 def save_note(path: str | Path, note: str) -> Path:

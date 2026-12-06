@@ -104,6 +104,8 @@ The note says, in this order: what the data is (with the year and the unit of ea
 
 Every number in a note comes from the data at run time. Never type a count.
 
+A slide has less room than a page. `uv run songs figures to-presentation` writes a short note for slides, `<name>_slide.tex`, beside the copy of each figure. `slide_note` makes it from the data file: the first sentences of the note, the sample, and the number of countries left out for each reason.
+
 ## Samples
 
 Every figure states its sample in the same way. Start from every country with songs in the release (`figure_data.countries` or `figure_data.country_years`). Leave rows out with `sample_tiers.split_sample`, which takes the reasons in order and names each country under the first reason that removes it. Take the reasons of the named samples (Total, Core, Extended) from `figure_data.sample_reasons`, then add the reasons of the figure: no region, no value of a variable, too few songs. Count the sample with `figure_data.sample_of`.
