@@ -135,7 +135,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [MDG](../../countries/MDG/) | 13 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies, tononkira | 1553 |
 | [MDV](../../countries/MDV/) | 2 | 2026-11-21 | old_layout | old_pipeline | 12 |
 | [MEX](../../countries/MEX/) | 33 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 107296 |
-| [MKD](../../countries/MKD/) | 31 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, pevcheskipodsetnik, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies, textovenapesni | 2083 |
+| [MKD](../../countries/MKD/) | 32 | 2026-12-06 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, pevcheskipodsetnik, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies, textovenapesni | 2087 |
 | [MLI](../../countries/MLI/) | 15 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lacoccinelle, lrclib, old_pipeline, paroles2chansons, parolesnet, text_copies | 1282 |
 | [MLT](../../countries/MLT/) | 8 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 502 |
 | [MMR](../../countries/MMR/) | 7 | 2026-12-05 | dump_name, held_title, live, old_layout | held_songs, lrclib, musiburma, old_pipeline | 112 |
