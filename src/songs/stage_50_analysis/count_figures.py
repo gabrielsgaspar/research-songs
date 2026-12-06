@@ -19,18 +19,19 @@ from matplotlib.ticker import FuncFormatter
 from songs.common import paths
 from songs.common import plot_style as ps
 from songs.common.data_sources import canonical
+from songs.stage_50_analysis.sample_tiers import split_sample
 
 MACRO_YEAR = 2010
 FIRST_DECADE = 1950
 NO_REGION = "no region"
 
-# Name of the figure: column of the country table, concept in data_sources.toml, file.
+# Variable of the scatter: column of the country table, concept in data_sources.toml, figure.
 SCATTERS = {
-    "population": ("population_total", "Population", "songs_and_population.png"),
-    "GDP per capita": ("gdp_per_capita", "GDP per capita", "songs_and_gdp_per_capita.png"),
+    "population": ("population_total", "Population", "songs_and_population"),
+    "GDP per capita": ("gdp_per_capita", "GDP per capita", "songs_and_gdp_per_capita"),
 }
-# Column of the decade table: file.
-BARS = {"songs": "songs_by_decade_and_region.png", "artists": "artists_by_decade_and_region.png"}
+# Column of the decade table: figure.
+BARS = {"songs": "songs_by_decade_and_region", "artists": "artists_by_decade_and_region"}
 
 
 def country_table(connection: duckdb.DuckDBPyConnection, release: Path) -> pd.DataFrame:
@@ -105,46 +106,41 @@ def log_fit(x: pd.Series, y: pd.Series) -> dict[str, float]:
     }
 
 
-def _report(path: Path, frame: pd.DataFrame, kept: pd.DataFrame, left_out: dict) -> dict:
+def _sample(frame: pd.DataFrame, kept: pd.DataFrame, left_out: dict) -> dict:
+    """Return the sample of a figure, with the keys of `ps.SAMPLE_KEYS`."""
     return {
-        "figure": path.name,
-        "countries_in": int(frame["country_iso3"].nunique()),
-        "countries_out": int(kept["country_iso3"].nunique()),
-        "left_out": left_out,
+        "countries": int(kept["country_iso3"].nunique()),
+        "first_year": int(kept["first_year"].min()),
+        "last_year": int(kept["last_year"].max()),
         "songs": int(kept["songs"].sum()),
-        "songs_by_exception": int(kept["by_exception"].sum()),
+        "by_exception": int(kept["by_exception"].sum()),
+        "left_out": left_out,
     }
 
 
-def _finish(fig: Figure, path: Path, report: dict, note: dict) -> dict:
-    ps.legend_below(fig.axes[0])
-    ps.save_png(fig, path)
-    ps.save_note(
-        path,
-        ps.figure_note(
-            countries=report["countries_out"],
-            songs=report["songs"],
-            by_exception=report["songs_by_exception"],
-            left_out=report["left_out"],
-            **note,
-        ),
-    )
-    return report
+def _report(name: str, frame: pd.DataFrame, sample: dict) -> dict:
+    return {
+        "figure": name,
+        "countries_in": int(frame["country_iso3"].nunique()),
+        "countries_out": sample["countries"],
+        "left_out": sample["left_out"],
+        "songs": sample["songs"],
+        "songs_by_exception": sample["by_exception"],
+    }
 
 
-def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> dict:
+def scatter(countries: pd.DataFrame, variable: str, folder: Path, release: str) -> dict:
     """Draw the songs of each country against one macro variable, both in logs."""
-    column, concept, file_name = SCATTERS[name]
-    no_region = countries["region_name"].isna()
-    no_value = ~no_region & ~(countries[column] > 0)
-    kept = countries[~no_region & ~no_value]
-    left_out = {
-        NO_REGION: sorted(countries.loc[no_region, "country_iso3"]),
-        f"no {name} in {MACRO_YEAR}": sorted(countries.loc[no_value, "country_iso3"]),
-    }
-    report = _report(folder / file_name, countries, kept, left_out)
+    column, concept, name = SCATTERS[variable]
+    kept, left_out = split_sample(
+        countries,
+        {
+            NO_REGION: countries["region_name"].isna(),
+            f"no {variable} in {MACRO_YEAR}": ~(countries[column] > 0),
+        },
+    )
+    sample = _sample(countries, kept, left_out)
     fit = log_fit(kept[column], kept["songs"])
-    report |= fit
 
     fig = Figure(figsize=ps.SIZE_LARGE, layout="constrained")
     ax = fig.subplots()
@@ -162,12 +158,9 @@ def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> d
         )
     ends = np.array([kept[column].min(), kept[column].max()], dtype=float)
     ax.plot(ends, np.exp(fit["intercept"]) * ends ** fit["slope"], color=ps.PAPER_TEXT_COLOR)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
+    ps.log_axes(ax, x=True, y=True)
     source = canonical(concept)
-    ax.set_xlabel(f"Log {name}")
+    ax.set_xlabel(f"Log {variable}")
     ax.set_ylabel("Log songs")
     ax.text(
         0.02,
@@ -177,39 +170,46 @@ def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> d
         transform=ax.transAxes,
         va="top",
     )
-    note = {
-        "data": f"Each point is one country: its eligible songs of all years, and songs with "
-        f"no year, against its {name} in {MACRO_YEAR} ({source.unit}). Both axes have a log "
-        f"scale. The line is a least-squares fit of log songs on log {name}. The plot gives "
-        "the number of countries, the slope with its standard error in parentheses, and "
-        "R squared.",
-        "source": f"analysis release {release}; {source.source} ({source.version})",
-        "first_year": int(kept["first_year"].min()),
-        "last_year": int(kept["last_year"].max()),
-        "more": [
+    ps.legend_below(ax)
+    ps.save_figure(
+        fig,
+        folder,
+        name,
+        data=f"Each point is one country: its eligible songs of all years, and songs with "
+        f"no year, against its {variable} in {MACRO_YEAR} ({source.unit}). Both axes have a "
+        f"log scale. The line is a least-squares fit of log songs on log {variable}. The plot "
+        "gives the number of countries, the slope with its standard error in parentheses, "
+        "and R squared.",
+        source=f"analysis release {release}; {source.source} ({source.version})",
+        sample=sample,
+        values={
+            "x": f"Log {variable}",
+            "x_year": MACRO_YEAR,
+            "x_unit": source.unit,
+            "y": "Log songs",
+            "points": kept[["country_iso3", "region_name", column, "songs"]],
+            "fit": fit,
+        },
+        more=[
             "The standard error is robust. With one row for each country, this is the same "
             "as a cluster for each country."
         ],
-    }
-    return _finish(fig, folder / file_name, report, note)
+    )
+    return _report(name, countries, sample) | fit
 
 
 def decade_bars(decades: pd.DataFrame, column: str, folder: Path, release: str) -> dict:
     """Draw the songs or the artists of each decade as bars stacked by region."""
-    dated = decades[decades["decade"].notna()]
-    no_region = dated["region_name"].isna()
-    kept = dated[~no_region]
-    undated = set(decades["country_iso3"]) - set(dated["country_iso3"])
-    left_out = {
-        NO_REGION: sorted(dated.loc[no_region, "country_iso3"].unique()),
-        "no song with a year": sorted(undated),
-    }
-    report = _report(folder / BARS[column], decades, kept, left_out)
-    report["songs_with_no_year"] = int(decades.loc[decades["decade"].isna(), "songs"].sum())
+    kept, left_out = split_sample(
+        decades,
+        {"no song with a year": decades["decade"].isna(), NO_REGION: decades["region_name"].isna()},
+    )
+    sample = _sample(decades, kept, left_out)
+    no_year = int(decades.loc[decades["decade"].isna(), "songs"].sum())
 
     table = kept.pivot_table(index="decade", columns="region_name", values=column, aggfunc="sum")
     table = table.reindex(columns=list(ps.REGION_COLORS)).fillna(0)
-    labels = [
+    table.index = [
         f"Before {FIRST_DECADE}" if decade < FIRST_DECADE else f"{int(decade)}s"
         for decade in table.index
     ]
@@ -217,7 +217,7 @@ def decade_bars(decades: pd.DataFrame, column: str, folder: Path, release: str) 
     ax = fig.subplots()
     bottom = np.zeros(len(table))
     for region, color in ps.REGION_COLORS.items():
-        ax.bar(labels, table[region], bottom=bottom, color=color, label=region)
+        ax.bar(table.index, table[region], bottom=bottom, color=color, label=region)
         bottom += table[region].to_numpy()
     ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
     ax.set_ylabel(column.capitalize())
@@ -226,14 +226,22 @@ def decade_bars(decades: pd.DataFrame, column: str, folder: Path, release: str) 
         if column == "songs"
         else "artists with an eligible song; an artist counts one time for each country and decade"
     )
-    note = {
-        "data": f"Each bar is one decade: its {unit}, by World Bank region.",
-        "source": f"analysis release {release}; {canonical('World region').source}",
-        "first_year": int(kept["first_year"].min()),
-        "last_year": int(kept["last_year"].max()),
-        "more": [f"{ps.thousands(report['songs_with_no_year'])} songs with no year are left out."],
-    }
-    return _finish(fig, folder / BARS[column], report, note)
+    ps.legend_below(ax)
+    ps.save_figure(
+        fig,
+        folder,
+        BARS[column],
+        data=f"Each bar is one decade: its {unit}, by World Bank region.",
+        source=f"analysis release {release}; {canonical('World region').source}",
+        sample=sample,
+        values={
+            "y": column.capitalize(),
+            "bars": table.rename_axis("decade").reset_index(),
+            "songs_with_no_year": no_year,
+        },
+        more=[f"{ps.thousands(no_year)} songs with no year are left out."],
+    )
+    return _report(BARS[column], decades, sample) | {"songs_with_no_year": no_year}
 
 
 def build(data: Path, folder: Path) -> list[dict]:

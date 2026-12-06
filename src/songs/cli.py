@@ -606,20 +606,14 @@ def figures_counts() -> None:
 
 
 @figures_app.command("to-presentation")
-def figures_to_presentation(
-    folder: Annotated[
-        str, typer.Option(help="Name of the new folder. The default is figures_<YYYYMMDD>.")
-    ] = "",
-) -> None:
-    """Copy the presentation figures to a new folder in overleaf/00_resources/plots/."""
-    from datetime import date
-
+def figures_to_presentation() -> None:
+    """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""
     from songs.common import exhibits
 
-    plots = resolve_project_root() / "overleaf" / "00_resources" / "plots"
-    if not plots.is_dir():
-        raise typer.BadParameter(f"{plots} is not a folder; clone the Overleaf project first")
-    for path in exhibits.copy_to_presentation(plots / (folder or f"figures_{date.today():%Y%m%d}")):
+    resources = resolve_project_root() / "overleaf" / "00_resources"
+    if not resources.is_dir():
+        raise typer.BadParameter(f"{resources} is not a folder; clone the Overleaf project first")
+    for path in exhibits.copy_to_presentation(resources / "figures"):
         typer.echo(f"copied {path}")
 
 

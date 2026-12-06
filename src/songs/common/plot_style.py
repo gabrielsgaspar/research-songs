@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import math
 import shutil
 import subprocess
 import warnings
@@ -76,6 +78,14 @@ LEGEND_OFFSET_POINTS = 36
 # The ISO3 code next to each point of a scatter with one point for each country.
 POINT_LABEL_FONT_SIZE = 6
 POINT_LABEL_COLOR = "#8c8c8c"
+
+# A note names the countries left out for a reason up to this number. Above it, the note
+# gives the count and the data file of the figure holds the names.
+LEFT_OUT_NAMES_LIMIT = 20
+
+# The keys of the sample of a figure, and the keys of its data file.
+SAMPLE_KEYS = ("countries", "first_year", "last_year", "songs", "by_exception", "left_out")
+FIGURE_KEYS = ("figure", "note", "source", "sample", "values")
 
 LATEX_ESCAPES = str.maketrans({"&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#", "$": r"\$"})
 
@@ -199,7 +209,12 @@ def figure_note(
     ]
     reasons = {reason: sorted(codes) for reason, codes in (left_out or {}).items()}
     for reason, codes in reasons.items():
-        if codes:
+        if len(codes) > LEFT_OUT_NAMES_LIMIT:
+            parts.append(
+                f"Left out, {reason}: {thousands(len(codes))} countries; "
+                "the data file of the figure names them."
+            )
+        elif codes:
             parts.append(f"Left out, {reason} ({thousands(len(codes))}): {', '.join(codes)}.")
     if not any(reasons.values()):
         parts.append("No country is left out.")
@@ -228,6 +243,62 @@ def legend_below(ax: Any, *, columns: int = 4) -> Any:
         bbox_transform=ax.transAxes + shift,
         ncol=columns,
     )
+
+
+def log_axes(ax: Any, *, x: bool = False, y: bool = False) -> None:
+    """Give the x-axis, the y-axis or both a log scale with a tick only at each number shown."""
+    from matplotlib.ticker import FuncFormatter, NullLocator
+
+    for axis, wanted, set_scale in ((ax.xaxis, x, ax.set_xscale), (ax.yaxis, y, ax.set_yscale)):
+        if wanted:
+            set_scale("log")
+            axis.set_minor_locator(NullLocator())
+            axis.set_major_formatter(FuncFormatter(lambda value, _: thousands(value)))
+
+
+def _plain(value: Any) -> Any:
+    """Return `value` in JSON types: a table as records, a numpy number as a number, NaN as null."""
+    if hasattr(value, "to_json"):
+        return json.loads(value.to_json(orient="records" if hasattr(value, "columns") else "index"))
+    if isinstance(value, Mapping):
+        return {str(key): _plain(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [_plain(item) for item in value]
+    if hasattr(value, "tolist"):
+        return _plain(value.tolist())
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def save_figure(
+    fig: Any,
+    folder: str | Path,
+    name: str,
+    *,
+    data: str,
+    source: str,
+    sample: Mapping[str, Any],
+    values: Mapping[str, Any],
+    more: Iterable[str] = (),
+) -> Path:
+    """Write the folder of one figure: `<name>.png`, `<name>.tex` (the note) and `<name>.json`.
+
+    `sample` has the keys of `SAMPLE_KEYS`, which are the arguments of `figure_note`.
+    `values` holds every number that the figure shows: the points, lines or bars, the
+    axis labels and the statistics. The data file has the keys of `FIGURE_KEYS`, so a
+    reader can quote a number of the figure and does not run the code again.
+    """
+    if set(sample) != set(SAMPLE_KEYS):
+        raise ValueError(f"the sample of a figure has the keys {SAMPLE_KEYS}; got {sorted(sample)}")
+    more = list(more)
+    note = figure_note(data=data, source=source, more=more, **sample)
+    path = save_png(fig, Path(folder) / name / f"{name}.png")
+    save_note(path, note)
+    record = dict(zip(FIGURE_KEYS, (name, note, source, sample, values), strict=True))
+    text = json.dumps(_plain(record), indent=1, allow_nan=False, ensure_ascii=False)
+    path.with_suffix(".json").write_text(text + "\n", encoding="utf-8", newline="\n")
+    return path.parent
 
 
 def save_png(fig: Any, path: str | Path) -> Path:

@@ -7,8 +7,10 @@ from pathlib import Path
 from songs.common.paths import resolve_project_root
 
 EXHIBITS_FILE = Path("exhibits") / "exhibits.csv"
-COLUMNS = ("file", "command", "document", "name_in_document")
+COLUMNS = ("file", "command", "document")
 PRESENTATION = "presentation"
+# The files of the folder of a figure: the image, its note and its data. Each has the folder name.
+FIGURE_SUFFIXES = (".png", ".tex", ".json")
 
 
 def load_exhibits(root: Path | None = None) -> list[dict[str, str]]:
@@ -23,19 +25,15 @@ def load_exhibits(root: Path | None = None) -> list[dict[str, str]]:
 
 
 def copy_to_presentation(target: Path, root: Path | None = None) -> list[Path]:
-    """Copy each presentation exhibit to the new folder `target`, with the name the slides use.
+    """Copy the folder of each presentation figure into `target`, with the same name.
 
-    The note of a figure (the `.tex` file with the same name) goes with it. Raise
-    FileExistsError when `target` exists: a copy never writes over a file.
+    A folder that `target` holds already under that name gets the new files. The copy
+    touches no other file of `target`.
     """
     root = resolve_project_root(root)
-    rows = [row for row in load_exhibits(root) if row["document"] == PRESENTATION]
-    target.mkdir(parents=True)
     copies = []
-    for row in rows:
-        source, name = root / "exhibits" / row["file"], Path(row["name_in_document"])
-        copies.append(Path(shutil.copyfile(source, target / name)))
-        if source.with_suffix(".tex").is_file() and source.suffix != ".tex":
-            note = target / name.with_suffix(".tex")
-            copies.append(Path(shutil.copyfile(source.with_suffix(".tex"), note)))
+    for row in load_exhibits(root):
+        source = root / "exhibits" / row["file"]
+        if row["document"] == PRESENTATION and source.is_dir():
+            copies.append(Path(shutil.copytree(source, target / source.name, dirs_exist_ok=True)))
     return copies
