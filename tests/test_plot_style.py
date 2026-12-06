@@ -84,6 +84,8 @@ def test_figures_page_matches_module():
         row = f"| {region} | `{ps.REGION_COLORS[region]}` | `{ps.REGION_MARKERS[region]}` |"
         assert row in page
     assert f"{ps.NOTE_FONT_SIZE} pt (`NOTE_FONT_SIZE`)" in page
+    assert f"`{ps.POINT_LABEL_COLOR}` (`POINT_LABEL_COLOR`)" in page
+    assert f"{ps.POINT_LABEL_FONT_SIZE} pt (`POINT_LABEL_FONT_SIZE`)" in page
 
 
 def test_every_region_has_a_color_and_a_marker():

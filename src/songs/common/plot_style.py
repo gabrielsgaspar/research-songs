@@ -70,6 +70,10 @@ REGION_COLORS: dict[str, str] = {
 }
 REGION_MARKERS: dict[str, str] = dict(zip(REGION_COLORS, FAMILY_MARKERS.values(), strict=True))
 
+# The ISO3 code next to each point of a scatter with one point for each country.
+POINT_LABEL_FONT_SIZE = 6
+POINT_LABEL_COLOR = "#8c8c8c"
+
 NOTE_FONT_SIZE = 8
 NOTE_CHARACTERS_PER_INCH = 15
 

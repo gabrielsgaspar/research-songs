@@ -69,6 +69,8 @@ For a plot that is about neither families nor regions, use `CATEGORICAL` in orde
 
 Seven colors are hard to tell apart. So the marker is a second code for the family. Always draw the family marker with the family color. Label important points directly on the plot.
 
+A scatter with one point for each country draws the region marker with the region color. It writes the ISO3 code next to each point, in gray `#8c8c8c` (`POINT_LABEL_COLOR`) at 6 pt (`POINT_LABEL_FONT_SIZE`). These labels are the one text that is not black.
+
 ## Notes
 
 Every figure has a note under the plot. Make the text with `figure_note` and draw it with `add_note(fig, note)` before you save. Do not write a note by hand.
