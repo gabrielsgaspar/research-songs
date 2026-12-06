@@ -129,7 +129,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [LUX](../../countries/LUX/) | 8 | 2026-11-30 | dump_name, old_layout | genius, lrclib, old_pipeline | 573 |
 | [LVA](../../countries/LVA/) | 23 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, geniusru, held_songs, lrclib, old_pipeline, text_copies, textpesenok | 5831 |
 | [MAC](../../countries/MAC/) | 3 | 2026-11-30 | drop_copies, old_layout | old_pipeline, text_copies | 282 |
-| [MAR](../../countries/MAR/) | 31 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, aghanylyrics, fnanen, genius, held_songs, lrclib, old_pipeline, songnu, tarab_hf, text_copies | 8478 |
+| [MAR](../../countries/MAR/) | 33 | 2026-12-06 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, aghanylyrics, fnanen, genius, held_songs, lrclib, old_pipeline, songnu, tarab_hf, text_copies | 8480 |
 | [MCO](../../countries/MCO/) | 3 | 2026-12-01 | dump_name, old_layout | lrclib, old_pipeline | 80 |
 | [MDA](../../countries/MDA/) | 17 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, geniusru, held_songs, lrclib, old_pipeline, text_copies, textpesenok | 1034 |
 | [MDG](../../countries/MDG/) | 13 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies, tononkira | 1553 |
