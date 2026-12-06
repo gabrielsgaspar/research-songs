@@ -1788,6 +1788,8 @@ def would_add(
     other_country: frozenset[str] = frozenset(),
     new_artists: dict | None = None,
     musicbrainz: Path | None = None,
+    *,
+    year_range: tuple[int, int] | None = None,
 ) -> dict:
     """Decide which songs of the dump folder `dump` an import adds to the folder `country`.
 
@@ -1808,7 +1810,8 @@ def would_add(
 
     With a MusicBrainz folder `musicbrainz`, a song with no Discogs track is added too
     when `_musicbrainz_class` confirms it. Such a song has the class `MUSICBRAINZ_CLASS`,
-    and `by_musicbrainz` of the result counts the chosen ones.
+    and `by_musicbrainz` of the result counts the chosen ones. With `year_range`, keep only
+    matches whose catalog year falls between the two endpoints, inclusive.
     """
     secondary = discogs_roster.SecondaryArtists()
     variants = variant_keys(country, discogs, iso3, dump)
@@ -1885,9 +1888,16 @@ def would_add(
         country,
         {row["source_song_id"]: row["roster_artist_id"] for row in found if adds(row)},
     )
+    year_rejections: Counter[str] = Counter()
     for row in found:
         if row["source_song_id"] in copies:
             row["discogs_class"] = HELD_TEXT
+        elif year_range is not None and adds(row):
+            year = row["year"]
+            if year is None or not year_range[0] <= year <= year_range[1]:
+                reason = "no_catalog_year" if year is None else "outside_requested_years"
+                row["discogs_class"] = reason
+                year_rejections[reason] += 1
     chosen = {row["source_song_id"]: row for row in found if adds(row)}
     close_accepted = sum(row["discogs_class"] == "close" for row in chosen.values())
     discogs_counts = Counter(row["discogs_class"] for row in found)
@@ -1913,6 +1923,7 @@ def would_add(
             "review_rejected": discogs_counts["review_rejected"],
             ARTIST_OTHER_COUNTRY: discogs_counts[ARTIST_OTHER_COUNTRY],
             HELD_TEXT: discogs_counts[HELD_TEXT],
+            **year_rejections,
         },
         "by_year": dict(sorted(years.items())),
         "no_year": no_year,
@@ -2093,6 +2104,7 @@ def import_dump(
     countries: Path | None = None,
     reviewed: dict[tuple[str, ...], str] | None = None,
     repeat_reason: str | None = None,
+    year_range: tuple[int, int] | None = None,
 ) -> dict:
     """Add the songs of the newest dump that match a Discogs track of their roster artist.
 
@@ -2111,6 +2123,8 @@ def import_dump(
     the same dump for the same country needs `repeat_reason`; the reason goes to the
     notes of the record.
     """
+    if year_range is not None and year_range[0] > year_range[1]:
+        raise ValueError("the first requested year must not exceed the last")
     paths.check_iso3(iso3)
     dump = paths.latest_clean_dump_dir(data, source)
     earlier = paths.latest_country_songs_dir(data, iso3)
@@ -2140,7 +2154,16 @@ def import_dump(
         new_artists = discogs_roster.new_artists(data, discogs, iso3, dump=dump)
         musicbrainz = None if discogs_only else paths.latest_clean_catalog_dir(data, "musicbrainz")
         plan = would_add(
-            dump, earlier, discogs, source, iso3, reviewed, other_country, new_artists, musicbrainz
+            dump,
+            earlier,
+            discogs,
+            source,
+            iso3,
+            reviewed,
+            other_country,
+            new_artists,
+            musicbrainz,
+            year_range=year_range,
         )
         by_musicbrainz = plan["by_musicbrainz"]
         if musicbrainz is not None:
@@ -2177,6 +2200,9 @@ def import_dump(
             if r.get("country_tag") == discogs_roster.MUSICBRAINZ_TAG
         }
         dg_new = plan["new_artists"].keys() - mb_new
+        year_note = f" Requested years: {year_range[0]}-{year_range[1]}." if year_range else ""
+        if year_note:
+            record.notes = (record.notes + year_note).strip()
         manifests.write_manifest(
             data,
             out,
@@ -2196,6 +2222,7 @@ def import_dump(
             notes=(
                 f"Songs of {bulk_file} with a catalog track of their roster artist. "
                 f"Discogs tables: {discogs_label}."
+                + year_note
                 + (f" Artist countries: {paths.data_relative(data, table)}." if table else "")
             ),
         )

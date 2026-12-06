@@ -133,6 +133,7 @@ tests = ["tests/test_repo_rules.py::test_gitignore_keeps_project_paths"]
 [[check]]
 rule = "Every importer and every analysis reports its rows"
 tests = [
+    "tests/test_dump_match.py::test_import_keeps_only_matches_with_a_catalog_year_in_the_requested_range",
     "tests/test_review_workbooks.py::test_the_command_writes_the_country_tables_a_manifest_and_one_run_record",
     "tests/test_year_lookup.py::test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist",
     "tests/test_old_layout.py::test_the_command_maps_each_column_and_writes_a_manifest_and_one_run_record",

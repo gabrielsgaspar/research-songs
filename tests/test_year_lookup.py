@@ -401,6 +401,13 @@ def test_import_keeps_the_discogs_link_and_fills_its_year_and_adds_an_undated_re
     manifests.write_manifest(
         data, dump, "clean_dump", source="genius", inputs=["raw/genius/20260103/"]
     )
+    selected = dump_match.would_add(
+        dump, earlier, dg, "genius", "ISL", musicbrainz=mb, year_range=(1960, 1969)
+    )
+    assert set(selected["chosen"]) == {"a"}
+    assert selected["chosen"]["a"]["year_source"] == "musicbrainz"
+    assert selected["rejected"]["no_catalog_year"] == 1
+
     result = dump_match.import_dump(data, "genius", "ISL", dg, countries=tmp_path / "countries")
     out = result["path"]
     assert result["songs_added"] == 2

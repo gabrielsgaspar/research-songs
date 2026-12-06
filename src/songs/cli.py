@@ -36,6 +36,9 @@ score_app = typer.Typer(
     help="Topic scoring through the Batch API: prepare, submit (a person only) and collect.",
 )
 app.add_typer(score_app, name="score")
+YearsOption = Annotated[
+    str | None, typer.Option("--years", help="A year or a range of years: 1965 or 1960-1969.")
+]
 FolderArgument = Annotated[
     str,
     typer.Argument(
@@ -272,12 +275,13 @@ def lyrics_import_dump(
     repeat_reason: Annotated[
         str | None, typer.Option(help="Why this source needs another run.")
     ] = None,
+    years: YearsOption = None,
 ) -> None:
     """Import songs from the newest held dump using the country roster and track rules.
 
     Use Discogs first for artist country, track and year. MusicBrainz can supply a
     missing answer unless --discogs-only is set. The import writes one country
-    version and one run record.
+    version and one run record. With --years, add only songs dated in that range.
     """
     import os
 
@@ -304,6 +308,7 @@ def lyrics_import_dump(
             discogs_label=label,
             discogs_only=discogs_only,
             repeat_reason=repeat_reason,
+            year_range=_years(years),
         )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
@@ -801,9 +806,6 @@ def dumps_match(
 
 CountriesArgument = Annotated[
     list[str], typer.Argument(help="Country codes, three capital letters each.")
-]
-YearsOption = Annotated[
-    str | None, typer.Option("--years", help="A year or a range of years: 1965 or 1960-1969.")
 ]
 
 

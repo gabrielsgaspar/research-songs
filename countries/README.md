@@ -287,6 +287,8 @@ What the command does:
 
 The command prints the two commands that follow it. `songs dumps build` turns the raw folder into a dump, and `songs lyrics import-dump` adds the songs that match a Discogs track.
 
+To collect a thin decade from a held dump, use the same year range for the survey and the import. For example, add `--years 1950-1959` to `songs lyrics import-dump`. The importer checks the catalog year after matching the track. The run record gives the requested range and counts matches with no year or a year outside that range.
+
 ## Read a saved site
 
 Some sites are on this disk as saved pages, packed into `pages-*.tar.gz` parts. `songs dumps build` cannot read pages, so one command reads them first. `songs.stage_00_ingest.site_pages` reads the packed parts of every site, and one small module for each site reads its pages: `textpesenok`, `cuspajz`, `pesmarica`, `kyrgyzaudio`, `matinder`, `mediastar`, `georgianlyrics`, `geolyrics`, `gitimala`, `afghansonglyrics`, `aama` and `lyricslk` (`site_pages.SITES`). For example:
