@@ -61,7 +61,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [DMA](../../countries/DMA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 56 |
 | [DNK](../../countries/DNK/) | 18 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 39576 |
 | [DOM](../../countries/DOM/) | 25 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 8933 |
-| [DZA](../../countries/DZA/) | 20 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, text_copies | 6821 |
+| [DZA](../../countries/DZA/) | 22 | 2026-12-06 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, genius, held_songs, lrclib, old_pipeline, text_copies | 6824 |
 | [ECU](../../countries/ECU/) | 24 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 4956 |
 | [EGY](../../countries/EGY/) | 35 | 2026-12-03 | drop_copies, dump_name, held_title, manual_review, old_layout | aama, aghanilyrics, arabiclyrics_net, genius, held_songs, lrclib, old_pipeline, review_workbook, songnu, tarab_hf, text_copies | 21099 |
 | [ERI](../../countries/ERI/) | 2 | 2026-11-21 | old_layout | old_pipeline | 116 |
