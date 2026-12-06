@@ -25,12 +25,17 @@ def load_exhibits(root: Path | None = None) -> list[dict[str, str]]:
 def copy_to_presentation(target: Path, root: Path | None = None) -> list[Path]:
     """Copy each presentation exhibit to the new folder `target`, with the name the slides use.
 
-    Raise FileExistsError when `target` exists: a copy never writes over a file.
+    The note of a figure (the `.tex` file with the same name) goes with it. Raise
+    FileExistsError when `target` exists: a copy never writes over a file.
     """
     root = resolve_project_root(root)
     rows = [row for row in load_exhibits(root) if row["document"] == PRESENTATION]
     target.mkdir(parents=True)
-    return [
-        Path(shutil.copyfile(root / "exhibits" / row["file"], target / row["name_in_document"]))
-        for row in rows
-    ]
+    copies = []
+    for row in rows:
+        source, name = root / "exhibits" / row["file"], Path(row["name_in_document"])
+        copies.append(Path(shutil.copyfile(source, target / name)))
+        if source.with_suffix(".tex").is_file() and source.suffix != ".tex":
+            note = target / name.with_suffix(".tex")
+            copies.append(Path(shutil.copyfile(source.with_suffix(".tex"), note)))
+    return copies

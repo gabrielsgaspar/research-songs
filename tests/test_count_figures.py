@@ -61,7 +61,11 @@ def test_log_fit_finds_the_slope_and_a_robust_error():
 def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
     population, gdp, songs, artists = count_figures.build(release(tmp_path), tmp_path / "out")
     for report in (population, gdp, songs, artists):
-        assert (tmp_path / "out" / report["figure"]).read_bytes()[:4] == b"\x89PNG"
+        figure = tmp_path / "out" / report["figure"]
+        assert figure.read_bytes()[:4] == b"\x89PNG"
+        note = figure.with_suffix(".tex").read_text(encoding="utf-8")
+        assert f"Sample: {report['countries_out']} countries" in note
+        assert "Left out, no region (1): ZZZ." in note
         assert report["countries_in"] == 6
         assert report["left_out"]["no region"] == ["ZZZ"]
     assert population["countries_out"] == 4

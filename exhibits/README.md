@@ -4,7 +4,7 @@ Every figure and table that the paper or the presentation uses ([decision 0004](
 
 ```
 exhibits/
-  figures/    PNG files at 300 dpi
+  figures/    PNG files at 300 dpi, each with its note in a `.tex` file of the same name
   tables/     tables as text files (`.tex`)
 ```
 
@@ -20,4 +20,4 @@ The paper and the presentation live in `overleaf/`, which is local and not in Gi
 
 [`exhibits.csv`](exhibits.csv) lists each exhibit: the file, the command that makes it, the document that uses it, and the file name in that document. A test checks that the list and the folders agree.
 
-`uv run songs figures to-presentation` copies the presentation figures to a new folder in `overleaf/00_resources/plots/`, with the file names that the slides use. It never writes over a file.
+`uv run songs figures to-presentation` copies the presentation figures and their notes to a new folder in `overleaf/00_resources/plots/`, with the file names that the slides use. It never writes over a file.

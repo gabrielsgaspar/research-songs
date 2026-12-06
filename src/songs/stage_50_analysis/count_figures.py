@@ -117,8 +117,10 @@ def _report(path: Path, frame: pd.DataFrame, kept: pd.DataFrame, left_out: dict)
 
 
 def _finish(fig: Figure, path: Path, report: dict, note: dict) -> dict:
-    ps.add_note(
-        fig,
+    ps.legend_below(fig.axes[0])
+    ps.save_png(fig, path)
+    ps.save_note(
+        path,
         ps.figure_note(
             countries=report["countries_out"],
             songs=report["songs"],
@@ -127,7 +129,6 @@ def _finish(fig: Figure, path: Path, report: dict, note: dict) -> dict:
             **note,
         ),
     )
-    ps.save_png(fig, path)
     return report
 
 
@@ -149,9 +150,7 @@ def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> d
     ax = fig.subplots()
     for region, color in ps.REGION_COLORS.items():
         part = kept[kept["region_name"] == region]
-        ax.scatter(
-            part[column], part["songs"], color=color, marker=ps.REGION_MARKERS[region], label=region
-        )
+        ax.scatter(part[column], part["songs"], color=color, marker=ps.REGION_MARKER, label=region)
     for row in kept.itertuples():
         ax.annotate(
             row.country_iso3,
@@ -168,9 +167,8 @@ def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> d
     ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
     source = canonical(concept)
-    ax.set_xlabel(f"{name[0].upper()}{name[1:]} in {MACRO_YEAR}, {source.unit} (log scale)")
-    ax.set_ylabel("Songs (log scale)")
-    ax.legend(loc="best")
+    ax.set_xlabel(f"Log {name}")
+    ax.set_ylabel("Log songs")
     ax.text(
         0.02,
         0.97,
@@ -181,14 +179,16 @@ def scatter(countries: pd.DataFrame, name: str, folder: Path, release: str) -> d
     )
     note = {
         "data": f"Each point is one country: its eligible songs of all years, and songs with "
-        f"no year, against its {name} in {MACRO_YEAR}. The line is a least-squares fit of "
-        "log songs on the log of the horizontal variable.",
+        f"no year, against its {name} in {MACRO_YEAR} ({source.unit}). Both axes have a log "
+        f"scale. The line is a least-squares fit of log songs on log {name}. The plot gives "
+        "the number of countries, the slope with its standard error in parentheses, and "
+        "R squared.",
         "source": f"analysis release {release}; {source.source} ({source.version})",
         "first_year": int(kept["first_year"].min()),
         "last_year": int(kept["last_year"].max()),
         "more": [
-            "The standard error of the slope, in parentheses, is robust. With one row for "
-            "each country, this is the same as a cluster for each country."
+            "The standard error is robust. With one row for each country, this is the same "
+            "as a cluster for each country."
         ],
     }
     return _finish(fig, folder / file_name, report, note)
@@ -221,7 +221,6 @@ def decade_bars(decades: pd.DataFrame, column: str, folder: Path, release: str) 
         bottom += table[region].to_numpy()
     ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: ps.thousands(value)))
     ax.set_ylabel(column.capitalize())
-    ax.legend(loc="upper left")
     unit = (
         "eligible songs"
         if column == "songs"
