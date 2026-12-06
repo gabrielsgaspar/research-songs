@@ -1,0 +1,1872 @@
+{
+ "figure": "songs_needed_for_core_by_decade",
+ "note": "Notes: Each row is one country of the Extended sample that is not in the Core sample. Each column is one decade. The number in a cell is the eligible songs of the country in the decade. The color is the songs that the country still needs in the decade for the Core sample: 100 eligible songs minus its songs, or 0. A gray cell with no number is a decade that the Core rule does not require of the country: the rule starts with the first full decade after the independence year. The rows are in the order of the total songs needed. Source: analysis release 20261206; Old songs pipeline, lyrics_country_outputs.py: POST_1950_INDEPENDENCE_YEARS and FORMER_USSR_OR_YUGOSLAVIA_COUNTRIES, typed by hand. Sample: 38 countries, 1904 to 2026, 844,222 songs, of which 4,624 entered by exception. Left out, under 5,000 scored songs: 142 countries; the data file of the figure names them. Left out, in the Core sample: 27 countries; the data file of the figure names them. The songs of the sample are the eligible songs of these countries in all years, and their songs with no year. Countries that need no song, but that the release does not name Core (1): NGA.",
+ "source": "analysis release 20261206; Old songs pipeline, lyrics_country_outputs.py: POST_1950_INDEPENDENCE_YEARS and FORMER_USSR_OR_YUGOSLAVIA_COUNTRIES, typed by hand",
+ "sample": {
+  "countries": 38,
+  "first_year": 1904,
+  "last_year": 2026,
+  "songs": 844222,
+  "by_exception": 4624,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "ABW",
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ],
+   "in the Core sample": [
+    "ARG",
+    "AUT",
+    "BEL",
+    "BRA",
+    "CAN",
+    "CHL",
+    "CHN",
+    "CUB",
+    "CZE",
+    "DEU",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "IND",
+    "ITA",
+    "JAM",
+    "JPN",
+    "MEX",
+    "NLD",
+    "PER",
+    "PRT",
+    "RUS",
+    "SWE",
+    "USA",
+    "VEN"
+   ]
+  }
+ },
+ "values": {
+  "color": "Songs needed",
+  "songs_per_required_decade": 100,
+  "row_order": [
+   "NGA",
+   "ISR",
+   "IRL",
+   "HKG",
+   "MYS",
+   "NOR",
+   "PRI",
+   "COL",
+   "ROU",
+   "SRB",
+   "AUS",
+   "HRV",
+   "POL",
+   "TUR",
+   "HUN",
+   "BIH",
+   "DNK",
+   "CHE",
+   "KOR",
+   "SVN",
+   "ZAF",
+   "URY",
+   "EGY",
+   "VNM",
+   "BGR",
+   "LBN",
+   "IDN",
+   "TWN",
+   "ISL",
+   "NZL",
+   "DOM",
+   "UKR",
+   "PHL",
+   "SVK",
+   "LVA",
+   "IRN",
+   "THA",
+   "LTU"
+  ],
+  "need_no_song": [
+   "NGA"
+  ],
+  "country_names": {
+   "NGA": "Nigeria",
+   "ISR": "Israel",
+   "IRL": "Ireland",
+   "HKG": "Hong Kong SAR, China",
+   "MYS": "Malaysia",
+   "NOR": "Norway",
+   "PRI": "Puerto Rico (U.S.)",
+   "COL": "Colombia",
+   "ROU": "Romania",
+   "SRB": "Serbia",
+   "AUS": "Australia",
+   "HRV": "Croatia",
+   "POL": "Poland",
+   "TUR": "Türkiye",
+   "HUN": "Hungary",
+   "BIH": "Bosnia and Herzegovina",
+   "DNK": "Denmark",
+   "CHE": "Switzerland",
+   "KOR": "Korea, Rep.",
+   "SVN": "Slovenia",
+   "ZAF": "South Africa",
+   "URY": "Uruguay",
+   "EGY": "Egypt, Arab Rep.",
+   "VNM": "Viet Nam",
+   "BGR": "Bulgaria",
+   "LBN": "Lebanon",
+   "IDN": "Indonesia",
+   "TWN": "Taiwan, China",
+   "ISL": "Iceland",
+   "NZL": "New Zealand",
+   "DOM": "Dominican Republic",
+   "UKR": "Ukraine",
+   "PHL": "Philippines",
+   "SVK": "Slovak Republic",
+   "LVA": "Latvia",
+   "IRN": "Iran, Islamic Rep.",
+   "THA": "Thailand",
+   "LTU": "Lithuania"
+  },
+  "cells": [
+   {
+    "country_iso3": "NGA",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": null
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 1960,
+    "songs": 6,
+    "songs_needed": null
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 1970,
+    "songs": 100,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 1980,
+    "songs": 118,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 1990,
+    "songs": 178,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 2000,
+    "songs": 631,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NGA",
+    "decade": 2010,
+    "songs": 4843,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 1950,
+    "songs": 88,
+    "songs_needed": 12.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 1960,
+    "songs": 679,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 1970,
+    "songs": 1556,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 1980,
+    "songs": 2669,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 1990,
+    "songs": 4947,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 2000,
+    "songs": 7542,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISR",
+    "decade": 2010,
+    "songs": 6849,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 1950,
+    "songs": 85,
+    "songs_needed": 15.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 1960,
+    "songs": 528,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 1970,
+    "songs": 1053,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 1980,
+    "songs": 1610,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 1990,
+    "songs": 3364,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 2000,
+    "songs": 4841,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRL",
+    "decade": 2010,
+    "songs": 6190,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 1950,
+    "songs": 71,
+    "songs_needed": 29.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 1960,
+    "songs": 533,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 1970,
+    "songs": 2015,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 1980,
+    "songs": 4133,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 1990,
+    "songs": 8390,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 2000,
+    "songs": 7370,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HKG",
+    "decade": 2010,
+    "songs": 5745,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 1950,
+    "songs": 32,
+    "songs_needed": null
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 1960,
+    "songs": 69,
+    "songs_needed": 31.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 1970,
+    "songs": 197,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 1980,
+    "songs": 609,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 1990,
+    "songs": 2309,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 2000,
+    "songs": 2605,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "MYS",
+    "decade": 2010,
+    "songs": 2186,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 1950,
+    "songs": 51,
+    "songs_needed": 49.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 1960,
+    "songs": 180,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 1970,
+    "songs": 596,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 1980,
+    "songs": 1736,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 1990,
+    "songs": 5215,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 2000,
+    "songs": 11388,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NOR",
+    "decade": 2010,
+    "songs": 13993,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 1950,
+    "songs": 45,
+    "songs_needed": 55.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 1960,
+    "songs": 433,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 1970,
+    "songs": 573,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 1980,
+    "songs": 797,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 1990,
+    "songs": 1707,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 2000,
+    "songs": 4304,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PRI",
+    "decade": 2010,
+    "songs": 5526,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 1950,
+    "songs": 44,
+    "songs_needed": 56.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 1960,
+    "songs": 560,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 1970,
+    "songs": 1511,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 1980,
+    "songs": 2275,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 1990,
+    "songs": 4369,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 2000,
+    "songs": 6624,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "COL",
+    "decade": 2010,
+    "songs": 8198,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 1950,
+    "songs": 42,
+    "songs_needed": 58.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 1960,
+    "songs": 177,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 1970,
+    "songs": 270,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 1980,
+    "songs": 578,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 1990,
+    "songs": 1283,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 2000,
+    "songs": 4030,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ROU",
+    "decade": 2010,
+    "songs": 6940,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 1950,
+    "songs": 42,
+    "songs_needed": 58.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 1960,
+    "songs": 571,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 1970,
+    "songs": 2466,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 1980,
+    "songs": 6686,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 1990,
+    "songs": 9194,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 2000,
+    "songs": 9963,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SRB",
+    "decade": 2010,
+    "songs": 8449,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 1950,
+    "songs": 39,
+    "songs_needed": 61.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 1960,
+    "songs": 556,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 1970,
+    "songs": 1758,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 1980,
+    "songs": 4445,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 1990,
+    "songs": 8367,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 2000,
+    "songs": 19445,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "AUS",
+    "decade": 2010,
+    "songs": 35709,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 1950,
+    "songs": 39,
+    "songs_needed": 61.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 1960,
+    "songs": 466,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 1970,
+    "songs": 1731,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 1980,
+    "songs": 3398,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 1990,
+    "songs": 5232,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 2000,
+    "songs": 5913,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HRV",
+    "decade": 2010,
+    "songs": 5424,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 1950,
+    "songs": 37,
+    "songs_needed": 63.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 1960,
+    "songs": 647,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 1970,
+    "songs": 1324,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 1980,
+    "songs": 2163,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 1990,
+    "songs": 5934,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 2000,
+    "songs": 12624,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "POL",
+    "decade": 2010,
+    "songs": 25291,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 1950,
+    "songs": 29,
+    "songs_needed": 71.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 1960,
+    "songs": 226,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 1970,
+    "songs": 1254,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 1980,
+    "songs": 2270,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 1990,
+    "songs": 5517,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 2000,
+    "songs": 9388,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TUR",
+    "decade": 2010,
+    "songs": 11476,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 1950,
+    "songs": 28,
+    "songs_needed": 72.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 1960,
+    "songs": 119,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 1970,
+    "songs": 463,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 1980,
+    "songs": 788,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 1990,
+    "songs": 1801,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 2000,
+    "songs": 4028,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "HUN",
+    "decade": 2010,
+    "songs": 5446,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 1950,
+    "songs": 27,
+    "songs_needed": 73.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 1960,
+    "songs": 190,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 1970,
+    "songs": 724,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 1980,
+    "songs": 1564,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 1990,
+    "songs": 2410,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 2000,
+    "songs": 3267,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BIH",
+    "decade": 2010,
+    "songs": 2673,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 1950,
+    "songs": 24,
+    "songs_needed": 76.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 1960,
+    "songs": 220,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 1970,
+    "songs": 587,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 1980,
+    "songs": 1501,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 1990,
+    "songs": 3548,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 2000,
+    "songs": 7815,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DNK",
+    "decade": 2010,
+    "songs": 11729,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 1950,
+    "songs": 32,
+    "songs_needed": 68.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 1960,
+    "songs": 86,
+    "songs_needed": 14.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 1970,
+    "songs": 420,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 1980,
+    "songs": 811,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 1990,
+    "songs": 1510,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 2000,
+    "songs": 3885,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "CHE",
+    "decade": 2010,
+    "songs": 7401,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 1950,
+    "songs": 17,
+    "songs_needed": 83.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 1960,
+    "songs": 184,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 1970,
+    "songs": 1209,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 1980,
+    "songs": 2143,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 1990,
+    "songs": 4806,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 2000,
+    "songs": 10171,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "KOR",
+    "decade": 2010,
+    "songs": 20830,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 1950,
+    "songs": 17,
+    "songs_needed": 83.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 1960,
+    "songs": 112,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 1970,
+    "songs": 295,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 1980,
+    "songs": 748,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 1990,
+    "songs": 1663,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 2000,
+    "songs": 1679,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVN",
+    "decade": 2010,
+    "songs": 1538,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 1950,
+    "songs": 16,
+    "songs_needed": 84.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 1960,
+    "songs": 141,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 1970,
+    "songs": 279,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 1980,
+    "songs": 554,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 1990,
+    "songs": 1121,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 2000,
+    "songs": 3123,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ZAF",
+    "decade": 2010,
+    "songs": 6496,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 1950,
+    "songs": 15,
+    "songs_needed": 85.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 1960,
+    "songs": 417,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 1970,
+    "songs": 544,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 1980,
+    "songs": 776,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 1990,
+    "songs": 986,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 2000,
+    "songs": 1842,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "URY",
+    "decade": 2010,
+    "songs": 1485,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 1950,
+    "songs": 14,
+    "songs_needed": 86.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 1960,
+    "songs": 155,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 1970,
+    "songs": 271,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 1980,
+    "songs": 474,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 1990,
+    "songs": 1150,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 2000,
+    "songs": 2191,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "EGY",
+    "decade": 2010,
+    "songs": 2423,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 1950,
+    "songs": 7,
+    "songs_needed": 93.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 1960,
+    "songs": 175,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 1970,
+    "songs": 160,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 1980,
+    "songs": 556,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 1990,
+    "songs": 1807,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 2000,
+    "songs": 1474,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "VNM",
+    "decade": 2010,
+    "songs": 1070,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 1950,
+    "songs": 4,
+    "songs_needed": 96.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 1960,
+    "songs": 175,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 1970,
+    "songs": 502,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 1980,
+    "songs": 961,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 1990,
+    "songs": 3446,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 2000,
+    "songs": 7135,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "BGR",
+    "decade": 2010,
+    "songs": 4156,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 1950,
+    "songs": 24,
+    "songs_needed": 76.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 1960,
+    "songs": 78,
+    "songs_needed": 22.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 1970,
+    "songs": 203,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 1980,
+    "songs": 304,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 1990,
+    "songs": 774,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 2000,
+    "songs": 2184,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LBN",
+    "decade": 2010,
+    "songs": 1891,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 1960,
+    "songs": 158,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 1970,
+    "songs": 868,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 1980,
+    "songs": 1666,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 1990,
+    "songs": 3273,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 2000,
+    "songs": 6675,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IDN",
+    "decade": 2010,
+    "songs": 6950,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 1960,
+    "songs": 316,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 1970,
+    "songs": 2281,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 1980,
+    "songs": 7106,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 1990,
+    "songs": 15498,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 2000,
+    "songs": 14259,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "TWN",
+    "decade": 2010,
+    "songs": 12019,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 1950,
+    "songs": 20,
+    "songs_needed": 80.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 1960,
+    "songs": 71,
+    "songs_needed": 29.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 1970,
+    "songs": 110,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 1980,
+    "songs": 211,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 1990,
+    "songs": 582,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 2000,
+    "songs": 1164,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "ISL",
+    "decade": 2010,
+    "songs": 1923,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 1950,
+    "songs": 3,
+    "songs_needed": 97.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 1960,
+    "songs": 76,
+    "songs_needed": 24.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 1970,
+    "songs": 208,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 1980,
+    "songs": 629,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 1990,
+    "songs": 1001,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 2000,
+    "songs": 3136,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "NZL",
+    "decade": 2010,
+    "songs": 4679,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 1950,
+    "songs": 17,
+    "songs_needed": 83.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 1960,
+    "songs": 38,
+    "songs_needed": 62.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 1970,
+    "songs": 222,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 1980,
+    "songs": 714,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 1990,
+    "songs": 1598,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 2000,
+    "songs": 2119,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "DOM",
+    "decade": 2010,
+    "songs": 1406,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 1950,
+    "songs": 12,
+    "songs_needed": 88.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 1960,
+    "songs": 46,
+    "songs_needed": 54.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 1970,
+    "songs": 73,
+    "songs_needed": 27.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 1980,
+    "songs": 130,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 1990,
+    "songs": 2264,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 2000,
+    "songs": 6551,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "UKR",
+    "decade": 2010,
+    "songs": 6574,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 1960,
+    "songs": 26,
+    "songs_needed": 74.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 1970,
+    "songs": 256,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 1980,
+    "songs": 490,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 1990,
+    "songs": 1301,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 2000,
+    "songs": 3173,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "PHL",
+    "decade": 2010,
+    "songs": 2716,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 1950,
+    "songs": 6,
+    "songs_needed": 94.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 1960,
+    "songs": 14,
+    "songs_needed": 86.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 1970,
+    "songs": 149,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 1980,
+    "songs": 601,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 1990,
+    "songs": 1696,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 2000,
+    "songs": 3791,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "SVK",
+    "decade": 2010,
+    "songs": 3878,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 1960,
+    "songs": 17,
+    "songs_needed": 83.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 1970,
+    "songs": 161,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 1980,
+    "songs": 240,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 1990,
+    "songs": 822,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 2000,
+    "songs": 1810,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LVA",
+    "decade": 2010,
+    "songs": 1556,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 1960,
+    "songs": 13,
+    "songs_needed": 87.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 1970,
+    "songs": 158,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 1980,
+    "songs": 163,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 1990,
+    "songs": 918,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 2000,
+    "songs": 1292,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "IRN",
+    "decade": 2010,
+    "songs": 1886,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 1950,
+    "songs": 7,
+    "songs_needed": 93.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 1960,
+    "songs": 18,
+    "songs_needed": 82.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 1970,
+    "songs": 55,
+    "songs_needed": 45.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 1980,
+    "songs": 597,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 1990,
+    "songs": 1291,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 2000,
+    "songs": 2694,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "THA",
+    "decade": 2010,
+    "songs": 2148,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 1950,
+    "songs": 0,
+    "songs_needed": 100.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 1960,
+    "songs": 2,
+    "songs_needed": 98.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 1970,
+    "songs": 27,
+    "songs_needed": 73.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 1980,
+    "songs": 53,
+    "songs_needed": 47.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 1990,
+    "songs": 794,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 2000,
+    "songs": 1842,
+    "songs_needed": 0.0
+   },
+   {
+    "country_iso3": "LTU",
+    "decade": 2010,
+    "songs": 1462,
+    "songs_needed": 0.0
+   }
+  ]
+ }
+}

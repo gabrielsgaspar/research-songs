@@ -1,0 +1,7722 @@
+{
+ "figure": "topic_trends_family_d_extended",
+ "note": "Notes: Each panel is one topic of family D Society, power & material life: its mean score (0 to 100) by year, in the sample Extended. The label of a panel is the topic. Source: analysis release 20261206. Sample: 65 countries, 1950 to 2019, 3,669,509 songs, of which 2,659 entered by exception. Left out, under 5,000 scored songs: 141 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (3,559 country-years of 65 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 65,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 3669509,
+  "by_exception": 2659,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 3.0346197326,
+    "low": 2.6414584047,
+    "high": 3.4277810606,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1951,
+    "value": 3.1179133006,
+    "low": 2.7239187474,
+    "high": 3.5119078539,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1952,
+    "value": 3.2414010816,
+    "low": 2.8454939293,
+    "high": 3.6373082339,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1953,
+    "value": 3.4020385453,
+    "low": 3.014326565,
+    "high": 3.7897505256,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1954,
+    "value": 3.3891369622,
+    "low": 3.0342298885,
+    "high": 3.7440440359,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1955,
+    "value": 3.3533951801,
+    "low": 3.0323566779,
+    "high": 3.6744336822,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1956,
+    "value": 3.2147620839,
+    "low": 2.9320155362,
+    "high": 3.4975086316,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1957,
+    "value": 3.0595191685,
+    "low": 2.8151444858,
+    "high": 3.3038938513,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1958,
+    "value": 2.9242757611,
+    "low": 2.70063796,
+    "high": 3.1479135623,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1959,
+    "value": 2.8282510518,
+    "low": 2.6231770761,
+    "high": 3.0333250276,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1960,
+    "value": 2.8625870667,
+    "low": 2.6649623628,
+    "high": 3.0602117706,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1961,
+    "value": 2.912471728,
+    "low": 2.7187969159,
+    "high": 3.1061465401,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1962,
+    "value": 3.0032751909,
+    "low": 2.8132125796,
+    "high": 3.1933378022,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1963,
+    "value": 3.1835168308,
+    "low": 2.9950182806,
+    "high": 3.372015381,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1964,
+    "value": 3.3880172172,
+    "low": 3.2000021258,
+    "high": 3.5760323086,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1965,
+    "value": 3.5250330097,
+    "low": 3.341604941,
+    "high": 3.7084610784,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1966,
+    "value": 3.7822666282,
+    "low": 3.6011718649,
+    "high": 3.9633613915,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1967,
+    "value": 3.9738731208,
+    "low": 3.796810587,
+    "high": 4.1509356546,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1968,
+    "value": 4.1402322162,
+    "low": 3.9673152436,
+    "high": 4.3131491887,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1969,
+    "value": 4.4398767359,
+    "low": 4.2645561679,
+    "high": 4.6151973039,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1970,
+    "value": 4.7559034324,
+    "low": 4.5757746663,
+    "high": 4.9360321985,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1971,
+    "value": 4.8983600323,
+    "low": 4.7180722727,
+    "high": 5.0786477919,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1972,
+    "value": 4.9824445094,
+    "low": 4.8024937731,
+    "high": 5.1623952457,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1973,
+    "value": 5.0873718985,
+    "low": 4.9072778197,
+    "high": 5.2674659773,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1974,
+    "value": 5.0607715353,
+    "low": 4.8836718931,
+    "high": 5.2378711775,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1975,
+    "value": 5.0503578314,
+    "low": 4.8756818585,
+    "high": 5.2250338043,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1976,
+    "value": 5.127992151,
+    "low": 4.9536197908,
+    "high": 5.3023645112,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1977,
+    "value": 5.204261091,
+    "low": 5.0311549451,
+    "high": 5.377367237,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1978,
+    "value": 5.1586804754,
+    "low": 4.989961696,
+    "high": 5.3273992548,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1979,
+    "value": 5.1809706621,
+    "low": 5.0170912648,
+    "high": 5.3448500593,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1980,
+    "value": 5.1979738261,
+    "low": 5.0394007955,
+    "high": 5.3565468567,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1981,
+    "value": 5.2051484695,
+    "low": 5.0507112755,
+    "high": 5.3595856635,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1982,
+    "value": 5.23476306,
+    "low": 5.0829831135,
+    "high": 5.3865430064,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1983,
+    "value": 5.2873467033,
+    "low": 5.1365269892,
+    "high": 5.4381664174,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1984,
+    "value": 5.2901745288,
+    "low": 5.1407212696,
+    "high": 5.4396277879,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1985,
+    "value": 5.2808207714,
+    "low": 5.1330181053,
+    "high": 5.4286234375,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1986,
+    "value": 5.3230652636,
+    "low": 5.1768998607,
+    "high": 5.4692306666,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1987,
+    "value": 5.3696228671,
+    "low": 5.2264763592,
+    "high": 5.512769375,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1988,
+    "value": 5.4558602704,
+    "low": 5.3151465863,
+    "high": 5.5965739545,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1989,
+    "value": 5.6237640047,
+    "low": 5.4845803259,
+    "high": 5.7629476835,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1990,
+    "value": 5.7786052914,
+    "low": 5.6413533406,
+    "high": 5.9158572422,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1991,
+    "value": 5.8331785751,
+    "low": 5.7004015883,
+    "high": 5.965955562,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1992,
+    "value": 5.8705533611,
+    "low": 5.742693422,
+    "high": 5.9984133003,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1993,
+    "value": 5.862529471,
+    "low": 5.7405927105,
+    "high": 5.9844662315,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1994,
+    "value": 5.7914893807,
+    "low": 5.6757600404,
+    "high": 5.907218721,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1995,
+    "value": 5.737945384,
+    "low": 5.6273105918,
+    "high": 5.8485801762,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1996,
+    "value": 5.7219775339,
+    "low": 5.6149440969,
+    "high": 5.829010971,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1997,
+    "value": 5.7030475265,
+    "low": 5.5988468149,
+    "high": 5.807248238,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1998,
+    "value": 5.6749659115,
+    "low": 5.5732058481,
+    "high": 5.776725975,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1999,
+    "value": 5.6888305922,
+    "low": 5.5890097319,
+    "high": 5.7886514524,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2000,
+    "value": 5.6881350844,
+    "low": 5.5910626343,
+    "high": 5.7852075345,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2001,
+    "value": 5.6815481333,
+    "low": 5.5876415931,
+    "high": 5.7754546736,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2002,
+    "value": 5.7394303057,
+    "low": 5.6476462913,
+    "high": 5.8312143201,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2003,
+    "value": 5.7984651089,
+    "low": 5.7088035958,
+    "high": 5.8881266221,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2004,
+    "value": 5.8829967361,
+    "low": 5.7951219073,
+    "high": 5.9708715648,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2005,
+    "value": 5.9526540089,
+    "low": 5.8661207668,
+    "high": 6.0391872511,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2006,
+    "value": 6.0143677662,
+    "low": 5.9284817916,
+    "high": 6.1002537409,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2007,
+    "value": 5.9823298421,
+    "low": 5.8977857915,
+    "high": 6.0668738927,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2008,
+    "value": 5.9501353094,
+    "low": 5.8666609004,
+    "high": 6.0336097184,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2009,
+    "value": 5.9030565602,
+    "low": 5.8210010893,
+    "high": 5.9851120312,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2010,
+    "value": 5.9098897092,
+    "low": 5.8289600942,
+    "high": 5.9908193241,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2011,
+    "value": 5.8903934784,
+    "low": 5.8110201664,
+    "high": 5.9697667904,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2012,
+    "value": 5.9256946562,
+    "low": 5.8473025833,
+    "high": 6.0040867292,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2013,
+    "value": 5.963314244,
+    "low": 5.886180299,
+    "high": 6.0404481889,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2014,
+    "value": 6.0130106567,
+    "low": 5.9365018349,
+    "high": 6.0895194785,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2015,
+    "value": 6.0156805978,
+    "low": 5.9402539072,
+    "high": 6.0911072884,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2016,
+    "value": 5.9987570337,
+    "low": 5.9245146773,
+    "high": 6.07299939,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2017,
+    "value": 5.955197377,
+    "low": 5.8822605296,
+    "high": 6.0281342244,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2018,
+    "value": 5.9554877033,
+    "low": 5.8827954411,
+    "high": 6.0281799654,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2019,
+    "value": 5.8959470615,
+    "low": 5.824355736,
+    "high": 5.9675383871,
+    "line": "Song-weighted",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1950,
+    "value": 3.0220292773,
+    "low": 2.0546571212,
+    "high": 3.9894014335,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1951,
+    "value": 3.0617349963,
+    "low": 2.0826523607,
+    "high": 4.0408176318,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1952,
+    "value": 3.2491359484,
+    "low": 2.1767046945,
+    "high": 4.3215672023,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1953,
+    "value": 3.3994636612,
+    "low": 2.3446449421,
+    "high": 4.4542823802,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1954,
+    "value": 3.4143175251,
+    "low": 2.3732858716,
+    "high": 4.4553491786,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1955,
+    "value": 3.4048086959,
+    "low": 2.4610354381,
+    "high": 4.3485819537,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1956,
+    "value": 3.3282839033,
+    "low": 2.4549030801,
+    "high": 4.2016647265,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1957,
+    "value": 3.179175846,
+    "low": 2.4807820571,
+    "high": 3.8775696348,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1958,
+    "value": 3.0488435171,
+    "low": 2.4224556228,
+    "high": 3.6752314114,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1959,
+    "value": 2.9820561393,
+    "low": 2.4036512288,
+    "high": 3.5604610498,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1960,
+    "value": 3.0449151273,
+    "low": 2.4077316324,
+    "high": 3.6820986223,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1961,
+    "value": 3.0912784305,
+    "low": 2.4713902678,
+    "high": 3.7111665932,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1962,
+    "value": 3.1611412184,
+    "low": 2.5223562386,
+    "high": 3.7999261982,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1963,
+    "value": 3.2674875137,
+    "low": 2.5778627531,
+    "high": 3.9571122743,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1964,
+    "value": 3.4076541507,
+    "low": 2.7064338105,
+    "high": 4.108874491,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1965,
+    "value": 3.5326083987,
+    "low": 2.8578994324,
+    "high": 4.2073173651,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1966,
+    "value": 3.7488323742,
+    "low": 3.0384843914,
+    "high": 4.459180357,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1967,
+    "value": 3.9237105332,
+    "low": 3.1318328567,
+    "high": 4.7155882096,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1968,
+    "value": 4.2314732057,
+    "low": 3.3901415346,
+    "high": 5.0728048768,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1969,
+    "value": 4.589512037,
+    "low": 3.6423483924,
+    "high": 5.5366756816,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1970,
+    "value": 4.7873420564,
+    "low": 3.7940969663,
+    "high": 5.7805871465,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1971,
+    "value": 4.9709744026,
+    "low": 3.92829867,
+    "high": 6.0136501352,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1972,
+    "value": 5.1555954122,
+    "low": 4.0971014581,
+    "high": 6.2140893662,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1973,
+    "value": 5.2905722862,
+    "low": 4.1490937028,
+    "high": 6.4320508695,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1974,
+    "value": 5.2765786207,
+    "low": 4.1257465143,
+    "high": 6.4274107271,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1975,
+    "value": 5.3930089081,
+    "low": 4.2020009416,
+    "high": 6.5840168747,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1976,
+    "value": 5.4907860495,
+    "low": 4.2915810592,
+    "high": 6.6899910398,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1977,
+    "value": 5.4502520468,
+    "low": 4.2757849619,
+    "high": 6.6247191318,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1978,
+    "value": 5.2981469873,
+    "low": 4.2287348544,
+    "high": 6.3675591201,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1979,
+    "value": 5.2445647645,
+    "low": 4.2605310368,
+    "high": 6.2285984922,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1980,
+    "value": 5.1100485224,
+    "low": 4.2345681481,
+    "high": 5.9855288968,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1981,
+    "value": 5.0310411706,
+    "low": 4.2050073097,
+    "high": 5.8570750315,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1982,
+    "value": 5.0872230555,
+    "low": 4.2956941213,
+    "high": 5.8787519897,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1983,
+    "value": 5.072622398,
+    "low": 4.310524594,
+    "high": 5.8347202019,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1984,
+    "value": 5.0580003624,
+    "low": 4.293070677,
+    "high": 5.8229300478,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1985,
+    "value": 5.0228541595,
+    "low": 4.2667341415,
+    "high": 5.7789741776,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1986,
+    "value": 5.0223047998,
+    "low": 4.2871553671,
+    "high": 5.7574542326,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1987,
+    "value": 4.9385010696,
+    "low": 4.2483676778,
+    "high": 5.6286344613,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1988,
+    "value": 4.985220161,
+    "low": 4.3216225027,
+    "high": 5.6488178193,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1989,
+    "value": 5.1317077936,
+    "low": 4.4593233786,
+    "high": 5.8040922086,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1990,
+    "value": 5.3024883138,
+    "low": 4.6181362712,
+    "high": 5.9868403563,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1991,
+    "value": 5.2537242025,
+    "low": 4.5820106439,
+    "high": 5.9254377612,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1992,
+    "value": 5.2393966225,
+    "low": 4.5768056754,
+    "high": 5.9019875695,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1993,
+    "value": 5.2882499942,
+    "low": 4.5782650427,
+    "high": 5.9982349457,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1994,
+    "value": 5.0964489382,
+    "low": 4.4284073104,
+    "high": 5.7644905659,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1995,
+    "value": 4.9390121245,
+    "low": 4.2873302957,
+    "high": 5.5906939532,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1996,
+    "value": 4.9144151885,
+    "low": 4.2551004791,
+    "high": 5.5737298979,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1997,
+    "value": 4.8778912073,
+    "low": 4.1925894849,
+    "high": 5.5631929297,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1998,
+    "value": 4.7720249131,
+    "low": 4.1108506047,
+    "high": 5.4331992215,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1999,
+    "value": 4.8082601516,
+    "low": 4.1320639311,
+    "high": 5.4844563721,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2000,
+    "value": 4.7946529223,
+    "low": 4.13676523,
+    "high": 5.4525406145,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2001,
+    "value": 4.8050413907,
+    "low": 4.169963278,
+    "high": 5.4401195035,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2002,
+    "value": 4.8856766207,
+    "low": 4.2655713224,
+    "high": 5.5057819189,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2003,
+    "value": 4.9226126476,
+    "low": 4.314831821,
+    "high": 5.5303934743,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2004,
+    "value": 4.9991847233,
+    "low": 4.3861255646,
+    "high": 5.6122438819,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2005,
+    "value": 5.0496511265,
+    "low": 4.4232517012,
+    "high": 5.6760505518,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2006,
+    "value": 5.1281094544,
+    "low": 4.4881676845,
+    "high": 5.7680512244,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2007,
+    "value": 5.1154837825,
+    "low": 4.4811439284,
+    "high": 5.7498236367,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2008,
+    "value": 5.1692198916,
+    "low": 4.5536500295,
+    "high": 5.7847897537,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2009,
+    "value": 5.179947792,
+    "low": 4.5905025734,
+    "high": 5.7693930105,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2010,
+    "value": 5.2454215326,
+    "low": 4.669698474,
+    "high": 5.8211445911,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2011,
+    "value": 5.2649782844,
+    "low": 4.7065193122,
+    "high": 5.8234372565,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2012,
+    "value": 5.2931424678,
+    "low": 4.7581745796,
+    "high": 5.8281103561,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2013,
+    "value": 5.2567960035,
+    "low": 4.7397446989,
+    "high": 5.7738473081,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2014,
+    "value": 5.2581218679,
+    "low": 4.7558188662,
+    "high": 5.7604248697,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2015,
+    "value": 5.2293169397,
+    "low": 4.7430604047,
+    "high": 5.7155734747,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2016,
+    "value": 5.1973631182,
+    "low": 4.7246684464,
+    "high": 5.67005779,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2017,
+    "value": 5.1487795525,
+    "low": 4.6891914014,
+    "high": 5.6083677036,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2018,
+    "value": 5.1712443483,
+    "low": 4.7139277553,
+    "high": 5.6285609414,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 2019,
+    "value": 5.1502224498,
+    "low": 4.6927445741,
+    "high": 5.6077003256,
+    "line": "Equal per country",
+    "topic_id": "T21",
+    "topic": "Social injustice & inequality"
+   },
+   {
+    "year": 1950,
+    "value": 1.6931389461,
+    "low": 1.4488937908,
+    "high": 1.9373841013,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1951,
+    "value": 1.7094199282,
+    "low": 1.4611555916,
+    "high": 1.9576842648,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1952,
+    "value": 1.7609526641,
+    "low": 1.5059247806,
+    "high": 2.0159805477,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1953,
+    "value": 1.8142478514,
+    "low": 1.5734998546,
+    "high": 2.0549958482,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1954,
+    "value": 1.8199010053,
+    "low": 1.5926910566,
+    "high": 2.047110954,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1955,
+    "value": 1.7957267323,
+    "low": 1.586023034,
+    "high": 2.0054304305,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1956,
+    "value": 1.7636686581,
+    "low": 1.5781427931,
+    "high": 1.9491945231,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1957,
+    "value": 1.6914853284,
+    "low": 1.5361504105,
+    "high": 1.8468202462,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1958,
+    "value": 1.6186508247,
+    "low": 1.4787419931,
+    "high": 1.7585596564,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1959,
+    "value": 1.637771365,
+    "low": 1.5045760424,
+    "high": 1.7709666876,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1960,
+    "value": 1.7036861231,
+    "low": 1.567723337,
+    "high": 1.8396489093,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1961,
+    "value": 1.7717583206,
+    "low": 1.6345548299,
+    "high": 1.9089618113,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1962,
+    "value": 1.8523675822,
+    "low": 1.7142119721,
+    "high": 1.9905231922,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1963,
+    "value": 2.0047855354,
+    "low": 1.8640411434,
+    "high": 2.1455299273,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1964,
+    "value": 2.1099541948,
+    "low": 1.9705803778,
+    "high": 2.2493280118,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1965,
+    "value": 2.2106914191,
+    "low": 2.0718845837,
+    "high": 2.3494982545,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1966,
+    "value": 2.3245555531,
+    "low": 2.1885668942,
+    "high": 2.4605442121,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1967,
+    "value": 2.4823421266,
+    "low": 2.3451893907,
+    "high": 2.6194948625,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1968,
+    "value": 2.5590967302,
+    "low": 2.4251773241,
+    "high": 2.6930161363,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1969,
+    "value": 2.755162901,
+    "low": 2.6183510197,
+    "high": 2.8919747822,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1970,
+    "value": 2.9639067143,
+    "low": 2.8214414857,
+    "high": 3.1063719428,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1971,
+    "value": 3.0850765922,
+    "low": 2.9408395566,
+    "high": 3.2293136279,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1972,
+    "value": 3.1246465646,
+    "low": 2.9812494998,
+    "high": 3.2680436294,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1973,
+    "value": 3.2153095926,
+    "low": 3.070096622,
+    "high": 3.3605225632,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1974,
+    "value": 3.1737540367,
+    "low": 3.0324940624,
+    "high": 3.315014011,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1975,
+    "value": 3.1564028983,
+    "low": 3.018021968,
+    "high": 3.2947838286,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1976,
+    "value": 3.1839845828,
+    "low": 3.0466947212,
+    "high": 3.3212744443,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1977,
+    "value": 3.2116579765,
+    "low": 3.0770140992,
+    "high": 3.3463018538,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1978,
+    "value": 3.1745209064,
+    "low": 3.0440154652,
+    "high": 3.3050263476,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1979,
+    "value": 3.2073344135,
+    "low": 3.0797984762,
+    "high": 3.3348703509,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1980,
+    "value": 3.2804721055,
+    "low": 3.1553292617,
+    "high": 3.4056149493,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1981,
+    "value": 3.3437212602,
+    "low": 3.2203715135,
+    "high": 3.4670710069,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1982,
+    "value": 3.4451554681,
+    "low": 3.3209826814,
+    "high": 3.5693282547,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1983,
+    "value": 3.5206543497,
+    "low": 3.396639932,
+    "high": 3.6446687674,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1984,
+    "value": 3.563378913,
+    "low": 3.439625765,
+    "high": 3.687132061,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1985,
+    "value": 3.5470646144,
+    "low": 3.425357174,
+    "high": 3.6687720548,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1986,
+    "value": 3.5690478807,
+    "low": 3.4492279689,
+    "high": 3.6888677924,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1987,
+    "value": 3.5533794839,
+    "low": 3.4376152457,
+    "high": 3.669143722,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1988,
+    "value": 3.5759553298,
+    "low": 3.4628901563,
+    "high": 3.6890205034,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1989,
+    "value": 3.6338194107,
+    "low": 3.5231220058,
+    "high": 3.7445168157,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1990,
+    "value": 3.6790398169,
+    "low": 3.5712601331,
+    "high": 3.7868195008,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1991,
+    "value": 3.6584248846,
+    "low": 3.5555634292,
+    "high": 3.76128634,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1992,
+    "value": 3.6447554213,
+    "low": 3.5466591851,
+    "high": 3.7428516576,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1993,
+    "value": 3.5977443675,
+    "low": 3.5051364788,
+    "high": 3.6903522562,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1994,
+    "value": 3.5256475747,
+    "low": 3.438085761,
+    "high": 3.6132093884,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1995,
+    "value": 3.4974830607,
+    "low": 3.413451735,
+    "high": 3.5815143863,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1996,
+    "value": 3.4857849624,
+    "low": 3.4042995097,
+    "high": 3.5672704151,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1997,
+    "value": 3.4884406433,
+    "low": 3.4086168142,
+    "high": 3.5682644723,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1998,
+    "value": 3.4988889856,
+    "low": 3.420417553,
+    "high": 3.5773604181,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1999,
+    "value": 3.535126295,
+    "low": 3.4578707707,
+    "high": 3.6123818193,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2000,
+    "value": 3.5411652724,
+    "low": 3.4661862683,
+    "high": 3.6161442766,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2001,
+    "value": 3.5847757769,
+    "low": 3.5113089591,
+    "high": 3.6582425946,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2002,
+    "value": 3.6678010196,
+    "low": 3.595073704,
+    "high": 3.7405283351,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2003,
+    "value": 3.7360661652,
+    "low": 3.6643372278,
+    "high": 3.8077951026,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2004,
+    "value": 3.8028078677,
+    "low": 3.7320604831,
+    "high": 3.8735552523,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2005,
+    "value": 3.8438785841,
+    "low": 3.7741912892,
+    "high": 3.9135658791,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2006,
+    "value": 3.8450493771,
+    "low": 3.7766038562,
+    "high": 3.913494898,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2007,
+    "value": 3.7781110823,
+    "low": 3.7115628992,
+    "high": 3.8446592653,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2008,
+    "value": 3.7159928533,
+    "low": 3.6508717872,
+    "high": 3.7811139194,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2009,
+    "value": 3.6570651828,
+    "low": 3.5933672618,
+    "high": 3.7207631039,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2010,
+    "value": 3.6468772967,
+    "low": 3.5839378774,
+    "high": 3.7098167159,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2011,
+    "value": 3.6193350752,
+    "low": 3.557471883,
+    "high": 3.6811982674,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2012,
+    "value": 3.6299932285,
+    "low": 3.5687586583,
+    "high": 3.6912277987,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2013,
+    "value": 3.6280949789,
+    "low": 3.5679747198,
+    "high": 3.688215238,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2014,
+    "value": 3.6365426822,
+    "low": 3.5771318587,
+    "high": 3.6959535057,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2015,
+    "value": 3.604567395,
+    "low": 3.546366633,
+    "high": 3.6627681569,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2016,
+    "value": 3.5637708664,
+    "low": 3.5069235399,
+    "high": 3.6206181929,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2017,
+    "value": 3.4868295957,
+    "low": 3.4316346935,
+    "high": 3.542024498,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2018,
+    "value": 3.4783395238,
+    "low": 3.4234014867,
+    "high": 3.533277561,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2019,
+    "value": 3.4221261687,
+    "low": 3.3682780458,
+    "high": 3.4759742917,
+    "line": "Song-weighted",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1950,
+    "value": 1.5798492871,
+    "low": 1.1240369138,
+    "high": 2.0356616604,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1951,
+    "value": 1.5635443768,
+    "low": 1.13258871,
+    "high": 1.9945000436,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1952,
+    "value": 1.6780163372,
+    "low": 1.1877540621,
+    "high": 2.1682786123,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1953,
+    "value": 1.7218245307,
+    "low": 1.2232832033,
+    "high": 2.220365858,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1954,
+    "value": 1.7539618333,
+    "low": 1.2574549176,
+    "high": 2.2504687491,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1955,
+    "value": 1.7488451504,
+    "low": 1.2865231336,
+    "high": 2.2111671672,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1956,
+    "value": 2.008817462,
+    "low": 1.1897300333,
+    "high": 2.8279048908,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1957,
+    "value": 1.9694185812,
+    "low": 1.160207013,
+    "high": 2.7786301495,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1958,
+    "value": 1.9393613104,
+    "low": 1.1615779401,
+    "high": 2.7171446806,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1959,
+    "value": 1.9242754951,
+    "low": 1.1614823809,
+    "high": 2.6870686092,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1960,
+    "value": 2.0126113361,
+    "low": 1.2135580698,
+    "high": 2.8116646024,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1961,
+    "value": 1.9361016518,
+    "low": 1.3964335834,
+    "high": 2.4757697202,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1962,
+    "value": 2.0012192029,
+    "low": 1.4784210854,
+    "high": 2.5240173205,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1963,
+    "value": 2.1509453972,
+    "low": 1.5641022999,
+    "high": 2.7377884945,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1964,
+    "value": 2.3969786079,
+    "low": 1.6480962571,
+    "high": 3.1458609588,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1965,
+    "value": 2.6208354062,
+    "low": 1.7918672799,
+    "high": 3.4498035325,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1966,
+    "value": 2.7315134403,
+    "low": 1.9050961596,
+    "high": 3.5579307209,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1967,
+    "value": 2.9914050304,
+    "low": 2.0268011438,
+    "high": 3.956008917,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1968,
+    "value": 3.1675933908,
+    "low": 2.1659234334,
+    "high": 4.1692633483,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1969,
+    "value": 3.3525613263,
+    "low": 2.390265918,
+    "high": 4.3148567345,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1970,
+    "value": 3.4935559348,
+    "low": 2.5046934456,
+    "high": 4.4824184241,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1971,
+    "value": 3.6369517548,
+    "low": 2.6037432516,
+    "high": 4.670160258,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1972,
+    "value": 3.741392446,
+    "low": 2.735831549,
+    "high": 4.7469533431,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1973,
+    "value": 3.8258355537,
+    "low": 2.7436344678,
+    "high": 4.9080366396,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1974,
+    "value": 3.8266911747,
+    "low": 2.7061374537,
+    "high": 4.9472448957,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1975,
+    "value": 3.8733195754,
+    "low": 2.7084158417,
+    "high": 5.0382233091,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1976,
+    "value": 3.8832403569,
+    "low": 2.7341549739,
+    "high": 5.0323257399,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1977,
+    "value": 3.7576719772,
+    "low": 2.6857544414,
+    "high": 4.829589513,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1978,
+    "value": 3.6282045262,
+    "low": 2.6992550438,
+    "high": 4.5571540086,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1979,
+    "value": 3.4839635975,
+    "low": 2.669160087,
+    "high": 4.298767108,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1980,
+    "value": 3.3755765814,
+    "low": 2.6665014408,
+    "high": 4.0846517221,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1981,
+    "value": 3.2828396095,
+    "low": 2.6496044568,
+    "high": 3.9160747623,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1982,
+    "value": 3.3190101085,
+    "low": 2.6944181356,
+    "high": 3.9436020815,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1983,
+    "value": 3.349887007,
+    "low": 2.7268017052,
+    "high": 3.9729723088,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1984,
+    "value": 3.3708901771,
+    "low": 2.7520705273,
+    "high": 3.9897098269,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1985,
+    "value": 3.359005192,
+    "low": 2.755867093,
+    "high": 3.9621432909,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1986,
+    "value": 3.413855942,
+    "low": 2.823362221,
+    "high": 4.004349663,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1987,
+    "value": 3.3869904927,
+    "low": 2.8313873877,
+    "high": 3.9425935977,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1988,
+    "value": 3.4187022364,
+    "low": 2.8888455753,
+    "high": 3.9485588975,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1989,
+    "value": 3.5698278317,
+    "low": 3.0082785223,
+    "high": 4.131377141,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1990,
+    "value": 3.6612316908,
+    "low": 3.1090317629,
+    "high": 4.2134316187,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1991,
+    "value": 3.6148601481,
+    "low": 3.0761332404,
+    "high": 4.1535870558,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1992,
+    "value": 3.5861634763,
+    "low": 3.0696445332,
+    "high": 4.1026824193,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1993,
+    "value": 3.5662965872,
+    "low": 3.0295861208,
+    "high": 4.1030070536,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1994,
+    "value": 3.3877555325,
+    "low": 2.9100808959,
+    "high": 3.8654301691,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1995,
+    "value": 3.2882392247,
+    "low": 2.8244029966,
+    "high": 3.7520754529,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1996,
+    "value": 3.2508304907,
+    "low": 2.7911563048,
+    "high": 3.7105046765,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1997,
+    "value": 3.2164964636,
+    "low": 2.7376235326,
+    "high": 3.6953693945,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1998,
+    "value": 3.1570383552,
+    "low": 2.6959508047,
+    "high": 3.6181259058,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1999,
+    "value": 3.1819456635,
+    "low": 2.7143354357,
+    "high": 3.6495558912,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2000,
+    "value": 3.1475878002,
+    "low": 2.6986129685,
+    "high": 3.5965626319,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2001,
+    "value": 3.1618325515,
+    "low": 2.727876246,
+    "high": 3.595788857,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2002,
+    "value": 3.2438867412,
+    "low": 2.8177429359,
+    "high": 3.6700305465,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2003,
+    "value": 3.2864707271,
+    "low": 2.874219179,
+    "high": 3.6987222751,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2004,
+    "value": 3.3645820402,
+    "low": 2.9463711129,
+    "high": 3.7827929675,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2005,
+    "value": 3.409597801,
+    "low": 2.9823938106,
+    "high": 3.8368017914,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2006,
+    "value": 3.4636442879,
+    "low": 3.0312026175,
+    "high": 3.8960859584,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2007,
+    "value": 3.4142015624,
+    "low": 3.0007754434,
+    "high": 3.8276276814,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2008,
+    "value": 3.4284677298,
+    "low": 3.0249558335,
+    "high": 3.8319796261,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2009,
+    "value": 3.4082764006,
+    "low": 3.0265116121,
+    "high": 3.790041189,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2010,
+    "value": 3.4518070077,
+    "low": 3.0786586003,
+    "high": 3.824955415,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2011,
+    "value": 3.4666052682,
+    "low": 3.0872739275,
+    "high": 3.8459366089,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2012,
+    "value": 3.5044579876,
+    "low": 3.1319311467,
+    "high": 3.8769848284,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2013,
+    "value": 3.4975233479,
+    "low": 3.1324256866,
+    "high": 3.8626210092,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2014,
+    "value": 3.491140666,
+    "low": 3.136766261,
+    "high": 3.845515071,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2015,
+    "value": 3.4171371832,
+    "low": 3.0758983644,
+    "high": 3.7583760021,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2016,
+    "value": 3.3582616559,
+    "low": 3.0407076721,
+    "high": 3.6758156398,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2017,
+    "value": 3.2972465741,
+    "low": 2.9855941415,
+    "high": 3.6088990067,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2018,
+    "value": 3.2860992456,
+    "low": 2.9755875736,
+    "high": 3.5966109176,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 2019,
+    "value": 3.2510683059,
+    "low": 2.9351233092,
+    "high": 3.5670133026,
+    "line": "Equal per country",
+    "topic_id": "T22",
+    "topic": "Political dissent & resistance"
+   },
+   {
+    "year": 1950,
+    "value": 3.7292092385,
+    "low": 3.2911220243,
+    "high": 4.1672964528,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1951,
+    "value": 3.7303235315,
+    "low": 3.3065747757,
+    "high": 4.1540722873,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1952,
+    "value": 3.8394925316,
+    "low": 3.4165026683,
+    "high": 4.2624823949,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1953,
+    "value": 4.0259828785,
+    "low": 3.6160423391,
+    "high": 4.4359234179,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1954,
+    "value": 4.075533185,
+    "low": 3.6930784173,
+    "high": 4.4579879527,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1955,
+    "value": 3.9544607399,
+    "low": 3.6191375123,
+    "high": 4.2897839675,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1956,
+    "value": 3.8518879911,
+    "low": 3.5488160256,
+    "high": 4.1549599566,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1957,
+    "value": 3.6715602762,
+    "low": 3.4101471036,
+    "high": 3.9329734487,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1958,
+    "value": 3.4932604855,
+    "low": 3.2560948231,
+    "high": 3.7304261478,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1959,
+    "value": 3.3764107263,
+    "low": 3.1587233427,
+    "high": 3.5940981099,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1960,
+    "value": 3.3883222393,
+    "low": 3.1804751338,
+    "high": 3.5961693448,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1961,
+    "value": 3.4059038795,
+    "low": 3.2053307829,
+    "high": 3.6064769761,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1962,
+    "value": 3.494016635,
+    "low": 3.2980764269,
+    "high": 3.6899568431,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1963,
+    "value": 3.699466384,
+    "low": 3.506030285,
+    "high": 3.892902483,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1964,
+    "value": 3.9598773981,
+    "low": 3.7665720478,
+    "high": 4.1531827485,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1965,
+    "value": 4.2054962796,
+    "low": 4.0148954962,
+    "high": 4.396097063,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1966,
+    "value": 4.5808498371,
+    "low": 4.3889617987,
+    "high": 4.7727378754,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1967,
+    "value": 4.9091572772,
+    "low": 4.7167763706,
+    "high": 5.1015381838,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1968,
+    "value": 5.206644678,
+    "low": 5.015481239,
+    "high": 5.397808117,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1969,
+    "value": 5.6441614037,
+    "low": 5.4484606697,
+    "high": 5.8398621377,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1970,
+    "value": 6.0394889318,
+    "low": 5.8391094721,
+    "high": 6.2398683914,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1971,
+    "value": 6.287361285,
+    "low": 6.0856797409,
+    "high": 6.4890428291,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1972,
+    "value": 6.4774619793,
+    "low": 6.2743481562,
+    "high": 6.6805758023,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1973,
+    "value": 6.6869437928,
+    "low": 6.4820802308,
+    "high": 6.8918073548,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1974,
+    "value": 6.667775401,
+    "low": 6.4665404591,
+    "high": 6.869010343,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1975,
+    "value": 6.682572943,
+    "low": 6.483872156,
+    "high": 6.8812737301,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1976,
+    "value": 6.8833156867,
+    "low": 6.6825489757,
+    "high": 7.0840823977,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1977,
+    "value": 7.1416435801,
+    "low": 6.9391259031,
+    "high": 7.344161257,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1978,
+    "value": 7.2487661201,
+    "low": 7.0483901598,
+    "high": 7.4491420805,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1979,
+    "value": 7.5602276807,
+    "low": 7.358755882,
+    "high": 7.7616994794,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1980,
+    "value": 7.8925281319,
+    "low": 7.6905061533,
+    "high": 8.0945501106,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1981,
+    "value": 8.0728562866,
+    "low": 7.8723548047,
+    "high": 8.2733577686,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1982,
+    "value": 8.1725845342,
+    "low": 7.9740110539,
+    "high": 8.3711580145,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1983,
+    "value": 8.2539074402,
+    "low": 8.0564574305,
+    "high": 8.4513574499,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1984,
+    "value": 8.2442493584,
+    "low": 8.0492971685,
+    "high": 8.4392015483,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1985,
+    "value": 8.2094731781,
+    "low": 8.0176923466,
+    "high": 8.4012540095,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1986,
+    "value": 8.2652419125,
+    "low": 8.076458699,
+    "high": 8.4540251259,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1987,
+    "value": 8.3772052741,
+    "low": 8.1919652664,
+    "high": 8.5624452817,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1988,
+    "value": 8.5111524289,
+    "low": 8.3290034996,
+    "high": 8.6933013582,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1989,
+    "value": 8.7047442275,
+    "low": 8.5259341207,
+    "high": 8.8835543344,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1990,
+    "value": 8.8687408221,
+    "low": 8.6935136736,
+    "high": 9.0439679706,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1991,
+    "value": 8.906448235,
+    "low": 8.7373868301,
+    "high": 9.0755096398,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1992,
+    "value": 8.8963988008,
+    "low": 8.734800598,
+    "high": 9.0579970035,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1993,
+    "value": 8.8741283866,
+    "low": 8.7204370508,
+    "high": 9.0278197224,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1994,
+    "value": 8.8261165865,
+    "low": 8.6793678694,
+    "high": 8.9728653036,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1995,
+    "value": 8.7881133302,
+    "low": 8.647618947,
+    "high": 8.9286077134,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1996,
+    "value": 8.7968157959,
+    "low": 8.6605778897,
+    "high": 8.9330537021,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1997,
+    "value": 8.8042003798,
+    "low": 8.6714151944,
+    "high": 8.9369855653,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1998,
+    "value": 8.8233371166,
+    "low": 8.692985197,
+    "high": 8.9536890362,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1999,
+    "value": 8.8576689769,
+    "low": 8.7299500611,
+    "high": 8.9853878928,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2000,
+    "value": 8.8776362876,
+    "low": 8.7531670336,
+    "high": 9.0021055416,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2001,
+    "value": 8.9400831813,
+    "low": 8.8187541493,
+    "high": 9.0614122133,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2002,
+    "value": 9.1012758546,
+    "low": 8.9817235376,
+    "high": 9.2208281717,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2003,
+    "value": 9.260609364,
+    "low": 9.1431181784,
+    "high": 9.3781005496,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2004,
+    "value": 9.4156545539,
+    "low": 9.300018537,
+    "high": 9.5312905707,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2005,
+    "value": 9.566792962,
+    "low": 9.4526093131,
+    "high": 9.6809766109,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2006,
+    "value": 9.6828727541,
+    "low": 9.5695033273,
+    "high": 9.7962421809,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2007,
+    "value": 9.6618631986,
+    "low": 9.5500129838,
+    "high": 9.7737134134,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2008,
+    "value": 9.6072360377,
+    "low": 9.4968067681,
+    "high": 9.7176653074,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2009,
+    "value": 9.5658070526,
+    "low": 9.4568886518,
+    "high": 9.6747254533,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2010,
+    "value": 9.5510790315,
+    "low": 9.4437450786,
+    "high": 9.6584129845,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2011,
+    "value": 9.4992841486,
+    "low": 9.3940787592,
+    "high": 9.604489538,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2012,
+    "value": 9.5023091489,
+    "low": 9.3988530685,
+    "high": 9.6057652294,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2013,
+    "value": 9.5049159684,
+    "low": 9.4037342586,
+    "high": 9.6060976783,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2014,
+    "value": 9.5106267736,
+    "low": 9.4111368785,
+    "high": 9.6101166687,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2015,
+    "value": 9.4771525853,
+    "low": 9.3795706371,
+    "high": 9.5747345335,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2016,
+    "value": 9.4266518323,
+    "low": 9.3310714038,
+    "high": 9.5222322608,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2017,
+    "value": 9.3472899195,
+    "low": 9.2536855296,
+    "high": 9.4408943095,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2018,
+    "value": 9.3458269957,
+    "low": 9.2526080511,
+    "high": 9.4390459402,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2019,
+    "value": 9.2776379414,
+    "low": 9.1856504017,
+    "high": 9.369625481,
+    "line": "Song-weighted",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1950,
+    "value": 3.7145819441,
+    "low": 2.1949059512,
+    "high": 5.234257937,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1951,
+    "value": 3.6247810586,
+    "low": 2.2326563224,
+    "high": 5.0169057949,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1952,
+    "value": 3.8316306439,
+    "low": 2.3554414813,
+    "high": 5.3078198064,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1953,
+    "value": 3.9458258577,
+    "low": 2.6159063488,
+    "high": 5.2757453665,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1954,
+    "value": 4.0654240752,
+    "low": 2.7451176637,
+    "high": 5.3857304867,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1955,
+    "value": 3.9946634594,
+    "low": 2.8851087243,
+    "high": 5.1042181946,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1956,
+    "value": 4.0238350188,
+    "low": 2.9446204021,
+    "high": 5.1030496356,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1957,
+    "value": 3.8110515649,
+    "low": 2.9697794705,
+    "high": 4.6523236594,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1958,
+    "value": 3.6709825353,
+    "low": 2.8920457633,
+    "high": 4.4499193074,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1959,
+    "value": 3.5314203995,
+    "low": 2.8500395454,
+    "high": 4.2128012535,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1960,
+    "value": 3.5390805484,
+    "low": 2.803758288,
+    "high": 4.2744028089,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1961,
+    "value": 3.5771271811,
+    "low": 2.8248210206,
+    "high": 4.3294333416,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1962,
+    "value": 3.7044034085,
+    "low": 2.9085207882,
+    "high": 4.5002860287,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1963,
+    "value": 3.8083745092,
+    "low": 2.9867026961,
+    "high": 4.6300463223,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1964,
+    "value": 4.054204099,
+    "low": 3.1644222121,
+    "high": 4.943985986,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1965,
+    "value": 4.2397000627,
+    "low": 3.3755690843,
+    "high": 5.103831041,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1966,
+    "value": 4.4666417592,
+    "low": 3.6298818254,
+    "high": 5.3034016929,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1967,
+    "value": 4.7060210884,
+    "low": 3.7939436023,
+    "high": 5.6180985745,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1968,
+    "value": 5.0860427501,
+    "low": 4.1346576544,
+    "high": 6.0374278458,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1969,
+    "value": 5.5313775764,
+    "low": 4.4855508489,
+    "high": 6.5772043038,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1970,
+    "value": 5.8380891894,
+    "low": 4.7343824207,
+    "high": 6.9417959581,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1971,
+    "value": 6.1280868139,
+    "low": 4.9645378229,
+    "high": 7.2916358048,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1972,
+    "value": 6.3866724399,
+    "low": 5.2175989127,
+    "high": 7.5557459672,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1973,
+    "value": 6.6368563718,
+    "low": 5.3562543534,
+    "high": 7.9174583902,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1974,
+    "value": 6.6851957174,
+    "low": 5.4096500995,
+    "high": 7.9607413353,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1975,
+    "value": 6.8966113329,
+    "low": 5.5815104327,
+    "high": 8.2117122332,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1976,
+    "value": 7.1863422818,
+    "low": 5.8024522362,
+    "high": 8.5702323274,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1977,
+    "value": 7.368379422,
+    "low": 5.9638419556,
+    "high": 8.7729168884,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1978,
+    "value": 7.3981905869,
+    "low": 6.04722857,
+    "high": 8.7491526039,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1979,
+    "value": 7.5713138559,
+    "low": 6.2290938509,
+    "high": 8.9135338608,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1980,
+    "value": 7.6391316415,
+    "low": 6.3317697693,
+    "high": 8.9464935136,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1981,
+    "value": 7.6042718624,
+    "low": 6.359166988,
+    "high": 8.8493767368,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1982,
+    "value": 7.6883508307,
+    "low": 6.4475494325,
+    "high": 8.9291522289,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1983,
+    "value": 7.6982926922,
+    "low": 6.5049954911,
+    "high": 8.8915898932,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1984,
+    "value": 7.5828032862,
+    "low": 6.4369009476,
+    "high": 8.7287056247,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1985,
+    "value": 7.5211985693,
+    "low": 6.4255728763,
+    "high": 8.6168242622,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1986,
+    "value": 7.6197162226,
+    "low": 6.5271470072,
+    "high": 8.7122854381,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1987,
+    "value": 7.6077700535,
+    "low": 6.5729026073,
+    "high": 8.6426374998,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1988,
+    "value": 7.6907948298,
+    "low": 6.6631772621,
+    "high": 8.7184123975,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1989,
+    "value": 7.937569106,
+    "low": 6.8833653994,
+    "high": 8.9917728125,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1990,
+    "value": 8.1885083616,
+    "low": 7.1207130585,
+    "high": 9.2563036647,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1991,
+    "value": 8.0830499998,
+    "low": 7.0439345229,
+    "high": 9.1221654767,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1992,
+    "value": 7.9978073063,
+    "low": 6.9826183872,
+    "high": 9.0129962254,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1993,
+    "value": 8.0673719071,
+    "low": 7.0303185981,
+    "high": 9.1044252162,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1994,
+    "value": 7.8672153807,
+    "low": 6.8844287144,
+    "high": 8.850002047,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1995,
+    "value": 7.603430431,
+    "low": 6.64867492,
+    "high": 8.558185942,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1996,
+    "value": 7.5727625836,
+    "low": 6.6318934193,
+    "high": 8.513631748,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1997,
+    "value": 7.5663786339,
+    "low": 6.6139293817,
+    "high": 8.518827886,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1998,
+    "value": 7.434895315,
+    "low": 6.5060437638,
+    "high": 8.3637468663,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1999,
+    "value": 7.4759805659,
+    "low": 6.5449083591,
+    "high": 8.4070527727,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2000,
+    "value": 7.5410421566,
+    "low": 6.6116014635,
+    "high": 8.4704828497,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2001,
+    "value": 7.594156317,
+    "low": 6.6717740712,
+    "high": 8.5165385628,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2002,
+    "value": 7.7139008869,
+    "low": 6.789065134,
+    "high": 8.6387366399,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2003,
+    "value": 7.8214192726,
+    "low": 6.9035258319,
+    "high": 8.7393127132,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2004,
+    "value": 7.9717201621,
+    "low": 7.0320154223,
+    "high": 8.9114249019,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2005,
+    "value": 8.0564011619,
+    "low": 7.1084912788,
+    "high": 9.004311045,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2006,
+    "value": 8.2444348856,
+    "low": 7.2831151047,
+    "high": 9.2057546664,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2007,
+    "value": 8.26742136,
+    "low": 7.3217179558,
+    "high": 9.2131247641,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2008,
+    "value": 8.3678044139,
+    "low": 7.4253406469,
+    "high": 9.310268181,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2009,
+    "value": 8.4277162136,
+    "low": 7.499017818,
+    "high": 9.3564146092,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2010,
+    "value": 8.53691881,
+    "low": 7.6160969085,
+    "high": 9.4577407116,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2011,
+    "value": 8.5351041282,
+    "low": 7.632120722,
+    "high": 9.4380875344,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2012,
+    "value": 8.607238306,
+    "low": 7.7226548895,
+    "high": 9.4918217225,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2013,
+    "value": 8.546900133,
+    "low": 7.6928406821,
+    "high": 9.4009595839,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2014,
+    "value": 8.5269059315,
+    "low": 7.7048042526,
+    "high": 9.3490076105,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2015,
+    "value": 8.4952644969,
+    "low": 7.6977415062,
+    "high": 9.2927874876,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2016,
+    "value": 8.460774841,
+    "low": 7.699272858,
+    "high": 9.222276824,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2017,
+    "value": 8.4195187124,
+    "low": 7.6749927727,
+    "high": 9.164044652,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2018,
+    "value": 8.4671331264,
+    "low": 7.7302483954,
+    "high": 9.2040178574,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 2019,
+    "value": 8.4752060933,
+    "low": 7.7448235967,
+    "high": 9.2055885899,
+    "line": "Equal per country",
+    "topic_id": "T23",
+    "topic": "Social criticism & corruption"
+   },
+   {
+    "year": 1950,
+    "value": 5.380187225,
+    "low": 4.7972478795,
+    "high": 5.9631265704,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1951,
+    "value": 5.5045869983,
+    "low": 4.922974028,
+    "high": 6.0861999685,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1952,
+    "value": 5.6201936276,
+    "low": 5.0457738644,
+    "high": 6.1946133908,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1953,
+    "value": 5.8474935195,
+    "low": 5.3046937396,
+    "high": 6.3902932994,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1954,
+    "value": 5.8179762676,
+    "low": 5.314768693,
+    "high": 6.3211838422,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1955,
+    "value": 5.6733428509,
+    "low": 5.2204216441,
+    "high": 6.1262640576,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1956,
+    "value": 5.5387243457,
+    "low": 5.1341648151,
+    "high": 5.9432838764,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1957,
+    "value": 5.4898363158,
+    "low": 5.1260902144,
+    "high": 5.8535824171,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1958,
+    "value": 5.4461000528,
+    "low": 5.0980489514,
+    "high": 5.7941511542,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1959,
+    "value": 5.4890686142,
+    "low": 5.1544112517,
+    "high": 5.8237259766,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1960,
+    "value": 5.6957869099,
+    "low": 5.365955447,
+    "high": 6.0256183728,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1961,
+    "value": 5.7582435926,
+    "low": 5.436946517,
+    "high": 6.0795406682,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1962,
+    "value": 5.7569591398,
+    "low": 5.448490806,
+    "high": 6.0654274737,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1963,
+    "value": 5.8842421948,
+    "low": 5.5888442826,
+    "high": 6.179640107,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1964,
+    "value": 6.0753309787,
+    "low": 5.7910522528,
+    "high": 6.3596097047,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1965,
+    "value": 6.2043835777,
+    "low": 5.9310148738,
+    "high": 6.4777522817,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1966,
+    "value": 6.4789527765,
+    "low": 6.2152180782,
+    "high": 6.7426874747,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1967,
+    "value": 6.7097945397,
+    "low": 6.4536121177,
+    "high": 6.9659769618,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1968,
+    "value": 6.9249191945,
+    "low": 6.6739038425,
+    "high": 7.1759345464,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1969,
+    "value": 7.2773007348,
+    "low": 7.0297795397,
+    "high": 7.5248219299,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1970,
+    "value": 7.5894703626,
+    "low": 7.3433792306,
+    "high": 7.8355614945,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1971,
+    "value": 7.7328129239,
+    "low": 7.4898840901,
+    "high": 7.9757417577,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1972,
+    "value": 7.7876079664,
+    "low": 7.5478531846,
+    "high": 8.0273627483,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1973,
+    "value": 7.88254683,
+    "low": 7.6453854319,
+    "high": 8.1197082282,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1974,
+    "value": 7.7547203993,
+    "low": 7.5236686154,
+    "high": 7.9857721832,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1975,
+    "value": 7.6784877263,
+    "low": 7.4530425273,
+    "high": 7.9039329253,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1976,
+    "value": 7.8140951611,
+    "low": 7.5894043581,
+    "high": 8.0387859642,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1977,
+    "value": 8.0531073593,
+    "low": 7.827845941,
+    "high": 8.2783687777,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1978,
+    "value": 8.1990562043,
+    "low": 7.9749311368,
+    "high": 8.4231812718,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1979,
+    "value": 8.5704666741,
+    "low": 8.3456915901,
+    "high": 8.7952417581,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1980,
+    "value": 9.0810613422,
+    "low": 8.8532812633,
+    "high": 9.308841421,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1981,
+    "value": 9.5346455498,
+    "low": 9.3035285604,
+    "high": 9.7657625392,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1982,
+    "value": 10.0354606066,
+    "low": 9.8005748324,
+    "high": 10.2703463808,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1983,
+    "value": 10.4193782929,
+    "low": 10.1816535318,
+    "high": 10.6571030541,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1984,
+    "value": 10.7048432186,
+    "low": 10.4663206739,
+    "high": 10.9433657633,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1985,
+    "value": 10.9042943135,
+    "low": 10.6658271181,
+    "high": 11.1427615088,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1986,
+    "value": 11.023240151,
+    "low": 10.7889555557,
+    "high": 11.2575247463,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1987,
+    "value": 11.0729108283,
+    "low": 10.8449738942,
+    "high": 11.3008477624,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1988,
+    "value": 11.1381501027,
+    "low": 10.9161792724,
+    "high": 11.360120933,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1989,
+    "value": 11.3113309563,
+    "low": 11.0952926401,
+    "high": 11.5273692726,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1990,
+    "value": 11.5561508965,
+    "low": 11.3455602287,
+    "high": 11.7667415644,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1991,
+    "value": 11.8763443584,
+    "low": 11.6705740502,
+    "high": 12.0821146665,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1992,
+    "value": 12.2618855318,
+    "low": 12.0612179353,
+    "high": 12.4625531283,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1993,
+    "value": 12.6696808108,
+    "low": 12.4739894676,
+    "high": 12.8653721541,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1994,
+    "value": 12.9159253382,
+    "low": 12.7257529614,
+    "high": 13.1060977151,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1995,
+    "value": 13.0744607626,
+    "low": 12.8898278643,
+    "high": 13.2590936609,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1996,
+    "value": 13.2638312844,
+    "low": 13.0828447615,
+    "high": 13.4448178073,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1997,
+    "value": 13.4072604362,
+    "low": 13.2296222199,
+    "high": 13.5848986524,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1998,
+    "value": 13.5452458065,
+    "low": 13.3702083724,
+    "high": 13.7202832407,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1999,
+    "value": 13.6801411336,
+    "low": 13.5080789531,
+    "high": 13.852203314,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2000,
+    "value": 13.816222068,
+    "low": 13.6477350901,
+    "high": 13.9847090459,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2001,
+    "value": 13.961071727,
+    "low": 13.7968750241,
+    "high": 14.1252684299,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2002,
+    "value": 14.1411217976,
+    "low": 13.9803853445,
+    "high": 14.3018582507,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2003,
+    "value": 14.3942169725,
+    "low": 14.2365278055,
+    "high": 14.5519061396,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2004,
+    "value": 14.6791217144,
+    "low": 14.5240851218,
+    "high": 14.8341583069,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2005,
+    "value": 14.9406767365,
+    "low": 14.7876123953,
+    "high": 15.0937410778,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2006,
+    "value": 15.0716967608,
+    "low": 14.9203125132,
+    "high": 15.2230810084,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2007,
+    "value": 15.0858844434,
+    "low": 14.936328082,
+    "high": 15.2354408047,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2008,
+    "value": 15.0505475175,
+    "low": 14.9027137254,
+    "high": 15.1983813096,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2009,
+    "value": 15.0523969439,
+    "low": 14.9064993776,
+    "high": 15.1982945102,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2010,
+    "value": 15.1224974042,
+    "low": 14.9788734514,
+    "high": 15.2661213571,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2011,
+    "value": 15.274410931,
+    "low": 15.1328284304,
+    "high": 15.4159934316,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2012,
+    "value": 15.4859379906,
+    "low": 15.3458153734,
+    "high": 15.6260606078,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2013,
+    "value": 15.7358859178,
+    "low": 15.5976402658,
+    "high": 15.8741315698,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2014,
+    "value": 15.9636789979,
+    "low": 15.8266736529,
+    "high": 16.100684343,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2015,
+    "value": 16.135308222,
+    "low": 15.9994646695,
+    "high": 16.2711517744,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2016,
+    "value": 16.262458796,
+    "low": 16.1279384116,
+    "high": 16.3969791805,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2017,
+    "value": 16.3569304376,
+    "low": 16.2237580438,
+    "high": 16.4901028314,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2018,
+    "value": 16.4007811036,
+    "low": 16.2680155446,
+    "high": 16.5335466626,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2019,
+    "value": 16.4034253155,
+    "low": 16.2714238377,
+    "high": 16.5354267933,
+    "line": "Song-weighted",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1950,
+    "value": 5.8366417496,
+    "low": 3.9690239531,
+    "high": 7.7042595462,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1951,
+    "value": 5.7629766081,
+    "low": 4.1361890149,
+    "high": 7.3897642012,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1952,
+    "value": 6.0962690905,
+    "low": 4.2467623136,
+    "high": 7.9457758673,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1953,
+    "value": 6.4242515583,
+    "low": 4.5490644776,
+    "high": 8.2994386391,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1954,
+    "value": 6.3835055812,
+    "low": 4.5927012209,
+    "high": 8.1743099415,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1955,
+    "value": 6.3252596884,
+    "low": 4.7115246625,
+    "high": 7.9389947143,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1956,
+    "value": 6.7173676127,
+    "low": 4.814482181,
+    "high": 8.6202530443,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1957,
+    "value": 6.5351288866,
+    "low": 4.9366692757,
+    "high": 8.1335884975,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1958,
+    "value": 6.376120228,
+    "low": 5.0429312441,
+    "high": 7.709309212,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1959,
+    "value": 6.2715941011,
+    "low": 5.0017623162,
+    "high": 7.541425886,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1960,
+    "value": 6.2935201612,
+    "low": 4.9811146041,
+    "high": 7.6059257183,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1961,
+    "value": 6.097256472,
+    "low": 4.9019703052,
+    "high": 7.2925426387,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1962,
+    "value": 6.0568257425,
+    "low": 4.8821641235,
+    "high": 7.2314873614,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1963,
+    "value": 6.1553043841,
+    "low": 4.887442692,
+    "high": 7.4231660762,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1964,
+    "value": 6.5494003766,
+    "low": 5.1669549103,
+    "high": 7.9318458429,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1965,
+    "value": 6.9618026607,
+    "low": 5.4216215265,
+    "high": 8.5019837949,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1966,
+    "value": 7.1848559086,
+    "low": 5.674463266,
+    "high": 8.6952485512,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1967,
+    "value": 7.4659143939,
+    "low": 5.8502002903,
+    "high": 9.0816284975,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1968,
+    "value": 7.6494729614,
+    "low": 6.0867013594,
+    "high": 9.2122445633,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1969,
+    "value": 7.7697070908,
+    "low": 6.2528808792,
+    "high": 9.2865333023,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1970,
+    "value": 7.6959204413,
+    "low": 6.3341319569,
+    "high": 9.0577089257,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1971,
+    "value": 7.6097949545,
+    "low": 6.3361506963,
+    "high": 8.8834392127,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1972,
+    "value": 7.5891821014,
+    "low": 6.414052353,
+    "high": 8.7643118499,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1973,
+    "value": 7.6727138486,
+    "low": 6.4937588957,
+    "high": 8.8516688016,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1974,
+    "value": 7.6372591448,
+    "low": 6.4570087932,
+    "high": 8.8175094965,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1975,
+    "value": 7.7141435256,
+    "low": 6.5112460266,
+    "high": 8.9170410245,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1976,
+    "value": 7.7849333656,
+    "low": 6.552012225,
+    "high": 9.0178545063,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1977,
+    "value": 7.8291170902,
+    "low": 6.5789285283,
+    "high": 9.0793056521,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1978,
+    "value": 7.8537424832,
+    "low": 6.5898486278,
+    "high": 9.1176363385,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1979,
+    "value": 7.9474099917,
+    "low": 6.6767184484,
+    "high": 9.218101535,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1980,
+    "value": 8.1929948536,
+    "low": 6.8995752351,
+    "high": 9.4864144721,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1981,
+    "value": 8.6018310431,
+    "low": 7.2252247707,
+    "high": 9.9784373154,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1982,
+    "value": 8.9700439537,
+    "low": 7.5562043421,
+    "high": 10.3838835654,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1983,
+    "value": 9.1570301536,
+    "low": 7.7360876196,
+    "high": 10.5779726875,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1984,
+    "value": 9.2860727047,
+    "low": 7.8848361793,
+    "high": 10.6873092301,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1985,
+    "value": 9.4136939007,
+    "low": 8.0195557686,
+    "high": 10.8078320328,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1986,
+    "value": 9.3883571928,
+    "low": 8.0731778847,
+    "high": 10.7035365008,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1987,
+    "value": 9.3497025681,
+    "low": 8.0851939391,
+    "high": 10.614211197,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1988,
+    "value": 9.4225168959,
+    "low": 8.1513225197,
+    "high": 10.6937112721,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1989,
+    "value": 9.6568220238,
+    "low": 8.3764752957,
+    "high": 10.9371687519,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1990,
+    "value": 9.796653736,
+    "low": 8.5126584839,
+    "high": 11.0806489881,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1991,
+    "value": 9.9428734968,
+    "low": 8.6659077783,
+    "high": 11.2198392153,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1992,
+    "value": 10.1054079494,
+    "low": 8.7984792929,
+    "high": 11.4123366059,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1993,
+    "value": 10.3052143072,
+    "low": 8.9910137318,
+    "high": 11.6194148826,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1994,
+    "value": 10.3132855996,
+    "low": 9.0171305744,
+    "high": 11.6094406249,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1995,
+    "value": 10.3130248854,
+    "low": 9.0370053712,
+    "high": 11.5890443996,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1996,
+    "value": 10.3180893834,
+    "low": 9.0288753811,
+    "high": 11.6073033856,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1997,
+    "value": 10.2854963753,
+    "low": 8.9962445287,
+    "high": 11.574748222,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1998,
+    "value": 10.2766367028,
+    "low": 8.9839556455,
+    "high": 11.56931776,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1999,
+    "value": 10.3431302451,
+    "low": 9.0285196387,
+    "high": 11.6577408514,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2000,
+    "value": 10.3868263784,
+    "low": 9.0547168932,
+    "high": 11.7189358635,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2001,
+    "value": 10.5372435857,
+    "low": 9.2172094324,
+    "high": 11.857277739,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2002,
+    "value": 10.765396136,
+    "low": 9.4402101379,
+    "high": 12.0905821341,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2003,
+    "value": 10.9548021631,
+    "low": 9.6227245591,
+    "high": 12.2868797671,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2004,
+    "value": 11.0869172665,
+    "low": 9.7362783344,
+    "high": 12.4375561987,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2005,
+    "value": 11.233337591,
+    "low": 9.8605201356,
+    "high": 12.6061550465,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2006,
+    "value": 11.342994025,
+    "low": 9.9553385387,
+    "high": 12.7306495113,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2007,
+    "value": 11.3610080499,
+    "low": 9.9838363457,
+    "high": 12.7381797541,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2008,
+    "value": 11.5026842178,
+    "low": 10.1504643936,
+    "high": 12.854904042,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2009,
+    "value": 11.5777974548,
+    "low": 10.2747973828,
+    "high": 12.8807975269,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2010,
+    "value": 11.7243142731,
+    "low": 10.4641087535,
+    "high": 12.9845197928,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2011,
+    "value": 11.793888525,
+    "low": 10.5868794464,
+    "high": 13.0008976036,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2012,
+    "value": 11.9025152225,
+    "low": 10.7212647785,
+    "high": 13.0837656665,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2013,
+    "value": 11.8715906802,
+    "low": 10.693290203,
+    "high": 13.0498911574,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2014,
+    "value": 12.0200138191,
+    "low": 10.8335363445,
+    "high": 13.2064912937,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2015,
+    "value": 12.0413891285,
+    "low": 10.8659889606,
+    "high": 13.2167892964,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2016,
+    "value": 12.1463261982,
+    "low": 10.9732946106,
+    "high": 13.3193577858,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2017,
+    "value": 12.1694544488,
+    "low": 11.0038374952,
+    "high": 13.3350714024,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2018,
+    "value": 12.264321124,
+    "low": 11.1124418012,
+    "high": 13.4162004467,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 2019,
+    "value": 12.226067994,
+    "low": 11.0966311044,
+    "high": 13.3555048835,
+    "line": "Equal per country",
+    "topic_id": "T24",
+    "topic": "War, violence & conflict"
+   },
+   {
+    "year": 1950,
+    "value": 4.2869159797,
+    "low": 3.7819388623,
+    "high": 4.791893097,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1951,
+    "value": 4.3568088141,
+    "low": 3.8561959458,
+    "high": 4.8574216824,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1952,
+    "value": 4.5550981375,
+    "low": 4.0530161324,
+    "high": 5.0571801427,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1953,
+    "value": 4.5825828261,
+    "low": 4.1190644866,
+    "high": 5.0461011657,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1954,
+    "value": 4.5634973282,
+    "low": 4.1385226321,
+    "high": 4.9884720242,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1955,
+    "value": 4.5692558682,
+    "low": 4.1775077395,
+    "high": 4.9610039969,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1956,
+    "value": 4.4448210627,
+    "low": 4.0976845353,
+    "high": 4.7919575901,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1957,
+    "value": 4.2574462361,
+    "low": 3.9564893034,
+    "high": 4.5584031689,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1958,
+    "value": 4.1911634847,
+    "low": 3.9073894413,
+    "high": 4.4749375281,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1959,
+    "value": 4.1692775168,
+    "low": 3.8998148992,
+    "high": 4.4387401344,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1960,
+    "value": 4.2086561841,
+    "low": 3.94942871,
+    "high": 4.4678836583,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1961,
+    "value": 4.1743948692,
+    "low": 3.9256057612,
+    "high": 4.4231839772,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1962,
+    "value": 4.2025496301,
+    "low": 3.9639226164,
+    "high": 4.4411766439,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1963,
+    "value": 4.2546467542,
+    "low": 4.027150016,
+    "high": 4.4821434924,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1964,
+    "value": 4.3748381091,
+    "low": 4.1553114871,
+    "high": 4.5943647311,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1965,
+    "value": 4.4234488062,
+    "low": 4.2146142243,
+    "high": 4.6322833881,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1966,
+    "value": 4.6720600548,
+    "low": 4.4668656673,
+    "high": 4.8772544423,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1967,
+    "value": 4.7644978654,
+    "low": 4.5671265509,
+    "high": 4.9618691799,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1968,
+    "value": 4.9339575793,
+    "low": 4.7404363946,
+    "high": 5.1274787641,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1969,
+    "value": 5.1260483756,
+    "low": 4.9360399812,
+    "high": 5.3160567701,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1970,
+    "value": 5.3597389168,
+    "low": 5.168695611,
+    "high": 5.5507822226,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1971,
+    "value": 5.4573804113,
+    "low": 5.2687876924,
+    "high": 5.6459731302,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1972,
+    "value": 5.5380860636,
+    "low": 5.3506797431,
+    "high": 5.7254923841,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1973,
+    "value": 5.5725867306,
+    "low": 5.3874644941,
+    "high": 5.7577089672,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1974,
+    "value": 5.5387685167,
+    "low": 5.3568865633,
+    "high": 5.7206504701,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1975,
+    "value": 5.4988879524,
+    "low": 5.3201818016,
+    "high": 5.6775941033,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1976,
+    "value": 5.4882952831,
+    "low": 5.3120334529,
+    "high": 5.6645571134,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1977,
+    "value": 5.4230733894,
+    "low": 5.2518181313,
+    "high": 5.5943286474,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1978,
+    "value": 5.318650428,
+    "low": 5.1522640349,
+    "high": 5.4850368211,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1979,
+    "value": 5.2484047412,
+    "low": 5.0876887698,
+    "high": 5.4091207125,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1980,
+    "value": 5.1770864941,
+    "low": 5.0222757364,
+    "high": 5.3318972518,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1981,
+    "value": 5.1095406372,
+    "low": 4.958918839,
+    "high": 5.2601624354,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1982,
+    "value": 5.0910838706,
+    "low": 4.9426284366,
+    "high": 5.2395393045,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1983,
+    "value": 5.0283810719,
+    "low": 4.8828421082,
+    "high": 5.1739200355,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1984,
+    "value": 4.9528476627,
+    "low": 4.8105556029,
+    "high": 5.0951397226,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1985,
+    "value": 4.8913747501,
+    "low": 4.7522979062,
+    "high": 5.030451594,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1986,
+    "value": 4.8495481264,
+    "low": 4.7144617417,
+    "high": 4.9846345111,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1987,
+    "value": 4.8491884628,
+    "low": 4.7182510968,
+    "high": 4.9801258288,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1988,
+    "value": 4.8789174101,
+    "low": 4.7518595198,
+    "high": 5.0059753005,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1989,
+    "value": 4.9583002656,
+    "low": 4.8339853288,
+    "high": 5.0826152024,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1990,
+    "value": 5.0461403262,
+    "low": 4.9244108484,
+    "high": 5.1678698041,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1991,
+    "value": 5.0775132199,
+    "low": 4.9602330127,
+    "high": 5.1947934272,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1992,
+    "value": 5.1114585985,
+    "low": 4.998840198,
+    "high": 5.2240769989,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1993,
+    "value": 5.1320903047,
+    "low": 5.0241489598,
+    "high": 5.2400316495,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1994,
+    "value": 5.1319389735,
+    "low": 5.0286295065,
+    "high": 5.2352484404,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1995,
+    "value": 5.1135306046,
+    "low": 5.014463119,
+    "high": 5.2125980901,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1996,
+    "value": 5.1357560647,
+    "low": 5.0393267813,
+    "high": 5.232185348,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1997,
+    "value": 5.1203219534,
+    "low": 5.0264590541,
+    "high": 5.2141848526,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1998,
+    "value": 5.1142567645,
+    "low": 5.0224830934,
+    "high": 5.2060304355,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1999,
+    "value": 5.0755974087,
+    "low": 4.9863568749,
+    "high": 5.1648379424,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2000,
+    "value": 5.0569667476,
+    "low": 4.9704404551,
+    "high": 5.1434930401,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2001,
+    "value": 5.0292264209,
+    "low": 4.9457562834,
+    "high": 5.1126965583,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2002,
+    "value": 5.0467422349,
+    "low": 4.9654719255,
+    "high": 5.1280125442,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2003,
+    "value": 5.0958573919,
+    "low": 5.0162825518,
+    "high": 5.175432232,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2004,
+    "value": 5.2081753425,
+    "low": 5.1296388099,
+    "high": 5.2867118752,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2005,
+    "value": 5.294233653,
+    "low": 5.2165557362,
+    "high": 5.3719115699,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2006,
+    "value": 5.389972478,
+    "low": 5.3122823609,
+    "high": 5.4676625952,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2007,
+    "value": 5.4501782934,
+    "low": 5.3726492153,
+    "high": 5.5277073715,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2008,
+    "value": 5.4803916571,
+    "low": 5.4031450131,
+    "high": 5.5576383012,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2009,
+    "value": 5.5129257057,
+    "low": 5.4362654647,
+    "high": 5.5895859466,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2010,
+    "value": 5.5905961444,
+    "low": 5.514586315,
+    "high": 5.6666059739,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2011,
+    "value": 5.6639124471,
+    "low": 5.588826345,
+    "high": 5.7389985493,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2012,
+    "value": 5.7465450616,
+    "low": 5.6723353395,
+    "high": 5.8207547837,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2013,
+    "value": 5.8538971843,
+    "low": 5.7809272865,
+    "high": 5.9268670821,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2014,
+    "value": 5.9532204319,
+    "low": 5.881018503,
+    "high": 6.0254223608,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2015,
+    "value": 6.0072368531,
+    "low": 5.9361701017,
+    "high": 6.0783036045,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2016,
+    "value": 6.0291271236,
+    "low": 5.9595421697,
+    "high": 6.0987120775,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2017,
+    "value": 6.0684251717,
+    "low": 5.9999714122,
+    "high": 6.1368789312,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2018,
+    "value": 6.0815365171,
+    "low": 6.0134758614,
+    "high": 6.1495971727,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2019,
+    "value": 6.0610703712,
+    "low": 5.9939783743,
+    "high": 6.1281623681,
+    "line": "Song-weighted",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1950,
+    "value": 4.2544292908,
+    "low": 2.6208117473,
+    "high": 5.8880468343,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1951,
+    "value": 4.3758733024,
+    "low": 2.6968841889,
+    "high": 6.0548624158,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1952,
+    "value": 4.4990176805,
+    "low": 2.8689590563,
+    "high": 6.1290763046,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1953,
+    "value": 4.5276998417,
+    "low": 3.0481898703,
+    "high": 6.0072098131,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1954,
+    "value": 4.5915230826,
+    "low": 3.2596679472,
+    "high": 5.923378218,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1955,
+    "value": 4.730798351,
+    "low": 3.4250188324,
+    "high": 6.0365778696,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1956,
+    "value": 4.5795140164,
+    "low": 3.4951658605,
+    "high": 5.6638621724,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1957,
+    "value": 4.3938296615,
+    "low": 3.4889615458,
+    "high": 5.2986977773,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1958,
+    "value": 4.3107998213,
+    "low": 3.524880921,
+    "high": 5.0967187216,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1959,
+    "value": 4.1600286012,
+    "low": 3.4304398348,
+    "high": 4.8896173677,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1960,
+    "value": 4.0407905217,
+    "low": 3.3643920999,
+    "high": 4.7171889436,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1961,
+    "value": 3.986839062,
+    "low": 3.3398777405,
+    "high": 4.6338003834,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1962,
+    "value": 4.1245741454,
+    "low": 3.4191865383,
+    "high": 4.8299617525,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1963,
+    "value": 4.0943349934,
+    "low": 3.3553035315,
+    "high": 4.8333664552,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1964,
+    "value": 4.1381985251,
+    "low": 3.3986196185,
+    "high": 4.8777774317,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1965,
+    "value": 4.2706213189,
+    "low": 3.5493638683,
+    "high": 4.9918787695,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1966,
+    "value": 4.5409186962,
+    "low": 3.779668421,
+    "high": 5.3021689713,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1967,
+    "value": 4.6051287202,
+    "low": 3.8601803598,
+    "high": 5.3500770807,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1968,
+    "value": 4.8502020574,
+    "low": 4.0946405428,
+    "high": 5.6057635721,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1969,
+    "value": 5.163062954,
+    "low": 4.369514516,
+    "high": 5.956611392,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1970,
+    "value": 5.2246408291,
+    "low": 4.4212744482,
+    "high": 6.0280072101,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1971,
+    "value": 5.2125126626,
+    "low": 4.4163804139,
+    "high": 6.0086449112,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1972,
+    "value": 5.2488251596,
+    "low": 4.4360494178,
+    "high": 6.0616009013,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1973,
+    "value": 5.2974454597,
+    "low": 4.4518569398,
+    "high": 6.1430339797,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1974,
+    "value": 5.2812526598,
+    "low": 4.4255997491,
+    "high": 6.1369055704,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1975,
+    "value": 5.3786431501,
+    "low": 4.5436508756,
+    "high": 6.2136354246,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1976,
+    "value": 5.4239627042,
+    "low": 4.583432989,
+    "high": 6.2644924194,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1977,
+    "value": 5.4130068537,
+    "low": 4.5878321345,
+    "high": 6.238181573,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1978,
+    "value": 5.2874157311,
+    "low": 4.5063290566,
+    "high": 6.0685024056,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1979,
+    "value": 5.2350144679,
+    "low": 4.5177721587,
+    "high": 5.952256777,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1980,
+    "value": 5.0981474419,
+    "low": 4.4341671634,
+    "high": 5.7621277203,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1981,
+    "value": 5.1175120259,
+    "low": 4.4317355514,
+    "high": 5.8032885003,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1982,
+    "value": 5.1577240548,
+    "low": 4.4781987846,
+    "high": 5.8372493251,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1983,
+    "value": 5.1610614132,
+    "low": 4.4638757461,
+    "high": 5.8582470803,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1984,
+    "value": 5.090880648,
+    "low": 4.3829531349,
+    "high": 5.7988081612,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1985,
+    "value": 5.0385566076,
+    "low": 4.3335018308,
+    "high": 5.7436113844,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1986,
+    "value": 4.9088943655,
+    "low": 4.2759961612,
+    "high": 5.5417925698,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1987,
+    "value": 4.7555327775,
+    "low": 4.1708149002,
+    "high": 5.3402506547,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1988,
+    "value": 4.6718908949,
+    "low": 4.163466097,
+    "high": 5.1803156928,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1989,
+    "value": 4.7053613338,
+    "low": 4.1980700485,
+    "high": 5.2126526191,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1990,
+    "value": 4.807996696,
+    "low": 4.2937256468,
+    "high": 5.3222677452,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1991,
+    "value": 4.7847713618,
+    "low": 4.2785549127,
+    "high": 5.2909878109,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1992,
+    "value": 4.759349566,
+    "low": 4.2619607088,
+    "high": 5.2567384232,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1993,
+    "value": 4.7593697324,
+    "low": 4.2321881275,
+    "high": 5.2865513373,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1994,
+    "value": 4.6244340029,
+    "low": 4.1262855121,
+    "high": 5.1225824937,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1995,
+    "value": 4.4925828214,
+    "low": 4.0162111168,
+    "high": 4.9689545259,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1996,
+    "value": 4.4521388041,
+    "low": 3.9640816768,
+    "high": 4.9401959314,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1997,
+    "value": 4.4358367136,
+    "low": 3.9237450064,
+    "high": 4.9479284207,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1998,
+    "value": 4.3934943966,
+    "low": 3.8932789512,
+    "high": 4.8937098419,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1999,
+    "value": 4.3733047634,
+    "low": 3.8700562097,
+    "high": 4.876553317,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2000,
+    "value": 4.353171945,
+    "low": 3.8538045469,
+    "high": 4.8525393431,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2001,
+    "value": 4.3526173589,
+    "low": 3.8760350807,
+    "high": 4.8291996372,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2002,
+    "value": 4.3687378802,
+    "low": 3.9096737605,
+    "high": 4.827802,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2003,
+    "value": 4.4054461936,
+    "low": 3.9454949828,
+    "high": 4.8653974044,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2004,
+    "value": 4.4856338974,
+    "low": 4.0016081912,
+    "high": 4.9696596036,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2005,
+    "value": 4.5360761395,
+    "low": 4.0318518093,
+    "high": 5.0403004697,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2006,
+    "value": 4.6287231427,
+    "low": 4.0967562828,
+    "high": 5.1606900026,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2007,
+    "value": 4.7041828762,
+    "low": 4.1547048178,
+    "high": 5.2536609346,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2008,
+    "value": 4.7904954308,
+    "low": 4.2503492526,
+    "high": 5.330641609,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2009,
+    "value": 4.8456218098,
+    "low": 4.3180873286,
+    "high": 5.3731562911,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2010,
+    "value": 4.9391333995,
+    "low": 4.4171346188,
+    "high": 5.4611321803,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2011,
+    "value": 4.9822261926,
+    "low": 4.467623799,
+    "high": 5.4968285861,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2012,
+    "value": 5.0163654116,
+    "low": 4.5150792346,
+    "high": 5.5176515885,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2013,
+    "value": 5.0178954488,
+    "low": 4.5131673881,
+    "high": 5.5226235095,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2014,
+    "value": 5.0678380232,
+    "low": 4.5643394189,
+    "high": 5.5713366276,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2015,
+    "value": 5.0791237601,
+    "low": 4.5841838962,
+    "high": 5.5740636239,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2016,
+    "value": 5.0803514554,
+    "low": 4.594740592,
+    "high": 5.5659623188,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2017,
+    "value": 5.0961772117,
+    "low": 4.6136861016,
+    "high": 5.5786683218,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2018,
+    "value": 5.1233420131,
+    "low": 4.6468009246,
+    "high": 5.5998831016,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 2019,
+    "value": 5.1156907915,
+    "low": 4.6477153582,
+    "high": 5.5836662247,
+    "line": "Equal per country",
+    "topic_id": "T25",
+    "topic": "Poverty & hardship"
+   },
+   {
+    "year": 1950,
+    "value": 2.8305168494,
+    "low": 2.4881958084,
+    "high": 3.1728378903,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1951,
+    "value": 2.8259045471,
+    "low": 2.4902272574,
+    "high": 3.1615818368,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1952,
+    "value": 2.8433437825,
+    "low": 2.5125493117,
+    "high": 3.1741382534,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1953,
+    "value": 2.9235311222,
+    "low": 2.6036016285,
+    "high": 3.243460616,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1954,
+    "value": 2.9084675218,
+    "low": 2.6128430879,
+    "high": 3.2040919557,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1955,
+    "value": 2.8408355322,
+    "low": 2.5767365924,
+    "high": 3.1049344721,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1956,
+    "value": 2.9056126721,
+    "low": 2.660230155,
+    "high": 3.1509951893,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1957,
+    "value": 2.9309644501,
+    "low": 2.7070633262,
+    "high": 3.154865574,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1958,
+    "value": 2.9922101739,
+    "low": 2.7730907319,
+    "high": 3.2113296158,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1959,
+    "value": 2.9568500866,
+    "low": 2.7537556043,
+    "high": 3.1599445689,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1960,
+    "value": 3.0036245563,
+    "low": 2.8084191571,
+    "high": 3.1988299554,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1961,
+    "value": 2.9501594156,
+    "low": 2.7657955128,
+    "high": 3.1345233183,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1962,
+    "value": 2.9297375649,
+    "low": 2.7556590223,
+    "high": 3.1038161076,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1963,
+    "value": 2.9168146242,
+    "low": 2.7545644327,
+    "high": 3.0790648158,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1964,
+    "value": 2.9714216696,
+    "low": 2.8162397584,
+    "high": 3.1266035807,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1965,
+    "value": 2.9712650466,
+    "low": 2.825237394,
+    "high": 3.1172926992,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1966,
+    "value": 3.0221406405,
+    "low": 2.8844168561,
+    "high": 3.159864425,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1967,
+    "value": 3.082687508,
+    "low": 2.9500446153,
+    "high": 3.2153304006,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1968,
+    "value": 3.1736461159,
+    "low": 3.0437149767,
+    "high": 3.303577255,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1969,
+    "value": 3.306000725,
+    "low": 3.177165801,
+    "high": 3.434835649,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1970,
+    "value": 3.421075387,
+    "low": 3.2925760687,
+    "high": 3.5495747053,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1971,
+    "value": 3.5247580023,
+    "low": 3.3956680402,
+    "high": 3.6538479643,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1972,
+    "value": 3.5892099752,
+    "low": 3.4600512096,
+    "high": 3.7183687408,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1973,
+    "value": 3.650562183,
+    "low": 3.5213982603,
+    "high": 3.7797261057,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1974,
+    "value": 3.6946352179,
+    "low": 3.5645798661,
+    "high": 3.8246905696,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1975,
+    "value": 3.7795688944,
+    "low": 3.6489291257,
+    "high": 3.9102086631,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1976,
+    "value": 3.8993568056,
+    "low": 3.7668010832,
+    "high": 4.0319125279,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1977,
+    "value": 4.0408674701,
+    "low": 3.9063374644,
+    "high": 4.1753974758,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1978,
+    "value": 4.1609060953,
+    "low": 4.0251420354,
+    "high": 4.2966701552,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1979,
+    "value": 4.3165488064,
+    "low": 4.1808999067,
+    "high": 4.4521977061,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1980,
+    "value": 4.402415147,
+    "low": 4.2680140876,
+    "high": 4.5368162065,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1981,
+    "value": 4.4507954321,
+    "low": 4.3182785961,
+    "high": 4.583312268,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1982,
+    "value": 4.5109787823,
+    "low": 4.3797295434,
+    "high": 4.6422280212,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1983,
+    "value": 4.5110184466,
+    "low": 4.3815070358,
+    "high": 4.6405298573,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1984,
+    "value": 4.4511887578,
+    "low": 4.3249935464,
+    "high": 4.5773839692,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1985,
+    "value": 4.4688321108,
+    "low": 4.3440937291,
+    "high": 4.5935704925,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1986,
+    "value": 4.4926583704,
+    "low": 4.3698636743,
+    "high": 4.6154530666,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1987,
+    "value": 4.5333730491,
+    "low": 4.4125723842,
+    "high": 4.6541737139,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1988,
+    "value": 4.6262311339,
+    "low": 4.5064443454,
+    "high": 4.7460179224,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1989,
+    "value": 4.8178456611,
+    "low": 4.6971390115,
+    "high": 4.9385523107,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1990,
+    "value": 5.0477251391,
+    "low": 4.9252872843,
+    "high": 5.170162994,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1991,
+    "value": 5.329034448,
+    "low": 5.2046616252,
+    "high": 5.4534072707,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1992,
+    "value": 5.6267676357,
+    "low": 5.5015808615,
+    "high": 5.7519544099,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1993,
+    "value": 5.9626718565,
+    "low": 5.8360337692,
+    "high": 6.0893099438,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1994,
+    "value": 6.204687453,
+    "low": 6.0778290938,
+    "high": 6.3315458122,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1995,
+    "value": 6.332063912,
+    "low": 6.2070482796,
+    "high": 6.4570795444,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1996,
+    "value": 6.5287078319,
+    "low": 6.4041905767,
+    "high": 6.6532250871,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1997,
+    "value": 6.6515568969,
+    "low": 6.527950619,
+    "high": 6.7751631747,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1998,
+    "value": 6.6834615507,
+    "low": 6.5621056775,
+    "high": 6.804817424,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1999,
+    "value": 6.6989094557,
+    "low": 6.5803158731,
+    "high": 6.8175030383,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2000,
+    "value": 6.7063913229,
+    "low": 6.5910304129,
+    "high": 6.8217522328,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2001,
+    "value": 6.6307014962,
+    "low": 6.5201134589,
+    "high": 6.7412895335,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2002,
+    "value": 6.6225467047,
+    "low": 6.515572856,
+    "high": 6.7295205534,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2003,
+    "value": 6.6755531364,
+    "low": 6.5711430956,
+    "high": 6.7799631771,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2004,
+    "value": 6.8522095612,
+    "low": 6.748736081,
+    "high": 6.9556830415,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2005,
+    "value": 7.0913037502,
+    "low": 6.987349811,
+    "high": 7.1952576894,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2006,
+    "value": 7.2417604732,
+    "low": 7.1377864055,
+    "high": 7.3457345409,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2007,
+    "value": 7.3379508339,
+    "low": 7.2341719743,
+    "high": 7.4417296936,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2008,
+    "value": 7.3840990822,
+    "low": 7.2810073285,
+    "high": 7.4871908359,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2009,
+    "value": 7.4490610182,
+    "low": 7.3469202553,
+    "high": 7.5512017812,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2010,
+    "value": 7.6439117558,
+    "low": 7.5418434346,
+    "high": 7.7459800771,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2011,
+    "value": 7.9216467447,
+    "low": 7.8189689726,
+    "high": 8.0243245168,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2012,
+    "value": 8.277494073,
+    "low": 8.1733092603,
+    "high": 8.3816788857,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2013,
+    "value": 8.824579173,
+    "low": 8.7177529891,
+    "high": 8.931405357,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2014,
+    "value": 9.3324071788,
+    "low": 9.2228912652,
+    "high": 9.4419230925,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2015,
+    "value": 9.7395155368,
+    "low": 9.6283231492,
+    "high": 9.8507079243,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2016,
+    "value": 10.1918978225,
+    "low": 10.0788483087,
+    "high": 10.3049473363,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2017,
+    "value": 10.6262035211,
+    "low": 10.5114917111,
+    "high": 10.7409153312,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2018,
+    "value": 10.7851851508,
+    "low": 10.6699154316,
+    "high": 10.90045487,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2019,
+    "value": 10.9384604077,
+    "low": 10.8229800741,
+    "high": 11.0539407413,
+    "line": "Song-weighted",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1950,
+    "value": 2.799740764,
+    "low": 1.5459985212,
+    "high": 4.0534830069,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1951,
+    "value": 2.7429272013,
+    "low": 1.5865738027,
+    "high": 3.8992805999,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1952,
+    "value": 2.8325943186,
+    "low": 1.6316274162,
+    "high": 4.0335612211,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1953,
+    "value": 2.8893862385,
+    "low": 1.784651587,
+    "high": 3.99412089,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1954,
+    "value": 2.9914455741,
+    "low": 1.8989564309,
+    "high": 4.0839347173,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1955,
+    "value": 3.0075580947,
+    "low": 2.0268101416,
+    "high": 3.9883060478,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1956,
+    "value": 3.1232553353,
+    "low": 2.185243949,
+    "high": 4.0612667216,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1957,
+    "value": 3.1297796948,
+    "low": 2.3510195688,
+    "high": 3.9085398208,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1958,
+    "value": 3.1490210218,
+    "low": 2.442762324,
+    "high": 3.8552797196,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1959,
+    "value": 3.027903327,
+    "low": 2.4690462146,
+    "high": 3.5867604394,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1960,
+    "value": 3.0233446026,
+    "low": 2.4747065681,
+    "high": 3.5719826371,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1961,
+    "value": 3.0325101664,
+    "low": 2.4234845742,
+    "high": 3.6415357587,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1962,
+    "value": 2.9733631334,
+    "low": 2.3909672462,
+    "high": 3.5557590206,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1963,
+    "value": 2.9018919027,
+    "low": 2.3261682842,
+    "high": 3.4776155211,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1964,
+    "value": 2.9444111715,
+    "low": 2.3377621622,
+    "high": 3.5510601808,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1965,
+    "value": 2.9554703874,
+    "low": 2.3582571076,
+    "high": 3.5526836672,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1966,
+    "value": 2.8396239786,
+    "low": 2.368942974,
+    "high": 3.3103049832,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1967,
+    "value": 2.8211183268,
+    "low": 2.3684535558,
+    "high": 3.2737830978,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1968,
+    "value": 2.8229141017,
+    "low": 2.3850771269,
+    "high": 3.2607510766,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1969,
+    "value": 2.8862380646,
+    "low": 2.4653159717,
+    "high": 3.3071601575,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1970,
+    "value": 2.8960201728,
+    "low": 2.4953066374,
+    "high": 3.2967337083,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1971,
+    "value": 2.9457356144,
+    "low": 2.5403420352,
+    "high": 3.3511291935,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1972,
+    "value": 2.9687602811,
+    "low": 2.563849173,
+    "high": 3.3736713892,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1973,
+    "value": 3.0411806009,
+    "low": 2.6337468536,
+    "high": 3.4486143482,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1974,
+    "value": 3.0733870839,
+    "low": 2.6512777078,
+    "high": 3.4954964601,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1975,
+    "value": 3.1640173723,
+    "low": 2.7318472513,
+    "high": 3.5961874933,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1976,
+    "value": 3.2748919721,
+    "low": 2.8096619035,
+    "high": 3.7401220406,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1977,
+    "value": 3.3617458073,
+    "low": 2.8613401818,
+    "high": 3.8621514328,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1978,
+    "value": 3.4209406538,
+    "low": 2.9182728296,
+    "high": 3.923608478,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1979,
+    "value": 3.5725846003,
+    "low": 3.0532210925,
+    "high": 4.0919481082,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1980,
+    "value": 3.6006154146,
+    "low": 3.0764384589,
+    "high": 4.1247923703,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1981,
+    "value": 3.663205259,
+    "low": 3.1465064146,
+    "high": 4.1799041034,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1982,
+    "value": 3.789565841,
+    "low": 3.2716640739,
+    "high": 4.3074676082,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1983,
+    "value": 3.8079111012,
+    "low": 3.2852835364,
+    "high": 4.3305386659,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1984,
+    "value": 3.7448309049,
+    "low": 3.2499969981,
+    "high": 4.2396648118,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1985,
+    "value": 3.7528526521,
+    "low": 3.2840779698,
+    "high": 4.2216273343,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1986,
+    "value": 3.7385049441,
+    "low": 3.275424824,
+    "high": 4.2015850641,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1987,
+    "value": 3.6860397626,
+    "low": 3.2471438734,
+    "high": 4.1249356519,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1988,
+    "value": 3.7175610975,
+    "low": 3.2753516335,
+    "high": 4.1597705615,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1989,
+    "value": 3.7998869964,
+    "low": 3.3398098208,
+    "high": 4.259964172,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1990,
+    "value": 3.8673833598,
+    "low": 3.391256922,
+    "high": 4.3435097976,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1991,
+    "value": 3.9320882363,
+    "low": 3.4373932939,
+    "high": 4.4267831787,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1992,
+    "value": 3.9775764262,
+    "low": 3.449297762,
+    "high": 4.5058550904,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1993,
+    "value": 4.0676133064,
+    "low": 3.51662893,
+    "high": 4.6185976827,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1994,
+    "value": 4.0978115655,
+    "low": 3.5315316634,
+    "high": 4.6640914676,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1995,
+    "value": 4.1650316955,
+    "low": 3.5767382038,
+    "high": 4.7533251872,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1996,
+    "value": 4.2623388484,
+    "low": 3.6223506474,
+    "high": 4.9023270494,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1997,
+    "value": 4.3658402975,
+    "low": 3.7024679033,
+    "high": 5.0292126918,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1998,
+    "value": 4.3887162599,
+    "low": 3.6940102182,
+    "high": 5.0834223016,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 1999,
+    "value": 4.469083552,
+    "low": 3.7532384846,
+    "high": 5.1849286195,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2000,
+    "value": 4.4883201594,
+    "low": 3.7634672621,
+    "high": 5.2131730568,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2001,
+    "value": 4.5209513238,
+    "low": 3.811438967,
+    "high": 5.2304636807,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2002,
+    "value": 4.5572736675,
+    "low": 3.842561623,
+    "high": 5.2719857119,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2003,
+    "value": 4.6423958062,
+    "low": 3.9265407876,
+    "high": 5.3582508248,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2004,
+    "value": 4.7026694124,
+    "low": 3.9511419835,
+    "high": 5.4541968414,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2005,
+    "value": 4.87378088,
+    "low": 4.0604592875,
+    "high": 5.6871024726,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2006,
+    "value": 5.0133051864,
+    "low": 4.1662654802,
+    "high": 5.8603448926,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2007,
+    "value": 5.1720245389,
+    "low": 4.2880878438,
+    "high": 6.0559612341,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2008,
+    "value": 5.2429609977,
+    "low": 4.3556549356,
+    "high": 6.1302670598,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2009,
+    "value": 5.3223054111,
+    "low": 4.4562087311,
+    "high": 6.1884020911,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2010,
+    "value": 5.426908738,
+    "low": 4.5761642559,
+    "high": 6.27765322,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2011,
+    "value": 5.5278179012,
+    "low": 4.6921514203,
+    "high": 6.3634843821,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2012,
+    "value": 5.6131287285,
+    "low": 4.7881377376,
+    "high": 6.4381197193,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2013,
+    "value": 5.8306548325,
+    "low": 4.9593333879,
+    "high": 6.7019762771,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2014,
+    "value": 6.1290575031,
+    "low": 5.1984299002,
+    "high": 7.0596851059,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2015,
+    "value": 6.3499432807,
+    "low": 5.3769216314,
+    "high": 7.32296493,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2016,
+    "value": 6.5831645574,
+    "low": 5.5584363182,
+    "high": 7.6078927967,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2017,
+    "value": 6.8947430558,
+    "low": 5.8255104809,
+    "high": 7.9639756307,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2018,
+    "value": 7.0481342848,
+    "low": 5.9649603418,
+    "high": 8.1313082279,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   },
+   {
+    "year": 2019,
+    "value": 7.131380453,
+    "low": 6.0491420758,
+    "high": 8.2136188302,
+    "line": "Equal per country",
+    "topic_id": "T26",
+    "topic": "Urban street life & crime"
+   }
+  ]
+ }
+}

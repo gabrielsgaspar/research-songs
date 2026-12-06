@@ -1,0 +1,1183 @@
+{
+ "figure": "topic_scores_and_gdp_per_capita_family_g",
+ "note": "Notes: Family G: Pleasure, escape & excess. Each panel is one topic of the family. Each point is one country: the mean score of the topic (0 to 100) over its scored songs of all years and its scored songs with no year, against its GDP per capita in 2010 (2011 international dollars). The x-axis has a log scale. The line is a least-squares fit of the mean score on the natural log of GDP per capita, with the same weight for each country. The line describes the data. It has no standard error. Source: analysis release 20261206; Maddison Project Database, through Our World in Data (2023). Sample: 115 countries, 1900 to 2026, 4,395,360 songs, of which 7,216 entered by exception. Left out, no region (1): REU. Left out, under 500 scored songs: 88 countries; the data file of the figure names them. Left out, no GDP per capita in 2010 (3): SDN, SUN, YUG. A country needs 500 scored songs or more. All 7 figures of this kind use the same countries.",
+ "source": "analysis release 20261206; Maddison Project Database, through Our World in Data (2023)",
+ "sample": {
+  "countries": 115,
+  "first_year": 1900,
+  "last_year": 2026,
+  "songs": 4395360,
+  "by_exception": 7216,
+  "left_out": {
+   "no region": [
+    "REU"
+   ],
+   "under 500 scored songs": [
+    "ABW",
+    "AFG",
+    "AIA",
+    "AND",
+    "ARM",
+    "ATG",
+    "BDI",
+    "BFA",
+    "BGD",
+    "BHS",
+    "BLZ",
+    "BMU",
+    "BTN",
+    "BWA",
+    "CAF",
+    "COG",
+    "COM",
+    "CSK",
+    "CUW",
+    "CYM",
+    "DDR",
+    "DMA",
+    "ERI",
+    "ESH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GUY",
+    "HND",
+    "JEY",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "MAC",
+    "MCO",
+    "MDV",
+    "MLT",
+    "MMR",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NPL",
+    "OMN",
+    "PNG",
+    "PRK",
+    "QAT",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "ZMB"
+   ],
+   "no GDP per capita in 2010": [
+    "SDN",
+    "SUN",
+    "YUG"
+   ]
+  }
+ },
+ "values": {
+  "x": "Log GDP per capita",
+  "x_year": 2010,
+  "x_unit": "2011 international dollars",
+  "y": "Mean score",
+  "panels": {
+   "T36": "Partying & celebration",
+   "T37": "Escapism & fantasy",
+   "T38": "Substance use & addiction",
+   "T27": "Wealth, status & fame"
+  },
+  "lines": {
+   "T36": {
+    "slope": -1.3450859128932218,
+    "intercept": 23.666983954954038,
+    "countries": 115
+   },
+   "T37": {
+    "slope": 1.8383893400097944,
+    "intercept": -8.189157970424752,
+    "countries": 115
+   },
+   "T38": {
+    "slope": 0.7275726294727971,
+    "intercept": 0.11801372540094107,
+    "countries": 115
+   },
+   "T27": {
+    "slope": -1.0017952351368722,
+    "intercept": 18.66123120235199,
+    "countries": 115
+   }
+  },
+  "points": [
+   {
+    "country_iso3": "AGO",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 7520.6655,
+    "T36": 15.4345509893,
+    "T37": 5.8919330289,
+    "T38": 6.8843226788,
+    "T27": 15.8424657534
+   },
+   {
+    "country_iso3": "ALB",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 9222.973,
+    "T36": 17.1988555079,
+    "T37": 8.7253218884,
+    "T38": 12.4077253219,
+    "T27": 19.0572246066
+   },
+   {
+    "country_iso3": "ARE",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 60112.402,
+    "T36": 4.3019571295,
+    "T37": 3.8522833178,
+    "T38": 1.2917054986,
+    "T27": 5.1206896552
+   },
+   {
+    "country_iso3": "ARG",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 18979.992,
+    "T36": 9.8807978951,
+    "T37": 10.3344491741,
+    "T38": 6.7926464713,
+    "T27": 6.1833698392
+   },
+   {
+    "country_iso3": "AUS",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 45400.223,
+    "T36": 8.3378183019,
+    "T37": 11.5085316851,
+    "T38": 8.2058987581,
+    "T27": 7.2765882366
+   },
+   {
+    "country_iso3": "AUT",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 40288.348,
+    "T36": 11.8579401762,
+    "T37": 13.6335135607,
+    "T38": 10.1361733671,
+    "T27": 11.7583064446
+   },
+   {
+    "country_iso3": "AZE",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 16153.837,
+    "T36": 5.6543209877,
+    "T37": 7.2671957672,
+    "T38": 7.1243386243,
+    "T27": 7.3783068783
+   },
+   {
+    "country_iso3": "BEL",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 37739.33,
+    "T36": 11.1671177061,
+    "T37": 12.7829537507,
+    "T38": 8.728707392,
+    "T27": 9.4284975826
+   },
+   {
+    "country_iso3": "BEN",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1854.6655,
+    "T36": 13.0765391015,
+    "T37": 4.8918469218,
+    "T38": 4.3011647255,
+    "T27": 13.1913477537
+   },
+   {
+    "country_iso3": "BGR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 14686.461,
+    "T36": 12.6511555602,
+    "T37": 8.4462120427,
+    "T38": 8.0160638408,
+    "T27": 9.2430821847
+   },
+   {
+    "country_iso3": "BHR",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 34057.715,
+    "T36": 4.632986627,
+    "T37": 5.1797919762,
+    "T38": 1.8662704309,
+    "T27": 3.1604754829
+   },
+   {
+    "country_iso3": "BIH",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 8982.458,
+    "T36": 8.8654628688,
+    "T37": 6.4354866056,
+    "T38": 8.9647338081,
+    "T27": 7.0869786368
+   },
+   {
+    "country_iso3": "BLR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 17172.46,
+    "T36": 10.5287356322,
+    "T37": 16.1233019854,
+    "T38": 9.2128178335,
+    "T27": 8.2518286311
+   },
+   {
+    "country_iso3": "BOL",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 5141.759,
+    "T36": 11.143006263,
+    "T37": 7.5057411273,
+    "T38": 4.1649269311,
+    "T27": 2.9144050104
+   },
+   {
+    "country_iso3": "BRA",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 14215.612,
+    "T36": 12.2415034037,
+    "T37": 8.5620818811,
+    "T38": 4.6885525063,
+    "T27": 5.8054936897
+   },
+   {
+    "country_iso3": "BRB",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 11954.322,
+    "T36": 29.0163204748,
+    "T37": 9.350148368,
+    "T38": 11.3783382789,
+    "T27": 15.0994065282
+   },
+   {
+    "country_iso3": "CAN",
+    "region_name": "North America",
+    "gdp_per_capita": 41209.426,
+    "T36": 8.5218370559,
+    "T37": 11.7501407678,
+    "T38": 9.1979700562,
+    "T27": 9.6204322654
+   },
+   {
+    "country_iso3": "CHE",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 57219.5,
+    "T36": 10.5127198408,
+    "T37": 13.8155757543,
+    "T38": 8.5469262626,
+    "T27": 10.2663367934
+   },
+   {
+    "country_iso3": "CHL",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 18909.848,
+    "T36": 8.9163348458,
+    "T37": 10.9732382628,
+    "T38": 6.676821928,
+    "T27": 7.3816557089
+   },
+   {
+    "country_iso3": "CHN",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 9658.419,
+    "T36": 7.6812238795,
+    "T37": 12.6694145163,
+    "T38": 3.6742456194,
+    "T27": 6.0904489859
+   },
+   {
+    "country_iso3": "CIV",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2555.0164,
+    "T36": 21.7393891313,
+    "T37": 5.8595795319,
+    "T38": 7.6195953987,
+    "T27": 23.4704482348
+   },
+   {
+    "country_iso3": "CMR",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2420.1328,
+    "T36": 18.1085749537,
+    "T37": 4.5212831585,
+    "T38": 5.7328809377,
+    "T27": 14.5545959284
+   },
+   {
+    "country_iso3": "COD",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 637.1298,
+    "T36": 14.3197108702,
+    "T37": 5.3021962747,
+    "T38": 5.3222129552,
+    "T27": 13.7478454267
+   },
+   {
+    "country_iso3": "COL",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 11191.687,
+    "T36": 16.0335234629,
+    "T37": 7.7666305071,
+    "T38": 8.1634181335,
+    "T27": 7.1114182734
+   },
+   {
+    "country_iso3": "CPV",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 6033.72,
+    "T36": 14.7155858931,
+    "T37": 6.5483503982,
+    "T38": 3.1376564278,
+    "T27": 5.4926052332
+   },
+   {
+    "country_iso3": "CRI",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 12031.571,
+    "T36": 9.9293478261,
+    "T37": 11.1440217391,
+    "T38": 4.3813405797,
+    "T27": 5.0009057971
+   },
+   {
+    "country_iso3": "CUB",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 6578.1904,
+    "T36": 21.4823799541,
+    "T37": 7.7635020465,
+    "T38": 4.6007786763,
+    "T27": 6.983727663
+   },
+   {
+    "country_iso3": "CYP",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 27630.104,
+    "T36": 4.8968957871,
+    "T37": 10.4933481153,
+    "T38": 3.4523281596,
+    "T27": 3.3414634146
+   },
+   {
+    "country_iso3": "CZE",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 25922.395,
+    "T36": 11.2076166269,
+    "T37": 13.9176326227,
+    "T38": 13.1348905493,
+    "T27": 11.2283235094
+   },
+   {
+    "country_iso3": "DEU",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 41109.582,
+    "T36": 11.8360795753,
+    "T37": 13.7011326606,
+    "T38": 12.6057368864,
+    "T27": 14.2451820316
+   },
+   {
+    "country_iso3": "DNK",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 42932.4,
+    "T36": 12.7071498531,
+    "T37": 13.6593209272,
+    "T38": 10.1437153118,
+    "T27": 10.7752530199
+   },
+   {
+    "country_iso3": "DOM",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 11276.461,
+    "T36": 17.6891852286,
+    "T37": 5.8815943728,
+    "T38": 7.8436400938,
+    "T27": 8.5848475967
+   },
+   {
+    "country_iso3": "DZA",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 12587.744,
+    "T36": 11.229844413,
+    "T37": 9.0339462518,
+    "T38": 14.2323196605,
+    "T27": 19.2690947666
+   },
+   {
+    "country_iso3": "ECU",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 9327.213,
+    "T36": 6.5921599169,
+    "T37": 8.2762201454,
+    "T38": 5.9392523364,
+    "T27": 4.2845275182
+   },
+   {
+    "country_iso3": "EGY",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 10719.291,
+    "T36": 6.5001458151,
+    "T37": 5.4563283756,
+    "T38": 1.9012102654,
+    "T27": 4.6434820647
+   },
+   {
+    "country_iso3": "ESP",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 31786.404,
+    "T36": 10.4279558407,
+    "T37": 12.5213882813,
+    "T38": 8.7083482701,
+    "T27": 8.8592624024
+   },
+   {
+    "country_iso3": "EST",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 20713.426,
+    "T36": 10.5096342902,
+    "T37": 13.7027133307,
+    "T38": 9.318128195,
+    "T27": 9.0570192686
+   },
+   {
+    "country_iso3": "ETH",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1106.383,
+    "T36": 7.6720496894,
+    "T37": 3.7590062112,
+    "T38": 1.2968944099,
+    "T27": 4.2695652174
+   },
+   {
+    "country_iso3": "FIN",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 37615.113,
+    "T36": 9.7031338068,
+    "T37": 14.781328674,
+    "T38": 9.3624732274,
+    "T27": 8.4422650584
+   },
+   {
+    "country_iso3": "FRA",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 36086.727,
+    "T36": 11.5742040925,
+    "T37": 13.6327679847,
+    "T38": 13.756338631,
+    "T27": 16.6585283147
+   },
+   {
+    "country_iso3": "GBR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 34754.473,
+    "T36": 8.3107189653,
+    "T37": 11.2625529665,
+    "T38": 7.4499835258,
+    "T27": 8.9209161194
+   },
+   {
+    "country_iso3": "GHA",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2946.0393,
+    "T36": 18.7290776577,
+    "T37": 5.8426740387,
+    "T38": 9.7308368937,
+    "T27": 29.560944961
+   },
+   {
+    "country_iso3": "GRC",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 26517.465,
+    "T36": 6.6651204719,
+    "T37": 10.9158490797,
+    "T38": 6.093655642,
+    "T27": 5.2318591971
+   },
+   {
+    "country_iso3": "GTM",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 6526.4575,
+    "T36": 7.7586477987,
+    "T37": 10.9213836478,
+    "T38": 4.9402515723,
+    "T27": 7.1666666667
+   },
+   {
+    "country_iso3": "HKG",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 43170.55,
+    "T36": 7.39757421,
+    "T37": 11.9587934887,
+    "T38": 3.2605489946,
+    "T27": 5.5278965847
+   },
+   {
+    "country_iso3": "HRV",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 19511.35,
+    "T36": 9.0266960568,
+    "T37": 8.9464854274,
+    "T38": 7.9188505184,
+    "T27": 5.9170136338
+   },
+   {
+    "country_iso3": "HTI",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 1556.5504,
+    "T36": 17.0672319806,
+    "T37": 7.3119321623,
+    "T38": 7.3034524531,
+    "T27": 15.7056329497
+   },
+   {
+    "country_iso3": "HUN",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 20036.334,
+    "T36": 12.2648239254,
+    "T37": 14.8386198861,
+    "T38": 11.5077032626,
+    "T27": 12.2379596064
+   },
+   {
+    "country_iso3": "IDN",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 8386.434,
+    "T36": 5.472328079,
+    "T37": 7.1961718344,
+    "T38": 2.5250303135,
+    "T27": 4.5855707604
+   },
+   {
+    "country_iso3": "IND",
+    "region_name": "South Asia",
+    "gdp_per_capita": 4525.7456,
+    "T36": 10.5784287897,
+    "T37": 7.0250276622,
+    "T38": 3.9417426278,
+    "T27": 6.2690868855
+   },
+   {
+    "country_iso3": "IRL",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 48623.81,
+    "T36": 7.9227802859,
+    "T37": 9.610562453,
+    "T38": 6.978179082,
+    "T27": 6.0494262603
+   },
+   {
+    "country_iso3": "IRN",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 17751.33,
+    "T36": 5.0395355022,
+    "T37": 7.4855952486,
+    "T38": 4.3539579824,
+    "T27": 4.0753479301
+   },
+   {
+    "country_iso3": "IRQ",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 10274.33,
+    "T36": 4.3994661922,
+    "T37": 3.9872479241,
+    "T38": 1.6304863582,
+    "T27": 3.9641162515
+   },
+   {
+    "country_iso3": "ISL",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 36272.688,
+    "T36": 8.1575069693,
+    "T37": 13.6776184787,
+    "T38": 6.394265233,
+    "T27": 5.7670250896
+   },
+   {
+    "country_iso3": "ISR",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 28575.531,
+    "T36": 8.6259569292,
+    "T37": 11.9166130071,
+    "T38": 5.1908134793,
+    "T27": 5.8500751234
+   },
+   {
+    "country_iso3": "ITA",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 34765.938,
+    "T36": 10.3086134482,
+    "T37": 13.8873537127,
+    "T38": 10.4886911963,
+    "T27": 12.1318590205
+   },
+   {
+    "country_iso3": "JAM",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 7025.93,
+    "T36": 14.1426114608,
+    "T37": 5.2265234603,
+    "T38": 7.8230904017,
+    "T27": 13.4934453891
+   },
+   {
+    "country_iso3": "JOR",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 11601.088,
+    "T36": 7.8732782369,
+    "T37": 6.9187327824,
+    "T38": 2.6046831956,
+    "T27": 7.1349862259
+   },
+   {
+    "country_iso3": "JPN",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 35011.402,
+    "T36": 10.0421773013,
+    "T37": 16.2014202123,
+    "T38": 3.5529227518,
+    "T27": 5.3072442626
+   },
+   {
+    "country_iso3": "KAZ",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 19964.53,
+    "T36": 12.2402896643,
+    "T37": 10.5813034891,
+    "T38": 14.5747202107,
+    "T27": 16.1217906517
+   },
+   {
+    "country_iso3": "KEN",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2579.531,
+    "T36": 23.4202546998,
+    "T37": 6.0576106731,
+    "T38": 13.2371134021,
+    "T27": 20.2546998181
+   },
+   {
+    "country_iso3": "KOR",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 31537.773,
+    "T36": 10.0930995355,
+    "T37": 11.5314882451,
+    "T38": 4.3136236304,
+    "T27": 7.8790645722
+   },
+   {
+    "country_iso3": "KWT",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 68865.31,
+    "T36": 3.333497053,
+    "T37": 3.5176817289,
+    "T38": 0.9813359528,
+    "T27": 2.5839882122
+   },
+   {
+    "country_iso3": "LBN",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 15622.367,
+    "T36": 7.4424230504,
+    "T37": 6.2638410857,
+    "T38": 1.8287933917,
+    "T27": 3.4312125086
+   },
+   {
+    "country_iso3": "LTU",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 18663.762,
+    "T36": 9.3540870198,
+    "T37": 14.9084289095,
+    "T38": 6.7068996905,
+    "T27": 5.9211724012
+   },
+   {
+    "country_iso3": "LUX",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 54086.336,
+    "T36": 4.1298932384,
+    "T37": 11.3416370107,
+    "T38": 5.9537366548,
+    "T27": 6.8558718861
+   },
+   {
+    "country_iso3": "LVA",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 17140.227,
+    "T36": 9.0610384463,
+    "T37": 13.5564803805,
+    "T38": 6.75307174,
+    "T27": 7.1732065002
+   },
+   {
+    "country_iso3": "MAR",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 6931.558,
+    "T36": 11.7137096774,
+    "T37": 6.8780834915,
+    "T38": 16.8372865275,
+    "T27": 24.494544592
+   },
+   {
+    "country_iso3": "MDA",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 4615.324,
+    "T36": 12.7766570605,
+    "T37": 13.7463976945,
+    "T38": 8.053314121,
+    "T27": 4.8587896254
+   },
+   {
+    "country_iso3": "MDG",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1349.6199,
+    "T36": 8.9143049933,
+    "T37": 4.2827260459,
+    "T38": 2.8785425101,
+    "T27": 5.4480431849
+   },
+   {
+    "country_iso3": "MEX",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 14697.298,
+    "T36": 9.3286939895,
+    "T37": 7.7769017792,
+    "T38": 7.569534286,
+    "T27": 6.5573047937
+   },
+   {
+    "country_iso3": "MKD",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 11038.29,
+    "T36": 7.5561712846,
+    "T37": 7.6972292191,
+    "T38": 5.8957178841,
+    "T27": 5.325440806
+   },
+   {
+    "country_iso3": "MLI",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1504.9956,
+    "T36": 10.7227171492,
+    "T37": 4.3708240535,
+    "T38": 2.6636971047,
+    "T27": 7.8652561247
+   },
+   {
+    "country_iso3": "MNE",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 14509.766,
+    "T36": 9.6894293732,
+    "T37": 6.9101964453,
+    "T38": 10.5659494855,
+    "T27": 7.196445276
+   },
+   {
+    "country_iso3": "MYS",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 18574.299,
+    "T36": 5.9414182939,
+    "T37": 7.6362909672,
+    "T38": 2.0630352861,
+    "T27": 5.0005709718
+   },
+   {
+    "country_iso3": "NGA",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 4904.8657,
+    "T36": 23.697959756,
+    "T37": 6.3281217135,
+    "T38": 9.1197504031,
+    "T27": 26.7763443876
+   },
+   {
+    "country_iso3": "NIC",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 3916.9658,
+    "T36": 7.5143953935,
+    "T37": 8.905950096,
+    "T38": 3.5988483685,
+    "T27": 5.6199616123
+   },
+   {
+    "country_iso3": "NLD",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 43812.348,
+    "T36": 12.9958078217,
+    "T37": 11.3987395885,
+    "T38": 8.5623034916,
+    "T27": 9.7432290805
+   },
+   {
+    "country_iso3": "NOR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 78476.15,
+    "T36": 9.0732833088,
+    "T37": 13.791005905,
+    "T38": 7.4508135427,
+    "T27": 7.6967845079
+   },
+   {
+    "country_iso3": "NZL",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 31586.09,
+    "T36": 7.445319042,
+    "T37": 11.1031652989,
+    "T38": 6.0142354714,
+    "T27": 6.5624685982
+   },
+   {
+    "country_iso3": "PAK",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 4354.267,
+    "T36": 6.6632288774,
+    "T37": 6.4010313368,
+    "T38": 5.2257040857,
+    "T27": 5.3954779849
+   },
+   {
+    "country_iso3": "PAN",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 15169.125,
+    "T36": 21.2431460674,
+    "T37": 6.72,
+    "T38": 10.7582022472,
+    "T27": 9.6629213483
+   },
+   {
+    "country_iso3": "PER",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 9507.78,
+    "T36": 9.2529000411,
+    "T37": 8.8592348828,
+    "T38": 6.3908679556,
+    "T27": 4.0490333196
+   },
+   {
+    "country_iso3": "PHL",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 5694.047,
+    "T36": 6.5536736095,
+    "T37": 7.626115816,
+    "T38": 3.2998397803,
+    "T27": 4.2841611353
+   },
+   {
+    "country_iso3": "POL",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 20608.693,
+    "T36": 13.2805950629,
+    "T37": 14.0734510381,
+    "T38": 19.2369462155,
+    "T27": 18.0954225928
+   },
+   {
+    "country_iso3": "PRI",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 33195.44,
+    "T36": 26.4357603014,
+    "T37": 8.0416312143,
+    "T38": 14.0594384344,
+    "T27": 16.505895223
+   },
+   {
+    "country_iso3": "PRT",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 25463.164,
+    "T36": 9.2034390037,
+    "T37": 11.5547693179,
+    "T38": 6.1289272573,
+    "T27": 7.9505024059
+   },
+   {
+    "country_iso3": "PRY",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 7139.027,
+    "T36": 7.3904235727,
+    "T37": 11.3057090239,
+    "T38": 3.9815837937,
+    "T27": 4.0681399632
+   },
+   {
+    "country_iso3": "PSE",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 4548.5312,
+    "T36": 6.5996343693,
+    "T37": 12.39488117,
+    "T38": 3.1837294333,
+    "T27": 6.5493601463
+   },
+   {
+    "country_iso3": "ROU",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 16377.328,
+    "T36": 14.0272503012,
+    "T37": 11.5923928633,
+    "T38": 14.87309965,
+    "T27": 16.4598703459
+   },
+   {
+    "country_iso3": "RUS",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 21737.385,
+    "T36": 10.7771430977,
+    "T37": 15.1402206254,
+    "T38": 13.7083450289,
+    "T27": 12.0238730141
+   },
+   {
+    "country_iso3": "RWA",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1416.3923,
+    "T36": 14.365743073,
+    "T37": 4.9476070529,
+    "T38": 7.2080604534,
+    "T27": 12.2584382872
+   },
+   {
+    "country_iso3": "SAU",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 42737.656,
+    "T36": 3.8998527246,
+    "T37": 3.9513991163,
+    "T38": 1.2146013044,
+    "T27": 3.2099726489
+   },
+   {
+    "country_iso3": "SEN",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2151.3247,
+    "T36": 9.2751020408,
+    "T37": 4.6702040816,
+    "T38": 4.1991836735,
+    "T27": 12.64
+   },
+   {
+    "country_iso3": "SGP",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 58612.73,
+    "T36": 5.0668616799,
+    "T37": 9.5733389051,
+    "T38": 3.0727120769,
+    "T27": 4.3602173005
+   },
+   {
+    "country_iso3": "SRB",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 11963.555,
+    "T36": 9.6615270936,
+    "T37": 7.6360344828,
+    "T38": 9.539729064,
+    "T27": 7.1361576355
+   },
+   {
+    "country_iso3": "SVK",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 21941.213,
+    "T36": 13.3964923783,
+    "T37": 12.4916407146,
+    "T38": 14.0658088838,
+    "T27": 14.7423373218
+   },
+   {
+    "country_iso3": "SVN",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 26000.92,
+    "T36": 13.032946299,
+    "T37": 12.5857764877,
+    "T38": 9.384179971,
+    "T27": 6.9606676343
+   },
+   {
+    "country_iso3": "SWE",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 42634.754,
+    "T36": 8.3442999858,
+    "T37": 13.5835622291,
+    "T38": 7.5517507986,
+    "T27": 8.0374982197
+   },
+   {
+    "country_iso3": "SYR",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 6520.6123,
+    "T36": 5.1778534923,
+    "T37": 5.8126064736,
+    "T38": 2.3151618399,
+    "T27": 3.9737649063
+   },
+   {
+    "country_iso3": "THA",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 13343.547,
+    "T36": 5.5186035829,
+    "T37": 6.2680293983,
+    "T38": 2.9703720717,
+    "T27": 5.595659164
+   },
+   {
+    "country_iso3": "TTO",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 30235.994,
+    "T36": 37.3350027824,
+    "T37": 8.632721202,
+    "T38": 13.6605453534,
+    "T27": 26.8664440735
+   },
+   {
+    "country_iso3": "TUN",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 10721.812,
+    "T36": 5.2258064516,
+    "T37": 6.8918406072,
+    "T38": 4.2381404175,
+    "T27": 6.1812144213
+   },
+   {
+    "country_iso3": "TUR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 16528.12,
+    "T36": 4.5885080119,
+    "T37": 6.4940164006,
+    "T38": 4.7085277158,
+    "T27": 5.0952449943
+   },
+   {
+    "country_iso3": "TWN",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 37385.49,
+    "T36": 5.6423156327,
+    "T37": 10.5131654652,
+    "T38": 4.0878430974,
+    "T27": 3.9954310082
+   },
+   {
+    "country_iso3": "TZA",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 2068.8638,
+    "T36": 19.8891111746,
+    "T37": 4.1451843384,
+    "T38": 7.8845384396,
+    "T27": 14.210631609
+   },
+   {
+    "country_iso3": "UGA",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1831.2906,
+    "T36": 20.8501094092,
+    "T37": 4.7013129103,
+    "T38": 5.3829321663,
+    "T27": 12.2899343545
+   },
+   {
+    "country_iso3": "UKR",
+    "region_name": "Europe & Central Asia",
+    "gdp_per_capita": 9601.209,
+    "T36": 9.620227763,
+    "T37": 12.4070636633,
+    "T38": 7.8605829529,
+    "T27": 7.5179350825
+   },
+   {
+    "country_iso3": "URY",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 16415.629,
+    "T36": 10.6034508854,
+    "T37": 10.76661117,
+    "T38": 6.3832299077,
+    "T27": 6.4655668231
+   },
+   {
+    "country_iso3": "USA",
+    "region_name": "North America",
+    "gdp_per_capita": 49266.914,
+    "T36": 9.8552959603,
+    "T37": 10.2922155664,
+    "T38": 11.7203122412,
+    "T27": 14.1212398231
+   },
+   {
+    "country_iso3": "VEN",
+    "region_name": "Latin America & Caribbean",
+    "gdp_per_capita": 17105.58,
+    "T36": 13.0215132179,
+    "T37": 7.4391066545,
+    "T38": 5.2845031905,
+    "T27": 6.1783956244
+   },
+   {
+    "country_iso3": "VNM",
+    "region_name": "East Asia & Pacific",
+    "gdp_per_capita": 4571.8486,
+    "T36": 5.8518273305,
+    "T37": 9.9221398305,
+    "T38": 2.6578389831,
+    "T27": 2.9186970339
+   },
+   {
+    "country_iso3": "YEM",
+    "region_name": "Middle East & North Africa",
+    "gdp_per_capita": 4812.345,
+    "T36": 5.178041543,
+    "T37": 4.3916913947,
+    "T38": 1.8724035608,
+    "T27": 3.1201780415
+   },
+   {
+    "country_iso3": "ZAF",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 11318.6045,
+    "T36": 12.0978119383,
+    "T37": 9.353808963,
+    "T38": 8.3156263559,
+    "T27": 13.132089506
+   },
+   {
+    "country_iso3": "ZWE",
+    "region_name": "Sub-Saharan Africa",
+    "gdp_per_capita": 1401.8566,
+    "T36": 12.9506641366,
+    "T37": 5.6198608476,
+    "T38": 6.3314358001,
+    "T27": 11.8551549652
+   }
+  ]
+ }
+}

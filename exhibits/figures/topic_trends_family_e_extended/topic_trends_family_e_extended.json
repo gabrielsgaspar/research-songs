@@ -1,0 +1,5202 @@
+{
+ "figure": "topic_trends_family_e_extended",
+ "note": "Notes: Each panel is one topic of family E Social bonds, community & cultural identity: its mean score (0 to 100) by year, in the sample Extended. The label of a panel is the topic. Source: analysis release 20261206. Sample: 65 countries, 1950 to 2019, 3,669,509 songs, of which 2,659 entered by exception. Left out, under 5,000 scored songs: 141 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (3,559 country-years of 65 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 65,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 3669509,
+  "by_exception": 2659,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 6.0264561368,
+    "low": 5.37031397,
+    "high": 6.6825983035,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1951,
+    "value": 5.9712256537,
+    "low": 5.3296734417,
+    "high": 6.6127778656,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1952,
+    "value": 6.0763880279,
+    "low": 5.4448980729,
+    "high": 6.7078779828,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1953,
+    "value": 5.8582304845,
+    "low": 5.2841235349,
+    "high": 6.4323374341,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1954,
+    "value": 5.7561085721,
+    "low": 5.2336740132,
+    "high": 6.2785431309,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1955,
+    "value": 5.606551165,
+    "low": 5.1402327201,
+    "high": 6.07286961,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1956,
+    "value": 5.4929655018,
+    "low": 5.0787290186,
+    "high": 5.9072019849,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1957,
+    "value": 5.3731268111,
+    "low": 5.0074652267,
+    "high": 5.7387883954,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1958,
+    "value": 5.4128601489,
+    "low": 5.062956504,
+    "high": 5.7627637939,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1959,
+    "value": 5.4317015808,
+    "low": 5.0988071916,
+    "high": 5.7645959699,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1960,
+    "value": 5.5451360609,
+    "low": 5.2230765465,
+    "high": 5.8671955753,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1961,
+    "value": 5.5421433993,
+    "low": 5.233026764,
+    "high": 5.8512600347,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1962,
+    "value": 5.5630232311,
+    "low": 5.268152114,
+    "high": 5.8578943483,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1963,
+    "value": 5.6074316153,
+    "low": 5.3247545578,
+    "high": 5.8901086729,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1964,
+    "value": 5.6065498463,
+    "low": 5.3407456478,
+    "high": 5.8723540449,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1965,
+    "value": 5.6139983477,
+    "low": 5.3623019898,
+    "high": 5.8656947057,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1966,
+    "value": 5.8362443034,
+    "low": 5.5924936946,
+    "high": 6.0799949123,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1967,
+    "value": 5.9755294879,
+    "low": 5.7396243253,
+    "high": 6.2114346505,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1968,
+    "value": 6.2571637156,
+    "low": 6.0232027282,
+    "high": 6.491124703,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1969,
+    "value": 6.5360002515,
+    "low": 6.3038755188,
+    "high": 6.7681249841,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1970,
+    "value": 6.763390293,
+    "low": 6.5328332303,
+    "high": 6.9939473557,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1971,
+    "value": 6.844435654,
+    "low": 6.6171608398,
+    "high": 7.0717104682,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1972,
+    "value": 6.8804047992,
+    "low": 6.6559637465,
+    "high": 7.1048458519,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1973,
+    "value": 6.8276736144,
+    "low": 6.6074647918,
+    "high": 7.047882437,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1974,
+    "value": 6.7483616,
+    "low": 6.5326578771,
+    "high": 6.9640653229,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1975,
+    "value": 6.6454258015,
+    "low": 6.4331707881,
+    "high": 6.857680815,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1976,
+    "value": 6.503600805,
+    "low": 6.2963309145,
+    "high": 6.7108706954,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1977,
+    "value": 6.313805241,
+    "low": 6.1140327901,
+    "high": 6.513577692,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1978,
+    "value": 6.1540346309,
+    "low": 5.9600897623,
+    "high": 6.3479794994,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1979,
+    "value": 5.9744483945,
+    "low": 5.7884769832,
+    "high": 6.1604198059,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1980,
+    "value": 5.8196345747,
+    "low": 5.6416481269,
+    "high": 5.9976210225,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1981,
+    "value": 5.7227114266,
+    "low": 5.5501418369,
+    "high": 5.8952810164,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1982,
+    "value": 5.6192013844,
+    "low": 5.4517060275,
+    "high": 5.7866967413,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1983,
+    "value": 5.4629549229,
+    "low": 5.3016159366,
+    "high": 5.6242939092,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1984,
+    "value": 5.3583629373,
+    "low": 5.2012280322,
+    "high": 5.5154978425,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1985,
+    "value": 5.279659741,
+    "low": 5.1261330379,
+    "high": 5.4331864442,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1986,
+    "value": 5.2442024208,
+    "low": 5.0946356047,
+    "high": 5.3937692369,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1987,
+    "value": 5.2602489416,
+    "low": 5.1145733177,
+    "high": 5.4059245655,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1988,
+    "value": 5.345612808,
+    "low": 5.2021752377,
+    "high": 5.4890503782,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1989,
+    "value": 5.4102225537,
+    "low": 5.270735664,
+    "high": 5.5497094433,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1990,
+    "value": 5.4659929518,
+    "low": 5.3308007191,
+    "high": 5.6011851846,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1991,
+    "value": 5.5001383038,
+    "low": 5.3701371935,
+    "high": 5.630139414,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1992,
+    "value": 5.5140846543,
+    "low": 5.3900890512,
+    "high": 5.6380802573,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1993,
+    "value": 5.5318778327,
+    "low": 5.413189093,
+    "high": 5.6505665725,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1994,
+    "value": 5.5304601886,
+    "low": 5.4166435923,
+    "high": 5.6442767849,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1995,
+    "value": 5.5386037102,
+    "low": 5.42861384,
+    "high": 5.6485935803,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1996,
+    "value": 5.5345002399,
+    "low": 5.4276549359,
+    "high": 5.6413455439,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1997,
+    "value": 5.4927154481,
+    "low": 5.3887290297,
+    "high": 5.5967018665,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1998,
+    "value": 5.4338472334,
+    "low": 5.3327007989,
+    "high": 5.5349936679,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1999,
+    "value": 5.382762097,
+    "low": 5.2843899499,
+    "high": 5.481134244,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2000,
+    "value": 5.3519337908,
+    "low": 5.2565954059,
+    "high": 5.4472721758,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2001,
+    "value": 5.3060074586,
+    "low": 5.2139925001,
+    "high": 5.3980224171,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2002,
+    "value": 5.3141407674,
+    "low": 5.2246120756,
+    "high": 5.4036694593,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2003,
+    "value": 5.3445975813,
+    "low": 5.2570774929,
+    "high": 5.4321176697,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2004,
+    "value": 5.405000747,
+    "low": 5.3191723295,
+    "high": 5.4908291646,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2005,
+    "value": 5.4697042752,
+    "low": 5.3849257945,
+    "high": 5.5544827559,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2006,
+    "value": 5.5430016897,
+    "low": 5.458563899,
+    "high": 5.6274394804,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2007,
+    "value": 5.5762560954,
+    "low": 5.4922503325,
+    "high": 5.6602618582,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2008,
+    "value": 5.6070190548,
+    "low": 5.5234680006,
+    "high": 5.690570109,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2009,
+    "value": 5.6320343915,
+    "low": 5.5489934417,
+    "high": 5.7150753414,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2010,
+    "value": 5.6578598449,
+    "low": 5.5758122713,
+    "high": 5.7399074186,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2011,
+    "value": 5.6893401891,
+    "low": 5.6083737044,
+    "high": 5.7703066738,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2012,
+    "value": 5.7243291191,
+    "low": 5.6443863053,
+    "high": 5.804271933,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2013,
+    "value": 5.7854146855,
+    "low": 5.7066083758,
+    "high": 5.8642209953,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2014,
+    "value": 5.8247883524,
+    "low": 5.7469571045,
+    "high": 5.9026196002,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2015,
+    "value": 5.8618248344,
+    "low": 5.7849698572,
+    "high": 5.9386798115,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2016,
+    "value": 5.8841214712,
+    "low": 5.8083122107,
+    "high": 5.9599307317,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2017,
+    "value": 5.9508906654,
+    "low": 5.8756522421,
+    "high": 6.0261290887,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2018,
+    "value": 5.9659666056,
+    "low": 5.8910109203,
+    "high": 6.0409222909,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2019,
+    "value": 5.9852592964,
+    "low": 5.9107926447,
+    "high": 6.0597259482,
+    "line": "Song-weighted",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1950,
+    "value": 6.1725690041,
+    "low": 4.4428585504,
+    "high": 7.9022794578,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1951,
+    "value": 6.1314417127,
+    "low": 4.4222180662,
+    "high": 7.8406653592,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1952,
+    "value": 6.3960559213,
+    "low": 4.7028121826,
+    "high": 8.08929966,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1953,
+    "value": 6.5168024131,
+    "low": 4.9911423629,
+    "high": 8.0424624632,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1954,
+    "value": 6.5929883662,
+    "low": 4.9716244597,
+    "high": 8.2143522727,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1955,
+    "value": 6.6570200634,
+    "low": 5.1954000302,
+    "high": 8.1186400966,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1956,
+    "value": 6.6531549032,
+    "low": 5.3038159213,
+    "high": 8.0024938852,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1957,
+    "value": 6.5102492904,
+    "low": 5.2375615719,
+    "high": 7.782937009,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1958,
+    "value": 6.3033725988,
+    "low": 5.1470918484,
+    "high": 7.4596533491,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1959,
+    "value": 6.1706640544,
+    "low": 5.174583015,
+    "high": 7.1667450937,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1960,
+    "value": 6.0560021078,
+    "low": 5.0949749374,
+    "high": 7.0170292782,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1961,
+    "value": 5.914879495,
+    "low": 5.0466784113,
+    "high": 6.7830805786,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1962,
+    "value": 5.9473266705,
+    "low": 5.0807212368,
+    "high": 6.8139321043,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1963,
+    "value": 6.0556974368,
+    "low": 5.2175618082,
+    "high": 6.8938330654,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1964,
+    "value": 6.1926236299,
+    "low": 5.3399753255,
+    "high": 7.0452719343,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1965,
+    "value": 6.3499161813,
+    "low": 5.4605300486,
+    "high": 7.2393023139,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1966,
+    "value": 6.6589834308,
+    "low": 5.7174040209,
+    "high": 7.6005628408,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1967,
+    "value": 6.7629353054,
+    "low": 5.9131615648,
+    "high": 7.612709046,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1968,
+    "value": 6.9128779203,
+    "low": 6.0999243857,
+    "high": 7.7258314549,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1969,
+    "value": 7.1808284412,
+    "low": 6.3782144526,
+    "high": 7.9834424297,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1970,
+    "value": 7.2123033322,
+    "low": 6.4707807301,
+    "high": 7.9538259343,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1971,
+    "value": 7.1652954945,
+    "low": 6.4618148337,
+    "high": 7.8687761553,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1972,
+    "value": 7.1853501311,
+    "low": 6.4813381434,
+    "high": 7.8893621189,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1973,
+    "value": 7.1776652326,
+    "low": 6.46698451,
+    "high": 7.8883459551,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1974,
+    "value": 7.1758309727,
+    "low": 6.4606076054,
+    "high": 7.8910543399,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1975,
+    "value": 7.1535807399,
+    "low": 6.4395432256,
+    "high": 7.8676182541,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1976,
+    "value": 7.1942962874,
+    "low": 6.4756575727,
+    "high": 7.9129350022,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1977,
+    "value": 7.0712387022,
+    "low": 6.3787932875,
+    "high": 7.763684117,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1978,
+    "value": 7.0145006447,
+    "low": 6.3308045459,
+    "high": 7.6981967434,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1979,
+    "value": 6.7952949126,
+    "low": 6.1343824983,
+    "high": 7.456207327,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1980,
+    "value": 6.6847476284,
+    "low": 6.0483930618,
+    "high": 7.321102195,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1981,
+    "value": 6.6177127675,
+    "low": 5.9855821312,
+    "high": 7.2498434037,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1982,
+    "value": 6.499535183,
+    "low": 5.8841076695,
+    "high": 7.1149626965,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1983,
+    "value": 6.2896854862,
+    "low": 5.7054922174,
+    "high": 6.8738787551,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1984,
+    "value": 6.1599270598,
+    "low": 5.6081135395,
+    "high": 6.7117405801,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1985,
+    "value": 6.0752355622,
+    "low": 5.5292042121,
+    "high": 6.6212669124,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1986,
+    "value": 5.9620697446,
+    "low": 5.4507689485,
+    "high": 6.4733705407,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1987,
+    "value": 5.9104984626,
+    "low": 5.4068307358,
+    "high": 6.4141661895,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1988,
+    "value": 5.9173221518,
+    "low": 5.4110491666,
+    "high": 6.4235951371,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1989,
+    "value": 5.9383607206,
+    "low": 5.4227081189,
+    "high": 6.4540133222,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1990,
+    "value": 5.8850772806,
+    "low": 5.3679744148,
+    "high": 6.4021801464,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1991,
+    "value": 5.8850755835,
+    "low": 5.3629097799,
+    "high": 6.4072413871,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1992,
+    "value": 5.8038385517,
+    "low": 5.292132139,
+    "high": 6.3155449644,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1993,
+    "value": 5.7784373009,
+    "low": 5.287772603,
+    "high": 6.2691019989,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1994,
+    "value": 5.7628228986,
+    "low": 5.293863341,
+    "high": 6.2317824561,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1995,
+    "value": 5.7432068654,
+    "low": 5.2940598315,
+    "high": 6.1923538992,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1996,
+    "value": 5.6475733414,
+    "low": 5.2317121633,
+    "high": 6.0634345195,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1997,
+    "value": 5.5685471501,
+    "low": 5.1678580954,
+    "high": 5.9692362048,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1998,
+    "value": 5.4457893977,
+    "low": 5.0541598035,
+    "high": 5.8374189919,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1999,
+    "value": 5.2936461573,
+    "low": 4.9107080667,
+    "high": 5.6765842478,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2000,
+    "value": 5.2429894384,
+    "low": 4.8590944104,
+    "high": 5.6268844663,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2001,
+    "value": 5.2173827641,
+    "low": 4.831941221,
+    "high": 5.6028243073,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2002,
+    "value": 5.1836322561,
+    "low": 4.8137263022,
+    "high": 5.5535382099,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2003,
+    "value": 5.1819596092,
+    "low": 4.8041391185,
+    "high": 5.5597800999,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2004,
+    "value": 5.2104500519,
+    "low": 4.8166612102,
+    "high": 5.6042388937,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2005,
+    "value": 5.2530079732,
+    "low": 4.8472892038,
+    "high": 5.6587267426,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2006,
+    "value": 5.2956706471,
+    "low": 4.8923078414,
+    "high": 5.6990334529,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2007,
+    "value": 5.3870095665,
+    "low": 4.9670546293,
+    "high": 5.8069645036,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2008,
+    "value": 5.5141055085,
+    "low": 5.0946914042,
+    "high": 5.9335196129,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2009,
+    "value": 5.6524638457,
+    "low": 5.2312144911,
+    "high": 6.0737132004,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2010,
+    "value": 5.6778774687,
+    "low": 5.2699734851,
+    "high": 6.0857814524,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2011,
+    "value": 5.7116414555,
+    "low": 5.3040341156,
+    "high": 6.1192487954,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2012,
+    "value": 5.7175528958,
+    "low": 5.326227409,
+    "high": 6.1088783825,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2013,
+    "value": 5.6544110962,
+    "low": 5.2705648289,
+    "high": 6.0382573635,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2014,
+    "value": 5.576621813,
+    "low": 5.1994463296,
+    "high": 5.9537972964,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2015,
+    "value": 5.5896278248,
+    "low": 5.1974765372,
+    "high": 5.9817791124,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2016,
+    "value": 5.566976781,
+    "low": 5.1758910661,
+    "high": 5.958062496,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2017,
+    "value": 5.5670907022,
+    "low": 5.1599442777,
+    "high": 5.9742371267,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2018,
+    "value": 5.5908740307,
+    "low": 5.1774958313,
+    "high": 6.00425223,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 2019,
+    "value": 5.6153733101,
+    "low": 5.2074702222,
+    "high": 6.0232763979,
+    "line": "Equal per country",
+    "topic_id": "T28",
+    "topic": "Family bonds"
+   },
+   {
+    "year": 1950,
+    "value": 3.8668888684,
+    "low": 3.5128710173,
+    "high": 4.2209067196,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1951,
+    "value": 3.8891174584,
+    "low": 3.5382434445,
+    "high": 4.2399914723,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1952,
+    "value": 3.9046448555,
+    "low": 3.5591248525,
+    "high": 4.2501648585,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1953,
+    "value": 3.9667204271,
+    "low": 3.6375432658,
+    "high": 4.2958975884,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1954,
+    "value": 3.9564928106,
+    "low": 3.6541141314,
+    "high": 4.2588714898,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1955,
+    "value": 4.0226599174,
+    "low": 3.7401974459,
+    "high": 4.3051223889,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1956,
+    "value": 3.9700633601,
+    "low": 3.7157978957,
+    "high": 4.2243288244,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1957,
+    "value": 3.9632504508,
+    "low": 3.733605358,
+    "high": 4.1928955435,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1958,
+    "value": 3.8843433287,
+    "low": 3.6716739839,
+    "high": 4.0970126736,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1959,
+    "value": 3.8891605895,
+    "low": 3.6863335123,
+    "high": 4.0919876667,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1960,
+    "value": 3.9186853852,
+    "low": 3.7257169119,
+    "high": 4.1116538586,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1961,
+    "value": 4.0501108931,
+    "low": 3.8579130805,
+    "high": 4.2423087056,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1962,
+    "value": 4.1389134039,
+    "low": 3.9507631167,
+    "high": 4.3270636912,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1963,
+    "value": 4.2118120804,
+    "low": 4.0286588894,
+    "high": 4.3949652713,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1964,
+    "value": 4.2563238552,
+    "low": 4.081205744,
+    "high": 4.4314419665,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1965,
+    "value": 4.3777160942,
+    "low": 4.207382521,
+    "high": 4.5480496674,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1966,
+    "value": 4.4388821686,
+    "low": 4.2779533518,
+    "high": 4.5998109853,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1967,
+    "value": 4.555163034,
+    "low": 4.399469367,
+    "high": 4.710856701,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1968,
+    "value": 4.7705895462,
+    "low": 4.6149869151,
+    "high": 4.9261921774,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1969,
+    "value": 4.9873809093,
+    "low": 4.8318607873,
+    "high": 5.1429010314,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1970,
+    "value": 5.228380555,
+    "low": 5.0720444632,
+    "high": 5.3847166469,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1971,
+    "value": 5.4028978145,
+    "low": 5.2461030165,
+    "high": 5.5596926124,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1972,
+    "value": 5.5521536996,
+    "low": 5.3943911454,
+    "high": 5.7099162539,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1973,
+    "value": 5.6429684938,
+    "low": 5.4862753514,
+    "high": 5.7996616362,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1974,
+    "value": 5.7133159442,
+    "low": 5.55787316,
+    "high": 5.8687587285,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1975,
+    "value": 5.6636465155,
+    "low": 5.5112328025,
+    "high": 5.8160602285,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1976,
+    "value": 5.6860678247,
+    "low": 5.5348551463,
+    "high": 5.837280503,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1977,
+    "value": 5.6760716653,
+    "low": 5.5278217007,
+    "high": 5.8243216299,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1978,
+    "value": 5.6248919206,
+    "low": 5.47956339,
+    "high": 5.7702204513,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1979,
+    "value": 5.5610325757,
+    "low": 5.4198573611,
+    "high": 5.7022077903,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1980,
+    "value": 5.5229945461,
+    "low": 5.3855694464,
+    "high": 5.6604196459,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1981,
+    "value": 5.4666809479,
+    "low": 5.3330008894,
+    "high": 5.6003610064,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1982,
+    "value": 5.405064443,
+    "low": 5.2746497946,
+    "high": 5.5354790915,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1983,
+    "value": 5.3844647778,
+    "low": 5.2560046497,
+    "high": 5.5129249058,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1984,
+    "value": 5.3806577565,
+    "low": 5.2535619843,
+    "high": 5.5077535286,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1985,
+    "value": 5.391209429,
+    "low": 5.2654451506,
+    "high": 5.5169737074,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1986,
+    "value": 5.4252164667,
+    "low": 5.3009672451,
+    "high": 5.5494656882,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1987,
+    "value": 5.447069097,
+    "low": 5.3256384418,
+    "high": 5.5684997522,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1988,
+    "value": 5.4777722157,
+    "low": 5.359339131,
+    "high": 5.5962053005,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1989,
+    "value": 5.543124486,
+    "low": 5.4277946599,
+    "high": 5.658454312,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1990,
+    "value": 5.5721901151,
+    "low": 5.4604521939,
+    "high": 5.6839280363,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1991,
+    "value": 5.6462569755,
+    "low": 5.5380795817,
+    "high": 5.7544343693,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1992,
+    "value": 5.7534154932,
+    "low": 5.648799684,
+    "high": 5.8580313024,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1993,
+    "value": 5.8670243971,
+    "low": 5.7657508935,
+    "high": 5.9682979007,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1994,
+    "value": 5.9843263386,
+    "low": 5.8857158227,
+    "high": 6.0829368544,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1995,
+    "value": 6.132886103,
+    "low": 6.036128693,
+    "high": 6.2296435131,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1996,
+    "value": 6.2909615601,
+    "low": 6.1951166052,
+    "high": 6.3868065151,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1997,
+    "value": 6.4195274096,
+    "low": 6.3245538697,
+    "high": 6.5145009496,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1998,
+    "value": 6.4967320211,
+    "low": 6.4029608421,
+    "high": 6.5905032001,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1999,
+    "value": 6.5502557889,
+    "low": 6.4581700015,
+    "high": 6.6423415763,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2000,
+    "value": 6.5942769401,
+    "low": 6.5043365475,
+    "high": 6.6842173327,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2001,
+    "value": 6.5814280913,
+    "low": 6.4945419761,
+    "high": 6.6683142066,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2002,
+    "value": 6.6016367601,
+    "low": 6.5170874084,
+    "high": 6.6861861118,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2003,
+    "value": 6.6553375383,
+    "low": 6.5727184232,
+    "high": 6.7379566534,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2004,
+    "value": 6.7200638011,
+    "low": 6.6392754914,
+    "high": 6.8008521109,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2005,
+    "value": 6.7935401055,
+    "low": 6.7140158115,
+    "high": 6.8730643994,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2006,
+    "value": 6.8798592038,
+    "low": 6.8007724191,
+    "high": 6.9589459884,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2007,
+    "value": 6.9712728959,
+    "low": 6.8923657841,
+    "high": 7.0501800077,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2008,
+    "value": 7.0684686833,
+    "low": 6.9895749416,
+    "high": 7.1473624251,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2009,
+    "value": 7.2034506475,
+    "low": 7.124493963,
+    "high": 7.282407332,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2010,
+    "value": 7.4040684468,
+    "low": 7.3249508652,
+    "high": 7.4831860284,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2011,
+    "value": 7.5988759833,
+    "low": 7.5199540986,
+    "high": 7.6777978679,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2012,
+    "value": 7.8108694484,
+    "low": 7.7320033862,
+    "high": 7.8897355106,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2013,
+    "value": 8.058561855,
+    "low": 7.9797069407,
+    "high": 8.1374167693,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2014,
+    "value": 8.2734102651,
+    "low": 8.1945088327,
+    "high": 8.3523116975,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2015,
+    "value": 8.4593643985,
+    "low": 8.380550207,
+    "high": 8.53817859,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2016,
+    "value": 8.6521792307,
+    "low": 8.5734149758,
+    "high": 8.7309434856,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2017,
+    "value": 8.8327245315,
+    "low": 8.7540231423,
+    "high": 8.9114259206,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2018,
+    "value": 8.9204128317,
+    "low": 8.8416051494,
+    "high": 8.9992205141,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2019,
+    "value": 9.0119620774,
+    "low": 8.9331673104,
+    "high": 9.0907568444,
+    "line": "Song-weighted",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1950,
+    "value": 3.858956057,
+    "low": 2.9359928598,
+    "high": 4.7819192542,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1951,
+    "value": 3.9606532455,
+    "low": 3.0832771694,
+    "high": 4.8380293216,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1952,
+    "value": 3.9997505056,
+    "low": 3.0956516506,
+    "high": 4.9038493606,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1953,
+    "value": 4.0683828045,
+    "low": 3.1598316226,
+    "high": 4.9769339864,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1954,
+    "value": 4.2042516061,
+    "low": 3.3173184826,
+    "high": 5.0911847296,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1955,
+    "value": 4.4297059842,
+    "low": 3.5164274038,
+    "high": 5.3429845645,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1956,
+    "value": 4.4472105466,
+    "low": 3.5048924933,
+    "high": 5.3895285998,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1957,
+    "value": 4.4768007765,
+    "low": 3.5434561198,
+    "high": 5.4101454332,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1958,
+    "value": 4.4377438585,
+    "low": 3.6093321986,
+    "high": 5.2661555183,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1959,
+    "value": 4.3192550529,
+    "low": 3.5097070013,
+    "high": 5.1288031044,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1960,
+    "value": 4.2706021594,
+    "low": 3.467892014,
+    "high": 5.0733123048,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1961,
+    "value": 4.4797135204,
+    "low": 3.6609289464,
+    "high": 5.2984980945,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1962,
+    "value": 4.602435919,
+    "low": 3.808834755,
+    "high": 5.3960370831,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1963,
+    "value": 4.7142838346,
+    "low": 3.9245612963,
+    "high": 5.5040063729,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1964,
+    "value": 4.8428826937,
+    "low": 4.0793514847,
+    "high": 5.6064139027,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1965,
+    "value": 5.0094364584,
+    "low": 4.2516212236,
+    "high": 5.7672516933,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1966,
+    "value": 4.9003940978,
+    "low": 4.2073220983,
+    "high": 5.5934660973,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1967,
+    "value": 4.9904805685,
+    "low": 4.3699721873,
+    "high": 5.6109889497,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1968,
+    "value": 5.1453404354,
+    "low": 4.5308536903,
+    "high": 5.7598271804,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1969,
+    "value": 5.2024928996,
+    "low": 4.6422448523,
+    "high": 5.7627409468,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1970,
+    "value": 5.3012369066,
+    "low": 4.7644183708,
+    "high": 5.8380554425,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1971,
+    "value": 5.4674082583,
+    "low": 4.9454962599,
+    "high": 5.9893202567,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1972,
+    "value": 5.6361502957,
+    "low": 5.0872607363,
+    "high": 6.1850398552,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1973,
+    "value": 5.7095515696,
+    "low": 5.1666410132,
+    "high": 6.252462126,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1974,
+    "value": 5.9015339145,
+    "low": 5.3308577453,
+    "high": 6.4722100837,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1975,
+    "value": 5.9797028509,
+    "low": 5.441812292,
+    "high": 6.5175934098,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1976,
+    "value": 6.0739400922,
+    "low": 5.5450276571,
+    "high": 6.6028525273,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1977,
+    "value": 6.0062738381,
+    "low": 5.5143273105,
+    "high": 6.4982203657,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1978,
+    "value": 6.0674416894,
+    "low": 5.5818560523,
+    "high": 6.5530273264,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1979,
+    "value": 5.9882506361,
+    "low": 5.5416216256,
+    "high": 6.4348796467,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1980,
+    "value": 5.9127131078,
+    "low": 5.4697113217,
+    "high": 6.355714894,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1981,
+    "value": 5.8788708485,
+    "low": 5.4649936441,
+    "high": 6.2927480529,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1982,
+    "value": 5.8553887241,
+    "low": 5.4390979485,
+    "high": 6.2716794997,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1983,
+    "value": 5.7601423493,
+    "low": 5.3626661958,
+    "high": 6.1576185028,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1984,
+    "value": 5.7833399044,
+    "low": 5.3780473691,
+    "high": 6.1886324397,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1985,
+    "value": 5.7989955674,
+    "low": 5.3922830876,
+    "high": 6.2057080472,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1986,
+    "value": 5.7220277037,
+    "low": 5.3271474922,
+    "high": 6.1169079153,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1987,
+    "value": 5.6793520769,
+    "low": 5.2987301752,
+    "high": 6.0599739786,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1988,
+    "value": 5.6368956895,
+    "low": 5.2634016335,
+    "high": 6.0103897454,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1989,
+    "value": 5.5370813347,
+    "low": 5.1834583178,
+    "high": 5.8907043516,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1990,
+    "value": 5.4487285094,
+    "low": 5.1201704333,
+    "high": 5.7772865855,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1991,
+    "value": 5.4425539972,
+    "low": 5.1149745432,
+    "high": 5.7701334513,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1992,
+    "value": 5.4284837291,
+    "low": 5.1123939924,
+    "high": 5.7445734658,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1993,
+    "value": 5.4393854761,
+    "low": 5.1183343518,
+    "high": 5.7604366004,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1994,
+    "value": 5.5151192591,
+    "low": 5.202542065,
+    "high": 5.8276964532,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1995,
+    "value": 5.6033790574,
+    "low": 5.2783769326,
+    "high": 5.9283811823,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1996,
+    "value": 5.6614762056,
+    "low": 5.3213503642,
+    "high": 6.001602047,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1997,
+    "value": 5.7488953696,
+    "low": 5.3962277101,
+    "high": 6.1015630291,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1998,
+    "value": 5.8215025873,
+    "low": 5.4693573425,
+    "high": 6.173647832,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1999,
+    "value": 5.8926768141,
+    "low": 5.5245239206,
+    "high": 6.2608297077,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2000,
+    "value": 5.9312106138,
+    "low": 5.562965369,
+    "high": 6.2994558586,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2001,
+    "value": 5.9544450941,
+    "low": 5.5882609958,
+    "high": 6.3206291923,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2002,
+    "value": 6.000647336,
+    "low": 5.6204945806,
+    "high": 6.3808000914,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2003,
+    "value": 6.0322169261,
+    "low": 5.640295972,
+    "high": 6.4241378803,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2004,
+    "value": 6.0765401739,
+    "low": 5.6702687871,
+    "high": 6.4828115608,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2005,
+    "value": 6.1573636037,
+    "low": 5.7366897237,
+    "high": 6.5780374836,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2006,
+    "value": 6.2858936107,
+    "low": 5.852438712,
+    "high": 6.7193485093,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2007,
+    "value": 6.3875632024,
+    "low": 5.9478565436,
+    "high": 6.8272698612,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2008,
+    "value": 6.5173215841,
+    "low": 6.0718579321,
+    "high": 6.962785236,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2009,
+    "value": 6.6108841324,
+    "low": 6.1585598001,
+    "high": 7.0632084647,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2010,
+    "value": 6.7464549333,
+    "low": 6.2811865747,
+    "high": 7.2117232919,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2011,
+    "value": 6.8568511491,
+    "low": 6.3806244965,
+    "high": 7.3330778017,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2012,
+    "value": 6.9804160482,
+    "low": 6.500576148,
+    "high": 7.4602559485,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2013,
+    "value": 7.1031664603,
+    "low": 6.5975275078,
+    "high": 7.6088054129,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2014,
+    "value": 7.2634292824,
+    "low": 6.7474608566,
+    "high": 7.7793977081,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2015,
+    "value": 7.3774685682,
+    "low": 6.8455531981,
+    "high": 7.9093839383,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2016,
+    "value": 7.4930692791,
+    "low": 6.9577446187,
+    "high": 8.0283939396,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2017,
+    "value": 7.6549757658,
+    "low": 7.1114156481,
+    "high": 8.1985358834,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2018,
+    "value": 7.7482377324,
+    "low": 7.2098418389,
+    "high": 8.2866336258,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 2019,
+    "value": 7.8255467513,
+    "low": 7.2836732797,
+    "high": 8.3674202228,
+    "line": "Equal per country",
+    "topic_id": "T29",
+    "topic": "Friendship & companionship"
+   },
+   {
+    "year": 1950,
+    "value": 7.0247294822,
+    "low": 6.5157930694,
+    "high": 7.533665895,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1951,
+    "value": 7.0690851593,
+    "low": 6.5660453376,
+    "high": 7.572124981,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1952,
+    "value": 7.0184676008,
+    "low": 6.5337036418,
+    "high": 7.5032315597,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1953,
+    "value": 6.9660158662,
+    "low": 6.517176481,
+    "high": 7.4148552513,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1954,
+    "value": 6.8381173722,
+    "low": 6.4339989818,
+    "high": 7.2422357626,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1955,
+    "value": 6.9270908947,
+    "low": 6.5531124281,
+    "high": 7.3010693614,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1956,
+    "value": 6.8080047144,
+    "low": 6.4763412288,
+    "high": 7.1396681999,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1957,
+    "value": 6.7735843837,
+    "low": 6.4723523273,
+    "high": 7.07481644,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1958,
+    "value": 6.7041694467,
+    "low": 6.4185361338,
+    "high": 6.9898027595,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1959,
+    "value": 6.6280785682,
+    "low": 6.3601454394,
+    "high": 6.8960116971,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1960,
+    "value": 6.5808314349,
+    "low": 6.3289907428,
+    "high": 6.8326721269,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1961,
+    "value": 6.6600735765,
+    "low": 6.4141548837,
+    "high": 6.9059922693,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1962,
+    "value": 6.7303010033,
+    "low": 6.4922524879,
+    "high": 6.9683495186,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1963,
+    "value": 6.8176721915,
+    "low": 6.590311963,
+    "high": 7.04503242,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1964,
+    "value": 7.000396605,
+    "low": 6.778018973,
+    "high": 7.222774237,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1965,
+    "value": 7.2335008498,
+    "low": 7.0150228257,
+    "high": 7.4519788738,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1966,
+    "value": 7.4674336397,
+    "low": 7.2569193399,
+    "high": 7.6779479395,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1967,
+    "value": 7.8290816195,
+    "low": 7.6195087359,
+    "high": 8.0386545031,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1968,
+    "value": 8.3111379745,
+    "low": 8.0991059698,
+    "high": 8.5231699793,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1969,
+    "value": 8.8508666111,
+    "low": 8.6357476896,
+    "high": 9.0659855326,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1970,
+    "value": 9.3741526747,
+    "low": 9.1552902082,
+    "high": 9.5930151412,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1971,
+    "value": 9.6493700673,
+    "low": 9.4300158381,
+    "high": 9.8687242964,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1972,
+    "value": 9.7828005121,
+    "low": 9.5654001784,
+    "high": 10.0002008458,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1973,
+    "value": 9.8027575457,
+    "low": 9.5895884419,
+    "high": 10.0159266496,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1974,
+    "value": 9.7408289558,
+    "low": 9.5328124931,
+    "high": 9.9488454186,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1975,
+    "value": 9.5275109413,
+    "low": 9.3260302446,
+    "high": 9.728991638,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1976,
+    "value": 9.4474661458,
+    "low": 9.2497892055,
+    "high": 9.6451430861,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1977,
+    "value": 9.3588201205,
+    "low": 9.1661693208,
+    "high": 9.5514709203,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1978,
+    "value": 9.1734696791,
+    "low": 8.9865233625,
+    "high": 9.3604159956,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1979,
+    "value": 8.9419937517,
+    "low": 8.7633520677,
+    "high": 9.1206354357,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1980,
+    "value": 8.8328960105,
+    "low": 8.6606880531,
+    "high": 9.0051039679,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1981,
+    "value": 8.7597420504,
+    "low": 8.5917440708,
+    "high": 8.92774003,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1982,
+    "value": 8.7133290281,
+    "low": 8.5486142284,
+    "high": 8.8780438278,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1983,
+    "value": 8.7471843786,
+    "low": 8.5835744746,
+    "high": 8.9107942826,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1984,
+    "value": 8.7873372277,
+    "low": 8.624396339,
+    "high": 8.9502781163,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1985,
+    "value": 8.8192645057,
+    "low": 8.6573449556,
+    "high": 8.9811840558,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1986,
+    "value": 8.8557612137,
+    "low": 8.6967112589,
+    "high": 9.0148111684,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1987,
+    "value": 8.9077327734,
+    "low": 8.7518284041,
+    "high": 9.0636371426,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1988,
+    "value": 8.9718055474,
+    "low": 8.8193891386,
+    "high": 9.1242219562,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1989,
+    "value": 9.0510225945,
+    "low": 8.90285298,
+    "high": 9.199192209,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1990,
+    "value": 9.0524291657,
+    "low": 8.9092739666,
+    "high": 9.1955843647,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1991,
+    "value": 9.0428336186,
+    "low": 8.9055983098,
+    "high": 9.1800689274,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1992,
+    "value": 8.9954829068,
+    "low": 8.8650026928,
+    "high": 9.1259631209,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1993,
+    "value": 8.9109315397,
+    "low": 8.7876615425,
+    "high": 9.0342015369,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1994,
+    "value": 8.863154341,
+    "low": 8.745601927,
+    "high": 8.9807067549,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1995,
+    "value": 8.8698221256,
+    "low": 8.7567762891,
+    "high": 8.982867962,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1996,
+    "value": 8.9162600771,
+    "low": 8.8063124463,
+    "high": 9.0262077079,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1997,
+    "value": 8.9774165116,
+    "low": 8.8698395049,
+    "high": 9.0849935184,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1998,
+    "value": 9.0470826862,
+    "low": 8.9412690861,
+    "high": 9.1528962862,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1999,
+    "value": 9.0757814449,
+    "low": 8.9723581814,
+    "high": 9.1792047083,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2000,
+    "value": 9.1452300937,
+    "low": 9.0441306058,
+    "high": 9.2463295816,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2001,
+    "value": 9.1609283311,
+    "low": 9.0628830149,
+    "high": 9.2589736474,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2002,
+    "value": 9.2136988339,
+    "low": 9.1180269939,
+    "high": 9.309370674,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2003,
+    "value": 9.2853531529,
+    "low": 9.1918777593,
+    "high": 9.3788285465,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2004,
+    "value": 9.3858482673,
+    "low": 9.2941197376,
+    "high": 9.4775767971,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2005,
+    "value": 9.4306261991,
+    "low": 9.3407677346,
+    "high": 9.5204846635,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2006,
+    "value": 9.5124911067,
+    "low": 9.4232829437,
+    "high": 9.6016992696,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2007,
+    "value": 9.538138874,
+    "low": 9.4497258052,
+    "high": 9.6265519428,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2008,
+    "value": 9.5688238509,
+    "low": 9.4810087126,
+    "high": 9.6566389892,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2009,
+    "value": 9.6339851936,
+    "low": 9.5467229164,
+    "high": 9.7212474707,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2010,
+    "value": 9.7490843702,
+    "low": 9.6622718721,
+    "high": 9.8358968683,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2011,
+    "value": 9.80148973,
+    "low": 9.7157559735,
+    "high": 9.8872234865,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2012,
+    "value": 9.8892651607,
+    "low": 9.8044779854,
+    "high": 9.974052336,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2013,
+    "value": 9.9294170029,
+    "low": 9.8461091651,
+    "high": 10.0127248406,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2014,
+    "value": 9.9204947319,
+    "low": 9.8385541504,
+    "high": 10.0024353134,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2015,
+    "value": 9.8611206135,
+    "low": 9.7806273414,
+    "high": 9.9416138856,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2016,
+    "value": 9.7929463876,
+    "low": 9.7139267655,
+    "high": 9.8719660097,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2017,
+    "value": 9.6983880733,
+    "low": 9.6208213475,
+    "high": 9.775954799,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2018,
+    "value": 9.6660225736,
+    "low": 9.5888939649,
+    "high": 9.7431511822,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2019,
+    "value": 9.6100850718,
+    "low": 9.5337004065,
+    "high": 9.686469737,
+    "line": "Song-weighted",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1950,
+    "value": 7.3186538127,
+    "low": 5.8951052532,
+    "high": 8.7422023723,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1951,
+    "value": 7.5015210626,
+    "low": 6.085450502,
+    "high": 8.9175916231,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1952,
+    "value": 7.4868912052,
+    "low": 6.0756744828,
+    "high": 8.8981079277,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1953,
+    "value": 7.592072798,
+    "low": 6.3103360834,
+    "high": 8.8738095127,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1954,
+    "value": 7.8021338199,
+    "low": 6.5582323466,
+    "high": 9.0460352932,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1955,
+    "value": 7.974736009,
+    "low": 6.7680071537,
+    "high": 9.1814648644,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1956,
+    "value": 8.0517046863,
+    "low": 6.8211147247,
+    "high": 9.2822946478,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1957,
+    "value": 8.1055245274,
+    "low": 6.9254423942,
+    "high": 9.2856066606,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1958,
+    "value": 8.0107872592,
+    "low": 6.7640749394,
+    "high": 9.257499579,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1959,
+    "value": 7.6647446456,
+    "low": 6.4661056594,
+    "high": 8.8633836317,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1960,
+    "value": 7.6629948251,
+    "low": 6.4559773053,
+    "high": 8.870012345,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1961,
+    "value": 7.677607275,
+    "low": 6.4882414479,
+    "high": 8.8669731022,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1962,
+    "value": 7.7864171262,
+    "low": 6.5988066895,
+    "high": 8.9740275629,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1963,
+    "value": 8.0005839192,
+    "low": 6.9103436233,
+    "high": 9.0908242151,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1964,
+    "value": 8.304327788,
+    "low": 7.2274309737,
+    "high": 9.3812246024,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1965,
+    "value": 8.6030932373,
+    "low": 7.476811459,
+    "high": 9.7293750156,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1966,
+    "value": 8.7037730207,
+    "low": 7.6623188488,
+    "high": 9.7452271927,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1967,
+    "value": 9.0054484399,
+    "low": 7.9678324013,
+    "high": 10.0430644785,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1968,
+    "value": 9.3198994257,
+    "low": 8.2513506005,
+    "high": 10.3884482508,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1969,
+    "value": 9.6524912531,
+    "low": 8.5728860432,
+    "high": 10.732096463,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1970,
+    "value": 9.959975357,
+    "low": 8.8909571442,
+    "high": 11.0289935697,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1971,
+    "value": 10.2217630474,
+    "low": 9.1397573789,
+    "high": 11.3037687159,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1972,
+    "value": 10.4815066345,
+    "low": 9.3752399868,
+    "high": 11.5877732821,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1973,
+    "value": 10.5717527947,
+    "low": 9.4275210456,
+    "high": 11.7159845439,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1974,
+    "value": 10.7062450379,
+    "low": 9.5206094483,
+    "high": 11.8918806274,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1975,
+    "value": 10.7213168557,
+    "low": 9.525357437,
+    "high": 11.9172762745,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1976,
+    "value": 10.8055511473,
+    "low": 9.5490033432,
+    "high": 12.0620989514,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1977,
+    "value": 10.6728108094,
+    "low": 9.4691092495,
+    "high": 11.8765123694,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1978,
+    "value": 10.5268044369,
+    "low": 9.3969469668,
+    "high": 11.656661907,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1979,
+    "value": 10.2126061672,
+    "low": 9.1779938644,
+    "high": 11.24721847,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1980,
+    "value": 9.9859994403,
+    "low": 9.0170762759,
+    "high": 10.9549226046,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1981,
+    "value": 9.800325457,
+    "low": 8.9274121975,
+    "high": 10.6732387165,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1982,
+    "value": 9.6779620159,
+    "low": 8.7934488588,
+    "high": 10.5624751729,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1983,
+    "value": 9.6743129668,
+    "low": 8.8073056934,
+    "high": 10.5413202402,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1984,
+    "value": 9.7449399834,
+    "low": 8.8795475092,
+    "high": 10.6103324577,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1985,
+    "value": 9.862945859,
+    "low": 8.9830223109,
+    "high": 10.7428694071,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1986,
+    "value": 9.8024083091,
+    "low": 8.9506079791,
+    "high": 10.654208639,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1987,
+    "value": 9.7325038067,
+    "low": 8.9435950804,
+    "high": 10.521412533,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1988,
+    "value": 9.6779796956,
+    "low": 8.9011854993,
+    "high": 10.4547738919,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1989,
+    "value": 9.6483260627,
+    "low": 8.8589069076,
+    "high": 10.4377452177,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1990,
+    "value": 9.5105971478,
+    "low": 8.7689154371,
+    "high": 10.2522788585,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1991,
+    "value": 9.4363348837,
+    "low": 8.7120574414,
+    "high": 10.160612326,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1992,
+    "value": 9.3886600633,
+    "low": 8.6665988128,
+    "high": 10.1107213137,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1993,
+    "value": 9.2928605488,
+    "low": 8.5788258885,
+    "high": 10.0068952091,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1994,
+    "value": 9.170660615,
+    "low": 8.520857099,
+    "high": 9.820464131,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1995,
+    "value": 9.0532404352,
+    "low": 8.4280131498,
+    "high": 9.6784677205,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1996,
+    "value": 9.0461577873,
+    "low": 8.4326099664,
+    "high": 9.6597056081,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1997,
+    "value": 9.0381766968,
+    "low": 8.43134498,
+    "high": 9.6450084137,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1998,
+    "value": 9.0485905765,
+    "low": 8.4511685974,
+    "high": 9.6460125556,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1999,
+    "value": 9.0467318238,
+    "low": 8.4403942726,
+    "high": 9.653069375,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2000,
+    "value": 9.069349817,
+    "low": 8.4659917488,
+    "high": 9.6727078852,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2001,
+    "value": 9.0451820627,
+    "low": 8.4482031376,
+    "high": 9.6421609878,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2002,
+    "value": 9.0614715586,
+    "low": 8.4651201918,
+    "high": 9.6578229254,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2003,
+    "value": 9.0877314353,
+    "low": 8.4792487383,
+    "high": 9.6962141322,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2004,
+    "value": 9.1444921489,
+    "low": 8.5176012986,
+    "high": 9.7713829992,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2005,
+    "value": 9.1980755539,
+    "low": 8.5715549118,
+    "high": 9.8245961961,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2006,
+    "value": 9.3434285103,
+    "low": 8.7044530261,
+    "high": 9.9824039946,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2007,
+    "value": 9.3961291414,
+    "low": 8.7601922121,
+    "high": 10.0320660708,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2008,
+    "value": 9.4800763586,
+    "low": 8.8766842214,
+    "high": 10.0834684958,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2009,
+    "value": 9.5690154658,
+    "low": 8.996608885,
+    "high": 10.1414220467,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2010,
+    "value": 9.7014685755,
+    "low": 9.135353039,
+    "high": 10.267584112,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2011,
+    "value": 9.7666969661,
+    "low": 9.2246405043,
+    "high": 10.308753428,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2012,
+    "value": 9.8434652011,
+    "low": 9.3279081287,
+    "high": 10.3590222734,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2013,
+    "value": 9.8718973718,
+    "low": 9.3558530556,
+    "high": 10.387941688,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2014,
+    "value": 9.8670847995,
+    "low": 9.3489945524,
+    "high": 10.3851750466,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2015,
+    "value": 9.7662054448,
+    "low": 9.2404658541,
+    "high": 10.2919450355,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2016,
+    "value": 9.6682234401,
+    "low": 9.1405878901,
+    "high": 10.1958589901,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2017,
+    "value": 9.5940735352,
+    "low": 9.064195918,
+    "high": 10.1239511524,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2018,
+    "value": 9.5648201235,
+    "low": 9.0351761067,
+    "high": 10.0944641403,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 2019,
+    "value": 9.5185525274,
+    "low": 8.9839845371,
+    "high": 10.0531205178,
+    "line": "Equal per country",
+    "topic_id": "T30",
+    "topic": "Community, peace & solidarity"
+   },
+   {
+    "year": 1950,
+    "value": 5.1936104642,
+    "low": 4.622488626,
+    "high": 5.7647323024,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1951,
+    "value": 5.1250310611,
+    "low": 4.5733588059,
+    "high": 5.6767033163,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1952,
+    "value": 5.1440669818,
+    "low": 4.604455325,
+    "high": 5.6836786387,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1953,
+    "value": 5.1276234699,
+    "low": 4.6298921079,
+    "high": 5.6253548318,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1954,
+    "value": 5.1211759717,
+    "low": 4.6646760339,
+    "high": 5.5776759096,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1955,
+    "value": 5.1907471254,
+    "low": 4.771546707,
+    "high": 5.6099475438,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1956,
+    "value": 5.3243722379,
+    "low": 4.9369750242,
+    "high": 5.7117694515,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1957,
+    "value": 5.3600242638,
+    "low": 5.0083951357,
+    "high": 5.711653392,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1958,
+    "value": 5.2661216401,
+    "low": 4.9357790946,
+    "high": 5.5964641856,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1959,
+    "value": 5.2526378626,
+    "low": 4.9404746964,
+    "high": 5.5648010288,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1960,
+    "value": 5.2806872172,
+    "low": 4.9822366585,
+    "high": 5.579137776,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1961,
+    "value": 5.1412797663,
+    "low": 4.8593091843,
+    "high": 5.4232503484,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1962,
+    "value": 5.1776086806,
+    "low": 4.9062771441,
+    "high": 5.4489402172,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1963,
+    "value": 5.2559301759,
+    "low": 4.9953843578,
+    "high": 5.516475994,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1964,
+    "value": 5.2106461515,
+    "low": 4.9642714434,
+    "high": 5.4570208597,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1965,
+    "value": 5.1930073624,
+    "low": 4.9589651194,
+    "high": 5.4270496054,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1966,
+    "value": 5.2758841275,
+    "low": 5.0517153344,
+    "high": 5.5000529205,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1967,
+    "value": 5.2461745543,
+    "low": 5.033423616,
+    "high": 5.4589254926,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1968,
+    "value": 5.2945583764,
+    "low": 5.0886544507,
+    "high": 5.5004623021,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1969,
+    "value": 5.4428981422,
+    "low": 5.2413098506,
+    "high": 5.6444864339,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1970,
+    "value": 5.6370636669,
+    "low": 5.435680566,
+    "high": 5.8384467677,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1971,
+    "value": 5.7860450401,
+    "low": 5.5849662543,
+    "high": 5.987123826,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1972,
+    "value": 5.9167758571,
+    "low": 5.715964987,
+    "high": 6.1175867271,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1973,
+    "value": 6.0403456507,
+    "low": 5.8398880103,
+    "high": 6.240803291,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1974,
+    "value": 6.2330847463,
+    "low": 6.0305133441,
+    "high": 6.4356561485,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1975,
+    "value": 6.2776305758,
+    "low": 6.0771952849,
+    "high": 6.4780658667,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1976,
+    "value": 6.3170991425,
+    "low": 6.1180819087,
+    "high": 6.5161163763,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1977,
+    "value": 6.325284724,
+    "low": 6.1288303513,
+    "high": 6.5217390968,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1978,
+    "value": 6.2366301857,
+    "low": 6.0442360297,
+    "high": 6.4290243416,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1979,
+    "value": 6.0754008644,
+    "low": 5.8906990551,
+    "high": 6.2601026736,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1980,
+    "value": 5.9456651985,
+    "low": 5.7681241799,
+    "high": 6.1232062172,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1981,
+    "value": 5.8240191166,
+    "low": 5.6522713361,
+    "high": 5.9957668971,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1982,
+    "value": 5.7098677739,
+    "low": 5.5435090232,
+    "high": 5.8762265245,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1983,
+    "value": 5.6104239633,
+    "low": 5.4481365226,
+    "high": 5.7727114039,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1984,
+    "value": 5.4950663673,
+    "low": 5.3368310539,
+    "high": 5.6533016806,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1985,
+    "value": 5.409450887,
+    "low": 5.2542879484,
+    "high": 5.5646138257,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1986,
+    "value": 5.3426778308,
+    "low": 5.192065002,
+    "high": 5.4932906596,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1987,
+    "value": 5.3315743373,
+    "low": 5.1850439463,
+    "high": 5.4781047283,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1988,
+    "value": 5.4072010059,
+    "low": 5.2631516882,
+    "high": 5.5512503235,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1989,
+    "value": 5.5088943375,
+    "low": 5.3676600092,
+    "high": 5.6501286659,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1990,
+    "value": 5.6072046485,
+    "low": 5.4692160716,
+    "high": 5.7451932253,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1991,
+    "value": 5.7045112331,
+    "low": 5.5703291685,
+    "high": 5.8386932977,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1992,
+    "value": 5.7467872903,
+    "low": 5.6182030236,
+    "high": 5.8753715569,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1993,
+    "value": 5.7444039952,
+    "low": 5.6220936813,
+    "high": 5.8667143091,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1994,
+    "value": 5.7506410478,
+    "low": 5.6336531824,
+    "high": 5.8676289133,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1995,
+    "value": 5.7323487198,
+    "low": 5.6203384923,
+    "high": 5.8443589473,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1996,
+    "value": 5.7310813197,
+    "low": 5.6226714068,
+    "high": 5.8394912326,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1997,
+    "value": 5.6982676371,
+    "low": 5.5929742853,
+    "high": 5.8035609889,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1998,
+    "value": 5.6654656297,
+    "low": 5.5629293878,
+    "high": 5.7680018717,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1999,
+    "value": 5.5722264273,
+    "low": 5.4733207816,
+    "high": 5.6711320729,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2000,
+    "value": 5.481342592,
+    "low": 5.3863440797,
+    "high": 5.5763411043,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2001,
+    "value": 5.372838543,
+    "low": 5.282029799,
+    "high": 5.4636472871,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2002,
+    "value": 5.3278156467,
+    "low": 5.240089417,
+    "high": 5.4155418765,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2003,
+    "value": 5.308076185,
+    "low": 5.2228610605,
+    "high": 5.3932913095,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2004,
+    "value": 5.3501328974,
+    "low": 5.2667360144,
+    "high": 5.4335297804,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2005,
+    "value": 5.3729711085,
+    "low": 5.2910770693,
+    "high": 5.4548651477,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2006,
+    "value": 5.3874782326,
+    "low": 5.3065868976,
+    "high": 5.4683695676,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2007,
+    "value": 5.3471408157,
+    "low": 5.2673727745,
+    "high": 5.4269088568,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2008,
+    "value": 5.3063860153,
+    "low": 5.2277269145,
+    "high": 5.3850451161,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2009,
+    "value": 5.225696647,
+    "low": 5.1487790074,
+    "high": 5.3026142865,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2010,
+    "value": 5.1919665528,
+    "low": 5.116636526,
+    "high": 5.2672965796,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2011,
+    "value": 5.1545834831,
+    "low": 5.0811346227,
+    "high": 5.2280323434,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2012,
+    "value": 5.1592189375,
+    "low": 5.0870775713,
+    "high": 5.2313603037,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2013,
+    "value": 5.129088162,
+    "low": 5.0590141648,
+    "high": 5.1991621591,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2014,
+    "value": 5.1030207056,
+    "low": 5.0343255819,
+    "high": 5.1717158293,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2015,
+    "value": 5.0584057544,
+    "low": 4.9912965436,
+    "high": 5.1255149653,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2016,
+    "value": 5.0049716854,
+    "low": 4.9392654847,
+    "high": 5.070677886,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2017,
+    "value": 4.9310317523,
+    "low": 4.8669996588,
+    "high": 4.9950638457,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2018,
+    "value": 4.9064588881,
+    "low": 4.8428877123,
+    "high": 4.9700300639,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2019,
+    "value": 4.8728029117,
+    "low": 4.8100748775,
+    "high": 4.9355309458,
+    "line": "Song-weighted",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1950,
+    "value": 6.7026443516,
+    "low": 3.7711806763,
+    "high": 9.6341080269,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1951,
+    "value": 6.7554073251,
+    "low": 4.0648913142,
+    "high": 9.445923336,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1952,
+    "value": 6.7542443617,
+    "low": 4.2651931212,
+    "high": 9.2432956022,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1953,
+    "value": 7.3019939883,
+    "low": 4.8258925788,
+    "high": 9.7780953979,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1954,
+    "value": 7.3672313804,
+    "low": 5.1107644692,
+    "high": 9.6236982915,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1955,
+    "value": 7.64949016,
+    "low": 5.4774086861,
+    "high": 9.821571634,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1956,
+    "value": 8.1258413379,
+    "low": 5.7321480955,
+    "high": 10.5195345802,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1957,
+    "value": 8.6635382968,
+    "low": 6.0781452191,
+    "high": 11.2489313745,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1958,
+    "value": 8.2367960568,
+    "low": 5.9305287357,
+    "high": 10.543063378,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1959,
+    "value": 8.1423189621,
+    "low": 5.8748820955,
+    "high": 10.4097558286,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1960,
+    "value": 8.3473778502,
+    "low": 6.1042357205,
+    "high": 10.5905199799,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1961,
+    "value": 8.0042206838,
+    "low": 6.0182690269,
+    "high": 9.9901723408,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1962,
+    "value": 7.7732107459,
+    "low": 5.9739683114,
+    "high": 9.5724531804,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1963,
+    "value": 7.9706454074,
+    "low": 6.2311916021,
+    "high": 9.7100992127,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1964,
+    "value": 8.0854713009,
+    "low": 6.2756082281,
+    "high": 9.8953343737,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1965,
+    "value": 8.035838635,
+    "low": 6.2118664893,
+    "high": 9.8598107808,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1966,
+    "value": 7.9918353984,
+    "low": 6.222526323,
+    "high": 9.7611444737,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1967,
+    "value": 7.9812690667,
+    "low": 6.2363980372,
+    "high": 9.7261400962,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1968,
+    "value": 7.7545572923,
+    "low": 6.0981536847,
+    "high": 9.4109608999,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1969,
+    "value": 7.656890529,
+    "low": 6.1368395323,
+    "high": 9.1769415256,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1970,
+    "value": 7.5369081584,
+    "low": 6.137706785,
+    "high": 8.9361095318,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1971,
+    "value": 7.5630903953,
+    "low": 6.1913397318,
+    "high": 8.9348410589,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1972,
+    "value": 7.5708102465,
+    "low": 6.2180572493,
+    "high": 8.9235632437,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1973,
+    "value": 7.608909283,
+    "low": 6.2657372349,
+    "high": 8.952081331,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1974,
+    "value": 7.7738433056,
+    "low": 6.3889069493,
+    "high": 9.1587796619,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1975,
+    "value": 7.8777447842,
+    "low": 6.4713718526,
+    "high": 9.2841177157,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1976,
+    "value": 7.9709493932,
+    "low": 6.5658567204,
+    "high": 9.3760420661,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1977,
+    "value": 7.9422803691,
+    "low": 6.5725185118,
+    "high": 9.3120422264,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1978,
+    "value": 7.8795302781,
+    "low": 6.5654819303,
+    "high": 9.1935786259,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1979,
+    "value": 7.6671176981,
+    "low": 6.4314452139,
+    "high": 8.9027901823,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1980,
+    "value": 7.466549076,
+    "low": 6.2897198585,
+    "high": 8.6433782935,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1981,
+    "value": 7.3649177807,
+    "low": 6.2131250165,
+    "high": 8.5167105449,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1982,
+    "value": 7.1434641631,
+    "low": 6.0256694997,
+    "high": 8.2612588266,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1983,
+    "value": 7.0231477384,
+    "low": 5.907074943,
+    "high": 8.1392205337,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1984,
+    "value": 6.8865210257,
+    "low": 5.8202982865,
+    "high": 7.9527437648,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1985,
+    "value": 6.9035753193,
+    "low": 5.8413862901,
+    "high": 7.9657643484,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1986,
+    "value": 6.6738992697,
+    "low": 5.6901711456,
+    "high": 7.6576273937,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1987,
+    "value": 6.5994104263,
+    "low": 5.6817002203,
+    "high": 7.5171206323,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1988,
+    "value": 6.6082418266,
+    "low": 5.7244390362,
+    "high": 7.492044617,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1989,
+    "value": 6.7759996995,
+    "low": 5.8001174609,
+    "high": 7.7518819381,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1990,
+    "value": 6.8132816939,
+    "low": 5.8600774046,
+    "high": 7.7664859832,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1991,
+    "value": 6.838314582,
+    "low": 5.9063115039,
+    "high": 7.7703176602,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1992,
+    "value": 6.8261665946,
+    "low": 5.8882811002,
+    "high": 7.764052089,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1993,
+    "value": 6.8476841282,
+    "low": 5.901688451,
+    "high": 7.7936798055,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1994,
+    "value": 6.6750969236,
+    "low": 5.829126572,
+    "high": 7.5210672752,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1995,
+    "value": 6.516756031,
+    "low": 5.7081653686,
+    "high": 7.3253466934,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1996,
+    "value": 6.4987987477,
+    "low": 5.6878047056,
+    "high": 7.3097927898,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1997,
+    "value": 6.400032958,
+    "low": 5.5832016344,
+    "high": 7.2168642817,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1998,
+    "value": 6.2372058941,
+    "low": 5.4605500433,
+    "high": 7.0138617448,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 1999,
+    "value": 6.1248196306,
+    "low": 5.3716036434,
+    "high": 6.8780356178,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2000,
+    "value": 5.9908360593,
+    "low": 5.2685536873,
+    "high": 6.7131184312,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2001,
+    "value": 5.9144234148,
+    "low": 5.1887255488,
+    "high": 6.6401212807,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2002,
+    "value": 5.8526067387,
+    "low": 5.1548497886,
+    "high": 6.5503636888,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2003,
+    "value": 5.7952300414,
+    "low": 5.1124337587,
+    "high": 6.4780263242,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2004,
+    "value": 5.8229289805,
+    "low": 5.1387179848,
+    "high": 6.5071399762,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2005,
+    "value": 5.880230502,
+    "low": 5.1696822827,
+    "high": 6.5907787213,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2006,
+    "value": 5.9370558776,
+    "low": 5.2234585479,
+    "high": 6.6506532073,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2007,
+    "value": 5.9741298276,
+    "low": 5.2614635577,
+    "high": 6.6867960975,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2008,
+    "value": 6.0496305009,
+    "low": 5.3555025553,
+    "high": 6.7437584465,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2009,
+    "value": 6.0727572602,
+    "low": 5.3989333023,
+    "high": 6.746581218,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2010,
+    "value": 5.9971193878,
+    "low": 5.3718798011,
+    "high": 6.6223589745,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2011,
+    "value": 5.9587841493,
+    "low": 5.3716745554,
+    "high": 6.5458937431,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2012,
+    "value": 5.9417508498,
+    "low": 5.4017930279,
+    "high": 6.4817086716,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2013,
+    "value": 5.8587306041,
+    "low": 5.3112808324,
+    "high": 6.4061803758,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2014,
+    "value": 5.8028914645,
+    "low": 5.2566495888,
+    "high": 6.3491333402,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2015,
+    "value": 5.7560236861,
+    "low": 5.2093257896,
+    "high": 6.3027215826,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2016,
+    "value": 5.6787043493,
+    "low": 5.1412654686,
+    "high": 6.2161432301,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2017,
+    "value": 5.6031403338,
+    "low": 5.0654136235,
+    "high": 6.1408670441,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2018,
+    "value": 5.6091386098,
+    "low": 5.0778212903,
+    "high": 6.1404559293,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   },
+   {
+    "year": 2019,
+    "value": 5.559762154,
+    "low": 5.0384656941,
+    "high": 6.081058614,
+    "line": "Equal per country",
+    "topic_id": "T31",
+    "topic": "Cultural & national identity"
+   }
+  ]
+ }
+}

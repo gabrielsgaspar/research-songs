@@ -587,22 +587,44 @@ def analysis_release() -> None:
         typer.echo(f"{name}: {number}")
 
 
-@figures_app.command("counts")
-def figures_counts() -> None:
-    """Write the figures that count songs and artists to exhibits/figures/."""
-    # Imported here so that the lyrics commands do not load the data libraries.
-    from songs.common.paths import data_root
-    from songs.stage_50_analysis import count_figures
+# Group of figures: the module of songs.stage_50_analysis that draws it.
+FIGURE_GROUPS = {
+    "counts": "count_figures",
+    "core-gap": "core_gap_figures",
+    "trends": "topic_trend_figures",
+    "correlations": "topic_correlation_figures",
+    "topic-gdp": "topic_gdp_figures",
+    "gdp-cross-section": "gdp_cross_section_figures",
+    "gdp-panel": "gdp_panel_figures",
+    "year-effects": "year_effect_figures",
+}
 
+
+@figures_app.command("draw")
+def figures_draw(
+    group: Annotated[
+        str, typer.Argument(help=f"One of: {', '.join(FIGURE_GROUPS)}. The default draws all.")
+    ] = "all",
+) -> None:
+    """Write the figures of a group to exhibits/figures/, from the newest analysis release."""
+    # Imported here so that the lyrics commands do not load the data libraries.
+    from importlib import import_module
+
+    from songs.common.paths import data_root
+
+    if group != "all" and group not in FIGURE_GROUPS:
+        raise typer.BadParameter(f"group must be all or one of: {', '.join(FIGURE_GROUPS)}")
     folder = resolve_project_root() / "exhibits" / "figures"
-    for report in count_figures.build(data_root(), folder):
-        typer.echo(
-            f"wrote {report['figure']}: {report['countries_in']} countries in, "
-            f"{report['countries_out']} out, {report['songs']} songs "
-            f"({report['songs_by_exception']} by exception)"
-        )
-        for reason, codes in report["left_out"].items():
-            typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+    for name in FIGURE_GROUPS if group == "all" else [group]:
+        module = import_module(f"songs.stage_50_analysis.{FIGURE_GROUPS[name]}")
+        for report in module.build(data_root(), folder):
+            typer.echo(
+                f"{name}: wrote {report['figure']}: {report['countries_in']} countries in, "
+                f"{report['countries_out']} out, {report['songs']} songs "
+                f"({report['songs_by_exception']} by exception)"
+            )
+            for reason, codes in report["left_out"].items():
+                typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
 
 
 @figures_app.command("to-presentation")

@@ -147,10 +147,10 @@ def scatter(countries: pd.DataFrame, variable: str, folder: Path, release: str) 
     for region, color in ps.REGION_COLORS.items():
         part = kept[kept["region_name"] == region]
         ax.scatter(part[column], part["songs"], color=color, marker=ps.REGION_MARKER, label=region)
-    for row in kept.itertuples():
+    for code, x, y in zip(kept["country_iso3"], kept[column], kept["songs"], strict=True):
         ax.annotate(
-            row.country_iso3,
-            (getattr(row, column), row.songs),
+            code,
+            (x, y),
             xytext=(3, 2),
             textcoords="offset points",
             color=ps.POINT_LABEL_COLOR,

@@ -1,0 +1,6079 @@
+{
+ "figure": "family_share_of_songs_core",
+ "note": "Notes: Each line is the share of songs with a score of 10 or more (0 to 100) in one or more topics of a family, by year. The sample is Core. Source: analysis release 20261206. Sample: 28 countries, 1950 to 2019, 2,989,984 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (1,774 country-years of 28 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 28,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 2989984,
+  "by_exception": 445,
+  "left_out": {
+   "not in the Core sample (under 100 songs in a required decade)": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AUS",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BGR",
+    "BHR",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CHE",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DNK",
+    "DOM",
+    "DZA",
+    "ECU",
+    "EGY",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HKG",
+    "HND",
+    "HRV",
+    "HTI",
+    "HUN",
+    "IDN",
+    "IRL",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NAM",
+    "NER",
+    "NGA",
+    "NIC",
+    "NOR",
+    "NPL",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PHL",
+    "PNG",
+    "POL",
+    "PRI",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "ROU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SRB",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SVK",
+    "SVN",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TUR",
+    "TWN",
+    "TZA",
+    "UGA",
+    "UKR",
+    "URY",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "VNM",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZAF",
+    "ZMB"
+   ]
+  }
+ },
+ "values": {
+  "y": "Share of songs",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 0.7347460049,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.7388989141,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.7406674752,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.7476652038,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.755189818,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.76188298,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.7673228746,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.7707004421,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.7730877975,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.7754075652,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.7711691797,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.769981519,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.7719706612,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.7717385612,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.7660941404,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.7601949848,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.7449290923,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.7292085099,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.7099416543,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.6870474984,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.6686873233,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.6613324481,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.6528628534,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.6514817546,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.6525261791,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.6573633751,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.6569068924,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.6554996119,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.6533269693,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.6500183561,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.6427946668,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.6374213552,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.6358409281,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.6352326542,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.6365611416,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.6358474372,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.6338716735,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.6293054669,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.6227920651,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.6165999908,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.6108798712,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.6047439124,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.5978361847,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.5905295919,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.5842745444,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.5790864216,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.5762410823,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.5738480268,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.5743214632,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.5751341709,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.575646192,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.5763961453,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.5775878445,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.576519127,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.5757953683,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.5758184376,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.5741387712,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.5740993518,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.5748958911,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.5747960275,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.5742971303,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.57627395,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.5781295668,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.5812799498,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.5844624802,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.5880075894,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.5926235536,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.5965984346,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.5975516861,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.5997182043,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.709480421,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.712647413,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.7136127281,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.7141970537,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.719180028,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.7220374746,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.7277829266,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.7382370236,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.7494055232,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.7588307479,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.7552002132,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.7505922603,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.7476359954,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.744163026,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.7329496369,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.7279347033,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.7174992076,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.7002202122,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.6810721706,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.6673020739,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.649041403,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.6456637917,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.6379128835,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.6357625657,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.6288764895,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.6323971183,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.6234339752,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.6183772301,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.6154474067,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.6167781148,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.6127020483,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.6142711658,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.6177260376,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.6237573016,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.6291457786,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.6296440777,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.631420238,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.6330176611,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.6294204861,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.6242277743,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.6278272704,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.6245244798,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.6179020766,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.6133502461,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.6092056563,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.6023178175,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.5973103148,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.5966621929,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.5925494339,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.5951026943,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.5968711143,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.5995145902,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.6019144548,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.6041732048,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.6033884981,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.6026988773,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.5997915689,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.5984417392,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.59815597,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.5937090824,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.5894341498,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.5864496047,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.5814068827,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.5823838462,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.5826993614,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.5841553418,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.5914665435,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.5979417531,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.5966466776,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.6013295285,
+    "line": "A Romantic love, desire & conflict",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.7272193921,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.724623233,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.7261689778,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.735510516,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.727033318,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.7240279536,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.7185081253,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.7126890897,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.7057049526,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.7118238749,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.717910977,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.7283835997,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.7351754016,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.7469714731,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.7582024952,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.7678684581,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.7807773896,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.7935676199,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.7993049939,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.8046892901,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.8092677974,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.8089318958,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.8090259377,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.8082169985,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.8042975326,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.8012462033,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.8002315385,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.7984533782,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.7953203801,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.7967198105,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.7978770106,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.7987816818,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.8025919185,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.8075598617,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.8126779016,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.8156682131,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.8178635549,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.8185956107,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.818019995,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.8172258843,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.8171597284,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.8178321056,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.8178963666,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.818723197,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.8198777194,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.8229914361,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.8260968284,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.8299257832,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.8320525474,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.8345248802,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.8367926716,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.8394103517,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.8419645206,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.8460570759,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.8489589225,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.8516442075,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.852890571,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.8535041223,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.8528621932,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.8521337043,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.8493488387,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.8484543533,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.8474903978,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.8456278969,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.8445082652,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.8444990696,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.8426461623,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.841652282,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.8420636231,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.8414510296,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.7609786462,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.7555802703,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.7539543254,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.7555540715,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.7420018544,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.7352019141,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.7352136156,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.7299718202,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.7269467878,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.7362272586,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.7386694364,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.7410094466,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.7489789195,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.7561375396,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.7661049693,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.7742770002,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.7842190935,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.7907840248,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.7981454113,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.7986115618,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.8029146631,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.8038048836,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.8057268091,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.8055996024,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.8041168836,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.8013886723,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.8005818109,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.8014675183,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.7975840657,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.7987374959,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.801159479,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.801891876,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.8034829886,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.8062934362,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.8107575816,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.8109707876,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.8133322653,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.8124421308,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.8127471379,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.8127917818,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.8139256425,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.8148189487,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.8159482455,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.8179921547,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.8193678402,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.821314762,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.8207210649,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.8234979402,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.8229904786,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.8229802946,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.8236348569,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.827321166,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.8283425891,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.8330607329,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.8366384124,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.8413645994,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.8422868538,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.8433427376,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.8435043806,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.8412984323,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.8376464509,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.8359256441,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.8335721073,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.8300701856,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.8281263243,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.8274965088,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.8246995165,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.8239268717,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.8241064229,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.8244988461,
+    "line": "B Inner life, meaning & mortality",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.6152517162,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.6176645435,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.620060039,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.625776328,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.6279920148,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.6282140646,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.6229872528,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.6205829177,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.6138580404,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.6124522514,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.6117201318,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.6184328328,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.621829565,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.6313452341,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.6437490929,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.6583599865,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.6716554946,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.6867502148,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.7003828259,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.7145277079,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.7261448283,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.7356939245,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.7443373817,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.7503914556,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.7519070278,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.7511951757,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.7531191294,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.7540904136,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.7529172955,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.7532076313,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.7558063121,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.7553700566,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.7565182266,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.7590243604,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.7628438028,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.7640045138,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.7673058377,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.7696978631,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.7702019187,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.7713989856,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.7729080983,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.7740920066,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.7742803079,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.7766593681,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.7792718026,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.7835560881,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.7877194298,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.793471168,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.7984824108,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.8040133933,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.8087187826,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.8141737706,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.8182028021,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.8235151738,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.8276774855,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.8323359417,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.8358454007,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.8398358,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.8429090537,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.8468335802,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.8506607324,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.8548177992,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.8587464705,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.8619518808,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.8648648196,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.8672982005,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.8700004847,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.8723230117,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.8743603098,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.8752787138,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.627446043,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.6232722179,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.6318056614,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.6390482129,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.6429049248,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.6482388969,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.6523934586,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.6463180082,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.6379686455,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.6370292861,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.633918006,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.6361386227,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.6384232917,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.647729194,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.6558916754,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.6657986595,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.6761564419,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.6883701279,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.6998920922,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.7104525837,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.7178078798,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.7259320424,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.7320676303,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.7368729881,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.7410139072,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.7438359145,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.7486183591,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.7550622348,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.7561136367,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.7566667182,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.7598315654,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.7579658956,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.7565213274,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.7574683337,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.7589848694,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.7587580739,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.7589408494,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.7589361979,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.7578582514,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.7569556936,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.7565644778,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.7581114957,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.7558931704,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.7575416313,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.7602464987,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.764434198,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.7662491225,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.7723318478,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.7743296759,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.7791660065,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.7819723145,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.788745668,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.7931087868,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.8014153419,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.8059650789,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.8115686696,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.8161180123,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.8205019717,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.824157962,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.8288646133,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.8319504339,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.8345786494,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.8374274081,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.8392782309,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.8427139723,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.8456069626,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.8500641584,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.854144943,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.8578340651,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.8582863394,
+    "line": "C Selfhood, agency & aspiration",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.208317845,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.213453279,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.2170657346,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.2191834525,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.2200726543,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.2146234444,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.2054103601,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.1995380259,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.1966212518,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.1943398839,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.1980586608,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.1978490036,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.1989362722,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.2028721331,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.2110045134,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.2170360756,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.2314753409,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.2433193299,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.2569861302,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.2730091028,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.2872401802,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.2971360656,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.3044309501,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.3085996658,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.30753477,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.3080123151,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.3122986714,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.3174039735,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.3210594902,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.32715098,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.3363267468,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.3423923525,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.3484606743,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.3517612123,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.355803593,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.358580051,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.363305406,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.3675981221,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.373077342,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.3783017558,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.3830851038,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.3863139749,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.3909322437,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.3953355313,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.3997723093,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.4038613127,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.4074612487,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.4098934727,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.4123068906,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.4135217235,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.4136883679,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.4148970557,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.4178286181,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.4228446814,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.429119866,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.4357460481,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.4405929846,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.4427702634,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.4432088485,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.4458641119,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.4500786156,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.4556655367,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.4615504108,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.4678437725,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.4730296451,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.4769220076,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.479190826,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.481578391,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.4835096579,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.4833668944,
+    "line": "D Society, power & material life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.2231532338,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.2218128874,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.2273121015,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.2290378056,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.2302446698,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.2326190389,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.2328849957,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.2270254495,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.2217644298,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.2152367881,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.2110701803,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.206275573,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.2059887928,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.2068609902,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.2169404669,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.224131418,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.2370357535,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.2501903097,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.2668816424,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.2791357169,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.2914100563,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.2995601441,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.3075945577,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.3127945721,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.318225761,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.3232376246,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.3303838528,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.3372887239,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.3386846545,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.3392070649,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.3426749469,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.3441097811,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.3453649312,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.3471628654,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.3485830788,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.3489564148,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.3540413177,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.3525961354,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.3546635941,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.3592028658,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.3589086031,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.3570763235,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.3574876615,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.3595548616,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.3581937967,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.3638272081,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.3661096377,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.368157599,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.3708897442,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.37335339,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.3702388568,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.370110767,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.3724152782,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.3744179151,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.3779925821,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.384449851,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.3905081103,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.3930762878,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.3959434581,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.4006206656,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.405056006,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.4110723225,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.4164477631,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.4187052404,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.4238048799,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.4277781011,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.4253357427,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.4276473826,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.4313291061,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.4289433311,
+    "line": "D Society, power & material life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.322421824,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.324244607,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.3261069602,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.322162229,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.3196020064,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.3186376386,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.3120995708,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.306812975,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.3050034865,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.3026086326,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.3043507662,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.3057933298,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.3082178606,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.3101771929,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.3118809989,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.3153725194,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.3251040127,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.3338883497,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.3504509444,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.3695004467,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.3875070305,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.398406919,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.4068689242,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.4106263501,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.4116985326,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.4072058785,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.4054910185,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.4036067902,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.3975791895,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.3901423829,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.3866702196,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.3814740106,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.3781567371,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.3758270845,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.3748055169,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.3735880164,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.3761512032,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.3775399055,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.3822064392,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.3869256644,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.3897624063,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.392017775,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.3951813561,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.3962295748,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.3982885895,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.4014083619,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.4037873665,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.405208688,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.4065687031,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.4056524262,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.4051820999,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.4040841448,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.4046430852,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.4071694166,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.4115005873,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.4156433035,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.4195593424,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.4216932748,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.4244892098,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.4280239541,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.4343577824,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.4397138927,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.4464408352,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.4516038331,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.454855653,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.456045782,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.4579289696,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.4590329174,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.4596696659,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.4605902452,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.3547278705,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.3615364493,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.3674859713,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.3767925365,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.3861757403,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.3965472569,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.3914848183,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.3829453132,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.3713630403,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.3593948917,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.3534706053,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.3524471928,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.3553617436,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.3597561205,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.3594116331,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.3644420701,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.3700996622,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.3783716815,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.3894793126,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.4037609883,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.4158688448,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.4244110329,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.432003145,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.4383133023,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.446920781,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.4482626176,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.4562354161,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.4580522753,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.4523549946,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.4433922249,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.4357420287,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.4258215745,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.420395882,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.4143245198,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.4097276678,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.4067584119,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.4028843573,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.3965917072,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.3970281658,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.3944816424,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.3911963459,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.3913054651,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.3949775144,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.39461809,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.399256831,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.4021926155,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.4043244148,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.4004847984,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.4007762043,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.395513878,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.3921021971,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.387952417,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.387385754,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.3861848455,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.3898855385,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.3955888353,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.4004025264,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.4039211545,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.4089059207,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.4148452686,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.4184461547,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.4249343187,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.4326063347,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.435671297,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.4407114031,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.443895809,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.4441097818,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.4443412946,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.4475638947,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.4445361284,
+    "line": "E Social bonds, community & cultural identity",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.5468966861,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.5456457497,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.5492633378,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.5394163661,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.5353548662,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.5297648111,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.5188955274,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.510184082,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.5090999138,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.5029213574,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.4987101106,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.4967864097,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.4897505255,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.4882742879,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.4859799843,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.4929659256,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.5053585154,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.5189238836,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.5348022818,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.5534103531,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.5632217428,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.567745456,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.5699998722,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.569423654,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.5659511882,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.5600001909,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.5557396621,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.5491113977,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.5390509694,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.532155333,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.5265139304,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.520010766,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.5154703917,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.5114805016,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.5069117314,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.5037824071,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.5011516961,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.4984802837,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.497299046,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.495679848,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.4922788915,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.4908498376,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.4904419558,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.4895740105,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.4922319074,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.4976609997,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.5003400333,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.5011740893,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.5010139252,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.4984146097,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.495753576,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.4945845291,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.4939319431,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.4955931874,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.4974615183,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.4999701367,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.5035515353,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.5070690876,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.5116432624,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.5145654817,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.5164538153,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.517220959,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.5181816058,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.5158948671,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.5130877602,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.5100999107,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.5055291985,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.5007720179,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.4986177381,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.496611225,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.5744556517,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.5680330245,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.5723345261,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.5718876593,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.5792393782,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.5906379526,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.5981387513,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.6010895318,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.6017574599,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.5940061219,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.5865327232,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.5830535043,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.5732150367,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.5692481293,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.5614014969,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.5632548323,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.5656967423,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.5776274371,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.5899307973,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.6063276124,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.6121269084,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.6193288423,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.6189184375,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.619508187,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.620054973,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.6161327529,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.6150800788,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.6163780233,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.6110996306,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.6025348855,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.597185165,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.5908867333,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.5832658849,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.5718707711,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.5652896287,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.561029579,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.5531260565,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.5454514826,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.5453936035,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.5417729681,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.5336156213,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.5304657828,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.5273629789,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.5269243966,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.5264737059,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.5314678211,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.5314297526,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.531076996,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.5245540895,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.5218729614,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.5140796628,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.5117930838,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.5068879738,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.5071126176,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.5064202629,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.5070085019,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.5055036462,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.5068535877,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.5100336466,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.513464661,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.5168175114,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.5199063517,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.5251076674,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.5237085557,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.5202955873,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.518363782,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.5131184902,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.5057510372,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.5037103069,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.5016067574,
+    "line": "F Home, place, nature & everyday life",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1950,
+    "value": 0.4499339165,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 0.4458678152,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 0.4484975309,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 0.4468331434,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 0.4468500289,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 0.443636487,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 0.4421015541,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 0.4346112376,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 0.4272693773,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 0.4224765214,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 0.4200081842,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 0.4157199327,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 0.4108085426,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 0.4092114797,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 0.404609018,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 0.4082165714,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 0.4173228534,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 0.426642745,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 0.4392043294,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 0.4520692094,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 0.4607582347,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 0.4676551603,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 0.4774509947,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 0.4873785864,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 0.4953152217,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 0.4999582221,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 0.5060407416,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 0.5125566817,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 0.5136503904,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 0.5179148526,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 0.5231970457,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 0.5260480287,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 0.5288195533,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 0.5305405472,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 0.5331704308,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 0.5336051273,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 0.5338239993,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 0.5340600706,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 0.5344183133,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 0.5339511846,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 0.5359773188,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 0.5375954656,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 0.5377413515,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 0.5395790818,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 0.5446758859,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 0.5497396017,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 0.5558967922,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 0.5614130454,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 0.5665399239,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 0.5681609097,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 0.5679886086,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 0.5689681736,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 0.5703392113,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 0.5718249101,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 0.5752073577,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 0.5800149565,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 0.5834682767,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 0.5878951805,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 0.5931296225,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 0.5999333227,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 0.6080869193,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 0.6167775219,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 0.6253198167,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 0.6337085322,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 0.6401445778,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 0.6460385584,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 0.6531989748,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 0.6596909124,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 0.6632005822,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 0.6671782688,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 0.4745709025,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 0.4657888312,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 0.4682256573,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 0.4614332953,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 0.4638171931,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 0.4701438753,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 0.4784369605,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 0.4735853693,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 0.4721339184,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 0.468086545,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 0.4632303965,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 0.4570597832,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 0.4477811153,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 0.4432540631,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 0.4351872862,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 0.4297650412,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 0.4306258528,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 0.4439562875,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 0.4524434211,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 0.4630044457,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 0.4737510564,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 0.4806253523,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 0.4853275184,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 0.4937828591,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 0.5016847199,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 0.5049150026,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 0.511343548,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 0.5184344693,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 0.5228822672,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 0.5261426526,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 0.5310630409,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 0.5364808374,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 0.5396774554,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 0.5399489239,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 0.5427556256,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 0.5427201385,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 0.5385840372,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 0.5381355755,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 0.5381362957,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 0.5366129505,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 0.5366162652,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 0.5393002337,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 0.5348332592,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 0.5363961605,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 0.5355529242,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 0.5416023635,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 0.5433222354,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 0.5496014527,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 0.5495879618,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 0.5543288778,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 0.5514102631,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 0.5534336501,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 0.5533069098,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 0.5573231463,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 0.5585109366,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 0.5586972191,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 0.5606741573,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 0.5643284344,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 0.5686491555,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 0.5747263261,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 0.585599381,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 0.5923495019,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 0.5986374044,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 0.6040890517,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 0.6098247257,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 0.6133498023,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 0.6213966845,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 0.6295480496,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 0.6332483768,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 0.6373417049,
+    "line": "G Pleasure, escape & excess",
+    "weight": "Equal per country"
+   }
+  ]
+ }
+}
