@@ -103,7 +103,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IRN](../../countries/IRN/) | 26 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, musicdel, mustext, old_pipeline, ritmahang, text_copies, zibamatn | 13711 |
 | [IRQ](../../countries/IRQ/) | 18 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 4812 |
 | [ISL](../../countries/ISL/) | 15 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 6984 |
-| [ISR](../../countries/ISR/) | 29 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 30352 |
+| [ISR](../../countries/ISR/) | 31 | 2026-12-06 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 30354 |
 | [ITA](../../countries/ITA/) | 18 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 174637 |
 | [JAM](../../countries/JAM/) | 16 | 2026-12-03 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 42679 |
 | [JEY](../../countries/JEY/) | 4 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 177 |
