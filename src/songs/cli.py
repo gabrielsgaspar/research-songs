@@ -23,6 +23,9 @@ app.add_typer(panel_app, name="panel")
 analysis_app = typer.Typer(no_args_is_help=True, help="Analysis releases.")
 app.add_typer(analysis_app, name="analysis")
 
+figures_app = typer.Typer(no_args_is_help=True, help="Figures for the paper and the presentation.")
+app.add_typer(figures_app, name="figures")
+
 dumps_app = typer.Typer(no_args_is_help=True, help="Lyric dumps in the uniform format.")
 app.add_typer(dumps_app, name="dumps")
 
@@ -582,6 +585,42 @@ def analysis_release() -> None:
     typer.echo(f"wrote {result['folder']}")
     for name, number in result["counts"].items():
         typer.echo(f"{name}: {number}")
+
+
+@figures_app.command("counts")
+def figures_counts() -> None:
+    """Write the figures that count songs and artists to exhibits/figures/."""
+    # Imported here so that the lyrics commands do not load the data libraries.
+    from songs.common.paths import data_root
+    from songs.stage_50_analysis import count_figures
+
+    folder = resolve_project_root() / "exhibits" / "figures"
+    for report in count_figures.build(data_root(), folder):
+        typer.echo(
+            f"wrote {report['figure']}: {report['countries_in']} countries in, "
+            f"{report['countries_out']} out, {report['songs']} songs "
+            f"({report['songs_by_exception']} by exception)"
+        )
+        for reason, codes in report["left_out"].items():
+            typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+
+
+@figures_app.command("to-presentation")
+def figures_to_presentation(
+    folder: Annotated[
+        str, typer.Option(help="Name of the new folder. The default is figures_<YYYYMMDD>.")
+    ] = "",
+) -> None:
+    """Copy the presentation figures to a new folder in overleaf/00_resources/plots/."""
+    from datetime import date
+
+    from songs.common import exhibits
+
+    plots = resolve_project_root() / "overleaf" / "00_resources" / "plots"
+    if not plots.is_dir():
+        raise typer.BadParameter(f"{plots} is not a folder; clone the Overleaf project first")
+    for path in exhibits.copy_to_presentation(plots / (folder or f"figures_{date.today():%Y%m%d}")):
+        typer.echo(f"copied {path}")
 
 
 def _bucket():

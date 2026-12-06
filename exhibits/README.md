@@ -18,4 +18,6 @@ exhibits/
 
 The paper and the presentation live in `overleaf/`, which is local and not in Git. They read copies of these files.
 
-A list of exhibits, with the command that makes each one and the document that uses it, arrives with the first exhibit.
+[`exhibits.csv`](exhibits.csv) lists each exhibit: the file, the command that makes it, the document that uses it, and the file name in that document. A test checks that the list and the folders agree.
+
+`uv run songs figures to-presentation` copies the presentation figures to a new folder in `overleaf/00_resources/plots/`, with the file names that the slides use. It never writes over a file.
