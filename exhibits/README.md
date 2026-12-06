@@ -4,20 +4,22 @@ Every figure and table that the paper or the presentation uses ([decision 0004](
 
 ```
 exhibits/
-  figures/    PNG files at 300 dpi, each with its note in a `.tex` file of the same name
+  figures/    one folder per figure: the PNG at 300 dpi, the note (`.tex`) and the data (`.json`)
   tables/     tables as text files (`.tex`)
 ```
 
 ## Rules
 
 - Code writes every file here. Do not edit an exhibit by hand, and do not paste a number from one into a document.
-- A figure follows [`docs/standards/figures.md`](../docs/standards/figures.md): it calls `apply_paper_matplotlib` and saves with `save_png`.
-- A file name says what the exhibit shows, in lower case with underscores: `topic_shares_by_decade.png`. No dates and no version numbers in names; Git keeps the history.
+- A figure follows [`docs/standards/figures.md`](../docs/standards/figures.md): it calls `apply_paper_matplotlib` and saves with `save_figure`.
+- A name says what the exhibit shows, in lower case with underscores: `topic_shares_by_decade`. No dates and no version numbers in names; Git keeps the history.
 - An exhibit holds no lyric text and no private identifier. This repository is public.
 - Trial figures and other scratch results go to `outputs/`, which is local and not in Git.
 
 The paper and the presentation live in `overleaf/`, which is local and not in Git. They read copies of these files.
 
-[`exhibits.csv`](exhibits.csv) lists each exhibit: the file, the command that makes it, the document that uses it, and the file name in that document. A test checks that the list and the folders agree.
+[`exhibits.csv`](exhibits.csv) lists each exhibit: the folder or file, the command that makes it, and the document that uses it. A test checks that the list and the folders agree, and that each figure folder holds its three files.
 
-`uv run songs figures to-presentation` copies the presentation figures and their notes to a new folder in `overleaf/00_resources/plots/`, with the file names that the slides use. It never writes over a file.
+`uv run songs figures to-presentation` copies the folder of each presentation figure to `overleaf/00_resources/figures/`. The slides load `figures/<name>/<name>.png` and read the note from `figures/<name>/<name>.tex`. The command writes only in that folder.
+
+To write text about a figure, read its `.json` file. It holds the note, the sample and every number that the image shows.

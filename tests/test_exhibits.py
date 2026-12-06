@@ -1,10 +1,10 @@
 """The list of exhibits and the copy for the presentation."""
 
+import json
 from pathlib import Path
 
-import pytest
-
 from songs.common import exhibits
+from songs.common import plot_style as ps
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,27 +17,34 @@ def test_the_list_and_the_folders_agree():
         for folder in ("figures", "tables")
         for path in (ROOT / "exhibits" / folder).glob("*")
     }
-    notes = {name for name in on_disk if name.startswith("figures/") and name.endswith(".tex")}
-    assert listed == on_disk - notes
-    assert notes == {name[:-4] + ".tex" for name in listed if name.startswith("figures/")}
+    assert listed == on_disk
 
 
-def test_copy_uses_the_presentation_names_and_never_writes_over(tmp_path):
-    (tmp_path / "exhibits" / "figures").mkdir(parents=True)
+def test_each_figure_folder_holds_the_image_the_note_and_the_data():
+    for folder in sorted((ROOT / "exhibits" / "figures").iterdir()):
+        names = sorted(path.name for path in folder.iterdir())
+        assert names == sorted(folder.name + suffix for suffix in exhibits.FIGURE_SUFFIXES)
+        record = json.loads((folder / f"{folder.name}.json").read_text(encoding="utf-8"))
+        assert tuple(record) == ps.FIGURE_KEYS
+        assert set(record["sample"]) == set(ps.SAMPLE_KEYS)
+        assert record["figure"] == folder.name
+        assert record["values"]
+
+
+def test_copy_takes_the_presentation_folders_and_touches_no_other_file(tmp_path):
+    for name in ("a", "b"):
+        (tmp_path / "exhibits" / "figures" / name).mkdir(parents=True)
+        (tmp_path / "exhibits" / "figures" / name / f"{name}.png").write_bytes(name.encode())
     (tmp_path / "pyproject.toml").write_text("", encoding="utf-8")
-    (tmp_path / "exhibits" / "figures" / "a.png").write_bytes(b"a")
-    (tmp_path / "exhibits" / "figures" / "a.tex").write_bytes(b"note")
-    (tmp_path / "exhibits" / "figures" / "b.png").write_bytes(b"b")
     (tmp_path / exhibits.EXHIBITS_FILE).write_text(
-        "file,command,document,name_in_document\n"
-        "figures/a.png,invented,presentation,old_name.png\n"
-        "figures/b.png,invented,paper,other.png\n",
+        "file,command,document\nfigures/a,invented,presentation\nfigures/b,invented,paper\n",
         encoding="utf-8",
     )
-    target = tmp_path / "overleaf" / "new"
-    copies = exhibits.copy_to_presentation(target, tmp_path)
-    assert copies == [target / "old_name.png", target / "old_name.tex"]
-    assert (target / "old_name.png").read_bytes() == b"a"
-    assert (target / "old_name.tex").read_bytes() == b"note"
-    with pytest.raises(FileExistsError):
-        exhibits.copy_to_presentation(target, tmp_path)
+    target = tmp_path / "overleaf" / "figures"
+    (target / "a").mkdir(parents=True)
+    (target / "a" / "a.png").write_bytes(b"old")
+    (target / "other.txt").write_bytes(b"keep")
+    assert exhibits.copy_to_presentation(target, tmp_path) == [target / "a"]
+    assert (target / "a" / "a.png").read_bytes() == b"a"
+    assert (target / "other.txt").read_bytes() == b"keep"
+    assert not (target / "b").exists()

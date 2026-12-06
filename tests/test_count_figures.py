@@ -1,5 +1,7 @@
 """The count figures, on a small invented release."""
 
+import json
+
 import duckdb
 import pandas as pd
 import pytest
@@ -61,13 +63,24 @@ def test_log_fit_finds_the_slope_and_a_robust_error():
 def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
     population, gdp, songs, artists = count_figures.build(release(tmp_path), tmp_path / "out")
     for report in (population, gdp, songs, artists):
-        figure = tmp_path / "out" / report["figure"]
-        assert figure.read_bytes()[:4] == b"\x89PNG"
-        note = figure.with_suffix(".tex").read_text(encoding="utf-8")
+        folder = tmp_path / "out" / report["figure"]
+        assert (folder / f"{report['figure']}.png").read_bytes()[:4] == b"\x89PNG"
+        note = (folder / f"{report['figure']}.tex").read_text(encoding="utf-8")
+        record = json.loads((folder / f"{report['figure']}.json").read_text(encoding="utf-8"))
         assert f"Sample: {report['countries_out']} countries" in note
         assert "Left out, no region (1): ZZZ." in note
+        assert record["sample"]["countries"] == report["countries_out"]
+        assert record["sample"]["songs"] == report["songs"]
+        assert record["sample"]["left_out"] == report["left_out"]
         assert report["countries_in"] == 6
         assert report["left_out"]["no region"] == ["ZZZ"]
+    record = json.loads(
+        (tmp_path / "out" / "songs_and_gdp_per_capita" / "songs_and_gdp_per_capita.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert [point["country_iso3"] for point in record["values"]["points"]] == ["AAA", "CCC", "DDD"]
+    assert record["values"]["fit"]["slope"] == pytest.approx(gdp["slope"])
     assert population["countries_out"] == 4
     assert population["songs"] == 1161
     assert population["songs_by_exception"] == 4

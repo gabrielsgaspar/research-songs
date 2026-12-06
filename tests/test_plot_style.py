@@ -1,3 +1,5 @@
+import json
+import re
 import warnings
 from pathlib import Path
 
@@ -5,6 +7,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import pytest
 
 from songs.common import plot_style as ps
@@ -84,7 +88,11 @@ def test_figures_page_matches_module():
         assert f"| {region} | `{ps.REGION_COLORS[region]}` |" in page
     assert f"`{ps.REGION_MARKER}` (`REGION_MARKER`)" in page
     assert "`legend_below(ax)`" in page
-    assert "`save_note(path, note)`" in page
+    assert "`save_figure(fig, folder, name, ...)`" in page
+    assert "`log_axes(ax, x=True, y=True)`" in page
+    for key in (*ps.FIGURE_KEYS, *ps.SAMPLE_KEYS):
+        assert f"`{key}`" in page
+    assert f"more than {ps.LEFT_OUT_NAMES_LIMIT} countries" in page
     assert f"`{ps.POINT_LABEL_COLOR}` (`POINT_LABEL_COLOR`)" in page
     assert f"{ps.POINT_LABEL_FONT_SIZE} pt (`POINT_LABEL_FONT_SIZE`)" in page
 
@@ -137,3 +145,84 @@ def test_save_note_writes_latex_text_next_to_the_figure(tmp_path):
     assert target == tmp_path / "new" / "a.tex"
     text = target.read_text(encoding="utf-8")
     assert text == "Europe \\& Central Asia: 50\\% of song\\_id.\n"
+
+
+def test_a_long_list_of_countries_left_out_goes_to_the_data_file():
+    codes = [f"A{number:02d}" for number in range(ps.LEFT_OUT_NAMES_LIMIT + 1)]
+    note = ps.figure_note(
+        data="A.",
+        source="B",
+        countries=1,
+        first_year=2000,
+        last_year=2001,
+        songs=5,
+        by_exception=0,
+        left_out={"under 500 scored songs": codes},
+    )
+    assert "Left out, under 500 scored songs: 21 countries; the data file" in note
+    assert "A00" not in note
+
+
+SAMPLE = {
+    "countries": 2,
+    "first_year": 1990,
+    "last_year": 2000,
+    "songs": 10,
+    "by_exception": 1,
+    "left_out": {"no region": ["ZZZ"]},
+}
+
+
+def test_save_figure_writes_the_png_the_note_and_the_data(tmp_path):
+    fig, ax = plt.subplots(figsize=ps.SIZE_STANDARD)
+    ax.plot([0, 1], [0, 1])
+    points = pd.DataFrame({"country_iso3": ["AAA", "BBB"], "value": [1.5, float("nan")]})
+    folder = ps.save_figure(
+        fig,
+        tmp_path / "figures",
+        "a_b",
+        data="Each point is one country.",
+        source="Invented source",
+        sample=SAMPLE,
+        values={"x": "Log x", "points": points, "n": np.int64(2), "slope": np.float64(0.5)},
+        more=["Robust standard errors."],
+    )
+    assert folder == tmp_path / "figures" / "a_b"
+    assert sorted(path.name for path in folder.iterdir()) == ["a_b.json", "a_b.png", "a_b.tex"]
+    record = json.loads((folder / "a_b.json").read_text(encoding="utf-8"))
+    assert tuple(record) == ps.FIGURE_KEYS
+    assert record["figure"] == "a_b"
+    assert record["sample"] == SAMPLE
+    assert record["values"]["points"][1] == {"country_iso3": "BBB", "value": None}
+    assert record["values"]["n"] == 2
+    assert record["values"]["slope"] == 0.5
+    assert "Sample: 2 countries, 1990 to 2000, 10 songs" in record["note"]
+    assert record["note"].endswith("Left out, no region (1): ZZZ. Robust standard errors.")
+    assert (folder / "a_b.tex").read_text(encoding="utf-8") == record["note"] + "\n"
+    with pytest.raises(ValueError):
+        ps.save_figure(
+            fig, tmp_path, "c", data="A.", source="B", sample={"countries": 1}, values={}
+        )
+    plt.close(fig)
+
+
+def test_log_axes_tick_only_at_the_numbers_shown():
+    fig, ax = plt.subplots(figsize=ps.SIZE_STANDARD)
+    ax.plot([1, 100000], [1, 1000])
+    ps.log_axes(ax, x=True)
+    fig.draw_without_rendering()
+    assert (ax.get_xscale(), ax.get_yscale()) == ("log", "linear")
+    assert len(ax.xaxis.get_minorticklocs()) == 0
+    assert "10,000" in [label.get_text() for label in ax.get_xticklabels()]
+    plt.close(fig)
+
+
+def test_only_the_style_module_sets_a_log_scale():
+    source = Path(__file__).resolve().parents[1] / "src"
+    found = [
+        path.relative_to(source).as_posix()
+        for path in source.rglob("*.py")
+        if path.name != "plot_style.py"
+        and re.search(r"""scale\(\s*["']log""", path.read_text(encoding="utf-8"))
+    ]
+    assert found == []
