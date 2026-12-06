@@ -108,7 +108,7 @@ Every number in a note comes from the data at run time. Never type a count.
 
 Every figure states its sample in the same way. Start from every country with songs in the release (`figure_data.countries` or `figure_data.country_years`). Leave rows out with `sample_tiers.split_sample`, which takes the reasons in order and names each country under the first reason that removes it. Take the reasons of the named samples (Total, Core, Extended) from `figure_data.sample_reasons`, then add the reasons of the figure: no region, no value of a variable, too few songs. Count the sample with `figure_data.sample_of`.
 
-Figures that use the same variables use the same countries. The note names the countries left out for each reason. When a reason leaves out more than 20 countries (`LEFT_OUT_NAMES_LIMIT`), the note gives the count and the data file names the countries.
+Figures that use the same variables use the same countries. The note names the countries left out for each reason. When a reason leaves out more than 50 countries (`LEFT_OUT_NAMES_LIMIT`), the note gives the count and the data file names the countries.
 
 ## Legends
 

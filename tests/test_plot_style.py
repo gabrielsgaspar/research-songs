@@ -159,7 +159,7 @@ def test_a_long_list_of_countries_left_out_goes_to_the_data_file():
         by_exception=0,
         left_out={"under 500 scored songs": codes},
     )
-    assert "Left out, under 500 scored songs: 21 countries; the data file" in note
+    assert f"Left out, under 500 scored songs: {len(codes)} countries; the data file" in note
     assert "A00" not in note
 
 

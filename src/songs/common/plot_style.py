@@ -81,7 +81,7 @@ POINT_LABEL_COLOR = "#8c8c8c"
 
 # A note names the countries left out for a reason up to this number. Above it, the note
 # gives the count and the data file of the figure holds the names.
-LEFT_OUT_NAMES_LIMIT = 20
+LEFT_OUT_NAMES_LIMIT = 50
 
 # The keys of the sample of a figure, and the keys of its data file.
 SAMPLE_KEYS = ("countries", "first_year", "last_year", "songs", "by_exception", "left_out")
