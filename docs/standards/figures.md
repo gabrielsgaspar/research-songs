@@ -51,11 +51,31 @@ Each topic family has one color and one marker. A figure that shows topic famili
 | F | `#008300` | `P` | Home, place, nature and everyday life |
 | G | `#7a4fa3` | `X` | Pleasure, escape and excess |
 
-For a plot that is not about families, use `CATEGORICAL` in order. It holds six colors: `#2a78d6`, `#eb6834`, `#1baf7a`, `#eda100`, `#e87ba4`, `#008300`. Do not use more than six series in one panel.
+Each World Bank region has one color and one marker (`REGION_COLORS`, `REGION_MARKERS`). A figure that shows many countries, such as a scatter with one point for each country, uses these values. The key is the value of `region_name` in the country table. A country with no region is left out, and the note names it.
+
+| Region | Color | Marker |
+| --- | --- | --- |
+| East Asia & Pacific | `#1f77b4` | `o` |
+| Europe & Central Asia | `#ff7f0e` | `s` |
+| Latin America & Caribbean | `#2ca02c` | `^` |
+| Middle East & North Africa | `#d62728` | `D` |
+| North America | `#9467bd` | `v` |
+| South Asia | `#8c564b` | `P` |
+| Sub-Saharan Africa | `#e377c2` | `X` |
+
+For a plot that is about neither families nor regions, use `CATEGORICAL` in order. It holds six colors: `#2a78d6`, `#eb6834`, `#1baf7a`, `#eda100`, `#e87ba4`, `#008300`. Do not use more than six series in one panel.
 
 ## Markers
 
 Seven colors are hard to tell apart. So the marker is a second code for the family. Always draw the family marker with the family color. Label important points directly on the plot.
+
+## Notes
+
+Every figure has a note under the plot. Make the text with `figure_note` and draw it with `add_note(fig, note)` before you save. Do not write a note by hand.
+
+The note says, in this order: what the data is, the source, the sample (countries, years, songs, and the songs that entered by exception), and each country that is left out, with the reason. Add more sentences with `more`: the method for the standard errors of a regression, or a known gap in the scores.
+
+Every number in a note comes from the data at run time. Never type a count. The note is 8 pt (`NOTE_FONT_SIZE`).
 
 ## Legends
 

@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import pytest
 
 from songs.common import plot_style as ps
+from songs.stage_10_clean import world_bank_countries
 from songs.stage_30_topics import topic_ids
 
 FIGURES_PAGE = Path(__file__).resolve().parents[1] / "docs" / "standards" / "figures.md"
@@ -79,3 +80,51 @@ def test_figures_page_matches_module():
     for marker in ps.FAMILY_MARKERS.values():
         assert f"`{marker}`" in page
     assert str(ps.DPI) in page
+    for region in ps.REGION_COLORS:
+        row = f"| {region} | `{ps.REGION_COLORS[region]}` | `{ps.REGION_MARKERS[region]}` |"
+        assert row in page
+    assert f"{ps.NOTE_FONT_SIZE} pt (`NOTE_FONT_SIZE`)" in page
+
+
+def test_every_region_has_a_color_and_a_marker():
+    assert len(ps.REGION_COLORS) == 7
+    assert set(ps.REGION_MARKERS) == set(ps.REGION_COLORS)
+    assert len(set(ps.REGION_COLORS.values())) == 7
+    assert len(set(ps.REGION_MARKERS.values())) == 7
+    named = {*world_bank_countries.REGION_SHORT_NAMES.values()}
+    named |= {*world_bank_countries.REGION_OVERRIDES.values()}
+    assert named <= set(ps.REGION_COLORS)
+
+
+def test_figure_note_states_the_sample_and_the_countries_left_out():
+    note = ps.figure_note(
+        data="Each point is one country.",
+        source="Invented source",
+        countries=120,
+        first_year=1950,
+        last_year=2019,
+        songs=1234567,
+        by_exception=12,
+        left_out={"no region": ["XKX", "ANT"], "fewer than 100 songs": []},
+        more=["Robust standard errors."],
+    )
+    assert note == (
+        "Notes: Each point is one country. Source: Invented source. "
+        "Sample: 120 countries, 1950 to 2019, 1,234,567 songs, "
+        "of which 12 entered by exception. "
+        "Left out, no region (2): ANT, XKX. Robust standard errors."
+    )
+    kept = ps.figure_note(
+        data="A.", source="B", countries=1, first_year=2000, last_year=2001, songs=5, by_exception=0
+    )
+    assert kept.endswith("No country is left out.")
+
+
+def test_add_note_wraps_to_the_figure_width():
+    fig, _ = plt.subplots(figsize=ps.SIZE_STANDARD)
+    ps.add_note(fig, "word " * 100)
+    lines = fig.texts[0].get_text().splitlines()
+    assert len(lines) > 1
+    assert max(map(len, lines)) <= ps.SIZE_STANDARD[0] * ps.NOTE_CHARACTERS_PER_INCH
+    assert fig.texts[0].get_fontsize() == ps.NOTE_FONT_SIZE
+    plt.close(fig)

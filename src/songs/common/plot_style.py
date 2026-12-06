@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import textwrap
 import warnings
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -56,6 +57,21 @@ CATEGORICAL: tuple[str, ...] = (
     "#e87ba4",
     "#008300",
 )
+
+# One color and one marker per World Bank region (`region_name` of the country table).
+REGION_COLORS: dict[str, str] = {
+    "East Asia & Pacific": "#1f77b4",
+    "Europe & Central Asia": "#ff7f0e",
+    "Latin America & Caribbean": "#2ca02c",
+    "Middle East & North Africa": "#d62728",
+    "North America": "#9467bd",
+    "South Asia": "#8c564b",
+    "Sub-Saharan Africa": "#e377c2",
+}
+REGION_MARKERS: dict[str, str] = dict(zip(REGION_COLORS, FAMILY_MARKERS.values(), strict=True))
+
+NOTE_FONT_SIZE = 8
+NOTE_CHARACTERS_PER_INCH = 15
 
 PAPER_MATPLOTLIB_RCPARAMS: dict[str, Any] = {
     "font.family": PAPER_FONT_FAMILY,
@@ -149,6 +165,49 @@ def thousands(value: float) -> str:
 def percent(value: float) -> str:
     """Format a fraction as a whole percent: 0%, 10%, 100%."""
     return f"{round(value * 100)}%"
+
+
+def figure_note(
+    *,
+    data: str,
+    source: str,
+    countries: int,
+    first_year: int,
+    last_year: int,
+    songs: int,
+    by_exception: int,
+    left_out: Mapping[str, Iterable[str]] | None = None,
+    more: Iterable[str] = (),
+) -> str:
+    """Return the note of a figure: the data, the source, the sample and the countries left out.
+
+    `data` and each item of `more` are full sentences. `left_out` maps a reason to the
+    ISO3 codes of the countries left out for it. The caller counts every number from
+    the data at run time.
+    """
+    parts = [
+        f"Notes: {data}",
+        f"Source: {source}.",
+        f"Sample: {thousands(countries)} countries, {first_year} to {last_year}, "
+        f"{thousands(songs)} songs, of which {thousands(by_exception)} entered by exception.",
+    ]
+    reasons = {reason: sorted(codes) for reason, codes in (left_out or {}).items()}
+    for reason, codes in reasons.items():
+        if codes:
+            parts.append(f"Left out, {reason} ({thousands(len(codes))}): {', '.join(codes)}.")
+    if not any(reasons.values()):
+        parts.append("No country is left out.")
+    return " ".join([*parts, *more])
+
+
+def add_note(fig: Any, note: str) -> None:
+    """Write the note under the figure, left-aligned and wrapped to the figure width."""
+    # shortcut: wraps by character count, not by measured width; measure the text with
+    # the renderer if a note runs past the right edge.
+    width = int(fig.get_figwidth() * NOTE_CHARACTERS_PER_INCH)
+    fig.text(
+        0.0, -0.01, textwrap.fill(note, width=width), ha="left", va="top", fontsize=NOTE_FONT_SIZE
+    )
 
 
 def save_png(fig: Any, path: str | Path) -> Path:
