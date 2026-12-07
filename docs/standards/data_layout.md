@@ -354,9 +354,9 @@ The rows are the countries with a folder in `countries/`, less the old codes in 
 
 ## Artist countries
 
-Some rosters hold artists of other countries. `songs lyrics roster-check --write` writes `clean/quality/artist_country/<YYYYMMDD>/` (`src/songs/stage_10_clean/artist_country.py`). Without `--write`, the command only prints the counts. The table has one row for each roster artist with a Discogs id, from the newest songs folder of every country. No person checks a row.
+Some rosters hold artists of other countries. `songs lyrics roster-check --write` writes `clean/quality/artist_country/<YYYYMMDD>/` (`src/songs/stage_10_clean/artist_country.py`). Without `--write`, the command only prints the counts. The table has one row for each roster artist that a catalog checks, from the newest songs folder of every country: each artist with a Discogs id, and each MusicBrainz entrant (`country_tag` `musicbrainz_artist_area` with a `musicbrainz_artist_id`). No person checks a row.
 
-The decision is `other_country` only when three conditions hold. Every other artist gets `keep`.
+For an artist with a Discogs id, the decision is `other_country` only when three conditions hold. Every other such artist gets `keep`.
 
 1. The first 160 characters of the Discogs profile state another country. A statement is a country word that describes a role noun within a few words ("Syrian traditional singer"), or a country word that follows "from" within 40 characters with no sentence break ("from Dublin, Ireland"). A word followed by "-born" or " born" is no statement. A country word before a role noun is no statement when "the" comes before it ("founded by the German composer"), because such a phrase describes another person. A country word that is in the name of the artist is no statement and no home word.
 2. No word of a home country is anywhere in that text. A home country is the country itself, and each country whose Discogs release names are all release names of this country in `resources/lyrics/discogs_countries.csv`. For example, the USSR is a home of Ukraine. The Federal Republic of Germany is a home of the German Democratic Republic.
@@ -364,7 +364,9 @@ The decision is `other_country` only when three conditions hold. Every other art
 
 The country words are in `resources/lyrics/country_words.csv`. A word in capitals or of three letters or fewer, such as `UK`, is matched with its case. Every other word is matched without case. A longer word wins over a shorter one. Some phrases hold a country word and name no country of an artist, such as "New Jersey". The rule makes them blank first (`IGNORED_PHRASES`).
 
-The manifest names the Discogs catalog folder and the songs folder of each country that the rule read. It counts the roster artists read, the artists with a Discogs id, the artists with `other_country`, and the songs of those artists.
+A MusicBrainz entrant gets its decision from one country ([decision 0018](../decisions/0018-discogs-first-musicbrainz-second.md)). When a one-to-one Discogs artist URL links the entrant to a Discogs id, the Discogs country evidence of `songs.stage_00_ingest.catalog_comparison` comes first. Else the current MusicBrainz area of the artist gives the country. `stated_country` holds that country. The decision is `keep` for a home country, `other_country` for another country, and `unresolved` when no country is found. The rule for eligible songs leaves out only `other_country`.
+
+The manifest names the Discogs catalog folder, the MusicBrainz catalog folder and its country codes when they exist, and the songs folder of each country that the rule read. It counts the roster artists read (`artists_in`), the artists with a Discogs id, the MusicBrainz entrants checked (`artists_checked_from_musicbrainz`), the entrants with no country (`unresolved_musicbrainz_area`), the roster artists with no catalog id (`left_out_no_catalog_id`), the artists with `other_country`, and the songs of those artists.
 
 Two places read the newest complete folder. The rule for eligible songs leaves out a song of an artist with `other_country` for the country of the song, with the reason `artist_country` (section "Analysis release"). `songs lyrics import-dump` does not add a song of such an artist; it counts the song as `artist_other_country` in the run record and in the manifest, and the manifest notes name the folder. With no such folder, both work without the table.
 
