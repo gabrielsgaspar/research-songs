@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 23,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/lrclib/20261120/",
+  "campaign_id": "20261208T214608Z",
+  "code_commit": "aca76946c8b0681cab388c245e6b0c48d4edb944",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:50:28Z",
+  "iso3": "SVN",
+  "known_gaps": [
+    "close: 2 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The current roster has 11 artist identity rows absent from the pre-task roster. Required catalog evidence for country and year. 16 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 8 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 11.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 32,
+  "run_id": "20261208T214735Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 32,
+  "songs_attempted": 29206785,
+  "songs_rejected": {
+    "already_linked": 138,
+    "close": 2,
+    "held": 4963,
+    "held_loose_title": 1004,
+    "held_text": 33,
+    "no_artist_key": 1121,
+    "no_title_key": 843,
+    "no_track": 22987,
+    "not_roster": 29171853,
+    "same_title": 3662,
+    "short_lyrics": 19,
+    "track_taken": 117,
+    "unverified_artist_country": 11
+  },
+  "source": "lrclib",
+  "started_utc": "2026-12-08T21:47:35Z",
+  "state": "complete"
+}

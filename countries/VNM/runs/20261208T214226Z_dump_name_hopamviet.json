@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 37,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/hopamviet/20261208/",
+  "campaign_id": "20261126T231803Z",
+  "code_commit": "aca76946c8b0681cab388c245e6b0c48d4edb944",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:43:05Z",
+  "iso3": "VNM",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "Required catalog evidence for country and year. 14 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 4 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 4. New roster artists from the MusicBrainz area: 2. 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 86,
+  "run_id": "20261208T214226Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 86,
+  "songs_attempted": 50546,
+  "songs_rejected": {
+    "already_linked": 97,
+    "catalog_year_missing": 48,
+    "close": 3,
+    "held": 12,
+    "held_loose_title": 25,
+    "held_text": 3,
+    "no_track": 10743,
+    "not_roster": 38930,
+    "out_of_scope": 28,
+    "same_title": 537,
+    "track_taken": 2,
+    "unverified_artist_country": 32
+  },
+  "source": "hopamviet",
+  "started_utc": "2026-12-08T21:42:26Z",
+  "state": "complete"
+}
