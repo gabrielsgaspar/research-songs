@@ -159,7 +159,10 @@ def artist_origins(
     for identity in identities:
         number, mbid = identity
         if number is not None:
-            mbid = bridges.get(number) if mbid is None or mbid == bridges.get(number) else None
+            bridged = bridges.get(number)
+            if mbid and mbid != bridged:
+                continue
+            mbid = bridged
         elif mbid:
             number = reverse.get(mbid)
         origin = primary.get(number) if number is not None else None
