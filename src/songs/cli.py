@@ -334,6 +334,12 @@ def lyrics_date_held(
             help="Look up again each song that has a year of MusicBrainz by artist and title.",
         ),
     ] = False,
+    catalog_only: Annotated[
+        bool,
+        typer.Option(
+            "--catalog-only", help="Use only Discogs track and MusicBrainz recording IDs."
+        ),
+    ] = False,
 ) -> None:
     """Give a year to the songs of a country that have no year.
 
@@ -354,7 +360,7 @@ def lyrics_date_held(
     code = _country(iso3)
     try:
         result = dump_match.date_held_songs(
-            data_root(), code, repeat_reason=reason, recheck=recheck
+            data_root(), code, repeat_reason=reason, recheck=recheck, catalog_only=catalog_only
         )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)

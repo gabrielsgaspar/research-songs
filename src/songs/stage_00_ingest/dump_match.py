@@ -2251,6 +2251,7 @@ def date_held_songs(
     countries: Path | None = None,
     repeat_reason: str | None = None,
     recheck: bool = False,
+    catalog_only: bool = False,
 ) -> dict:
     """Give a year to the songs of a country that have no year.
 
@@ -2276,6 +2277,7 @@ def date_held_songs(
     (`_page`) and the same `name_key` of the artist. A song with no title key is not looked
     up. When no song gets a year, the command writes no folder and no run record, and `path`
     is None. A second run with the same Discogs folder needs `repeat_reason`.
+    With `catalog_only`, a year needs a Discogs track or a MusicBrainz recording.
 
     MusicBrainz can have the title under another artist with the name of the roster
     artist (`year_lookup.musicbrainz_recordings`). Such a song gets no year, with the reason
@@ -2294,6 +2296,7 @@ def date_held_songs(
     catalog = paths.data_relative(data.resolve(), discogs) if inside else discogs.name
     manifests.read_manifest(earlier)
     with duckdb.connect() as connection:
+        connection.execute("SET memory_limit = '4GB'")
         songs = schemas.read_table(schemas.COUNTRY_SONGS, earlier, connection, fill_absent=True)
         schemas.read_table(schemas.COUNTRY_LINKS, earlier, connection).filter(
             "discogs_release_id IS NOT NULL"
@@ -2364,7 +2367,11 @@ def date_held_songs(
                 if pd.isna(title) and dump_title:
                     restored[song_id] = dump_title
                     used = True
-                if source not in COMPOSITION_YEAR_SOURCES and is_admissible_year(dump_year):
+                if (
+                    not catalog_only
+                    and source not in COMPOSITION_YEAR_SOURCES
+                    and is_admissible_year(dump_year)
+                ):
                     source_years[song_id] = (round(float(dump_year)), source)
                     used = True
             if used:
@@ -2423,7 +2430,7 @@ def date_held_songs(
         if roster[a][2]
     }
     printed, read, other, recordings = year_lookup.fallback_years(
-        data, left, source_years, with_year, ids, mbids
+        data, left, source_years, with_year, ids, mbids, catalog_only=catalog_only
     )
     dumps += [folder for folder in read if folder not in dumps]
     before = {

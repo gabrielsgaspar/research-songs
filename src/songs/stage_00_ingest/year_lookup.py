@@ -193,6 +193,8 @@ def fallback_years(
     known: list[tuple[str, str, int]],
     discogs_ids: Mapping[str, int],
     artist_ids: Mapping[str, str],
+    *,
+    catalog_only: bool = False,
 ) -> tuple[
     dict[str, tuple[int, str, str]], list[Path], set[str], dict[str, tuple[str, str, int | None]]
 ]:
@@ -202,7 +204,7 @@ def fallback_years(
     the newest MusicBrainz folder, the newest Genius dump, the year that the own source of
     the song prints (`printed`: year and source key by song id), then the kept iTunes
     answers, which `itunes_years` checks against `known`. A source with no folder in the
-    data folder is left out.
+    data folder is left out. With `catalog_only`, only MusicBrainz supplies fallback years.
 
     The third value holds the songs that MusicBrainz gives to another artist with the
     name (`musicbrainz_recordings`, with `discogs_ids`). Such a song gets no year from any
@@ -231,6 +233,8 @@ def fallback_years(
             [],
         )
         read.append(musicbrainz)
+    if catalog_only:
+        return years, read, other, recordings
     genius = paths.latest_clean_dump_dir(data, GENIUS)
     if genius is not None:
         take(dump_years(genius, left()), GENIUS, [genius])

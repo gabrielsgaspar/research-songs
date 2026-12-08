@@ -197,6 +197,8 @@ The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only
 
 A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` gives a year to such songs. It writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song.
 
+Use `--catalog-only` to take years from linked Discogs tracks and MusicBrainz recordings only.
+
 A song takes the year of the first source in this list that has it. The columns `year_source` and `year_basis` of the song state the source.
 
 | Order | Source of the year | `year_source` | `year_basis` | Agreement with the Discogs year |
