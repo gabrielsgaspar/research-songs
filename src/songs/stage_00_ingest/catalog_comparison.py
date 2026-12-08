@@ -109,6 +109,66 @@ def discogs_countries(con: duckdb.DuckDBPyConnection, discogs: Path) -> None:
             WHERE n>={roster.MIN_EVIDENCE_RELEASES}) l ON p.dg=l.dg""")
 
 
+def artist_origins(
+    data: Path,
+    discogs: Path,
+    musicbrainz: Path | None,
+    identities: set[tuple[int | None, str | None]],
+) -> dict[tuple[int | None, str | None], str]:
+    """Find artist countries by catalog ID, using MusicBrainz when Discogs has no country."""
+    if not identities:
+        return {}
+    numbers = {number for number, _ in identities if number is not None}
+    mbids = {mbid for _, mbid in identities if mbid}
+    bridges: dict[int, str] = {}
+    areas: dict[str, str] = {}
+    primary: dict[int, str] = {}
+    with duckdb.connect(config={"memory_limit": "4GB", "threads": 2}) as con:
+        if musicbrainz is not None:
+            artist_links(con, musicbrainz)
+            bridges = dict(
+                con.execute(
+                    """SELECT dg, artist_mbid FROM catalog_ids
+                WHERE dg IN (SELECT unnest(?::BIGINT[]))
+                OR artist_mbid IN (SELECT unnest(?::VARCHAR[]))""",
+                    [list(numbers), list(mbids)],
+                ).fetchall()
+            )
+            artist_areas(con, data, musicbrainz)
+            areas = dict(
+                con.execute(
+                    """SELECT artist_mbid, iso FROM catalog_areas
+                WHERE artist_mbid IN (SELECT unnest(?::VARCHAR[]))""",
+                    [list(mbids | set(bridges.values()))],
+                ).fetchall()
+            )
+        if numbers or bridges:
+            con.execute(
+                "CREATE TEMP TABLE wanted_ids AS SELECT unnest(?::BIGINT[]) dg",
+                [list(numbers | set(bridges))],
+            )
+            discogs_countries(con, discogs)
+            primary = dict(
+                con.sql(
+                    """SELECT dg, CASE WHEN excluded THEN 'excluded'
+                ELSE coalesce(home, nullif(stated,'')) END FROM discogs_evidence"""
+                ).fetchall()
+            )
+    reverse = {mbid: number for number, mbid in bridges.items()}
+    result = {}
+    for identity in identities:
+        number, mbid = identity
+        if number is not None:
+            mbid = bridges.get(number) if mbid is None or mbid == bridges.get(number) else None
+        elif mbid:
+            number = reverse.get(mbid)
+        origin = primary.get(number) if number is not None else None
+        origin = origin or (areas.get(mbid) if mbid else None)
+        if origin:
+            result[identity] = origin
+    return result
+
+
 def dump_country_ids(con: duckdb.DuckDBPyConnection, data: Path, keys: str) -> None:
     """Require ten distinct credits in a held dump and a name unique in Discogs."""
     from songs.stage_00_ingest import discogs_roster

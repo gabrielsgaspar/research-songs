@@ -191,6 +191,8 @@ Use Discogs first for each of three decisions.
 
 Use `--discogs-only` for a dump import that must use Discogs alone. The roster check also reads the current area of MusicBrainz entrants. It reports unresolved areas separately. For text copies, the strongest verified link wins after the shared eligibility checks. A Discogs track ranks first, a verified MusicBrainz recording ranks second, and a source-only link ranks last. [Decision 0018](../docs/decisions/0018-discogs-first-musicbrainz-second.md)
 
+Use `--verified-catalog` for a dump import that needs a confirmed artist country and a catalog year on every new song.
+
 The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
 
 ### A year for songs that the country holds

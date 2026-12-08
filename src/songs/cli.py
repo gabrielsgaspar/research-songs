@@ -272,6 +272,10 @@ def lyrics_import_dump(
         ),
     ] = None,
     discogs_only: Annotated[bool, typer.Option(help="Use only the Discogs catalog.")] = False,
+    verified_catalog: Annotated[
+        bool,
+        typer.Option("--verified-catalog", help="Require catalog evidence for country and year."),
+    ] = False,
     repeat_reason: Annotated[
         str | None, typer.Option(help="Why this source needs another run.")
     ] = None,
@@ -307,6 +311,7 @@ def lyrics_import_dump(
             discogs_label=label,
             discogs_only=discogs_only,
             repeat_reason=repeat_reason,
+            verified_catalog=verified_catalog,
         )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)

@@ -428,6 +428,46 @@ def test_import_dump_adds_exact_and_loose_matches_with_links_and_a_run_record(tm
     assert record.songs_rejected["close"] == 1
 
 
+@pytest.mark.parametrize("profile,added", [("A singer from Iceland.", 1), ("A singer.", 0)])
+def test_verified_import_requires_an_artist_country_and_track_year(tmp_path, profile, added):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    dump, country = make_folders(data, "kasilyrics")
+    manifests.write_manifest(
+        data, dump, "clean_dump", source="kasilyrics", inputs=["raw/x/20260101/"]
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    discogs = tmp_path / "discogs"
+    write_discogs(discogs)
+    with duckdb.connect() as con:
+        con.execute(
+            "CREATE TABLE artists AS SELECT 11 artist_id, 'Anna Jóns' name, ? profile",
+            [profile],
+        )
+        con.table("artists").write_parquet(str(discogs / "artists.parquet"))
+        con.sql("SELECT NULL::BIGINT release_id, NULL::VARCHAR genre WHERE false").write_parquet(
+            str(discogs / "release_genres.parquet")
+        )
+        releases = discogs / "releases.parquet"
+        con.read_parquet(str(releases)).project(
+            """release_id, master_id, '' country,
+                CASE WHEN release_id=200 THEN NULL ELSE released END released"""
+        ).create("with_country")
+        con.table("with_country").write_parquet(str(releases))
+
+    result = import_dump(
+        data, "kasilyrics", "ISL", discogs, countries=countries, verified_catalog=True
+    )
+
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert result["songs_added"] == added
+    assert record.songs_accepted is not None and record.songs_rejected is not None
+    assert record.songs_rejected.get("catalog_year_missing", 0) == added
+    assert record.songs_rejected.get("unverified_artist_country", 0) == 2 * (1 - added)
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+
+
 def test_import_dump_leaves_out_the_songs_of_an_artist_of_another_country(tmp_path):
     data, countries = tmp_path / "data", tmp_path / "countries"
     dump, country = make_folders(data, "kasilyrics")

@@ -1788,6 +1788,8 @@ def would_add(
     other_country: frozenset[str] = frozenset(),
     new_artists: dict | None = None,
     musicbrainz: Path | None = None,
+    *,
+    verified_catalog: bool = False,
 ) -> dict:
     """Decide which songs of the dump folder `dump` an import adds to the folder `country`.
 
@@ -1880,6 +1882,32 @@ def would_add(
             row["discogs_class"] = "review_rejected"
         elif row.get("roster_artist_id") in other_country and adds(row):
             row["discogs_class"] = ARTIST_OTHER_COUNTRY
+    verified_rejections: Counter[str] = Counter()
+    if verified_catalog:
+        from songs.stage_00_ingest.catalog_comparison import artist_origins
+
+        accepted_rows = [
+            (
+                row,
+                (
+                    int(row["discogs_artist_id"]) if row.get("discogs_artist_id") else None,
+                    row.get("musicbrainz_artist_id"),
+                ),
+            )
+            for row in found
+            if adds(row)
+        ]
+        origins = artist_origins(
+            country.parents[3], discogs, musicbrainz, {identity for _, identity in accepted_rows}
+        )
+        for row, identity in accepted_rows:
+            if origins.get(identity) != iso3:
+                row["discogs_class"] = "unverified_artist_country"
+            elif not row.get("year"):
+                row["discogs_class"] = "catalog_year_missing"
+            else:
+                continue
+            verified_rejections[row["discogs_class"]] += 1
     copies = held_text(
         dump,
         country,
@@ -1913,6 +1941,7 @@ def would_add(
             "review_rejected": discogs_counts["review_rejected"],
             ARTIST_OTHER_COUNTRY: discogs_counts[ARTIST_OTHER_COUNTRY],
             HELD_TEXT: discogs_counts[HELD_TEXT],
+            **verified_rejections,
         },
         "by_year": dict(sorted(years.items())),
         "no_year": no_year,
@@ -1938,7 +1967,14 @@ def _discogs_folder(data: Path, discogs: Path | None) -> Path:
     return found
 
 
-def survey(data: Path, iso3: str, sources: list[str], discogs: Path | None = None) -> list[dict]:
+def survey(
+    data: Path,
+    iso3: str,
+    sources: list[str],
+    discogs: Path | None = None,
+    *,
+    verified_catalog: bool = False,
+) -> list[dict]:
     """Estimate, for each source, what an import of its newest dump adds to a country.
 
     The function only reads: it writes no folder and no run record. Return one row
@@ -1976,6 +2012,7 @@ def survey(data: Path, iso3: str, sources: list[str], discogs: Path | None = Non
             other_country,
             new_artists,
             paths.latest_clean_catalog_dir(data, "musicbrainz"),
+            verified_catalog=verified_catalog,
         )
         rows.append(
             {
@@ -2093,6 +2130,7 @@ def import_dump(
     countries: Path | None = None,
     reviewed: dict[tuple[str, ...], str] | None = None,
     repeat_reason: str | None = None,
+    verified_catalog: bool = False,
 ) -> dict:
     """Add the songs of the newest dump that match a Discogs track of their roster artist.
 
@@ -2140,7 +2178,16 @@ def import_dump(
         new_artists = discogs_roster.new_artists(data, discogs, iso3, dump=dump)
         musicbrainz = None if discogs_only else paths.latest_clean_catalog_dir(data, "musicbrainz")
         plan = would_add(
-            dump, earlier, discogs, source, iso3, reviewed, other_country, new_artists, musicbrainz
+            dump,
+            earlier,
+            discogs,
+            source,
+            iso3,
+            reviewed,
+            other_country,
+            new_artists,
+            musicbrainz,
+            verified_catalog=verified_catalog,
         )
         by_musicbrainz = plan["by_musicbrainz"]
         if musicbrainz is not None:
@@ -2205,6 +2252,8 @@ def import_dump(
         record.songs_accepted = len(added)
         record.songs_rejected = {name: value for name, value in rejected.items() if value}
         record.artists_attempted = int(added["artist_id"].nunique())
+        if verified_catalog:
+            record.notes = f"{record.notes} Required catalog evidence for country and year.".strip()
         if rejected["close"]:
             record.known_gaps.append(
                 f"close: {rejected['close']} songs match a Discogs title by close "
