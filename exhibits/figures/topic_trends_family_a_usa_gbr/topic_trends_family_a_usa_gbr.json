@@ -1,0 +1,7788 @@
+{
+ "figure": "topic_trends_family_a_usa_gbr",
+ "note": "Notes: Each panel is one topic of family A Romantic love, desire & conflict: its mean score (0 to 100) by year, in the sample USA and GBR. The label of a panel is the topic. Source: analysis release 20261206. Sample: 2 countries, 1950 to 2019, 1,222,117 songs, of which 0 entered by exception. Left out, under 5,000 scored songs: 141 countries; the data file of the figure names them. Left out, not GBR or the USA: 63 countries; the data file of the figure names them. Each line is one country, from its years with 25 or more scored songs. Each song of a country has the same weight. Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 2,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 1222117,
+  "by_exception": 0,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ],
+   "no country-year with 25 or more scored songs in 1950 to 2019": [],
+   "not GBR or the USA": [
+    "ARG",
+    "AUS",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "CHN",
+    "COL",
+    "CUB",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DOM",
+    "EGY",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HKG",
+    "HRV",
+    "HUN",
+    "IDN",
+    "IND",
+    "IRL",
+    "IRN",
+    "ISL",
+    "ISR",
+    "ITA",
+    "JAM",
+    "JPN",
+    "KOR",
+    "LBN",
+    "LTU",
+    "LVA",
+    "MEX",
+    "MYS",
+    "NGA",
+    "NLD",
+    "NOR",
+    "NZL",
+    "PER",
+    "PHL",
+    "POL",
+    "PRI",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "THA",
+    "TUR",
+    "TWN",
+    "UKR",
+    "URY",
+    "VEN",
+    "VNM",
+    "ZAF"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1952,
+    "value": 37.1520611521,
+    "low": 26.3445428234,
+    "high": 47.9595794807,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1953,
+    "value": 35.0544128365,
+    "low": 25.3341931415,
+    "high": 44.7746325316,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1954,
+    "value": 33.3186683908,
+    "low": 24.5520862436,
+    "high": 42.085250538,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1955,
+    "value": 31.3042440216,
+    "low": 23.980428041,
+    "high": 38.6280600023,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1956,
+    "value": 32.795595373,
+    "low": 26.6052154121,
+    "high": 38.9859753339,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1957,
+    "value": 33.5522054296,
+    "low": 28.4672001742,
+    "high": 38.637210685,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1958,
+    "value": 36.0853423152,
+    "low": 31.4747889098,
+    "high": 40.6958957206,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1959,
+    "value": 39.2227670077,
+    "low": 34.8996035072,
+    "high": 43.5459305083,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1960,
+    "value": 40.3932594642,
+    "low": 36.4138398165,
+    "high": 44.3726791119,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1961,
+    "value": 41.1508989385,
+    "low": 37.6519076686,
+    "high": 44.6498902084,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1962,
+    "value": 41.0735398365,
+    "low": 37.8829930048,
+    "high": 44.2640866681,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1963,
+    "value": 39.7703827153,
+    "low": 37.0555974616,
+    "high": 42.4851679689,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1964,
+    "value": 37.8877581728,
+    "low": 35.507646663,
+    "high": 40.2678696826,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1965,
+    "value": 35.0880159766,
+    "low": 33.096916873,
+    "high": 37.0791150801,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1966,
+    "value": 31.1786241484,
+    "low": 29.514089749,
+    "high": 32.8431585477,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1967,
+    "value": 27.766337362,
+    "low": 26.270382802,
+    "high": 29.2622919219,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1968,
+    "value": 25.2625562591,
+    "low": 23.8823490733,
+    "high": 26.6427634449,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1969,
+    "value": 22.6200926531,
+    "low": 21.3867615054,
+    "high": 23.8534238008,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1970,
+    "value": 21.4494031741,
+    "low": 20.2609332602,
+    "high": 22.6378730881,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1971,
+    "value": 20.6144876111,
+    "low": 19.4614450323,
+    "high": 21.76753019,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1972,
+    "value": 20.5626368571,
+    "low": 19.4137922261,
+    "high": 21.7114814881,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1973,
+    "value": 20.8278812572,
+    "low": 19.6599514738,
+    "high": 21.9958110406,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1974,
+    "value": 21.7159148201,
+    "low": 20.5103915729,
+    "high": 22.9214380672,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1975,
+    "value": 22.3137250083,
+    "low": 21.1111870278,
+    "high": 23.5162629889,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1976,
+    "value": 22.0543162241,
+    "low": 20.8813001276,
+    "high": 23.2273323206,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1977,
+    "value": 21.0837295996,
+    "low": 19.9673941133,
+    "high": 22.2000650859,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1978,
+    "value": 19.525455167,
+    "low": 18.4915472049,
+    "high": 20.5593631292,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1979,
+    "value": 17.6611136887,
+    "low": 16.7346442389,
+    "high": 18.5875831385,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1980,
+    "value": 16.2177444927,
+    "low": 15.3756951918,
+    "high": 17.0597937935,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1981,
+    "value": 15.8089284411,
+    "low": 15.0083725588,
+    "high": 16.6094843234,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1982,
+    "value": 15.8759511997,
+    "low": 15.0928229633,
+    "high": 16.6590794361,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1983,
+    "value": 16.4143306102,
+    "low": 15.6176282329,
+    "high": 17.2110329876,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1984,
+    "value": 17.2806211251,
+    "low": 16.4614236346,
+    "high": 18.0998186155,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1985,
+    "value": 18.0873151595,
+    "low": 17.2374086305,
+    "high": 18.9372216886,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1986,
+    "value": 18.4704490373,
+    "low": 17.6065352849,
+    "high": 19.3343627897,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1987,
+    "value": 19.0486365301,
+    "low": 18.1762667816,
+    "high": 19.9210062786,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1988,
+    "value": 19.2772603958,
+    "low": 18.4079982009,
+    "high": 20.1465225907,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1989,
+    "value": 19.243195988,
+    "low": 18.3887308384,
+    "high": 20.0976611376,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1990,
+    "value": 19.1798251317,
+    "low": 18.3426043143,
+    "high": 20.0170459491,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1991,
+    "value": 19.3172496193,
+    "low": 18.4897008213,
+    "high": 20.1447984173,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1992,
+    "value": 19.1816956932,
+    "low": 18.3658462935,
+    "high": 19.997545093,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1993,
+    "value": 18.7998706785,
+    "low": 18.013792216,
+    "high": 19.5859491411,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1994,
+    "value": 18.6305764233,
+    "low": 17.8592532292,
+    "high": 19.4018996174,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1995,
+    "value": 18.6212318873,
+    "low": 17.8676164177,
+    "high": 19.374847357,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1996,
+    "value": 18.3329061741,
+    "low": 17.6008344039,
+    "high": 19.0649779444,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1997,
+    "value": 18.097812638,
+    "low": 17.3863966196,
+    "high": 18.8092286564,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1998,
+    "value": 18.3302118818,
+    "low": 17.6220561909,
+    "high": 19.0383675728,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1999,
+    "value": 18.4292640098,
+    "low": 17.7283064649,
+    "high": 19.1302215546,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2000,
+    "value": 18.1849364695,
+    "low": 17.501257931,
+    "high": 18.8686150079,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2001,
+    "value": 18.4433264906,
+    "low": 17.7726621852,
+    "high": 19.113990796,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2002,
+    "value": 18.5893788198,
+    "low": 17.9298665587,
+    "high": 19.248891081,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2003,
+    "value": 18.327458577,
+    "low": 17.6909908855,
+    "high": 18.9639262686,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2004,
+    "value": 17.9835231241,
+    "low": 17.3737185705,
+    "high": 18.5933276777,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2005,
+    "value": 17.8412382796,
+    "low": 17.2494328675,
+    "high": 18.4330436918,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2006,
+    "value": 17.4257286024,
+    "low": 16.8523720868,
+    "high": 17.999085118,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2007,
+    "value": 17.0111384509,
+    "low": 16.4616424391,
+    "high": 17.5606344627,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2008,
+    "value": 17.020652821,
+    "low": 16.4835739533,
+    "high": 17.5577316887,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2009,
+    "value": 17.1820392633,
+    "low": 16.6574356885,
+    "high": 17.7066428381,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2010,
+    "value": 17.199701944,
+    "low": 16.6908526933,
+    "high": 17.7085511947,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2011,
+    "value": 17.2743066749,
+    "low": 16.7839759842,
+    "high": 17.7646373656,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2012,
+    "value": 17.6420423503,
+    "low": 17.1623081292,
+    "high": 18.1217765714,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2013,
+    "value": 17.7307190066,
+    "low": 17.2670637746,
+    "high": 18.1943742385,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2014,
+    "value": 17.7053474098,
+    "low": 17.2528329224,
+    "high": 18.1578618971,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2015,
+    "value": 17.6125500447,
+    "low": 17.1667056169,
+    "high": 18.0583944725,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2016,
+    "value": 17.4291161644,
+    "low": 16.989593666,
+    "high": 17.8686386628,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2017,
+    "value": 17.1729566786,
+    "low": 16.7440595869,
+    "high": 17.6018537702,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2018,
+    "value": 16.9170577283,
+    "low": 16.4912566196,
+    "high": 17.3428588369,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2019,
+    "value": 16.7806934337,
+    "low": 16.3581038447,
+    "high": 17.2032830228,
+    "line": "United Kingdom",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1950,
+    "value": 34.1874492162,
+    "low": 32.0796444467,
+    "high": 36.2952539857,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1951,
+    "value": 34.0587609001,
+    "low": 31.9788775869,
+    "high": 36.1386442133,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1952,
+    "value": 34.3388854708,
+    "low": 32.3171255512,
+    "high": 36.3606453903,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1953,
+    "value": 35.0090314836,
+    "low": 33.0892741632,
+    "high": 36.9287888041,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1954,
+    "value": 35.9875172789,
+    "low": 34.2185692677,
+    "high": 37.7564652901,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1955,
+    "value": 37.3309014892,
+    "low": 35.7273242056,
+    "high": 38.9344787729,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1956,
+    "value": 38.7899325188,
+    "low": 37.3494132356,
+    "high": 40.2304518021,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1957,
+    "value": 38.7521112365,
+    "low": 37.4451511755,
+    "high": 40.0590712974,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1958,
+    "value": 38.5705462728,
+    "low": 37.3686885232,
+    "high": 39.7724040225,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1959,
+    "value": 37.7797585233,
+    "low": 36.6343735819,
+    "high": 38.9251434647,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1960,
+    "value": 36.0095332734,
+    "low": 34.923462418,
+    "high": 37.0956041288,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1961,
+    "value": 34.3606873261,
+    "low": 33.3156041887,
+    "high": 35.4057704635,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1962,
+    "value": 33.6753036382,
+    "low": 32.6686279149,
+    "high": 34.6819793614,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1963,
+    "value": 32.9269864199,
+    "low": 31.9607815528,
+    "high": 33.8931912869,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1964,
+    "value": 32.4140049339,
+    "low": 31.4947572883,
+    "high": 33.3332525796,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1965,
+    "value": 31.9943616143,
+    "low": 31.1058318894,
+    "high": 32.8828913393,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1966,
+    "value": 31.3645450132,
+    "low": 30.5126955613,
+    "high": 32.2163944651,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1967,
+    "value": 30.7504746354,
+    "low": 29.9312853418,
+    "high": 31.569663929,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1968,
+    "value": 29.7871447715,
+    "low": 28.9892875903,
+    "high": 30.5850019527,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1969,
+    "value": 28.2908899667,
+    "low": 27.5044050721,
+    "high": 29.0773748614,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1970,
+    "value": 27.6458431025,
+    "low": 26.8639556596,
+    "high": 28.4277305454,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1971,
+    "value": 27.2789297679,
+    "low": 26.494536712,
+    "high": 28.0633228238,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1972,
+    "value": 26.9571594237,
+    "low": 26.1583999589,
+    "high": 27.7559188884,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1973,
+    "value": 27.2186861233,
+    "low": 26.4097097306,
+    "high": 28.0276625161,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1974,
+    "value": 27.7799707045,
+    "low": 26.96639897,
+    "high": 28.593542439,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1975,
+    "value": 28.0921335029,
+    "low": 27.2662670514,
+    "high": 28.9179999545,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1976,
+    "value": 28.2230128639,
+    "low": 27.395000052,
+    "high": 29.0510256758,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1977,
+    "value": 28.5506544504,
+    "low": 27.7253625835,
+    "high": 29.3759463174,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1978,
+    "value": 28.3648428429,
+    "low": 27.5504796375,
+    "high": 29.1792060483,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1979,
+    "value": 28.0871617029,
+    "low": 27.277423868,
+    "high": 28.8968995377,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1980,
+    "value": 27.1268676587,
+    "low": 26.3381192653,
+    "high": 27.9156160521,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1981,
+    "value": 26.0224142828,
+    "low": 25.2504068182,
+    "high": 26.7944217473,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1982,
+    "value": 24.5854959397,
+    "low": 23.84052936,
+    "high": 25.3304625195,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1983,
+    "value": 23.6791141897,
+    "low": 22.9481730901,
+    "high": 24.4100552893,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1984,
+    "value": 22.6874494003,
+    "low": 21.9850285849,
+    "high": 23.3898702157,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1985,
+    "value": 21.8873067137,
+    "low": 21.2072832645,
+    "high": 22.5673301629,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1986,
+    "value": 21.4178628975,
+    "low": 20.7639315297,
+    "high": 22.0717942653,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1987,
+    "value": 21.0974563395,
+    "low": 20.4718719994,
+    "high": 21.7230406795,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1988,
+    "value": 20.4991785323,
+    "low": 19.9064747673,
+    "high": 21.0918822973,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1989,
+    "value": 19.9298582719,
+    "low": 19.3692457969,
+    "high": 20.4904707469,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1990,
+    "value": 19.2928190404,
+    "low": 18.7675155001,
+    "high": 19.8181225808,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1991,
+    "value": 18.5207161262,
+    "low": 18.0320747716,
+    "high": 19.0093574808,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1992,
+    "value": 17.7265189997,
+    "low": 17.2721858175,
+    "high": 18.1808521818,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1993,
+    "value": 16.9082686011,
+    "low": 16.488438815,
+    "high": 17.3280983872,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1994,
+    "value": 16.265779926,
+    "low": 15.8657865133,
+    "high": 16.6657733386,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1995,
+    "value": 15.8145438411,
+    "low": 15.4258337245,
+    "high": 16.2032539576,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1996,
+    "value": 15.5647675999,
+    "low": 15.1817291932,
+    "high": 15.9478060066,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1997,
+    "value": 15.4087324422,
+    "low": 15.0274767751,
+    "high": 15.7899881092,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1998,
+    "value": 15.2417809402,
+    "low": 14.86218449,
+    "high": 15.6213773903,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1999,
+    "value": 15.1927305778,
+    "low": 14.8189764604,
+    "high": 15.5664846951,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2000,
+    "value": 15.1970336819,
+    "low": 14.8344510229,
+    "high": 15.5596163408,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2001,
+    "value": 15.0563848186,
+    "low": 14.7068142101,
+    "high": 15.405955427,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2002,
+    "value": 14.8377303361,
+    "low": 14.4988801524,
+    "high": 15.1765805198,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2003,
+    "value": 14.7184312332,
+    "low": 14.3884657698,
+    "high": 15.0483966966,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2004,
+    "value": 14.5472724388,
+    "low": 14.227188187,
+    "high": 14.8673566905,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2005,
+    "value": 14.4419207445,
+    "low": 14.1277325118,
+    "high": 14.7561089771,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2006,
+    "value": 14.5659120459,
+    "low": 14.2540787076,
+    "high": 14.8777453842,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2007,
+    "value": 14.7343707093,
+    "low": 14.424689268,
+    "high": 15.0440521506,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2008,
+    "value": 15.0178218859,
+    "low": 14.708471785,
+    "high": 15.3271719868,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2009,
+    "value": 15.0959745767,
+    "low": 14.7903973546,
+    "high": 15.4015517989,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2010,
+    "value": 15.0863828447,
+    "low": 14.7867888513,
+    "high": 15.3859768381,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2011,
+    "value": 15.0129487013,
+    "low": 14.7194191206,
+    "high": 15.306478282,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2012,
+    "value": 15.0658576229,
+    "low": 14.7746410844,
+    "high": 15.3570741614,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2013,
+    "value": 15.0414067678,
+    "low": 14.7584114239,
+    "high": 15.3244021117,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2014,
+    "value": 15.0835115504,
+    "low": 14.8029441944,
+    "high": 15.3640789063,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2015,
+    "value": 15.161411401,
+    "low": 14.8834319178,
+    "high": 15.4393908843,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2016,
+    "value": 15.1322408312,
+    "low": 14.8575508377,
+    "high": 15.4069308247,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2017,
+    "value": 15.0613593856,
+    "low": 14.791686109,
+    "high": 15.3310326622,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2018,
+    "value": 14.9246188877,
+    "low": 14.6548429314,
+    "high": 15.194394844,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 2019,
+    "value": 14.884661318,
+    "low": 14.6168827306,
+    "high": 15.1524399054,
+    "line": "United States",
+    "topic_id": "T01",
+    "topic": "Romantic love & devotion"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1952,
+    "value": 16.7030951406,
+    "low": 8.9465993467,
+    "high": 24.4595909345,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1953,
+    "value": 15.5571378692,
+    "low": 8.6416619819,
+    "high": 22.4726137565,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1954,
+    "value": 14.2865942733,
+    "low": 8.1575564104,
+    "high": 20.4156321362,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1955,
+    "value": 12.7662418767,
+    "low": 7.9261728821,
+    "high": 17.6063108713,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1956,
+    "value": 12.968021156,
+    "low": 8.8768802073,
+    "high": 17.0591621046,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1957,
+    "value": 13.2977913857,
+    "low": 9.8654656263,
+    "high": 16.7301171452,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1958,
+    "value": 14.2520838701,
+    "low": 11.0987084158,
+    "high": 17.4054593244,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1959,
+    "value": 15.9388380831,
+    "low": 12.8421140936,
+    "high": 19.0355620727,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1960,
+    "value": 16.7580210411,
+    "low": 13.8439325607,
+    "high": 19.6721095214,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1961,
+    "value": 17.4062035355,
+    "low": 14.7759715103,
+    "high": 20.0364355607,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1962,
+    "value": 17.5602500252,
+    "low": 15.158267267,
+    "high": 19.9622327834,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1963,
+    "value": 18.121752503,
+    "low": 16.0345994729,
+    "high": 20.2089055332,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1964,
+    "value": 18.0251328306,
+    "low": 16.1977292247,
+    "high": 19.8525364365,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1965,
+    "value": 17.4240876801,
+    "low": 15.8852725665,
+    "high": 18.9629027936,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1966,
+    "value": 16.4397838011,
+    "low": 15.1503383988,
+    "high": 17.7292292035,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1967,
+    "value": 15.7886817171,
+    "low": 14.6064086485,
+    "high": 16.9709547858,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1968,
+    "value": 14.2457076016,
+    "low": 13.1842312782,
+    "high": 15.307183925,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1969,
+    "value": 12.9034608707,
+    "low": 11.9655618793,
+    "high": 13.841359862,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1970,
+    "value": 12.0532669159,
+    "low": 11.1675776835,
+    "high": 12.9389561483,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1971,
+    "value": 11.2928959538,
+    "low": 10.4541872823,
+    "high": 12.1316046253,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1972,
+    "value": 10.7900068155,
+    "low": 9.9755510697,
+    "high": 11.6044625614,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1973,
+    "value": 10.7302288673,
+    "low": 9.908068495,
+    "high": 11.5523892396,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1974,
+    "value": 11.1930543692,
+    "low": 10.3338172057,
+    "high": 12.0522915326,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1975,
+    "value": 11.3604518656,
+    "low": 10.5137807857,
+    "high": 12.2071229455,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1976,
+    "value": 11.3732432339,
+    "low": 10.5408832215,
+    "high": 12.2056032464,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1977,
+    "value": 10.953754803,
+    "low": 10.1602889433,
+    "high": 11.7472206628,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1978,
+    "value": 10.4190182933,
+    "low": 9.6805226045,
+    "high": 11.157513982,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1979,
+    "value": 9.5454380293,
+    "low": 8.8913123258,
+    "high": 10.1995637328,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1980,
+    "value": 8.9873258104,
+    "low": 8.3853623788,
+    "high": 9.5892892419,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1981,
+    "value": 9.0156795689,
+    "low": 8.4334873457,
+    "high": 9.5978717921,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1982,
+    "value": 9.2535366745,
+    "low": 8.6779054864,
+    "high": 9.8291678626,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1983,
+    "value": 9.6759769063,
+    "low": 9.0826490973,
+    "high": 10.2693047153,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1984,
+    "value": 10.0577355218,
+    "low": 9.4516710484,
+    "high": 10.6637999952,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1985,
+    "value": 10.5035120513,
+    "low": 9.876948943,
+    "high": 11.1300751596,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1986,
+    "value": 10.5294023534,
+    "low": 9.9031161982,
+    "high": 11.1556885086,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1987,
+    "value": 10.601950602,
+    "low": 9.9779712219,
+    "high": 11.2259299821,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1988,
+    "value": 10.4374099421,
+    "low": 9.828838166,
+    "high": 11.0459817182,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1989,
+    "value": 10.4084378725,
+    "low": 9.8091629962,
+    "high": 11.0077127489,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1990,
+    "value": 10.232693453,
+    "low": 9.6507179345,
+    "high": 10.8146689714,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1991,
+    "value": 10.3356712677,
+    "low": 9.7596171241,
+    "high": 10.9117254112,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1992,
+    "value": 10.2535580593,
+    "low": 9.6870499106,
+    "high": 10.820066208,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1993,
+    "value": 10.1231795981,
+    "low": 9.5747834153,
+    "high": 10.6715757809,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1994,
+    "value": 10.085312009,
+    "low": 9.5489448389,
+    "high": 10.6216791791,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1995,
+    "value": 10.1321883251,
+    "low": 9.6040438825,
+    "high": 10.6603327677,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1996,
+    "value": 9.9633505494,
+    "low": 9.4507709978,
+    "high": 10.475930101,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1997,
+    "value": 10.0753957725,
+    "low": 9.5683781286,
+    "high": 10.5824134164,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1998,
+    "value": 10.1736608049,
+    "low": 9.6705151899,
+    "high": 10.6768064199,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1999,
+    "value": 10.2610922164,
+    "low": 9.7608796528,
+    "high": 10.76130478,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2000,
+    "value": 10.3595846762,
+    "low": 9.8667367883,
+    "high": 10.8524325641,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2001,
+    "value": 10.4853231001,
+    "low": 10.0027622024,
+    "high": 10.9678839979,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2002,
+    "value": 10.3976714529,
+    "low": 9.9305598772,
+    "high": 10.8647830287,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2003,
+    "value": 10.315256757,
+    "low": 9.864831461,
+    "high": 10.7656820529,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2004,
+    "value": 10.2174510726,
+    "low": 9.7835649233,
+    "high": 10.6513372219,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2005,
+    "value": 10.0810298402,
+    "low": 9.6621187662,
+    "high": 10.4999409141,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2006,
+    "value": 9.8960476808,
+    "low": 9.4897054579,
+    "high": 10.3023899036,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2007,
+    "value": 9.9756053432,
+    "low": 9.5777066967,
+    "high": 10.3735039897,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2008,
+    "value": 10.0659674341,
+    "low": 9.6740956831,
+    "high": 10.4578391852,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2009,
+    "value": 10.1191268326,
+    "low": 9.7379388128,
+    "high": 10.5003148525,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2010,
+    "value": 10.1635197653,
+    "low": 9.7934415081,
+    "high": 10.5335980225,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2011,
+    "value": 10.2284371753,
+    "low": 9.8719843137,
+    "high": 10.5848900369,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2012,
+    "value": 10.2176789686,
+    "low": 9.8747714036,
+    "high": 10.5605865337,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2013,
+    "value": 10.2241202111,
+    "low": 9.8933545036,
+    "high": 10.5548859186,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2014,
+    "value": 10.1968682075,
+    "low": 9.8748163567,
+    "high": 10.5189200583,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2015,
+    "value": 10.0955305867,
+    "low": 9.7791747127,
+    "high": 10.4118864607,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2016,
+    "value": 9.9828231688,
+    "low": 9.6707666134,
+    "high": 10.2948797242,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2017,
+    "value": 9.7936541236,
+    "low": 9.4906106449,
+    "high": 10.0966976023,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2018,
+    "value": 9.6891496792,
+    "low": 9.3879589556,
+    "high": 9.9903404027,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2019,
+    "value": 9.5714177318,
+    "low": 9.2730412736,
+    "high": 9.86979419,
+    "line": "United Kingdom",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1950,
+    "value": 18.0951030723,
+    "low": 16.4116533434,
+    "high": 19.7785528012,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1951,
+    "value": 17.6626279072,
+    "low": 16.0205523272,
+    "high": 19.3047034871,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1952,
+    "value": 17.431642942,
+    "low": 15.8520230981,
+    "high": 19.0112627859,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1953,
+    "value": 18.1120247874,
+    "low": 16.5882036116,
+    "high": 19.6358459631,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1954,
+    "value": 17.7218336539,
+    "low": 16.3495103659,
+    "high": 19.094156942,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1955,
+    "value": 17.5726904362,
+    "low": 16.3547261835,
+    "high": 18.7906546889,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1956,
+    "value": 18.0169652387,
+    "low": 16.9235218367,
+    "high": 19.1104086407,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1957,
+    "value": 18.2323267679,
+    "low": 17.2332703104,
+    "high": 19.2313832254,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1958,
+    "value": 18.1029414202,
+    "low": 17.1897284029,
+    "high": 19.0161544375,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1959,
+    "value": 18.4290029431,
+    "low": 17.5481534087,
+    "high": 19.3098524776,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1960,
+    "value": 18.3397019913,
+    "low": 17.4989237966,
+    "high": 19.180480186,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1961,
+    "value": 18.2141800195,
+    "low": 17.4001068552,
+    "high": 19.0282531838,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1962,
+    "value": 18.2218236956,
+    "low": 17.4327436788,
+    "high": 19.0109037125,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1963,
+    "value": 18.4500118274,
+    "low": 17.6836865769,
+    "high": 19.2163370779,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1964,
+    "value": 18.1607745862,
+    "low": 17.4339015233,
+    "high": 18.8876476491,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1965,
+    "value": 17.5912556672,
+    "low": 16.900285398,
+    "high": 18.2822259365,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1966,
+    "value": 17.0654884764,
+    "low": 16.4110038195,
+    "high": 17.7199731333,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1967,
+    "value": 16.5741185529,
+    "low": 15.9538327312,
+    "high": 17.1944043746,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1968,
+    "value": 15.6212067453,
+    "low": 15.0299402828,
+    "high": 16.2124732078,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1969,
+    "value": 14.7121394169,
+    "low": 14.1371407383,
+    "high": 15.2871380955,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1970,
+    "value": 14.2221122421,
+    "low": 13.6574319186,
+    "high": 14.7867925655,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1971,
+    "value": 13.6844170936,
+    "low": 13.1289568942,
+    "high": 14.239877293,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1972,
+    "value": 13.1580307718,
+    "low": 12.6005524235,
+    "high": 13.7155091201,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1973,
+    "value": 12.903164462,
+    "low": 12.3472046775,
+    "high": 13.4591242464,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1974,
+    "value": 12.8788588309,
+    "low": 12.3250960802,
+    "high": 13.4326215817,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1975,
+    "value": 12.8038623882,
+    "low": 12.2462920536,
+    "high": 13.3614327228,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1976,
+    "value": 12.7459090187,
+    "low": 12.1883710338,
+    "high": 13.3034470036,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1977,
+    "value": 12.6695176295,
+    "low": 12.1204546472,
+    "high": 13.2185806117,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1978,
+    "value": 12.5711747183,
+    "low": 12.0307257529,
+    "high": 13.1116236837,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1979,
+    "value": 12.2808215019,
+    "low": 11.7524785123,
+    "high": 12.8091644914,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1980,
+    "value": 11.9544573143,
+    "low": 11.4393678961,
+    "high": 12.4695467324,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1981,
+    "value": 11.5407330848,
+    "low": 11.0370371677,
+    "high": 12.0444290019,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1982,
+    "value": 11.2456240373,
+    "low": 10.753647377,
+    "high": 11.7376006976,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1983,
+    "value": 10.9573891775,
+    "low": 10.4762057847,
+    "high": 11.4385725702,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1984,
+    "value": 10.7966572519,
+    "low": 10.3271519042,
+    "high": 11.2661625996,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1985,
+    "value": 10.4915209116,
+    "low": 10.0377026094,
+    "high": 10.9453392138,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1986,
+    "value": 10.4577210184,
+    "low": 10.0189554372,
+    "high": 10.8964865996,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1987,
+    "value": 10.3340221262,
+    "low": 9.9146435198,
+    "high": 10.7534007326,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1988,
+    "value": 10.2028836771,
+    "low": 9.8020822552,
+    "high": 10.6036850989,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1989,
+    "value": 9.9992392325,
+    "low": 9.6195825874,
+    "high": 10.3788958777,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1990,
+    "value": 9.7948214029,
+    "low": 9.437287567,
+    "high": 10.1523552387,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1991,
+    "value": 9.4648562904,
+    "low": 9.1326130494,
+    "high": 9.7970995314,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1992,
+    "value": 9.1432248907,
+    "low": 8.8354308027,
+    "high": 9.4510189786,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1993,
+    "value": 8.8354521287,
+    "low": 8.5510486868,
+    "high": 9.1198555705,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1994,
+    "value": 8.5349763702,
+    "low": 8.2666105821,
+    "high": 8.8033421582,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1995,
+    "value": 8.4320882532,
+    "low": 8.1701630213,
+    "high": 8.6940134852,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1996,
+    "value": 8.4714130328,
+    "low": 8.2105021537,
+    "high": 8.7323239118,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1997,
+    "value": 8.5192471795,
+    "low": 8.2573160748,
+    "high": 8.7811782841,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1998,
+    "value": 8.5365209704,
+    "low": 8.2741083058,
+    "high": 8.798933635,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1999,
+    "value": 8.6469095104,
+    "low": 8.3852263884,
+    "high": 8.9085926325,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2000,
+    "value": 8.7577203885,
+    "low": 8.5022295535,
+    "high": 9.0132112234,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2001,
+    "value": 8.7572553292,
+    "low": 8.5090278532,
+    "high": 9.0054828052,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2002,
+    "value": 8.7061396031,
+    "low": 8.4640694048,
+    "high": 8.9482098014,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2003,
+    "value": 8.6341993199,
+    "low": 8.3981811335,
+    "high": 8.8702175063,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2004,
+    "value": 8.6093728183,
+    "low": 8.3784962449,
+    "high": 8.8402493916,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2005,
+    "value": 8.4747630801,
+    "low": 8.2492306848,
+    "high": 8.7002954754,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2006,
+    "value": 8.484390201,
+    "low": 8.2613759195,
+    "high": 8.7074044825,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2007,
+    "value": 8.4925377327,
+    "low": 8.272070115,
+    "high": 8.7130053503,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2008,
+    "value": 8.5607743834,
+    "low": 8.3416842203,
+    "high": 8.7798645466,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2009,
+    "value": 8.4647382439,
+    "low": 8.2508302931,
+    "high": 8.6786461947,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2010,
+    "value": 8.3960183028,
+    "low": 8.1875911976,
+    "high": 8.604445408,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2011,
+    "value": 8.2772645989,
+    "low": 8.0745944227,
+    "high": 8.4799347752,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2012,
+    "value": 8.2115173755,
+    "low": 8.0121735189,
+    "high": 8.410861232,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2013,
+    "value": 8.1953174187,
+    "low": 8.0016214399,
+    "high": 8.3890133974,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2014,
+    "value": 8.2027051088,
+    "low": 8.0107530083,
+    "high": 8.3946572092,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2015,
+    "value": 8.2098947143,
+    "low": 8.0197805698,
+    "high": 8.4000088588,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2016,
+    "value": 8.2132864632,
+    "low": 8.0251899823,
+    "high": 8.4013829441,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2017,
+    "value": 8.1913784448,
+    "low": 8.0064607787,
+    "high": 8.3762961109,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2018,
+    "value": 8.111647428,
+    "low": 7.9269529715,
+    "high": 8.2963418844,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 2019,
+    "value": 8.0725887209,
+    "low": 7.8897250215,
+    "high": 8.2554524203,
+    "line": "United States",
+    "topic_id": "T02",
+    "topic": "Romantic longing & separation"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1952,
+    "value": 10.6112817363,
+    "low": 4.0785909073,
+    "high": 17.1439725653,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1953,
+    "value": 10.7497457059,
+    "low": 4.7559789855,
+    "high": 16.7435124263,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1954,
+    "value": 10.3334982222,
+    "low": 4.9225634948,
+    "high": 15.7444329496,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1955,
+    "value": 10.1977060764,
+    "low": 5.8253026187,
+    "high": 14.5701095342,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1956,
+    "value": 10.4847781485,
+    "low": 6.8598602557,
+    "high": 14.1096960413,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1957,
+    "value": 11.9768027905,
+    "low": 8.5674306392,
+    "high": 15.3861749418,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1958,
+    "value": 13.2205964596,
+    "low": 10.0347768595,
+    "high": 16.4064160598,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1959,
+    "value": 14.5728244504,
+    "low": 11.4719854426,
+    "high": 17.6736634583,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1960,
+    "value": 15.5806150369,
+    "low": 12.6551056252,
+    "high": 18.5061244486,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1961,
+    "value": 17.3410811911,
+    "low": 14.5094334592,
+    "high": 20.1727289231,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1962,
+    "value": 18.8712273185,
+    "low": 16.1942086405,
+    "high": 21.5482459965,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1963,
+    "value": 20.7285062617,
+    "low": 18.3575789406,
+    "high": 23.0994335829,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1964,
+    "value": 21.986712416,
+    "low": 19.806877721,
+    "high": 24.166547111,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1965,
+    "value": 22.0417500414,
+    "low": 20.1676033295,
+    "high": 23.9158967533,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1966,
+    "value": 21.1495626923,
+    "low": 19.5681560317,
+    "high": 22.7309693528,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1967,
+    "value": 19.7796179188,
+    "low": 18.3588909095,
+    "high": 21.200344928,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1968,
+    "value": 17.0363529645,
+    "low": 15.777437879,
+    "high": 18.29526805,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1969,
+    "value": 14.9312118925,
+    "low": 13.8349054293,
+    "high": 16.0275183557,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1970,
+    "value": 13.6905428704,
+    "low": 12.6638123515,
+    "high": 14.7172733892,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1971,
+    "value": 12.8198768732,
+    "low": 11.8429862896,
+    "high": 13.7967674569,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1972,
+    "value": 12.3050229214,
+    "low": 11.3570313477,
+    "high": 13.2530144951,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1973,
+    "value": 12.4162826526,
+    "low": 11.4515172087,
+    "high": 13.3810480965,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1974,
+    "value": 13.1183334207,
+    "low": 12.107759393,
+    "high": 14.1289074485,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1975,
+    "value": 13.6578666668,
+    "low": 12.6501616579,
+    "high": 14.6655716756,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1976,
+    "value": 13.6656161095,
+    "low": 12.6791364843,
+    "high": 14.6520957346,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1977,
+    "value": 13.4505760813,
+    "low": 12.4961219973,
+    "high": 14.4050301654,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1978,
+    "value": 13.3916731626,
+    "low": 12.4798860794,
+    "high": 14.3034602459,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1979,
+    "value": 12.9810232575,
+    "low": 12.1417771445,
+    "high": 13.8202693704,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1980,
+    "value": 12.6622712613,
+    "low": 11.8746070021,
+    "high": 13.4499355205,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1981,
+    "value": 13.1383825861,
+    "low": 12.3591982732,
+    "high": 13.9175668989,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1982,
+    "value": 13.8269824308,
+    "low": 13.0386412203,
+    "high": 14.6153236414,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1983,
+    "value": 14.1318387382,
+    "low": 13.3344415793,
+    "high": 14.9292358971,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1984,
+    "value": 14.6006418628,
+    "low": 13.788949866,
+    "high": 15.4123338595,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1985,
+    "value": 14.9569351701,
+    "low": 14.1303366897,
+    "high": 15.7835336506,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1986,
+    "value": 15.0151136605,
+    "low": 14.1868059338,
+    "high": 15.8434213872,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1987,
+    "value": 14.9357119232,
+    "low": 14.1186350203,
+    "high": 15.752788826,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1988,
+    "value": 14.731795772,
+    "low": 13.9300858251,
+    "high": 15.533505719,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1989,
+    "value": 14.5555881255,
+    "low": 13.7733092743,
+    "high": 15.3378669767,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1990,
+    "value": 14.3331633803,
+    "low": 13.569084218,
+    "high": 15.0972425426,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1991,
+    "value": 14.1932259796,
+    "low": 13.4476827044,
+    "high": 14.9387692548,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1992,
+    "value": 14.0088648401,
+    "low": 13.2777991145,
+    "high": 14.7399305656,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1993,
+    "value": 13.8986265122,
+    "low": 13.1899319895,
+    "high": 14.6073210349,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1994,
+    "value": 13.8261873172,
+    "low": 13.1312216962,
+    "high": 14.5211529381,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1995,
+    "value": 13.6541199793,
+    "low": 12.9805274928,
+    "high": 14.3277124658,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1996,
+    "value": 13.4597952812,
+    "low": 12.8055986753,
+    "high": 14.1139918871,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1997,
+    "value": 13.4884897609,
+    "low": 12.8459585892,
+    "high": 14.1310209326,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1998,
+    "value": 13.65299437,
+    "low": 13.0160436441,
+    "high": 14.2899450959,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1999,
+    "value": 13.6024588951,
+    "low": 12.9752642718,
+    "high": 14.2296535184,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2000,
+    "value": 13.8216002745,
+    "low": 13.2006410816,
+    "high": 14.4425594674,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2001,
+    "value": 14.0072430646,
+    "low": 13.3969887399,
+    "high": 14.6174973894,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2002,
+    "value": 14.1624341227,
+    "low": 13.5644701012,
+    "high": 14.7603981443,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2003,
+    "value": 14.2803177266,
+    "low": 13.6950807141,
+    "high": 14.865554739,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2004,
+    "value": 14.4381424156,
+    "low": 13.8674237736,
+    "high": 15.0088610576,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2005,
+    "value": 14.4952639563,
+    "low": 13.9396092129,
+    "high": 15.0509186998,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2006,
+    "value": 14.6228537333,
+    "low": 14.0763026155,
+    "high": 15.169404851,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2007,
+    "value": 14.7976405901,
+    "low": 14.2605614449,
+    "high": 15.3347197354,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2008,
+    "value": 14.9531029239,
+    "low": 14.423183546,
+    "high": 15.4830223019,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2009,
+    "value": 15.2269141735,
+    "low": 14.7044992372,
+    "high": 15.7493291097,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2010,
+    "value": 15.3487489007,
+    "low": 14.8373640279,
+    "high": 15.8601337735,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2011,
+    "value": 15.470601769,
+    "low": 14.9754741403,
+    "high": 15.9657293977,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2012,
+    "value": 15.5341080224,
+    "low": 15.0542208979,
+    "high": 16.013995147,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2013,
+    "value": 15.4646279148,
+    "low": 15.0045584943,
+    "high": 15.9246973354,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2014,
+    "value": 15.3900969803,
+    "low": 14.9433283562,
+    "high": 15.8368656045,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2015,
+    "value": 15.2685025284,
+    "low": 14.8283892203,
+    "high": 15.7086158366,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2016,
+    "value": 15.1142002811,
+    "low": 14.6797572396,
+    "high": 15.5486433226,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2017,
+    "value": 14.9588189792,
+    "low": 14.5336416892,
+    "high": 15.3839962693,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2018,
+    "value": 14.9456933975,
+    "low": 14.51932526,
+    "high": 15.3720615351,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2019,
+    "value": 14.8323888542,
+    "low": 14.408168426,
+    "high": 15.2566092824,
+    "line": "United Kingdom",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1950,
+    "value": 18.8907980526,
+    "low": 17.0557256573,
+    "high": 20.7258704479,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1951,
+    "value": 19.1248168857,
+    "low": 17.3046936616,
+    "high": 20.9449401099,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1952,
+    "value": 19.102654629,
+    "low": 17.335133298,
+    "high": 20.87017596,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1953,
+    "value": 19.7121343215,
+    "low": 18.0128532206,
+    "high": 21.4114154224,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1954,
+    "value": 19.5971874437,
+    "low": 18.0493868129,
+    "high": 21.1449880745,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1955,
+    "value": 19.6465210991,
+    "low": 18.2532695447,
+    "high": 21.0397726535,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1956,
+    "value": 19.4270573076,
+    "low": 18.1944259312,
+    "high": 20.659688684,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1957,
+    "value": 19.592283398,
+    "low": 18.4749706579,
+    "high": 20.7095961381,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1958,
+    "value": 19.6582587931,
+    "low": 18.6317676512,
+    "high": 20.6847499351,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1959,
+    "value": 20.7860619591,
+    "low": 19.7736102397,
+    "high": 21.7985136786,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1960,
+    "value": 21.48753061,
+    "low": 20.5045873194,
+    "high": 22.4704739007,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1961,
+    "value": 22.700456025,
+    "low": 21.7168676873,
+    "high": 23.6840443627,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1962,
+    "value": 23.6180162182,
+    "low": 22.6430688538,
+    "high": 24.5929635826,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1963,
+    "value": 24.8287377497,
+    "low": 23.8636404639,
+    "high": 25.7938350355,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1964,
+    "value": 25.1653628701,
+    "low": 24.2391724474,
+    "high": 26.0915532929,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1965,
+    "value": 25.2678412388,
+    "low": 24.3676857109,
+    "high": 26.1679967667,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1966,
+    "value": 24.6024743874,
+    "low": 23.7459997587,
+    "high": 25.458949016,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1967,
+    "value": 24.0733776087,
+    "low": 23.2557574609,
+    "high": 24.8909977565,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1968,
+    "value": 22.6517104855,
+    "low": 21.8702876787,
+    "high": 23.4331332924,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1969,
+    "value": 21.0058851221,
+    "low": 20.2501890121,
+    "high": 21.761581232,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1970,
+    "value": 19.7600948388,
+    "low": 19.0266289081,
+    "high": 20.4935607696,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1971,
+    "value": 19.1525778831,
+    "low": 18.4253343237,
+    "high": 19.8798214425,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1972,
+    "value": 18.4421429215,
+    "low": 17.7105313194,
+    "high": 19.1737545237,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1973,
+    "value": 18.1747343794,
+    "low": 17.4405964431,
+    "high": 18.9088723157,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1974,
+    "value": 18.1215690282,
+    "low": 17.39025849,
+    "high": 18.8528795665,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1975,
+    "value": 17.9815811291,
+    "low": 17.2435400927,
+    "high": 18.7196221654,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1976,
+    "value": 17.880101292,
+    "low": 17.1412625151,
+    "high": 18.6189400689,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1977,
+    "value": 17.617373566,
+    "low": 16.8906214781,
+    "high": 18.3441256538,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1978,
+    "value": 17.5473722314,
+    "low": 16.8306989498,
+    "high": 18.2640455131,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1979,
+    "value": 17.5622629436,
+    "low": 16.8491352515,
+    "high": 18.2753906358,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1980,
+    "value": 17.3628456098,
+    "low": 16.6635038096,
+    "high": 18.06218741,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1981,
+    "value": 16.7638699259,
+    "low": 16.0827784782,
+    "high": 17.4449613737,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1982,
+    "value": 16.4980032011,
+    "low": 15.8300733583,
+    "high": 17.1659330438,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1983,
+    "value": 16.1082881097,
+    "low": 15.453796679,
+    "high": 16.7627795404,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1984,
+    "value": 15.5398432294,
+    "low": 14.9109495691,
+    "high": 16.1687368897,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1985,
+    "value": 14.9310882593,
+    "low": 14.3269624276,
+    "high": 15.535214091,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1986,
+    "value": 14.7272871434,
+    "low": 14.1465586346,
+    "high": 15.3080156522,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1987,
+    "value": 14.4278754209,
+    "low": 13.877455792,
+    "high": 14.9782950498,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1988,
+    "value": 14.2106784678,
+    "low": 13.6877042136,
+    "high": 14.7336527221,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1989,
+    "value": 14.0768549542,
+    "low": 13.5804171637,
+    "high": 14.5732927448,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1990,
+    "value": 13.9370082674,
+    "low": 13.4665859461,
+    "high": 14.4074305886,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1991,
+    "value": 13.682915391,
+    "low": 13.2406894596,
+    "high": 14.1251413224,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1992,
+    "value": 13.3441868881,
+    "low": 12.930953644,
+    "high": 13.7574201322,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1993,
+    "value": 12.9247333349,
+    "low": 12.5412881694,
+    "high": 13.3081785004,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1994,
+    "value": 12.5550933776,
+    "low": 12.1900365476,
+    "high": 12.9201502076,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1995,
+    "value": 12.536041647,
+    "low": 12.1769187823,
+    "high": 12.8951645116,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1996,
+    "value": 12.5372560101,
+    "low": 12.1810585563,
+    "high": 12.893453464,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1997,
+    "value": 12.6480324678,
+    "low": 12.2906729207,
+    "high": 13.0053920149,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1998,
+    "value": 12.7970330214,
+    "low": 12.4373202568,
+    "high": 13.1567457859,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1999,
+    "value": 13.1399469852,
+    "low": 12.7791035472,
+    "high": 13.5007904231,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2000,
+    "value": 13.2640455185,
+    "low": 12.9128636676,
+    "high": 13.6152273693,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2001,
+    "value": 13.3997702572,
+    "low": 13.0572542827,
+    "high": 13.7422862316,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2002,
+    "value": 13.4523885994,
+    "low": 13.1158900023,
+    "high": 13.7888871966,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2003,
+    "value": 13.4939575971,
+    "low": 13.1631135658,
+    "high": 13.8248016283,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2004,
+    "value": 13.3872625184,
+    "low": 13.0648601178,
+    "high": 13.709664919,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2005,
+    "value": 13.3170891859,
+    "low": 12.9992895267,
+    "high": 13.6348888451,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2006,
+    "value": 13.3472209323,
+    "low": 13.0321391543,
+    "high": 13.6623027104,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2007,
+    "value": 13.3807023778,
+    "low": 13.0681082139,
+    "high": 13.6932965416,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2008,
+    "value": 13.3854625738,
+    "low": 13.0758645898,
+    "high": 13.6950605577,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2009,
+    "value": 13.2556045868,
+    "low": 12.952321631,
+    "high": 13.5588875426,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2010,
+    "value": 13.1346334318,
+    "low": 12.8380117239,
+    "high": 13.4312551397,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2011,
+    "value": 12.9934361283,
+    "low": 12.7036658505,
+    "high": 13.2832064061,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2012,
+    "value": 12.8309137055,
+    "low": 12.5465146333,
+    "high": 13.1153127778,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2013,
+    "value": 12.7990918508,
+    "low": 12.5225923879,
+    "high": 13.0755913137,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2014,
+    "value": 12.8612211136,
+    "low": 12.5863987798,
+    "high": 13.1360434475,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2015,
+    "value": 12.914170964,
+    "low": 12.6420084666,
+    "high": 13.1863334615,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2016,
+    "value": 12.9938960706,
+    "low": 12.7233957492,
+    "high": 13.264396392,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2017,
+    "value": 13.2699845115,
+    "low": 13.0000678735,
+    "high": 13.5399011495,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2018,
+    "value": 13.3055962717,
+    "low": 13.033873358,
+    "high": 13.5773191854,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 2019,
+    "value": 13.369167263,
+    "low": 13.0982501732,
+    "high": 13.6400843527,
+    "line": "United States",
+    "topic_id": "T03",
+    "topic": "Heartbreak & separation"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1952,
+    "value": 8.1540745291,
+    "low": 3.0013849867,
+    "high": 13.3067640714,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1953,
+    "value": 8.2233540619,
+    "low": 3.4182273427,
+    "high": 13.0284807811,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1954,
+    "value": 7.5234346308,
+    "low": 3.3647197911,
+    "high": 11.6821494705,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1955,
+    "value": 6.7882099033,
+    "low": 3.4919511575,
+    "high": 10.0844686491,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1956,
+    "value": 6.5721288222,
+    "low": 3.8907777594,
+    "high": 9.253479885,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1957,
+    "value": 7.364886065,
+    "low": 4.9511109185,
+    "high": 9.7786612114,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1958,
+    "value": 7.6548064732,
+    "low": 5.5481974084,
+    "high": 9.7614155381,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1959,
+    "value": 8.3120651423,
+    "low": 6.1838555413,
+    "high": 10.4402747433,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1960,
+    "value": 9.1883241733,
+    "low": 7.1320428278,
+    "high": 11.2446055188,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1961,
+    "value": 10.396010759,
+    "low": 8.3931906694,
+    "high": 12.3988308486,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1962,
+    "value": 10.3036191024,
+    "low": 8.483162043,
+    "high": 12.1240761618,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1963,
+    "value": 10.4523586735,
+    "low": 8.8716528912,
+    "high": 12.0330644558,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1964,
+    "value": 10.6497313393,
+    "low": 9.209039729,
+    "high": 12.0904229495,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1965,
+    "value": 10.2066572033,
+    "low": 9.0134535102,
+    "high": 11.3998608963,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1966,
+    "value": 9.1418060846,
+    "low": 8.2011424836,
+    "high": 10.0824696857,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1967,
+    "value": 8.5848335954,
+    "low": 7.747589884,
+    "high": 9.4220773068,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1968,
+    "value": 7.7166978333,
+    "low": 6.9780743583,
+    "high": 8.4553213084,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1969,
+    "value": 6.9301241971,
+    "low": 6.2940997664,
+    "high": 7.5661486279,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1970,
+    "value": 6.2990848291,
+    "low": 5.7245540165,
+    "high": 6.8736156418,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1971,
+    "value": 5.9287268005,
+    "low": 5.3865158707,
+    "high": 6.4709377303,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1972,
+    "value": 5.7440245517,
+    "low": 5.2143097257,
+    "high": 6.2737393777,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1973,
+    "value": 5.6923921999,
+    "low": 5.1630736991,
+    "high": 6.2217107006,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1974,
+    "value": 6.1234359758,
+    "low": 5.5523913968,
+    "high": 6.6944805547,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1975,
+    "value": 6.2409900812,
+    "low": 5.6749375982,
+    "high": 6.8070425642,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1976,
+    "value": 6.3228315267,
+    "low": 5.7653178299,
+    "high": 6.8803452235,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1977,
+    "value": 6.2143108586,
+    "low": 5.6800567173,
+    "high": 6.748565,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1978,
+    "value": 6.2258251806,
+    "low": 5.7105103752,
+    "high": 6.7411399859,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1979,
+    "value": 5.921631814,
+    "low": 5.4579962179,
+    "high": 6.3852674102,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1980,
+    "value": 5.8613741573,
+    "low": 5.4215054219,
+    "high": 6.3012428928,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1981,
+    "value": 5.9842892208,
+    "low": 5.5532130993,
+    "high": 6.4153653422,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1982,
+    "value": 6.2109448528,
+    "low": 5.7784478161,
+    "high": 6.6434418895,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1983,
+    "value": 6.4375464124,
+    "low": 5.9922067903,
+    "high": 6.8828860345,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1984,
+    "value": 6.69847453,
+    "low": 6.2416889763,
+    "high": 7.1552600837,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1985,
+    "value": 6.9685087949,
+    "low": 6.493957317,
+    "high": 7.4430602728,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1986,
+    "value": 7.0188240582,
+    "low": 6.5399863236,
+    "high": 7.4976617928,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1987,
+    "value": 7.0661577389,
+    "low": 6.5865314912,
+    "high": 7.5457839866,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1988,
+    "value": 6.9970238858,
+    "low": 6.523453147,
+    "high": 7.4705946245,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1989,
+    "value": 6.7922398504,
+    "low": 6.3359990519,
+    "high": 7.2484806488,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1990,
+    "value": 6.5170839346,
+    "low": 6.0850381619,
+    "high": 6.9491297073,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1991,
+    "value": 6.4477781756,
+    "low": 6.0270185161,
+    "high": 6.868537835,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1992,
+    "value": 6.287464822,
+    "low": 5.8787487625,
+    "high": 6.6961808815,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1993,
+    "value": 6.0931370172,
+    "low": 5.7082917097,
+    "high": 6.4779823247,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1994,
+    "value": 6.20369842,
+    "low": 5.8200080036,
+    "high": 6.5873888364,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1995,
+    "value": 6.2447013097,
+    "low": 5.8655022465,
+    "high": 6.623900373,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1996,
+    "value": 6.183251159,
+    "low": 5.814446454,
+    "high": 6.552055864,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1997,
+    "value": 6.2924707074,
+    "low": 5.9255378447,
+    "high": 6.6594035702,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1998,
+    "value": 6.401654872,
+    "low": 6.0340408419,
+    "high": 6.769268902,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1999,
+    "value": 6.3314716264,
+    "low": 5.9703341944,
+    "high": 6.6926090585,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2000,
+    "value": 6.3858405719,
+    "low": 6.0278427756,
+    "high": 6.7438383682,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2001,
+    "value": 6.3926018503,
+    "low": 6.0436183212,
+    "high": 6.7415853795,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2002,
+    "value": 6.3060554346,
+    "low": 5.9702063925,
+    "high": 6.6419044768,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2003,
+    "value": 6.2711730954,
+    "low": 5.9462365664,
+    "high": 6.5961096243,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2004,
+    "value": 6.3016989683,
+    "low": 5.9857265674,
+    "high": 6.6176713692,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2005,
+    "value": 6.2788179527,
+    "low": 5.9729147932,
+    "high": 6.5847211121,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2006,
+    "value": 6.2718042914,
+    "low": 5.9724862571,
+    "high": 6.5711223258,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2007,
+    "value": 6.3469523566,
+    "low": 6.0520448299,
+    "high": 6.6418598833,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2008,
+    "value": 6.3720906351,
+    "low": 6.0823163852,
+    "high": 6.661864885,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2009,
+    "value": 6.4214097765,
+    "low": 6.1387284296,
+    "high": 6.7040911235,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2010,
+    "value": 6.343694635,
+    "low": 6.0717601753,
+    "high": 6.6156290946,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2011,
+    "value": 6.3669575036,
+    "low": 6.1048180882,
+    "high": 6.629096919,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2012,
+    "value": 6.3697308197,
+    "low": 6.1165316208,
+    "high": 6.6229300186,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2013,
+    "value": 6.3804776088,
+    "low": 6.1364772474,
+    "high": 6.6244779702,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2014,
+    "value": 6.2938524725,
+    "low": 6.0589463546,
+    "high": 6.5287585903,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2015,
+    "value": 6.3034198023,
+    "low": 6.0708287256,
+    "high": 6.536010879,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2016,
+    "value": 6.2007429756,
+    "low": 5.9735000079,
+    "high": 6.4279859434,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2017,
+    "value": 6.0990767332,
+    "low": 5.8782952108,
+    "high": 6.3198582557,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2018,
+    "value": 6.0113815239,
+    "low": 5.7928636933,
+    "high": 6.2298993545,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2019,
+    "value": 5.9661726873,
+    "low": 5.7497837144,
+    "high": 6.1825616602,
+    "line": "United Kingdom",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1950,
+    "value": 8.1893635628,
+    "low": 7.0960423595,
+    "high": 9.2826847661,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1951,
+    "value": 8.1247961432,
+    "low": 7.06459188,
+    "high": 9.1850004065,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1952,
+    "value": 8.2597808922,
+    "low": 7.2201569049,
+    "high": 9.2994048795,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1953,
+    "value": 8.6846174795,
+    "low": 7.6629198165,
+    "high": 9.7063151425,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1954,
+    "value": 8.8194223958,
+    "low": 7.8883493296,
+    "high": 9.750495462,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1955,
+    "value": 8.9291622433,
+    "low": 8.088731599,
+    "high": 9.7695928876,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1956,
+    "value": 9.4300839063,
+    "low": 8.6445951301,
+    "high": 10.2155726826,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1957,
+    "value": 9.3555925713,
+    "low": 8.6456155896,
+    "high": 10.0655695531,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1958,
+    "value": 9.3766591249,
+    "low": 8.7266573647,
+    "high": 10.0266608851,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1959,
+    "value": 9.463389919,
+    "low": 8.8363329667,
+    "high": 10.0904468713,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1960,
+    "value": 9.5876277275,
+    "low": 8.9797736674,
+    "high": 10.1954817876,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1961,
+    "value": 9.5775172485,
+    "low": 8.9898239319,
+    "high": 10.1652105651,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1962,
+    "value": 9.8900056636,
+    "low": 9.3066660485,
+    "high": 10.4733452787,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1963,
+    "value": 10.0781149912,
+    "low": 9.5046957609,
+    "high": 10.6515342215,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1964,
+    "value": 9.9916743836,
+    "low": 9.4466805528,
+    "high": 10.5366682145,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1965,
+    "value": 9.7075772719,
+    "low": 9.1908068831,
+    "high": 10.2243476608,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1966,
+    "value": 9.2629148234,
+    "low": 8.7813142464,
+    "high": 9.7445154003,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1967,
+    "value": 8.807209346,
+    "low": 8.3600070865,
+    "high": 9.2544116055,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1968,
+    "value": 8.3399703012,
+    "low": 7.9158031033,
+    "high": 8.7641374992,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1969,
+    "value": 7.7426305351,
+    "low": 7.3395516836,
+    "high": 8.1457093866,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1970,
+    "value": 7.379430925,
+    "low": 6.9893985351,
+    "high": 7.769463315,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1971,
+    "value": 7.1314271062,
+    "low": 6.7471056315,
+    "high": 7.5157485809,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1972,
+    "value": 6.9612177623,
+    "low": 6.5737009867,
+    "high": 7.3487345379,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1973,
+    "value": 6.888785001,
+    "low": 6.4995997298,
+    "high": 7.2779702721,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1974,
+    "value": 6.9757058978,
+    "low": 6.5848055076,
+    "high": 7.3666062881,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1975,
+    "value": 6.9573435237,
+    "low": 6.5635881245,
+    "high": 7.351098923,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1976,
+    "value": 6.9525371218,
+    "low": 6.5596782763,
+    "high": 7.3453959674,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1977,
+    "value": 7.0256711314,
+    "low": 6.6358365665,
+    "high": 7.4155056963,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1978,
+    "value": 7.0057163721,
+    "low": 6.6245190248,
+    "high": 7.3869137194,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1979,
+    "value": 7.0787653463,
+    "low": 6.6962938794,
+    "high": 7.4612368131,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1980,
+    "value": 7.0807382583,
+    "low": 6.7027822612,
+    "high": 7.4586942553,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1981,
+    "value": 6.9930728585,
+    "low": 6.6194048818,
+    "high": 7.3667408352,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1982,
+    "value": 6.8649224855,
+    "low": 6.4994624535,
+    "high": 7.2303825176,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1983,
+    "value": 6.8651630132,
+    "low": 6.5011758291,
+    "high": 7.2291501973,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1984,
+    "value": 6.7188491447,
+    "low": 6.3678449667,
+    "high": 7.0698533228,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1985,
+    "value": 6.5998198563,
+    "low": 6.2597421057,
+    "high": 6.9398976069,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1986,
+    "value": 6.5676246752,
+    "low": 6.2382116218,
+    "high": 6.8970377287,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1987,
+    "value": 6.4324561413,
+    "low": 6.1199891494,
+    "high": 6.7449231332,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1988,
+    "value": 6.2767549652,
+    "low": 5.9824652986,
+    "high": 6.5710446318,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1989,
+    "value": 6.131997448,
+    "low": 5.8550986087,
+    "high": 6.4088962873,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1990,
+    "value": 5.9337260788,
+    "low": 5.676111204,
+    "high": 6.1913409536,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1991,
+    "value": 5.7037935451,
+    "low": 5.4674188905,
+    "high": 5.9401681997,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1992,
+    "value": 5.5850386257,
+    "low": 5.3640365966,
+    "high": 5.8060406548,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1993,
+    "value": 5.4250680529,
+    "low": 5.2209358871,
+    "high": 5.6292002188,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1994,
+    "value": 5.3577014337,
+    "low": 5.1621886377,
+    "high": 5.5532142296,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1995,
+    "value": 5.4236612307,
+    "low": 5.2291384961,
+    "high": 5.6181839652,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1996,
+    "value": 5.5301640179,
+    "low": 5.3340950885,
+    "high": 5.7262329474,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1997,
+    "value": 5.6311123625,
+    "low": 5.4324181377,
+    "high": 5.8298065872,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1998,
+    "value": 5.6680622173,
+    "low": 5.4686293315,
+    "high": 5.8674951032,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1999,
+    "value": 5.7361364415,
+    "low": 5.5378525753,
+    "high": 5.9344203076,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2000,
+    "value": 5.7237084184,
+    "low": 5.5322145819,
+    "high": 5.915202255,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2001,
+    "value": 5.6892784898,
+    "low": 5.5045501537,
+    "high": 5.8740068259,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2002,
+    "value": 5.6053744791,
+    "low": 5.4275474989,
+    "high": 5.7832014594,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2003,
+    "value": 5.5551890268,
+    "low": 5.3825757084,
+    "high": 5.7278023453,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2004,
+    "value": 5.4699372485,
+    "low": 5.3032519656,
+    "high": 5.6366225313,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2005,
+    "value": 5.4246119975,
+    "low": 5.261572951,
+    "high": 5.587651044,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2006,
+    "value": 5.4393357064,
+    "low": 5.278035923,
+    "high": 5.6006354898,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2007,
+    "value": 5.4259819817,
+    "low": 5.2669754145,
+    "high": 5.5849885489,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2008,
+    "value": 5.4170485641,
+    "low": 5.2605267657,
+    "high": 5.5735703625,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2009,
+    "value": 5.3788675032,
+    "low": 5.2259767218,
+    "high": 5.5317582847,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2010,
+    "value": 5.3258898378,
+    "low": 5.177192879,
+    "high": 5.4745867965,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2011,
+    "value": 5.2635078072,
+    "low": 5.1190286798,
+    "high": 5.4079869346,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2012,
+    "value": 5.2656675046,
+    "low": 5.1226665437,
+    "high": 5.4086684655,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2013,
+    "value": 5.314631944,
+    "low": 5.1743352159,
+    "high": 5.454928672,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2014,
+    "value": 5.331980325,
+    "low": 5.193104944,
+    "high": 5.4708557059,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2015,
+    "value": 5.3546196546,
+    "low": 5.2173730513,
+    "high": 5.4918662578,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2016,
+    "value": 5.3786209048,
+    "low": 5.2428697208,
+    "high": 5.5143720889,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2017,
+    "value": 5.4071633312,
+    "low": 5.2737464572,
+    "high": 5.5405802052,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2018,
+    "value": 5.365932399,
+    "low": 5.2332307669,
+    "high": 5.498634031,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 2019,
+    "value": 5.3656505948,
+    "low": 5.2340400672,
+    "high": 5.4972611225,
+    "line": "United States",
+    "topic_id": "T04",
+    "topic": "Unrequited & hidden love"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1952,
+    "value": 8.1981128856,
+    "low": 4.6245866884,
+    "high": 11.7716390828,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1953,
+    "value": 9.7082176917,
+    "low": 5.9522954351,
+    "high": 13.4641399483,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1954,
+    "value": 10.7002758108,
+    "low": 6.9790432856,
+    "high": 14.4215083361,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1955,
+    "value": 11.6895844565,
+    "low": 8.3505547793,
+    "high": 15.0286141337,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1956,
+    "value": 12.9503727448,
+    "low": 9.5686435032,
+    "high": 16.3321019864,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1957,
+    "value": 13.974598519,
+    "low": 10.899001498,
+    "high": 17.0501955401,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1958,
+    "value": 13.9666271963,
+    "low": 11.3223368347,
+    "high": 16.610917558,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1959,
+    "value": 13.7253878504,
+    "low": 11.4238048003,
+    "high": 16.0269709006,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1960,
+    "value": 13.3607283732,
+    "low": 11.3170369022,
+    "high": 15.4044198442,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1961,
+    "value": 13.9347030818,
+    "low": 12.0403164261,
+    "high": 15.8290897375,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1962,
+    "value": 14.1018494743,
+    "low": 12.3638746869,
+    "high": 15.8398242617,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1963,
+    "value": 13.863196919,
+    "low": 12.3592386908,
+    "high": 15.3671551471,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1964,
+    "value": 13.787864237,
+    "low": 12.4346587726,
+    "high": 15.1410697015,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1965,
+    "value": 13.6211348613,
+    "low": 12.4229204654,
+    "high": 14.8193492572,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1966,
+    "value": 12.6634332679,
+    "low": 11.6503377725,
+    "high": 13.6765287633,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1967,
+    "value": 11.7557511731,
+    "low": 10.830583134,
+    "high": 12.6809192122,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1968,
+    "value": 11.09339738,
+    "low": 10.2242694293,
+    "high": 11.9625253307,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1969,
+    "value": 10.5492308635,
+    "low": 9.7419998361,
+    "high": 11.3564618909,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1970,
+    "value": 10.5718508489,
+    "low": 9.763027677,
+    "high": 11.3806740208,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1971,
+    "value": 10.9383967018,
+    "low": 10.1191407936,
+    "high": 11.7576526101,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1972,
+    "value": 11.6409521531,
+    "low": 10.7965786714,
+    "high": 12.4853256348,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1973,
+    "value": 12.6274051037,
+    "low": 11.7298164711,
+    "high": 13.5249937364,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1974,
+    "value": 13.6995533169,
+    "low": 12.7528528541,
+    "high": 14.6462537797,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1975,
+    "value": 14.3303447848,
+    "low": 13.3830851796,
+    "high": 15.2776043899,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1976,
+    "value": 14.7169106774,
+    "low": 13.7753789822,
+    "high": 15.6584423727,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1977,
+    "value": 14.5899097744,
+    "low": 13.677865954,
+    "high": 15.5019535948,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1978,
+    "value": 14.3103957052,
+    "low": 13.4433475308,
+    "high": 15.1774438796,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1979,
+    "value": 13.6990350049,
+    "low": 12.9013420647,
+    "high": 14.4967279451,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1980,
+    "value": 13.3400794281,
+    "low": 12.5843574402,
+    "high": 14.0958014159,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1981,
+    "value": 13.0427289966,
+    "low": 12.3185428673,
+    "high": 13.7669151259,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1982,
+    "value": 12.9443254006,
+    "low": 12.2297622931,
+    "high": 13.6588885082,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1983,
+    "value": 12.8076720901,
+    "low": 12.0966635001,
+    "high": 13.5186806801,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1984,
+    "value": 12.8403210368,
+    "low": 12.1291964478,
+    "high": 13.5514456259,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1985,
+    "value": 12.8982258255,
+    "low": 12.1772796525,
+    "high": 13.6191719984,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1986,
+    "value": 12.7406512792,
+    "low": 12.0249548215,
+    "high": 13.4563477369,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1987,
+    "value": 12.7709637371,
+    "low": 12.0631321058,
+    "high": 13.4787953683,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1988,
+    "value": 12.9278764369,
+    "low": 12.2234443999,
+    "high": 13.632308474,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1989,
+    "value": 12.6829500786,
+    "low": 11.9973070541,
+    "high": 13.3685931031,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1990,
+    "value": 12.5403314964,
+    "low": 11.8737617166,
+    "high": 13.2069012762,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1991,
+    "value": 12.3080525914,
+    "low": 11.6605734994,
+    "high": 12.9555316833,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1992,
+    "value": 12.1402833609,
+    "low": 11.5079097022,
+    "high": 12.7726570197,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1993,
+    "value": 11.9714279433,
+    "low": 11.3601029573,
+    "high": 12.5827529292,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1994,
+    "value": 12.0601092544,
+    "low": 11.4565593834,
+    "high": 12.6636591254,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1995,
+    "value": 11.8207107131,
+    "low": 11.2389744014,
+    "high": 12.4024470248,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1996,
+    "value": 12.0635603188,
+    "low": 11.4843341275,
+    "high": 12.6427865101,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1997,
+    "value": 11.976391248,
+    "low": 11.4087766453,
+    "high": 12.5440058507,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1998,
+    "value": 11.8484976142,
+    "low": 11.2927842597,
+    "high": 12.4042109688,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1999,
+    "value": 11.8238441549,
+    "low": 11.2726621213,
+    "high": 12.3750261885,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2000,
+    "value": 11.870506901,
+    "low": 11.3253468902,
+    "high": 12.4156669117,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2001,
+    "value": 11.8103281939,
+    "low": 11.279460772,
+    "high": 12.3411956157,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2002,
+    "value": 12.0077802476,
+    "low": 11.4818255924,
+    "high": 12.5337349029,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2003,
+    "value": 12.0299066252,
+    "low": 11.5161428784,
+    "high": 12.543670372,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2004,
+    "value": 11.9080676001,
+    "low": 11.4126941777,
+    "high": 12.4034410226,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2005,
+    "value": 11.9075952955,
+    "low": 11.4251279163,
+    "high": 12.3900626747,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2006,
+    "value": 11.7899925773,
+    "low": 11.3213539887,
+    "high": 12.2586311659,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2007,
+    "value": 11.5710558335,
+    "low": 11.1201970846,
+    "high": 12.0219145823,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2008,
+    "value": 11.4487509618,
+    "low": 11.0091334291,
+    "high": 11.8883684945,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2009,
+    "value": 11.4656428845,
+    "low": 11.0381448403,
+    "high": 11.8931409287,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2010,
+    "value": 11.4157317558,
+    "low": 10.9996470394,
+    "high": 11.8318164722,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2011,
+    "value": 11.3968593341,
+    "low": 10.9949891156,
+    "high": 11.7987295526,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2012,
+    "value": 11.5649787905,
+    "low": 11.1728374958,
+    "high": 11.9571200852,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2013,
+    "value": 11.8316158639,
+    "low": 11.4501169226,
+    "high": 12.2131148052,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2014,
+    "value": 12.0352273781,
+    "low": 11.6587427555,
+    "high": 12.4117120007,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2015,
+    "value": 12.5075538607,
+    "low": 12.1268846702,
+    "high": 12.8882230511,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2016,
+    "value": 12.9378687147,
+    "low": 12.554236231,
+    "high": 13.3215011983,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2017,
+    "value": 13.2049312254,
+    "low": 12.8231533239,
+    "high": 13.5867091269,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2018,
+    "value": 13.3366183448,
+    "low": 12.9512706857,
+    "high": 13.7219660039,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2019,
+    "value": 13.6418819966,
+    "low": 13.2520696784,
+    "high": 14.0316943148,
+    "line": "United Kingdom",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1950,
+    "value": 12.1251553839,
+    "low": 10.9382783665,
+    "high": 13.3120324014,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1951,
+    "value": 12.3815495698,
+    "low": 11.2011558277,
+    "high": 13.5619433119,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1952,
+    "value": 12.8588811124,
+    "low": 11.6820388565,
+    "high": 14.0357233684,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1953,
+    "value": 13.2308061341,
+    "low": 12.0814446975,
+    "high": 14.3801675707,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1954,
+    "value": 13.5053677256,
+    "low": 12.4545530039,
+    "high": 14.5561824473,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1955,
+    "value": 13.6297793256,
+    "low": 12.6835342826,
+    "high": 14.5760243686,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1956,
+    "value": 13.7003661207,
+    "low": 12.8577998466,
+    "high": 14.5429323947,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1957,
+    "value": 13.0364159252,
+    "low": 12.3095082323,
+    "high": 13.763323618,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1958,
+    "value": 12.7691674743,
+    "low": 12.1177776593,
+    "high": 13.4205572892,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1959,
+    "value": 12.381142828,
+    "low": 11.7644193434,
+    "high": 12.9978663126,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1960,
+    "value": 12.0181640672,
+    "low": 11.4344546449,
+    "high": 12.6018734895,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1961,
+    "value": 11.5334100043,
+    "low": 10.9749991867,
+    "high": 12.0918208218,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1962,
+    "value": 11.6024187835,
+    "low": 11.0550109516,
+    "high": 12.1498266154,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1963,
+    "value": 11.501796811,
+    "low": 10.9704578732,
+    "high": 12.0331357488,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1964,
+    "value": 11.5643771836,
+    "low": 11.0530909197,
+    "high": 12.0756634476,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1965,
+    "value": 11.6793385046,
+    "low": 11.1774288572,
+    "high": 12.181248152,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1966,
+    "value": 11.6804138433,
+    "low": 11.19227003,
+    "high": 12.1685576566,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1967,
+    "value": 11.6737962417,
+    "low": 11.198143529,
+    "high": 12.1494489545,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1968,
+    "value": 11.9248392548,
+    "low": 11.4443461783,
+    "high": 12.4053323312,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1969,
+    "value": 11.8817450904,
+    "low": 11.3949046026,
+    "high": 12.3685855783,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1970,
+    "value": 11.8794342471,
+    "low": 11.3903788189,
+    "high": 12.3684896752,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1971,
+    "value": 12.4705282485,
+    "low": 11.9579244354,
+    "high": 12.9831320615,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1972,
+    "value": 13.0234981053,
+    "low": 12.4819563589,
+    "high": 13.5650398518,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1973,
+    "value": 13.5714878889,
+    "low": 13.0115921078,
+    "high": 14.1313836699,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1974,
+    "value": 14.450141177,
+    "low": 13.8706928966,
+    "high": 15.0295894574,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1975,
+    "value": 15.3114021477,
+    "low": 14.7046183396,
+    "high": 15.9181859558,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1976,
+    "value": 16.0072250041,
+    "low": 15.3856327726,
+    "high": 16.6288172356,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1977,
+    "value": 16.6953743918,
+    "low": 16.0661861857,
+    "high": 17.3245625979,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1978,
+    "value": 17.2355177018,
+    "low": 16.6036841346,
+    "high": 17.8673512689,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1979,
+    "value": 17.1972425201,
+    "low": 16.5690932808,
+    "high": 17.8253917594,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1980,
+    "value": 17.1803803886,
+    "low": 16.5567468695,
+    "high": 17.8040139078,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1981,
+    "value": 17.0766748741,
+    "low": 16.4545994416,
+    "high": 17.6987503065,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1982,
+    "value": 16.8277609199,
+    "low": 16.2122131662,
+    "high": 17.4433086735,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1983,
+    "value": 16.5070995812,
+    "low": 15.896985763,
+    "high": 17.1172133995,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1984,
+    "value": 16.3797187217,
+    "low": 15.7798024829,
+    "high": 16.9796349605,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1985,
+    "value": 16.2824640725,
+    "low": 15.6948448614,
+    "high": 16.8700832837,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1986,
+    "value": 15.8591738844,
+    "low": 15.2976581312,
+    "high": 16.4206896376,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1987,
+    "value": 15.4763490373,
+    "low": 14.9449019118,
+    "high": 16.0077961627,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1988,
+    "value": 15.0796881346,
+    "low": 14.576637353,
+    "high": 15.5827389162,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1989,
+    "value": 15.0111568988,
+    "low": 14.5304498072,
+    "high": 15.4918639905,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1990,
+    "value": 14.7115850479,
+    "low": 14.2582904731,
+    "high": 15.1648796227,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1991,
+    "value": 14.5591522202,
+    "low": 14.1297837228,
+    "high": 14.9885207176,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1992,
+    "value": 14.2922366632,
+    "low": 13.8886264393,
+    "high": 14.6958468871,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1993,
+    "value": 14.0507189742,
+    "low": 13.6719929413,
+    "high": 14.4294450071,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1994,
+    "value": 13.7525343118,
+    "low": 13.3907731902,
+    "high": 14.1142954333,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1995,
+    "value": 13.5517684885,
+    "low": 13.1980796939,
+    "high": 13.9054572831,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1996,
+    "value": 13.6459730944,
+    "low": 13.2938106963,
+    "high": 13.9981354926,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1997,
+    "value": 13.7701352768,
+    "low": 13.4157585801,
+    "high": 14.1245119735,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1998,
+    "value": 14.0940314452,
+    "low": 13.7330855953,
+    "high": 14.4549772951,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1999,
+    "value": 14.2123752071,
+    "low": 13.852332803,
+    "high": 14.5724176112,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2000,
+    "value": 14.3110502989,
+    "low": 13.9586051576,
+    "high": 14.6634954402,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2001,
+    "value": 14.2725603224,
+    "low": 13.9292226186,
+    "high": 14.6158980263,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2002,
+    "value": 14.3658041677,
+    "low": 14.0266413638,
+    "high": 14.7049669716,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2003,
+    "value": 14.2544916848,
+    "low": 13.9223192764,
+    "high": 14.5866640931,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2004,
+    "value": 14.329702965,
+    "low": 14.0032932339,
+    "high": 14.6561126962,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2005,
+    "value": 14.4681815582,
+    "low": 14.1439534594,
+    "high": 14.792409657,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2006,
+    "value": 14.6579802778,
+    "low": 14.3343604381,
+    "high": 14.9816001176,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2007,
+    "value": 14.9067379731,
+    "low": 14.5839980975,
+    "high": 15.2294778487,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2008,
+    "value": 15.5307558113,
+    "low": 15.2047192671,
+    "high": 15.8567923556,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2009,
+    "value": 16.3250030067,
+    "low": 15.9957447896,
+    "high": 16.6542612238,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2010,
+    "value": 17.2878461947,
+    "low": 16.9550207366,
+    "high": 17.6206716528,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2011,
+    "value": 18.2896336126,
+    "low": 17.9538109887,
+    "high": 18.6254562365,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2012,
+    "value": 19.3113162917,
+    "low": 18.9702591656,
+    "high": 19.6523734177,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2013,
+    "value": 20.1757372868,
+    "low": 19.8373113911,
+    "high": 20.5141631825,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2014,
+    "value": 20.9861212738,
+    "low": 20.6445968231,
+    "high": 21.3276457245,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2015,
+    "value": 21.5409134284,
+    "low": 21.1994611982,
+    "high": 21.8823656585,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2016,
+    "value": 22.0636721827,
+    "low": 21.7220959863,
+    "high": 22.4052483791,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2017,
+    "value": 22.4575077281,
+    "low": 22.1176811014,
+    "high": 22.7973343549,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2018,
+    "value": 22.6659809391,
+    "low": 22.3225196052,
+    "high": 23.0094422729,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 2019,
+    "value": 22.6900694963,
+    "low": 22.348618998,
+    "high": 23.0315199946,
+    "line": "United States",
+    "topic_id": "T05",
+    "topic": "Desire & casual relationships"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1952,
+    "value": 7.2188267813,
+    "low": 2.096686901,
+    "high": 12.3409666617,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1953,
+    "value": 7.7329274254,
+    "low": 3.0352032533,
+    "high": 12.4306515976,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1954,
+    "value": 8.1509828243,
+    "low": 3.8007692162,
+    "high": 12.5011964325,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1955,
+    "value": 8.5262851985,
+    "low": 4.8923018773,
+    "high": 12.1602685197,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1956,
+    "value": 9.5448662796,
+    "low": 6.2837628975,
+    "high": 12.8059696617,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1957,
+    "value": 10.9387224235,
+    "low": 8.0625754068,
+    "high": 13.8148694401,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1958,
+    "value": 11.7081798632,
+    "low": 9.0352754307,
+    "high": 14.3810842956,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1959,
+    "value": 12.013890738,
+    "low": 9.5060732109,
+    "high": 14.521708265,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1960,
+    "value": 12.6566367006,
+    "low": 10.2384453584,
+    "high": 15.0748280428,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1961,
+    "value": 13.1263813076,
+    "low": 10.9450179462,
+    "high": 15.307744669,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1962,
+    "value": 13.6109068357,
+    "low": 11.6120943293,
+    "high": 15.6097193421,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1963,
+    "value": 14.7355239574,
+    "low": 12.9473184207,
+    "high": 16.5237294941,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1964,
+    "value": 15.6668697295,
+    "low": 14.0384484459,
+    "high": 17.2952910131,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1965,
+    "value": 15.8849508332,
+    "low": 14.4605358555,
+    "high": 17.3093658109,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1966,
+    "value": 15.3992880524,
+    "low": 14.1687289376,
+    "high": 16.6298471672,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1967,
+    "value": 14.3376270186,
+    "low": 13.2305494478,
+    "high": 15.4447045894,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1968,
+    "value": 12.7596817519,
+    "low": 11.7713837838,
+    "high": 13.74797972,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1969,
+    "value": 11.4383247155,
+    "low": 10.5740215863,
+    "high": 12.3026278448,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1970,
+    "value": 11.0340787806,
+    "low": 10.2008727024,
+    "high": 11.8672848588,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1971,
+    "value": 10.6658803139,
+    "low": 9.8740250409,
+    "high": 11.4577355869,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1972,
+    "value": 10.7747407166,
+    "low": 9.9878358784,
+    "high": 11.5616455549,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1973,
+    "value": 11.1827019334,
+    "low": 10.3699759994,
+    "high": 11.9954278674,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1974,
+    "value": 12.0203672472,
+    "low": 11.1615855507,
+    "high": 12.8791489437,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1975,
+    "value": 12.7292399958,
+    "low": 11.8642672483,
+    "high": 13.5942127434,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1976,
+    "value": 13.2164447808,
+    "low": 12.3457511819,
+    "high": 14.0871383796,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1977,
+    "value": 13.495381746,
+    "low": 12.6373741474,
+    "high": 14.3533893446,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1978,
+    "value": 13.6949654051,
+    "low": 12.8708912125,
+    "high": 14.5190395976,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1979,
+    "value": 13.702397754,
+    "low": 12.9260536039,
+    "high": 14.478741904,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1980,
+    "value": 13.6693999982,
+    "low": 12.9309113743,
+    "high": 14.4078886221,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1981,
+    "value": 13.9687976517,
+    "low": 13.2422137109,
+    "high": 14.6953815924,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1982,
+    "value": 14.5424643705,
+    "low": 13.808314846,
+    "high": 15.2766138949,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1983,
+    "value": 14.8506861986,
+    "low": 14.1018198753,
+    "high": 15.5995525219,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1984,
+    "value": 15.2793078704,
+    "low": 14.5155805231,
+    "high": 16.0430352177,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1985,
+    "value": 15.5099040793,
+    "low": 14.7334890053,
+    "high": 16.2863191533,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1986,
+    "value": 15.7302556956,
+    "low": 14.9454162631,
+    "high": 16.5150951281,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1987,
+    "value": 15.5332418463,
+    "low": 14.7622917772,
+    "high": 16.3041919154,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1988,
+    "value": 15.2529074711,
+    "low": 14.5003309898,
+    "high": 16.0054839524,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1989,
+    "value": 14.9248297849,
+    "low": 14.1950505713,
+    "high": 15.6546089985,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1990,
+    "value": 14.6613306311,
+    "low": 13.9536374698,
+    "high": 15.3690237923,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1991,
+    "value": 14.3237483332,
+    "low": 13.6399143865,
+    "high": 15.0075822799,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1992,
+    "value": 14.1204785579,
+    "low": 13.4494065326,
+    "high": 14.7915505833,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1993,
+    "value": 14.1085432714,
+    "low": 13.4544710781,
+    "high": 14.7626154648,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1994,
+    "value": 14.1567701058,
+    "low": 13.5127386071,
+    "high": 14.8008016044,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1995,
+    "value": 13.967754895,
+    "low": 13.3424911998,
+    "high": 14.5930185903,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1996,
+    "value": 13.9774852197,
+    "low": 13.362435851,
+    "high": 14.5925345884,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1997,
+    "value": 13.8832556015,
+    "low": 13.281876123,
+    "high": 14.4846350799,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1998,
+    "value": 13.9002519662,
+    "low": 13.307011942,
+    "high": 14.4934919904,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1999,
+    "value": 13.7007682637,
+    "low": 13.1198563818,
+    "high": 14.2816801457,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2000,
+    "value": 13.7650215185,
+    "low": 13.1917267613,
+    "high": 14.3383162756,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2001,
+    "value": 13.7728984593,
+    "low": 13.2138659472,
+    "high": 14.3319309715,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2002,
+    "value": 14.0261760081,
+    "low": 13.4759220554,
+    "high": 14.5764299608,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2003,
+    "value": 14.1597834772,
+    "low": 13.6211115868,
+    "high": 14.6984553675,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2004,
+    "value": 14.3974737741,
+    "low": 13.8709858909,
+    "high": 14.9239616573,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2005,
+    "value": 14.6324741018,
+    "low": 14.1175810115,
+    "high": 15.147367192,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2006,
+    "value": 14.8964933862,
+    "low": 14.3877488441,
+    "high": 15.4052379284,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2007,
+    "value": 14.9494417809,
+    "low": 14.452178944,
+    "high": 15.4467046177,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2008,
+    "value": 14.9633276034,
+    "low": 14.4764638842,
+    "high": 15.4501913226,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2009,
+    "value": 15.0847420222,
+    "low": 14.6070193327,
+    "high": 15.5624647116,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2010,
+    "value": 14.9997592306,
+    "low": 14.5358303137,
+    "high": 15.4636881475,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2011,
+    "value": 15.0107523197,
+    "low": 14.563769438,
+    "high": 15.4577352014,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2012,
+    "value": 15.0502642694,
+    "low": 14.6176538833,
+    "high": 15.4828746555,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2013,
+    "value": 15.1483663005,
+    "low": 14.7316451627,
+    "high": 15.5650874383,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2014,
+    "value": 15.2131923653,
+    "low": 14.8071970323,
+    "high": 15.6191876983,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2015,
+    "value": 15.3739003331,
+    "low": 14.97054819,
+    "high": 15.7772524762,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2016,
+    "value": 15.4859025144,
+    "low": 15.0860519798,
+    "high": 15.885753049,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2017,
+    "value": 15.5697726004,
+    "low": 15.1766723128,
+    "high": 15.962872888,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2018,
+    "value": 15.6406358805,
+    "low": 15.2461198199,
+    "high": 16.0351519412,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2019,
+    "value": 15.6897544153,
+    "low": 15.2956297857,
+    "high": 16.0838790449,
+    "line": "United Kingdom",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1950,
+    "value": 13.1497131704,
+    "low": 11.7315328881,
+    "high": 14.5678934527,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1951,
+    "value": 13.6361866866,
+    "low": 12.2139574595,
+    "high": 15.0584159136,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1952,
+    "value": 13.7288373044,
+    "low": 12.3401103558,
+    "high": 15.1175642531,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1953,
+    "value": 14.124287773,
+    "low": 12.7939470785,
+    "high": 15.4546284675,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1954,
+    "value": 13.9542886178,
+    "low": 12.7447520127,
+    "high": 15.1638252229,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1955,
+    "value": 13.6786142681,
+    "low": 12.6045713382,
+    "high": 14.7526571981,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1956,
+    "value": 13.1389062447,
+    "low": 12.2094044116,
+    "high": 14.0684080777,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1957,
+    "value": 12.8645965208,
+    "low": 12.0429704816,
+    "high": 13.6862225599,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1958,
+    "value": 12.8495300885,
+    "low": 12.0916873882,
+    "high": 13.6073727887,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1959,
+    "value": 13.2851265473,
+    "low": 12.5487706525,
+    "high": 14.021482442,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1960,
+    "value": 13.7963579419,
+    "low": 13.0741620594,
+    "high": 14.5185538244,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1961,
+    "value": 14.471134705,
+    "low": 13.7487227073,
+    "high": 15.1935467027,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1962,
+    "value": 15.2311277293,
+    "low": 14.5086069113,
+    "high": 15.9536485472,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1963,
+    "value": 15.9944726157,
+    "low": 15.2764346419,
+    "high": 16.7125105894,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1964,
+    "value": 16.5230808054,
+    "low": 15.8234528203,
+    "high": 17.2227087905,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1965,
+    "value": 16.8811811127,
+    "low": 16.1977818785,
+    "high": 17.5645803469,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1966,
+    "value": 16.8188389969,
+    "low": 16.1602533041,
+    "high": 17.4774246896,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1967,
+    "value": 16.6785461154,
+    "low": 16.0459593182,
+    "high": 17.3111329126,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1968,
+    "value": 16.2460211666,
+    "low": 15.6335133763,
+    "high": 16.8585289568,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1969,
+    "value": 15.3775726546,
+    "low": 14.7828883225,
+    "high": 15.9722569867,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1970,
+    "value": 14.7454861608,
+    "low": 14.1665519122,
+    "high": 15.3244204094,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1971,
+    "value": 14.6375613242,
+    "low": 14.057569534,
+    "high": 15.2175531143,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1972,
+    "value": 14.4696238471,
+    "low": 13.8793387047,
+    "high": 15.0599089894,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1973,
+    "value": 14.2535586852,
+    "low": 13.6642986446,
+    "high": 14.8428187259,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1974,
+    "value": 14.2964445421,
+    "low": 13.7080291396,
+    "high": 14.8848599445,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1975,
+    "value": 14.2009886792,
+    "low": 13.6080768371,
+    "high": 14.7939005213,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1976,
+    "value": 14.1437581533,
+    "low": 13.5520425971,
+    "high": 14.7354737096,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1977,
+    "value": 14.0246302702,
+    "low": 13.4436361931,
+    "high": 14.6056243474,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1978,
+    "value": 14.2901331468,
+    "low": 13.7101931034,
+    "high": 14.8700731903,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1979,
+    "value": 14.5644228077,
+    "low": 13.9823436717,
+    "high": 15.1465019437,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1980,
+    "value": 14.8227038245,
+    "low": 14.2425450271,
+    "high": 15.4028626219,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1981,
+    "value": 14.7728978389,
+    "low": 14.1972057562,
+    "high": 15.3485899216,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1982,
+    "value": 14.798662258,
+    "low": 14.2294565018,
+    "high": 15.3678680142,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1983,
+    "value": 14.7883262947,
+    "low": 14.223612814,
+    "high": 15.3530397755,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1984,
+    "value": 14.576367458,
+    "low": 14.0282376046,
+    "high": 15.1244973114,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1985,
+    "value": 14.3956179694,
+    "low": 13.8635514726,
+    "high": 14.9276844662,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1986,
+    "value": 14.2593549117,
+    "low": 13.7482566046,
+    "high": 14.7704532188,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1987,
+    "value": 14.1345805354,
+    "low": 13.6470016189,
+    "high": 14.622159452,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1988,
+    "value": 13.8903076957,
+    "low": 13.4291426343,
+    "high": 14.3514727572,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1989,
+    "value": 13.92605158,
+    "low": 13.4859190289,
+    "high": 14.3661841311,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1990,
+    "value": 13.7470010156,
+    "low": 13.3315392914,
+    "high": 14.1624627398,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1991,
+    "value": 13.6194061049,
+    "low": 13.228428911,
+    "high": 14.0103832988,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1992,
+    "value": 13.4733511963,
+    "low": 13.1072741349,
+    "high": 13.8394282576,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1993,
+    "value": 13.3357259077,
+    "low": 12.9930874542,
+    "high": 13.6783643612,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1994,
+    "value": 13.2231784126,
+    "low": 12.8939738083,
+    "high": 13.5523830169,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1995,
+    "value": 13.3861086297,
+    "low": 13.0597069781,
+    "high": 13.7125102813,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1996,
+    "value": 13.6233589423,
+    "low": 13.2962884219,
+    "high": 13.9504294628,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1997,
+    "value": 13.895620328,
+    "low": 13.5647483728,
+    "high": 14.2264922832,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1998,
+    "value": 14.257249613,
+    "low": 13.9212820275,
+    "high": 14.5932171986,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 1999,
+    "value": 14.6179120547,
+    "low": 14.2801198499,
+    "high": 14.9557042594,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2000,
+    "value": 14.7952441137,
+    "low": 14.4643525084,
+    "high": 15.126135719,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2001,
+    "value": 14.9179056447,
+    "low": 14.5944964073,
+    "high": 15.2413148821,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2002,
+    "value": 15.0343266613,
+    "low": 14.7154202058,
+    "high": 15.3532331168,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2003,
+    "value": 15.0437553791,
+    "low": 14.7309351665,
+    "high": 15.3565755917,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2004,
+    "value": 14.9921155409,
+    "low": 14.6870046501,
+    "high": 15.2972264316,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2005,
+    "value": 15.026156796,
+    "low": 14.7246048249,
+    "high": 15.3277087671,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2006,
+    "value": 15.0741518657,
+    "low": 14.774745686,
+    "high": 15.3735580453,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2007,
+    "value": 15.0391251464,
+    "low": 14.7436606416,
+    "high": 15.3345896512,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2008,
+    "value": 15.0704083439,
+    "low": 14.7778219532,
+    "high": 15.3629947345,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2009,
+    "value": 15.1217444376,
+    "low": 14.8338573607,
+    "high": 15.4096315144,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2010,
+    "value": 15.2012687682,
+    "low": 14.9196206759,
+    "high": 15.4829168604,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2011,
+    "value": 15.329589606,
+    "low": 15.0541460404,
+    "high": 15.6050331716,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2012,
+    "value": 15.6103866026,
+    "low": 15.3373213591,
+    "high": 15.8834518461,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2013,
+    "value": 15.9495497023,
+    "low": 15.6822977728,
+    "high": 16.2168016318,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2014,
+    "value": 16.35392779,
+    "low": 16.0872223329,
+    "high": 16.6206332471,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2015,
+    "value": 16.7420662444,
+    "low": 16.4758147418,
+    "high": 17.008317747,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2016,
+    "value": 17.1344232999,
+    "low": 16.8682489548,
+    "high": 17.400597645,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2017,
+    "value": 17.6061048774,
+    "low": 17.3401898181,
+    "high": 17.8720199367,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2018,
+    "value": 17.7798768918,
+    "low": 17.5118157017,
+    "high": 18.047938082,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   },
+   {
+    "year": 2019,
+    "value": 17.9485174989,
+    "low": 17.6806035814,
+    "high": 18.2164314164,
+    "line": "United States",
+    "topic_id": "T06",
+    "topic": "Betrayal, conflict & dysfunction"
+   }
+  ]
+ }
+}

@@ -4,18 +4,22 @@ Every figure and table that the paper or the presentation uses ([decision 0004](
 
 ```
 exhibits/
-  figures/    PNG files at 300 dpi
+  figures/    one folder per figure: the PNG at 300 dpi, the note (`.tex`) and the data (`.json`)
   tables/     tables as text files (`.tex`)
 ```
 
 ## Rules
 
 - Code writes every file here. Do not edit an exhibit by hand, and do not paste a number from one into a document.
-- A figure follows [`docs/standards/figures.md`](../docs/standards/figures.md): it calls `apply_paper_matplotlib` and saves with `save_png`.
-- A file name says what the exhibit shows, in lower case with underscores: `topic_shares_by_decade.png`. No dates and no version numbers in names; Git keeps the history.
+- A figure follows [`docs/standards/figures.md`](../docs/standards/figures.md): it calls `apply_paper_matplotlib` and saves with `save_figure`.
+- A name says what the exhibit shows, in lower case with underscores: `topic_shares_by_decade`. No dates and no version numbers in names; Git keeps the history.
 - An exhibit holds no lyric text and no private identifier. This repository is public.
 - Trial figures and other scratch results go to `outputs/`, which is local and not in Git.
 
 The paper and the presentation live in `overleaf/`, which is local and not in Git. They read copies of these files.
 
-A list of exhibits, with the command that makes each one and the document that uses it, arrives with the first exhibit.
+[`exhibits.csv`](exhibits.csv) lists each exhibit: the folder or file, the command that makes it, and the document that uses it. A test checks that the list and the folders agree, and that each figure folder holds its three files.
+
+`uv run songs figures to-presentation` copies the folder of each presentation figure to `overleaf/00_resources/figures/`. The slides load `figures/<name>/<name>.png` and read the short note `figures/<name>/<name>_slide.tex`, which the command writes from the data file. The command writes only in that folder.
+
+To write text about a figure, read its `.json` file. It holds the note, the sample and every number that the image shows.

@@ -23,6 +23,9 @@ app.add_typer(panel_app, name="panel")
 analysis_app = typer.Typer(no_args_is_help=True, help="Analysis releases.")
 app.add_typer(analysis_app, name="analysis")
 
+figures_app = typer.Typer(no_args_is_help=True, help="Figures for the paper and the presentation.")
+app.add_typer(figures_app, name="figures")
+
 dumps_app = typer.Typer(no_args_is_help=True, help="Lyric dumps in the uniform format.")
 app.add_typer(dumps_app, name="dumps")
 
@@ -582,6 +585,58 @@ def analysis_release() -> None:
     typer.echo(f"wrote {result['folder']}")
     for name, number in result["counts"].items():
         typer.echo(f"{name}: {number}")
+
+
+# Group of figures: the module of songs.stage_50_analysis that draws it.
+FIGURE_GROUPS = {
+    "counts": "count_figures",
+    "core-gap": "core_gap_figures",
+    "trends": "topic_trend_figures",
+    "correlations": "topic_correlation_figures",
+    "topic-gdp": "topic_gdp_figures",
+    "gdp-cross-section": "gdp_cross_section_figures",
+    "gdp-panel": "gdp_panel_figures",
+    "year-effects": "year_effect_figures",
+}
+
+
+@figures_app.command("draw")
+def figures_draw(
+    group: Annotated[
+        str, typer.Argument(help=f"One of: {', '.join(FIGURE_GROUPS)}. The default draws all.")
+    ] = "all",
+) -> None:
+    """Write the figures of a group to exhibits/figures/, from the newest analysis release."""
+    # Imported here so that the lyrics commands do not load the data libraries.
+    from importlib import import_module
+
+    from songs.common.paths import data_root
+
+    if group != "all" and group not in FIGURE_GROUPS:
+        raise typer.BadParameter(f"group must be all or one of: {', '.join(FIGURE_GROUPS)}")
+    folder = resolve_project_root() / "exhibits" / "figures"
+    for name in FIGURE_GROUPS if group == "all" else [group]:
+        module = import_module(f"songs.stage_50_analysis.{FIGURE_GROUPS[name]}")
+        for report in module.build(data_root(), folder):
+            typer.echo(
+                f"{name}: wrote {report['figure']}: {report['countries_in']} countries in, "
+                f"{report['countries_out']} out, {report['songs']} songs "
+                f"({report['songs_by_exception']} by exception)"
+            )
+            for reason, codes in report["left_out"].items():
+                typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+
+
+@figures_app.command("to-presentation")
+def figures_to_presentation() -> None:
+    """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""
+    from songs.common import exhibits
+
+    resources = resolve_project_root() / "overleaf" / "00_resources"
+    if not resources.is_dir():
+        raise typer.BadParameter(f"{resources} is not a folder; clone the Overleaf project first")
+    for path in exhibits.copy_to_presentation(resources / "figures"):
+        typer.echo(f"copied {path}")
 
 
 def _bucket():

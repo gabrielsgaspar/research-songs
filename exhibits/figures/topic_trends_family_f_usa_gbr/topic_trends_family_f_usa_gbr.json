@@ -1,0 +1,5268 @@
+{
+ "figure": "topic_trends_family_f_usa_gbr",
+ "note": "Notes: Each panel is one topic of family F Home, place, nature & everyday life: its mean score (0 to 100) by year, in the sample USA and GBR. The label of a panel is the topic. Source: analysis release 20261206. Sample: 2 countries, 1950 to 2019, 1,222,117 songs, of which 0 entered by exception. Left out, under 5,000 scored songs: 141 countries; the data file of the figure names them. Left out, not GBR or the USA: 63 countries; the data file of the figure names them. Each line is one country, from its years with 25 or more scored songs. Each song of a country has the same weight. Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 2,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 1222117,
+  "by_exception": 0,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ],
+   "no country-year with 25 or more scored songs in 1950 to 2019": [],
+   "not GBR or the USA": [
+    "ARG",
+    "AUS",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "CHN",
+    "COL",
+    "CUB",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DOM",
+    "EGY",
+    "ESP",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HKG",
+    "HRV",
+    "HUN",
+    "IDN",
+    "IND",
+    "IRL",
+    "IRN",
+    "ISL",
+    "ISR",
+    "ITA",
+    "JAM",
+    "JPN",
+    "KOR",
+    "LBN",
+    "LTU",
+    "LVA",
+    "MEX",
+    "MYS",
+    "NGA",
+    "NLD",
+    "NOR",
+    "NZL",
+    "PER",
+    "PHL",
+    "POL",
+    "PRI",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "THA",
+    "TUR",
+    "TWN",
+    "UKR",
+    "URY",
+    "VEN",
+    "VNM",
+    "ZAF"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1952,
+    "value": 7.0453180453,
+    "low": 2.6194197015,
+    "high": 11.4712163891,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1953,
+    "value": 6.3619701854,
+    "low": 2.4556276649,
+    "high": 10.2683127058,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1954,
+    "value": 6.3172004577,
+    "low": 2.7831238088,
+    "high": 9.8512771065,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1955,
+    "value": 5.823845224,
+    "low": 2.8652721015,
+    "high": 8.7824183465,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1956,
+    "value": 5.4962776564,
+    "low": 3.0955668159,
+    "high": 7.896988497,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1957,
+    "value": 4.6019053621,
+    "low": 2.8508438102,
+    "high": 6.3529669139,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1958,
+    "value": 4.4223014979,
+    "low": 2.9187877092,
+    "high": 5.9258152866,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1959,
+    "value": 4.2464359825,
+    "low": 2.8668630462,
+    "high": 5.6260089188,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1960,
+    "value": 3.788154002,
+    "low": 2.6534426303,
+    "high": 4.9228653738,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1961,
+    "value": 3.6026940467,
+    "low": 2.5975644814,
+    "high": 4.6078236119,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1962,
+    "value": 3.6206182137,
+    "low": 2.703365624,
+    "high": 4.5378708033,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1963,
+    "value": 3.7071195713,
+    "low": 2.907194324,
+    "high": 4.5070448186,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1964,
+    "value": 3.4996509008,
+    "low": 2.8644405951,
+    "high": 4.1348612065,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1965,
+    "value": 3.5594474448,
+    "low": 3.0283802421,
+    "high": 4.0905146476,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1966,
+    "value": 3.9076629377,
+    "low": 3.3894577233,
+    "high": 4.4258681521,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1967,
+    "value": 4.2139165044,
+    "low": 3.7098719604,
+    "high": 4.7179610483,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1968,
+    "value": 4.5689500238,
+    "low": 4.070374367,
+    "high": 5.0675256807,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1969,
+    "value": 4.9169582384,
+    "low": 4.4294002127,
+    "high": 5.4045162642,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1970,
+    "value": 5.220288254,
+    "low": 4.721373794,
+    "high": 5.719202714,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1971,
+    "value": 5.3509285581,
+    "low": 4.8543761907,
+    "high": 5.8474809256,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1972,
+    "value": 5.2586272465,
+    "low": 4.7703984279,
+    "high": 5.7468560651,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1973,
+    "value": 5.0897619599,
+    "low": 4.611022381,
+    "high": 5.5685015387,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1974,
+    "value": 5.0218585879,
+    "low": 4.535050892,
+    "high": 5.5086662839,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1975,
+    "value": 4.8165998047,
+    "low": 4.3565884049,
+    "high": 5.2766112044,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1976,
+    "value": 4.8610069451,
+    "low": 4.4026718123,
+    "high": 5.319342078,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1977,
+    "value": 4.8449949124,
+    "low": 4.3991839144,
+    "high": 5.2908059103,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1978,
+    "value": 4.6860674362,
+    "low": 4.2688337626,
+    "high": 5.1033011097,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1979,
+    "value": 4.3944215937,
+    "low": 4.0305070873,
+    "high": 4.7583361002,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1980,
+    "value": 4.2946155945,
+    "low": 3.948724784,
+    "high": 4.640506405,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1981,
+    "value": 4.0975266768,
+    "low": 3.7758159579,
+    "high": 4.4192373957,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1982,
+    "value": 4.1358437043,
+    "low": 3.816551514,
+    "high": 4.4551358946,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1983,
+    "value": 4.2284523993,
+    "low": 3.9032077504,
+    "high": 4.5536970482,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1984,
+    "value": 4.2971455833,
+    "low": 3.965594219,
+    "high": 4.6286969476,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1985,
+    "value": 4.4044577615,
+    "low": 4.0623870347,
+    "high": 4.7465284883,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1986,
+    "value": 4.498521296,
+    "low": 4.150233344,
+    "high": 4.8468092481,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1987,
+    "value": 4.4482287489,
+    "low": 4.1043174402,
+    "high": 4.7921400577,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1988,
+    "value": 4.4811872125,
+    "low": 4.1365080377,
+    "high": 4.8258663872,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1989,
+    "value": 4.4501466905,
+    "low": 4.1140759544,
+    "high": 4.7862174266,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1990,
+    "value": 4.3406371005,
+    "low": 4.0204826645,
+    "high": 4.6607915365,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1991,
+    "value": 4.2732596314,
+    "low": 3.9623756,
+    "high": 4.5841436628,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1992,
+    "value": 4.2790204366,
+    "low": 3.9746486693,
+    "high": 4.5833922038,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1993,
+    "value": 4.162144141,
+    "low": 3.8724996235,
+    "high": 4.4517886584,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1994,
+    "value": 4.1222795149,
+    "low": 3.8404192353,
+    "high": 4.4041397946,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1995,
+    "value": 4.1433947678,
+    "low": 3.8656871199,
+    "high": 4.4211024156,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1996,
+    "value": 4.1404747146,
+    "low": 3.8689796212,
+    "high": 4.411969808,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1997,
+    "value": 4.072242323,
+    "low": 3.8095357989,
+    "high": 4.3349488472,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1998,
+    "value": 4.0655243752,
+    "low": 3.8079446626,
+    "high": 4.3231040879,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1999,
+    "value": 4.0595566759,
+    "low": 3.8059099813,
+    "high": 4.3132033706,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2000,
+    "value": 4.0929131247,
+    "low": 3.8419470914,
+    "high": 4.343879158,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2001,
+    "value": 4.0869546793,
+    "low": 3.8447259721,
+    "high": 4.3291833864,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2002,
+    "value": 4.0832092492,
+    "low": 3.846784723,
+    "high": 4.3196337755,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2003,
+    "value": 4.1490503888,
+    "low": 3.9144671482,
+    "high": 4.3836336294,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2004,
+    "value": 4.2117706251,
+    "low": 3.9817464887,
+    "high": 4.4417947614,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2005,
+    "value": 4.2392711675,
+    "low": 4.015108962,
+    "high": 4.463433373,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2006,
+    "value": 4.2689923076,
+    "low": 4.047813488,
+    "high": 4.4901711272,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2007,
+    "value": 4.4015669777,
+    "low": 4.1805151104,
+    "high": 4.622618845,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2008,
+    "value": 4.4197437572,
+    "low": 4.2049089678,
+    "high": 4.6345785467,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2009,
+    "value": 4.4211455601,
+    "low": 4.2124158897,
+    "high": 4.6298752305,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2010,
+    "value": 4.4451319366,
+    "low": 4.2411442248,
+    "high": 4.6491196483,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2011,
+    "value": 4.4728166081,
+    "low": 4.2746317787,
+    "high": 4.6710014374,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2012,
+    "value": 4.4208354654,
+    "low": 4.2319268022,
+    "high": 4.6097441286,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2013,
+    "value": 4.3755425924,
+    "low": 4.1947095346,
+    "high": 4.5563756501,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2014,
+    "value": 4.3666618894,
+    "low": 4.1908611116,
+    "high": 4.5424626673,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2015,
+    "value": 4.3241335166,
+    "low": 4.1510858178,
+    "high": 4.4971812153,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2016,
+    "value": 4.265742026,
+    "low": 4.0966798319,
+    "high": 4.4348042201,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2017,
+    "value": 4.1794246972,
+    "low": 4.0154475867,
+    "high": 4.3434018078,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2018,
+    "value": 4.1777539561,
+    "low": 4.0126035023,
+    "high": 4.3429044098,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2019,
+    "value": 4.1039872804,
+    "low": 3.941057801,
+    "high": 4.2669167598,
+    "line": "United Kingdom",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1950,
+    "value": 4.3754111604,
+    "low": 3.6792128076,
+    "high": 5.0716095132,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1951,
+    "value": 4.227510136,
+    "low": 3.5681868738,
+    "high": 4.8868333983,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1952,
+    "value": 4.1527364001,
+    "low": 3.5150726931,
+    "high": 4.7904001071,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1953,
+    "value": 3.9843913656,
+    "low": 3.4137392781,
+    "high": 4.5550434532,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1954,
+    "value": 3.8514980183,
+    "low": 3.3443178747,
+    "high": 4.3586781619,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1955,
+    "value": 3.6718042541,
+    "low": 3.2205567796,
+    "high": 4.1230517285,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1956,
+    "value": 3.6118279515,
+    "low": 3.2092346579,
+    "high": 4.014421245,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1957,
+    "value": 3.7272849035,
+    "low": 3.3590542923,
+    "high": 4.0955155146,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1958,
+    "value": 3.8218515496,
+    "low": 3.4776786843,
+    "high": 4.1660244148,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1959,
+    "value": 3.9353037477,
+    "low": 3.5937908907,
+    "high": 4.2768166046,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1960,
+    "value": 4.072853899,
+    "low": 3.7346019519,
+    "high": 4.4111058461,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1961,
+    "value": 4.3306497703,
+    "low": 3.9806891041,
+    "high": 4.6806104365,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1962,
+    "value": 4.3843111156,
+    "low": 4.040775607,
+    "high": 4.7278466243,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1963,
+    "value": 4.4851468291,
+    "low": 4.1464297989,
+    "high": 4.8238638593,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1964,
+    "value": 4.5267575345,
+    "low": 4.2008684968,
+    "high": 4.8526465723,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1965,
+    "value": 4.4901801882,
+    "low": 4.1779910501,
+    "high": 4.8023693263,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1966,
+    "value": 4.4200910249,
+    "low": 4.1282241553,
+    "high": 4.7119578946,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1967,
+    "value": 4.5096418887,
+    "low": 4.2269804546,
+    "high": 4.7923033228,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1968,
+    "value": 4.6660014666,
+    "low": 4.3812502677,
+    "high": 4.9507526654,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1969,
+    "value": 4.8792243817,
+    "low": 4.58479419,
+    "high": 5.1736545733,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1970,
+    "value": 5.1149684309,
+    "low": 4.8099746337,
+    "high": 5.419962228,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1971,
+    "value": 5.2901273915,
+    "low": 4.9747735627,
+    "high": 5.6054812203,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1972,
+    "value": 5.2116960798,
+    "low": 4.8937621974,
+    "high": 5.5296299622,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1973,
+    "value": 5.0870493375,
+    "low": 4.7731537682,
+    "high": 5.4009449068,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1974,
+    "value": 4.9803229006,
+    "low": 4.672956166,
+    "high": 5.2876896351,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1975,
+    "value": 4.8727099229,
+    "low": 4.5671615938,
+    "high": 5.1782582521,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1976,
+    "value": 4.6445695609,
+    "low": 4.3488826574,
+    "high": 4.9402564644,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1977,
+    "value": 4.4782910213,
+    "low": 4.1957080997,
+    "high": 4.760873943,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1978,
+    "value": 4.3050936965,
+    "low": 4.0334046345,
+    "high": 4.5767827585,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1979,
+    "value": 4.069275231,
+    "low": 3.8102668531,
+    "high": 4.3282836089,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1980,
+    "value": 3.8722374517,
+    "low": 3.6272262175,
+    "high": 4.117248686,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1981,
+    "value": 3.7342435024,
+    "low": 3.4974500788,
+    "high": 3.9710369259,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1982,
+    "value": 3.6610368603,
+    "low": 3.4298396076,
+    "high": 3.892234113,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1983,
+    "value": 3.6508859725,
+    "low": 3.4219081958,
+    "high": 3.8798637493,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1984,
+    "value": 3.6050321504,
+    "low": 3.38369198,
+    "high": 3.8263723208,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1985,
+    "value": 3.5911135992,
+    "low": 3.3742586049,
+    "high": 3.8079685935,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1986,
+    "value": 3.6152391652,
+    "low": 3.4049573376,
+    "high": 3.8255209929,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1987,
+    "value": 3.6200609718,
+    "low": 3.4200575757,
+    "high": 3.8200643678,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1988,
+    "value": 3.5726151233,
+    "low": 3.3863701575,
+    "high": 3.758860089,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1989,
+    "value": 3.621358371,
+    "low": 3.4430718307,
+    "high": 3.7996449113,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1990,
+    "value": 3.6305692537,
+    "low": 3.4622500059,
+    "high": 3.7988885015,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1991,
+    "value": 3.6315159772,
+    "low": 3.4729042262,
+    "high": 3.7901277282,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1992,
+    "value": 3.6227440758,
+    "low": 3.4725759741,
+    "high": 3.7729121774,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1993,
+    "value": 3.6588419433,
+    "low": 3.5151140034,
+    "high": 3.8025698831,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1994,
+    "value": 3.6443060592,
+    "low": 3.5067837881,
+    "high": 3.7818283303,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1995,
+    "value": 3.6700026709,
+    "low": 3.5348972034,
+    "high": 3.8051081383,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1996,
+    "value": 3.7216036796,
+    "low": 3.5869322096,
+    "high": 3.8562751496,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1997,
+    "value": 3.7542255676,
+    "low": 3.6192232853,
+    "high": 3.8892278499,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1998,
+    "value": 3.7531274493,
+    "low": 3.6189398164,
+    "high": 3.8873150822,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1999,
+    "value": 3.7783012154,
+    "low": 3.645214505,
+    "high": 3.9113879258,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2000,
+    "value": 3.8344772266,
+    "low": 3.7033503774,
+    "high": 3.9656040758,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2001,
+    "value": 3.8407948583,
+    "low": 3.7136058544,
+    "high": 3.9679838623,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2002,
+    "value": 3.9178521071,
+    "low": 3.7914380423,
+    "high": 4.0442661718,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2003,
+    "value": 3.955859182,
+    "low": 3.8314086882,
+    "high": 4.0803096759,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2004,
+    "value": 4.0534308566,
+    "low": 3.9292717083,
+    "high": 4.177590005,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2005,
+    "value": 4.1166256145,
+    "low": 3.9926692356,
+    "high": 4.2405819933,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2006,
+    "value": 4.2203019065,
+    "low": 4.0958591991,
+    "high": 4.344744614,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2007,
+    "value": 4.2649026344,
+    "low": 4.1413748129,
+    "high": 4.388430456,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2008,
+    "value": 4.3437694829,
+    "low": 4.2195801624,
+    "high": 4.4679588034,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2009,
+    "value": 4.3323233598,
+    "low": 4.2106732634,
+    "high": 4.4539734562,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2010,
+    "value": 4.3242592509,
+    "low": 4.2055939773,
+    "high": 4.4429245245,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2011,
+    "value": 4.3048218097,
+    "low": 4.1881075083,
+    "high": 4.421536111,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2012,
+    "value": 4.273947299,
+    "low": 4.1594664216,
+    "high": 4.3884281764,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2013,
+    "value": 4.2358567828,
+    "low": 4.1256348517,
+    "high": 4.3460787138,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2014,
+    "value": 4.2250041071,
+    "low": 4.1160055418,
+    "high": 4.3340026725,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2015,
+    "value": 4.1868152404,
+    "low": 4.0800806905,
+    "high": 4.2935497903,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2016,
+    "value": 4.1068107715,
+    "low": 4.0031836149,
+    "high": 4.2104379282,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2017,
+    "value": 4.0537907808,
+    "low": 3.9525599673,
+    "high": 4.1550215943,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2018,
+    "value": 4.0223500484,
+    "low": 3.921209099,
+    "high": 4.1234909977,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2019,
+    "value": 3.9642134109,
+    "low": 3.8649519215,
+    "high": 4.0634749002,
+    "line": "United States",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1952,
+    "value": 15.4268359268,
+    "low": 9.166705287,
+    "high": 21.6869665667,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1953,
+    "value": 16.5059067616,
+    "low": 10.5424237128,
+    "high": 22.4693898105,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1954,
+    "value": 16.4025154646,
+    "low": 11.021934145,
+    "high": 21.7830967842,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1955,
+    "value": 17.6381433576,
+    "low": 12.548923286,
+    "high": 22.7273634293,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1956,
+    "value": 16.7367019162,
+    "low": 12.6616039425,
+    "high": 20.8117998899,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1957,
+    "value": 15.5101617897,
+    "low": 12.281044736,
+    "high": 18.7392788433,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1958,
+    "value": 14.0078955523,
+    "low": 11.3757668044,
+    "high": 16.6400243003,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1959,
+    "value": 13.8342261001,
+    "low": 11.3486529423,
+    "high": 16.3197992579,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1960,
+    "value": 12.3753783526,
+    "low": 10.2837333358,
+    "high": 14.4670233693,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1961,
+    "value": 11.7117433414,
+    "low": 9.8063611357,
+    "high": 13.6171255471,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1962,
+    "value": 11.1053807139,
+    "low": 9.3854936151,
+    "high": 12.8252678127,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1963,
+    "value": 10.4614588219,
+    "low": 8.9877859751,
+    "high": 11.9351316688,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1964,
+    "value": 9.5530789596,
+    "low": 8.3371987212,
+    "high": 10.7689591981,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1965,
+    "value": 10.1732224936,
+    "low": 9.120342532,
+    "high": 11.2261024553,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1966,
+    "value": 11.7894768911,
+    "low": 10.821800492,
+    "high": 12.7571532902,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1967,
+    "value": 13.6058222379,
+    "low": 12.6340552629,
+    "high": 14.5775892129,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1968,
+    "value": 15.3073776448,
+    "low": 14.3277559067,
+    "high": 16.2869993829,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1969,
+    "value": 17.1762335802,
+    "low": 16.1979312472,
+    "high": 18.1545359131,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1970,
+    "value": 17.3820748659,
+    "low": 16.4122222626,
+    "high": 18.3519274692,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1971,
+    "value": 16.9982574299,
+    "low": 16.0557872067,
+    "high": 17.940727653,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1972,
+    "value": 16.3350134706,
+    "low": 15.4221631862,
+    "high": 17.2478637549,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1973,
+    "value": 15.5517576967,
+    "low": 14.6489957886,
+    "high": 16.4545196048,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1974,
+    "value": 14.050704099,
+    "low": 13.1877549949,
+    "high": 14.9136532031,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1975,
+    "value": 13.0833748019,
+    "low": 12.2703781783,
+    "high": 13.8963714255,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1976,
+    "value": 12.4029470805,
+    "low": 11.6257524319,
+    "high": 13.1801417292,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1977,
+    "value": 11.4677945604,
+    "low": 10.7458263222,
+    "high": 12.1897627986,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1978,
+    "value": 10.5702353951,
+    "low": 9.9174752725,
+    "high": 11.2229955177,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1979,
+    "value": 10.0991109447,
+    "low": 9.5043482315,
+    "high": 10.6938736578,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1980,
+    "value": 9.849293544,
+    "low": 9.2944192135,
+    "high": 10.4041678744,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1981,
+    "value": 9.6109892066,
+    "low": 9.084990006,
+    "high": 10.1369884073,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1982,
+    "value": 9.8823101209,
+    "low": 9.3606797342,
+    "high": 10.4039405076,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1983,
+    "value": 10.265985937,
+    "low": 9.732190783,
+    "high": 10.7997810911,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1984,
+    "value": 10.5289946595,
+    "low": 9.9862216076,
+    "high": 11.0717677115,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1985,
+    "value": 10.8338195514,
+    "low": 10.2745450084,
+    "high": 11.3930940945,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1986,
+    "value": 11.0790260021,
+    "low": 10.5126048681,
+    "high": 11.645447136,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1987,
+    "value": 11.258008351,
+    "low": 10.6909812436,
+    "high": 11.8250354585,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1988,
+    "value": 11.4407520039,
+    "low": 10.8705217078,
+    "high": 12.0109823,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1989,
+    "value": 11.7644764392,
+    "low": 11.1942639023,
+    "high": 12.3346889761,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1990,
+    "value": 11.8912439092,
+    "low": 11.3318317694,
+    "high": 12.450656049,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1991,
+    "value": 12.1954261929,
+    "low": 11.6335856981,
+    "high": 12.7572666877,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1992,
+    "value": 12.4578512885,
+    "low": 11.8950090174,
+    "high": 13.0206935597,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1993,
+    "value": 12.4407475983,
+    "low": 11.8948493982,
+    "high": 12.9866457985,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1994,
+    "value": 12.2491381231,
+    "low": 11.7185964229,
+    "high": 12.7796798233,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1995,
+    "value": 12.1340096707,
+    "low": 11.6175017254,
+    "high": 12.6505176161,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1996,
+    "value": 11.9021891602,
+    "low": 11.4044763451,
+    "high": 12.3999019754,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1997,
+    "value": 11.9254065203,
+    "low": 11.4339163168,
+    "high": 12.4168967238,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1998,
+    "value": 11.9476849371,
+    "low": 11.4610546564,
+    "high": 12.4343152178,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1999,
+    "value": 11.964712087,
+    "low": 11.4855565309,
+    "high": 12.4438676431,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2000,
+    "value": 12.0917458526,
+    "low": 11.61575363,
+    "high": 12.5677380751,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2001,
+    "value": 12.2900533012,
+    "low": 11.8211672607,
+    "high": 12.7589393416,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2002,
+    "value": 11.866888549,
+    "low": 11.420669856,
+    "high": 12.3131072421,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2003,
+    "value": 11.8104580827,
+    "low": 11.3767640953,
+    "high": 12.2441520701,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2004,
+    "value": 11.7321000922,
+    "low": 11.31192083,
+    "high": 12.1522793545,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2005,
+    "value": 11.6991940542,
+    "low": 11.2915862162,
+    "high": 12.1068018921,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2006,
+    "value": 11.5909957136,
+    "low": 11.1945333826,
+    "high": 11.9874580446,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2007,
+    "value": 11.8883811569,
+    "low": 11.4971538275,
+    "high": 12.2796084863,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2008,
+    "value": 12.0759919955,
+    "low": 11.6917116194,
+    "high": 12.4602723716,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2009,
+    "value": 12.2042408885,
+    "low": 11.8275245923,
+    "high": 12.5809571846,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2010,
+    "value": 12.4390184484,
+    "low": 12.0691862893,
+    "high": 12.8088506075,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2011,
+    "value": 12.5568657886,
+    "low": 12.198407723,
+    "high": 12.9153238542,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2012,
+    "value": 12.5327638346,
+    "low": 12.185737748,
+    "high": 12.8797899213,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2013,
+    "value": 12.2945349361,
+    "low": 11.9625128352,
+    "high": 12.6265570371,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2014,
+    "value": 12.1279805721,
+    "low": 11.8058708851,
+    "high": 12.4500902592,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2015,
+    "value": 11.7721067085,
+    "low": 11.4588420766,
+    "high": 12.0853713405,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2016,
+    "value": 11.4275347447,
+    "low": 11.1230416859,
+    "high": 11.7320278035,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2017,
+    "value": 11.1654208082,
+    "low": 10.8695128379,
+    "high": 11.4613287785,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2018,
+    "value": 11.0971236839,
+    "low": 10.801178829,
+    "high": 11.3930685388,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2019,
+    "value": 10.9496549136,
+    "low": 10.657486371,
+    "high": 11.2418234562,
+    "line": "United Kingdom",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1950,
+    "value": 12.7913526888,
+    "low": 11.5612170568,
+    "high": 14.0214883209,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1951,
+    "value": 12.1238762737,
+    "low": 10.9649243155,
+    "high": 13.282828232,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1952,
+    "value": 11.9689889742,
+    "low": 10.8566947845,
+    "high": 13.0812831638,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1953,
+    "value": 11.678353166,
+    "low": 10.6283606911,
+    "high": 12.7283456409,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1954,
+    "value": 11.4306862078,
+    "low": 10.4892431285,
+    "high": 12.3721292871,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1955,
+    "value": 10.7669502589,
+    "low": 9.9578897085,
+    "high": 11.5760108093,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1956,
+    "value": 10.8237099226,
+    "low": 10.0868177572,
+    "high": 11.5606020879,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1957,
+    "value": 10.866537823,
+    "low": 10.1968771177,
+    "high": 11.5361985282,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1958,
+    "value": 10.9375072577,
+    "low": 10.326104797,
+    "high": 11.5489097184,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1959,
+    "value": 10.9753193502,
+    "low": 10.3823860023,
+    "high": 11.5682526981,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1960,
+    "value": 10.9894187283,
+    "low": 10.4146327197,
+    "high": 11.5642047368,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1961,
+    "value": 11.1778442573,
+    "low": 10.6111960077,
+    "high": 11.7444925068,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1962,
+    "value": 11.0340020392,
+    "low": 10.4821639929,
+    "high": 11.5858400854,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1963,
+    "value": 10.8137808821,
+    "low": 10.2850968226,
+    "high": 11.3424649415,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1964,
+    "value": 10.6286514142,
+    "low": 10.1306259051,
+    "high": 11.1266769234,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1965,
+    "value": 10.7380432248,
+    "low": 10.2528334863,
+    "high": 11.2232529633,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1966,
+    "value": 10.8292051675,
+    "low": 10.3627651761,
+    "high": 11.2956451589,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1967,
+    "value": 11.0779929011,
+    "low": 10.6239757031,
+    "high": 11.5320100992,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1968,
+    "value": 11.6171244291,
+    "low": 11.1586613106,
+    "high": 12.0755875477,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1969,
+    "value": 12.0515580661,
+    "low": 11.5847523378,
+    "high": 12.5183637944,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1970,
+    "value": 12.2795633577,
+    "low": 11.8099241795,
+    "high": 12.7492025359,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1971,
+    "value": 12.25317253,
+    "low": 11.780307039,
+    "high": 12.7260380211,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1972,
+    "value": 12.1083351263,
+    "low": 11.6267831256,
+    "high": 12.589887127,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1973,
+    "value": 11.8690894545,
+    "low": 11.389138716,
+    "high": 12.349040193,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1974,
+    "value": 11.7070470868,
+    "low": 11.2285853838,
+    "high": 12.1855087899,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1975,
+    "value": 11.393108275,
+    "low": 10.9151996183,
+    "high": 11.8710169318,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1976,
+    "value": 11.169181572,
+    "low": 10.6927571891,
+    "high": 11.645605955,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1977,
+    "value": 10.8792970673,
+    "low": 10.4136623862,
+    "high": 11.3449317483,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1978,
+    "value": 10.255246198,
+    "low": 9.8102208764,
+    "high": 10.7002715195,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1979,
+    "value": 9.7542828383,
+    "low": 9.3260250182,
+    "high": 10.1825406584,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1980,
+    "value": 9.3363594305,
+    "low": 8.9255206632,
+    "high": 9.7471981978,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1981,
+    "value": 8.8818667382,
+    "low": 8.4896438057,
+    "high": 9.2740896707,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1982,
+    "value": 8.683186796,
+    "low": 8.3057847102,
+    "high": 9.0605888818,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1983,
+    "value": 8.6884811937,
+    "low": 8.3160780232,
+    "high": 9.0608843642,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1984,
+    "value": 8.7167004351,
+    "low": 8.3550511064,
+    "high": 9.0783497638,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1985,
+    "value": 8.8570964418,
+    "low": 8.5005903088,
+    "high": 9.2136025748,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1986,
+    "value": 9.0236537205,
+    "low": 8.6747377104,
+    "high": 9.3725697305,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1987,
+    "value": 9.1062246222,
+    "low": 8.7699809861,
+    "high": 9.4424682582,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1988,
+    "value": 9.3449406841,
+    "low": 9.0169778627,
+    "high": 9.6729035054,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1989,
+    "value": 9.53616359,
+    "low": 9.2177285365,
+    "high": 9.8545986435,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1990,
+    "value": 9.6423611008,
+    "low": 9.3376406682,
+    "high": 9.9470815335,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1991,
+    "value": 9.8433873926,
+    "low": 9.5509237286,
+    "high": 10.1358510566,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1992,
+    "value": 9.8925960651,
+    "low": 9.6152230158,
+    "high": 10.1699691145,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1993,
+    "value": 9.8324333029,
+    "low": 9.5725764224,
+    "high": 10.0922901834,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1994,
+    "value": 9.7359131648,
+    "low": 9.4873537382,
+    "high": 9.9844725914,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1995,
+    "value": 9.7706880966,
+    "low": 9.5266180975,
+    "high": 10.0147580957,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1996,
+    "value": 9.7491934892,
+    "low": 9.5090596373,
+    "high": 9.9893273411,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1997,
+    "value": 9.7561989034,
+    "low": 9.5165942383,
+    "high": 9.9958035684,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1998,
+    "value": 9.7252481628,
+    "low": 9.4873104306,
+    "high": 9.9631858949,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1999,
+    "value": 9.8138501517,
+    "low": 9.577249441,
+    "high": 10.0504508624,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2000,
+    "value": 9.9027596796,
+    "low": 9.6715454764,
+    "high": 10.1339738827,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2001,
+    "value": 9.8743571147,
+    "low": 9.6501766807,
+    "high": 10.0985375486,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2002,
+    "value": 10.0557034531,
+    "low": 9.8325726808,
+    "high": 10.2788342254,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2003,
+    "value": 10.1456397645,
+    "low": 9.9251532697,
+    "high": 10.3661262593,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2004,
+    "value": 10.3307990392,
+    "low": 10.1127796455,
+    "high": 10.548818433,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2005,
+    "value": 10.4872847574,
+    "low": 10.2709705884,
+    "high": 10.7035989265,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2006,
+    "value": 10.7923074465,
+    "low": 10.5741954884,
+    "high": 11.0104194046,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2007,
+    "value": 10.9490809207,
+    "low": 10.7317499065,
+    "high": 11.166411935,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2008,
+    "value": 11.2193335216,
+    "low": 11.0003787671,
+    "high": 11.438288276,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2009,
+    "value": 11.2014896761,
+    "low": 10.9864006745,
+    "high": 11.4165786776,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2010,
+    "value": 11.2108797064,
+    "low": 10.9990639481,
+    "high": 11.4226954647,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2011,
+    "value": 11.1167653392,
+    "low": 10.9098236258,
+    "high": 11.3237070527,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2012,
+    "value": 10.9374683718,
+    "low": 10.7355228027,
+    "high": 11.1394139409,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2013,
+    "value": 10.7055309754,
+    "low": 10.5120286442,
+    "high": 10.8990333067,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2014,
+    "value": 10.5118448989,
+    "low": 10.3216051846,
+    "high": 10.7020846131,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2015,
+    "value": 10.2691176949,
+    "low": 10.0836737297,
+    "high": 10.4545616601,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2016,
+    "value": 9.9954601031,
+    "low": 9.8145813464,
+    "high": 10.1763388598,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2017,
+    "value": 9.7776459138,
+    "low": 9.6014863605,
+    "high": 9.9538054671,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2018,
+    "value": 9.6588610187,
+    "low": 9.4827231419,
+    "high": 9.8349988955,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2019,
+    "value": 9.5743375661,
+    "low": 9.4004393034,
+    "high": 9.7482358288,
+    "line": "United States",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1952,
+    "value": 8.9532145782,
+    "low": 5.6230820969,
+    "high": 12.2833470596,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1953,
+    "value": 9.4993146034,
+    "low": 6.1495695386,
+    "high": 12.8490596682,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1954,
+    "value": 10.3850870418,
+    "low": 7.1284294946,
+    "high": 13.6417445891,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1955,
+    "value": 11.7582989277,
+    "low": 8.4358866984,
+    "high": 15.0807111571,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1956,
+    "value": 11.6972628917,
+    "low": 8.7686436597,
+    "high": 14.6258821237,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1957,
+    "value": 10.6550217995,
+    "low": 8.3281349134,
+    "high": 12.9819086856,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1958,
+    "value": 10.5533266783,
+    "low": 8.556878916,
+    "high": 12.5497744405,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1959,
+    "value": 9.4611586558,
+    "low": 7.7501594605,
+    "high": 11.1721578512,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1960,
+    "value": 9.133282009,
+    "low": 7.584503698,
+    "high": 10.68206032,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1961,
+    "value": 8.6378195741,
+    "low": 7.2775013205,
+    "high": 9.9981378276,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1962,
+    "value": 8.3747231084,
+    "low": 7.1284875282,
+    "high": 9.6209586887,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1963,
+    "value": 7.5613445496,
+    "low": 6.5610655598,
+    "high": 8.5616235394,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1964,
+    "value": 7.5650994352,
+    "low": 6.7209785781,
+    "high": 8.4092202922,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1965,
+    "value": 7.8385595801,
+    "low": 7.1438785781,
+    "high": 8.533240582,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1966,
+    "value": 8.6036420109,
+    "low": 7.9536121267,
+    "high": 9.2536718951,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1967,
+    "value": 8.9345252077,
+    "low": 8.315765267,
+    "high": 9.5532851483,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1968,
+    "value": 9.4141676001,
+    "low": 8.7993474264,
+    "high": 10.0289877738,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1969,
+    "value": 9.6141484585,
+    "low": 9.0242620515,
+    "high": 10.2040348655,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1970,
+    "value": 9.3194804459,
+    "low": 8.757838112,
+    "high": 9.8811227798,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1971,
+    "value": 9.2215137164,
+    "low": 8.6787833847,
+    "high": 9.7642440481,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1972,
+    "value": 9.0674024549,
+    "low": 8.5417256216,
+    "high": 9.5930792881,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1973,
+    "value": 9.0877092676,
+    "low": 8.5520234347,
+    "high": 9.6233951005,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1974,
+    "value": 8.9125778229,
+    "low": 8.3776470965,
+    "high": 9.4475085493,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1975,
+    "value": 8.7869163719,
+    "low": 8.2703115854,
+    "high": 9.3035211584,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1976,
+    "value": 8.7235611681,
+    "low": 8.220544101,
+    "high": 9.2265782353,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1977,
+    "value": 8.8034827416,
+    "low": 8.3036779613,
+    "high": 9.303287522,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1978,
+    "value": 8.6005127769,
+    "low": 8.1361567402,
+    "high": 9.0648688137,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1979,
+    "value": 8.5043299742,
+    "low": 8.075504285,
+    "high": 8.9331556633,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1980,
+    "value": 8.3036348078,
+    "low": 7.8952061037,
+    "high": 8.712063512,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1981,
+    "value": 7.9331477281,
+    "low": 7.5473060307,
+    "high": 8.3189894256,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1982,
+    "value": 7.5651069434,
+    "low": 7.2022608715,
+    "high": 7.9279530152,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1983,
+    "value": 7.2892364365,
+    "low": 6.9351350645,
+    "high": 7.6433378085,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1984,
+    "value": 7.0639886289,
+    "low": 6.7137796793,
+    "high": 7.4141975785,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1985,
+    "value": 6.8782691723,
+    "low": 6.5365826416,
+    "high": 7.2199557029,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1986,
+    "value": 6.9122309025,
+    "low": 6.5692062893,
+    "high": 7.2552555157,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1987,
+    "value": 6.9316033048,
+    "low": 6.5902098881,
+    "high": 7.2729967214,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1988,
+    "value": 6.9299486685,
+    "low": 6.5901903301,
+    "high": 7.2697070069,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1989,
+    "value": 6.8863612143,
+    "low": 6.5541957372,
+    "high": 7.2185266914,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1990,
+    "value": 6.7624879801,
+    "low": 6.4367054631,
+    "high": 7.0882704971,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1991,
+    "value": 6.6813888884,
+    "low": 6.3632183561,
+    "high": 6.9995594206,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1992,
+    "value": 6.70906919,
+    "low": 6.392442748,
+    "high": 7.025695632,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1993,
+    "value": 6.8581407094,
+    "low": 6.5446693437,
+    "high": 7.1716120752,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1994,
+    "value": 6.9691518915,
+    "low": 6.6568610664,
+    "high": 7.2814427166,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1995,
+    "value": 7.1314105209,
+    "low": 6.8211065551,
+    "high": 7.4417144867,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1996,
+    "value": 7.1332082211,
+    "low": 6.8300986712,
+    "high": 7.4363177711,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1997,
+    "value": 7.1716130651,
+    "low": 6.8726302119,
+    "high": 7.4705959183,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1998,
+    "value": 7.0378517896,
+    "low": 6.7475045193,
+    "high": 7.32819906,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1999,
+    "value": 6.9444631063,
+    "low": 6.6597289487,
+    "high": 7.2291972639,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2000,
+    "value": 6.8855080266,
+    "low": 6.6073485925,
+    "high": 7.1636674607,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2001,
+    "value": 6.8696192663,
+    "low": 6.5992615397,
+    "high": 7.1399769929,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2002,
+    "value": 6.7942872294,
+    "low": 6.5321675156,
+    "high": 7.0564069431,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2003,
+    "value": 6.8356749329,
+    "low": 6.578175251,
+    "high": 7.0931746147,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2004,
+    "value": 6.9443096818,
+    "low": 6.692582773,
+    "high": 7.1960365906,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2005,
+    "value": 7.1020098434,
+    "low": 6.8525916931,
+    "high": 7.3514279936,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2006,
+    "value": 7.1816340592,
+    "low": 6.9347411163,
+    "high": 7.4285270021,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2007,
+    "value": 7.3195375763,
+    "low": 7.0743599392,
+    "high": 7.5647152135,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2008,
+    "value": 7.2780499479,
+    "low": 7.0383520909,
+    "high": 7.5177478049,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2009,
+    "value": 7.1450925194,
+    "low": 6.9138716428,
+    "high": 7.3763133961,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2010,
+    "value": 6.9255636789,
+    "low": 6.7045737352,
+    "high": 7.1465536225,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2011,
+    "value": 6.7350213512,
+    "low": 6.5259039609,
+    "high": 6.9441387416,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2012,
+    "value": 6.4712212305,
+    "low": 6.2762862509,
+    "high": 6.6661562101,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2013,
+    "value": 6.4139914237,
+    "low": 6.2280080739,
+    "high": 6.5999747735,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2014,
+    "value": 6.3194380181,
+    "low": 6.1397604435,
+    "high": 6.4991155927,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2015,
+    "value": 6.3468606578,
+    "low": 6.1696617664,
+    "high": 6.5240595493,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2016,
+    "value": 6.4154480618,
+    "low": 6.2394954079,
+    "high": 6.5914007157,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2017,
+    "value": 6.5793922038,
+    "low": 6.4032112695,
+    "high": 6.7555731382,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2018,
+    "value": 6.6118854232,
+    "low": 6.4350585784,
+    "high": 6.7887122679,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2019,
+    "value": 6.7228472559,
+    "low": 6.5457466453,
+    "high": 6.8999478666,
+    "line": "United Kingdom",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1950,
+    "value": 9.9267105363,
+    "low": 9.0346046382,
+    "high": 10.8188164345,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1951,
+    "value": 9.6657478032,
+    "low": 8.8148250988,
+    "high": 10.5166705076,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1952,
+    "value": 9.4337186907,
+    "low": 8.6214941655,
+    "high": 10.245943216,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1953,
+    "value": 8.7842612665,
+    "low": 8.0555817848,
+    "high": 9.5129407483,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1954,
+    "value": 8.6989129256,
+    "low": 8.0342555742,
+    "high": 9.363570277,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1955,
+    "value": 8.5305474875,
+    "low": 7.9404114551,
+    "high": 9.1206835199,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1956,
+    "value": 8.3148892723,
+    "low": 7.789730365,
+    "high": 8.8400481796,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1957,
+    "value": 8.2917384736,
+    "low": 7.8179477522,
+    "high": 8.7655291949,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1958,
+    "value": 8.1928256467,
+    "low": 7.7604169201,
+    "high": 8.6252343733,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1959,
+    "value": 8.0002210556,
+    "low": 7.595654321,
+    "high": 8.4047877902,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1960,
+    "value": 7.947939612,
+    "low": 7.5677416235,
+    "high": 8.3281376006,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1961,
+    "value": 7.9885022417,
+    "low": 7.6184635,
+    "high": 8.3585409833,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1962,
+    "value": 8.0418204405,
+    "low": 7.6800453222,
+    "high": 8.4035955587,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1963,
+    "value": 8.0339487805,
+    "low": 7.6848363859,
+    "high": 8.3830611752,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1964,
+    "value": 8.0454946365,
+    "low": 7.710239635,
+    "high": 8.3807496379,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1965,
+    "value": 8.1005420088,
+    "low": 7.772003119,
+    "high": 8.4290808986,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1966,
+    "value": 8.2683195394,
+    "low": 7.9462107143,
+    "high": 8.5904283644,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1967,
+    "value": 8.3993474204,
+    "low": 8.0847223171,
+    "high": 8.7139725236,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1968,
+    "value": 8.692080631,
+    "low": 8.3775995531,
+    "high": 9.0065617089,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1969,
+    "value": 8.9118733675,
+    "low": 8.5946962756,
+    "high": 9.2290504594,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1970,
+    "value": 9.1682532926,
+    "low": 8.8471697655,
+    "high": 9.4893368197,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1971,
+    "value": 9.2814597069,
+    "low": 8.9574595717,
+    "high": 9.605459842,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1972,
+    "value": 9.3287344758,
+    "low": 8.9981187278,
+    "high": 9.6593502237,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1973,
+    "value": 9.3914441033,
+    "low": 9.0549721239,
+    "high": 9.7279160827,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1974,
+    "value": 9.383529707,
+    "low": 9.0482229718,
+    "high": 9.7188364422,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1975,
+    "value": 9.1969042101,
+    "low": 8.8632588679,
+    "high": 9.5305495523,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1976,
+    "value": 9.0240793468,
+    "low": 8.6948804165,
+    "high": 9.3532782771,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1977,
+    "value": 8.7737313219,
+    "low": 8.4542057376,
+    "high": 9.0932569062,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1978,
+    "value": 8.4745490529,
+    "low": 8.1662920643,
+    "high": 8.7828060416,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1979,
+    "value": 8.260788212,
+    "low": 7.9585010865,
+    "high": 8.5630753376,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1980,
+    "value": 8.1500687661,
+    "low": 7.8522766398,
+    "high": 8.4478608924,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1981,
+    "value": 7.9475076368,
+    "low": 7.6542031787,
+    "high": 8.2408120949,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1982,
+    "value": 7.7468265176,
+    "low": 7.460082144,
+    "high": 8.0335708911,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1983,
+    "value": 7.5378102273,
+    "low": 7.2573971354,
+    "high": 7.8182233192,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1984,
+    "value": 7.4031404241,
+    "low": 7.130983275,
+    "high": 7.6752975732,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1985,
+    "value": 7.2919451716,
+    "low": 7.0273662085,
+    "high": 7.5565241347,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1986,
+    "value": 7.2300225288,
+    "low": 6.9755858346,
+    "high": 7.484459223,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1987,
+    "value": 7.2239175066,
+    "low": 6.9804746309,
+    "high": 7.4673603824,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1988,
+    "value": 7.2609276692,
+    "low": 7.0268273419,
+    "high": 7.4950279966,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1989,
+    "value": 7.2617379722,
+    "low": 7.0386079221,
+    "high": 7.4848680223,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1990,
+    "value": 7.2592505407,
+    "low": 7.0486027342,
+    "high": 7.4698983471,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1991,
+    "value": 7.2923699385,
+    "low": 7.0930646533,
+    "high": 7.4916752237,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1992,
+    "value": 7.3309629893,
+    "low": 7.1422848445,
+    "high": 7.5196411342,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1993,
+    "value": 7.3372128463,
+    "low": 7.1594772993,
+    "high": 7.5149483933,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1994,
+    "value": 7.3541736604,
+    "low": 7.1814899308,
+    "high": 7.52685739,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1995,
+    "value": 7.3548188052,
+    "low": 7.184281502,
+    "high": 7.5253561084,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1996,
+    "value": 7.2750319881,
+    "low": 7.1078858261,
+    "high": 7.4421781501,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1997,
+    "value": 7.1815491053,
+    "low": 7.0158411923,
+    "high": 7.3472570183,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1998,
+    "value": 7.1207744803,
+    "low": 6.955763525,
+    "high": 7.2857854356,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1999,
+    "value": 7.031363363,
+    "low": 6.8701489349,
+    "high": 7.192577791,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2000,
+    "value": 7.028381502,
+    "low": 6.8718292274,
+    "high": 7.1849337766,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2001,
+    "value": 7.0325522625,
+    "low": 6.8801263171,
+    "high": 7.184978208,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2002,
+    "value": 7.0468684378,
+    "low": 6.8975346519,
+    "high": 7.1962022237,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2003,
+    "value": 7.044312653,
+    "low": 6.8971691872,
+    "high": 7.1914561187,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2004,
+    "value": 7.0791203895,
+    "low": 6.9341689898,
+    "high": 7.2240717892,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2005,
+    "value": 6.9998857655,
+    "low": 6.85808425,
+    "high": 7.141687281,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2006,
+    "value": 6.988767948,
+    "low": 6.84865245,
+    "high": 7.128883446,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2007,
+    "value": 6.9664402766,
+    "low": 6.8280027469,
+    "high": 7.1048778063,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2008,
+    "value": 6.9718000032,
+    "low": 6.8353763669,
+    "high": 7.1082236395,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2009,
+    "value": 6.965710785,
+    "low": 6.8314761674,
+    "high": 7.0999454026,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2010,
+    "value": 6.9462518386,
+    "low": 6.8156369226,
+    "high": 7.0768667547,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2011,
+    "value": 6.9193023062,
+    "low": 6.7917160726,
+    "high": 7.0468885398,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2012,
+    "value": 6.8378171467,
+    "low": 6.7134026994,
+    "high": 6.962231594,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2013,
+    "value": 6.7939082964,
+    "low": 6.6734483916,
+    "high": 6.9143682013,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2014,
+    "value": 6.7297670789,
+    "low": 6.611844636,
+    "high": 6.8476895217,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2015,
+    "value": 6.7144488189,
+    "low": 6.5976401472,
+    "high": 6.8312574905,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2016,
+    "value": 6.7095922561,
+    "low": 6.5939338317,
+    "high": 6.8252506804,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2017,
+    "value": 6.7456995421,
+    "low": 6.6311357345,
+    "high": 6.8602633497,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2018,
+    "value": 6.7368040576,
+    "low": 6.6217844097,
+    "high": 6.8518237055,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2019,
+    "value": 6.7407496896,
+    "low": 6.6260374066,
+    "high": 6.8554619725,
+    "line": "United States",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1950,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1951,
+    "value": null,
+    "low": null,
+    "high": null,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1952,
+    "value": 1.0337496587,
+    "low": 0.7953087418,
+    "high": 1.2721905757,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1953,
+    "value": 1.032192978,
+    "low": 0.826675761,
+    "high": 1.2377101951,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1954,
+    "value": 1.0191245482,
+    "low": 0.8424637205,
+    "high": 1.1957853758,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1955,
+    "value": 1.0244104971,
+    "low": 0.8589539902,
+    "high": 1.189867004,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1956,
+    "value": 0.9875186052,
+    "low": 0.9060607656,
+    "high": 1.0689764448,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1957,
+    "value": 0.9627766805,
+    "low": 0.8981559816,
+    "high": 1.0273973793,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1958,
+    "value": 0.9446893118,
+    "low": 0.8928126679,
+    "high": 0.9965659558,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1959,
+    "value": 0.9684045732,
+    "low": 0.8775979445,
+    "high": 1.059211202,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1960,
+    "value": 0.9734486659,
+    "low": 0.8692214322,
+    "high": 1.0776758996,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1961,
+    "value": 0.9735974385,
+    "low": 0.866904172,
+    "high": 1.080290705,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1962,
+    "value": 1.0089007411,
+    "low": 0.8684243337,
+    "high": 1.1493771485,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1963,
+    "value": 1.0294672844,
+    "low": 0.8679584947,
+    "high": 1.1909760741,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1964,
+    "value": 1.0225670424,
+    "low": 0.8862293778,
+    "high": 1.1589047071,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1965,
+    "value": 1.0747757938,
+    "low": 0.93096203,
+    "high": 1.2185895577,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1966,
+    "value": 1.1678221712,
+    "low": 0.9937697599,
+    "high": 1.3418745826,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1967,
+    "value": 1.2217475375,
+    "low": 1.0551425513,
+    "high": 1.3883525237,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1968,
+    "value": 1.4006078259,
+    "low": 1.2069270356,
+    "high": 1.5942886161,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1969,
+    "value": 1.7022994141,
+    "low": 1.4595733727,
+    "high": 1.9450254555,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1970,
+    "value": 1.9116903788,
+    "low": 1.6229054026,
+    "high": 2.200475355,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1971,
+    "value": 1.9982969212,
+    "low": 1.6957631736,
+    "high": 2.3008306688,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1972,
+    "value": 2.1223011218,
+    "low": 1.7900116389,
+    "high": 2.4545906047,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1973,
+    "value": 2.0710705816,
+    "low": 1.7407733118,
+    "high": 2.4013678513,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1974,
+    "value": 1.8423496649,
+    "low": 1.5479012878,
+    "high": 2.1367980419,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1975,
+    "value": 1.6946751194,
+    "low": 1.4378787284,
+    "high": 1.9514715104,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1976,
+    "value": 1.6585974581,
+    "low": 1.4130859085,
+    "high": 1.9041090076,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1977,
+    "value": 1.5998550861,
+    "low": 1.3763403792,
+    "high": 1.823369793,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1978,
+    "value": 1.6166250367,
+    "low": 1.4059842187,
+    "high": 1.8272658546,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1979,
+    "value": 1.7113860553,
+    "low": 1.4952283046,
+    "high": 1.9275438059,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1980,
+    "value": 1.7490156396,
+    "low": 1.5399719981,
+    "high": 1.958059281,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1981,
+    "value": 1.7723936914,
+    "low": 1.5683739086,
+    "high": 1.9764134742,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1982,
+    "value": 1.8341864312,
+    "low": 1.6230556317,
+    "high": 2.0453172306,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1983,
+    "value": 1.9268464976,
+    "low": 1.6997995905,
+    "high": 2.1538934048,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1984,
+    "value": 1.9545385967,
+    "low": 1.7268716594,
+    "high": 2.182205534,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1985,
+    "value": 2.0498060744,
+    "low": 1.8035639513,
+    "high": 2.2960481976,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1986,
+    "value": 2.1843033024,
+    "low": 1.9170552902,
+    "high": 2.4515513145,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1987,
+    "value": 2.3119617375,
+    "low": 2.0305680788,
+    "high": 2.5933553962,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1988,
+    "value": 2.4702219579,
+    "low": 2.1755960146,
+    "high": 2.7648479013,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1989,
+    "value": 2.6301486978,
+    "low": 2.3190759435,
+    "high": 2.9412214522,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1990,
+    "value": 2.7019167751,
+    "low": 2.388452602,
+    "high": 3.0153809481,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1991,
+    "value": 2.7040798121,
+    "low": 2.3949810967,
+    "high": 3.0131785275,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1992,
+    "value": 2.6288719024,
+    "low": 2.333680609,
+    "high": 2.9240631958,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1993,
+    "value": 2.4136278563,
+    "low": 2.1505567195,
+    "high": 2.6766989932,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1994,
+    "value": 2.2319773518,
+    "low": 1.9928019284,
+    "high": 2.4711527752,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1995,
+    "value": 2.0896445357,
+    "low": 1.8711419375,
+    "high": 2.3081471339,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1996,
+    "value": 1.967513776,
+    "low": 1.7679981862,
+    "high": 2.1670293657,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1997,
+    "value": 1.9035192777,
+    "low": 1.7146213184,
+    "high": 2.092417237,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1998,
+    "value": 1.9169304048,
+    "low": 1.7294459239,
+    "high": 2.1044148856,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1999,
+    "value": 1.9137898235,
+    "low": 1.7287416552,
+    "high": 2.0988379919,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2000,
+    "value": 1.9098857412,
+    "low": 1.7290076917,
+    "high": 2.0907637906,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2001,
+    "value": 1.9212909212,
+    "low": 1.7442327768,
+    "high": 2.0983490655,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2002,
+    "value": 1.8611735139,
+    "low": 1.6966473606,
+    "high": 2.0256996671,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2003,
+    "value": 1.8036527044,
+    "low": 1.6509210763,
+    "high": 1.9563843325,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2004,
+    "value": 1.8029645662,
+    "low": 1.6559169645,
+    "high": 1.9500121679,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2005,
+    "value": 1.8152207075,
+    "low": 1.6726013624,
+    "high": 1.9578400527,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2006,
+    "value": 1.8747743178,
+    "low": 1.7299905684,
+    "high": 2.0195580672,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2007,
+    "value": 1.9459797973,
+    "low": 1.7966436926,
+    "high": 2.0953159019,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2008,
+    "value": 1.9861680704,
+    "low": 1.835080996,
+    "high": 2.1372551449,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2009,
+    "value": 1.9698365086,
+    "low": 1.8230727228,
+    "high": 2.1166002943,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2010,
+    "value": 2.0157532224,
+    "low": 1.8696843185,
+    "high": 2.1618221264,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2011,
+    "value": 1.9054109992,
+    "low": 1.7749651599,
+    "high": 2.0358568385,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2012,
+    "value": 1.8895469703,
+    "low": 1.7649344944,
+    "high": 2.0141594462,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2013,
+    "value": 1.8730954795,
+    "low": 1.7540244907,
+    "high": 1.9921664683,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2014,
+    "value": 1.884248545,
+    "low": 1.7679939287,
+    "high": 2.0005031613,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2015,
+    "value": 1.8572627664,
+    "low": 1.743436835,
+    "high": 1.9710886978,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2016,
+    "value": 1.9201275897,
+    "low": 1.8019857154,
+    "high": 2.0382694641,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2017,
+    "value": 1.9592631094,
+    "low": 1.839744559,
+    "high": 2.0787816598,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2018,
+    "value": 1.9894703848,
+    "low": 1.8674184066,
+    "high": 2.1115223629,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2019,
+    "value": 2.0278305233,
+    "low": 1.9028117731,
+    "high": 2.1528492735,
+    "line": "United Kingdom",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1950,
+    "value": 0.9624258941,
+    "low": 0.8955481795,
+    "high": 1.0293036087,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1951,
+    "value": 0.9653594723,
+    "low": 0.9008501181,
+    "high": 1.0298688264,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1952,
+    "value": 0.9714472417,
+    "low": 0.8981929077,
+    "high": 1.0447015756,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1953,
+    "value": 0.9607570852,
+    "low": 0.9018512261,
+    "high": 1.0196629444,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1954,
+    "value": 0.9711913557,
+    "low": 0.9029198546,
+    "high": 1.0394628567,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1955,
+    "value": 0.9699543535,
+    "low": 0.9014115015,
+    "high": 1.0384972054,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1956,
+    "value": 0.9637291931,
+    "low": 0.9011429402,
+    "high": 1.026315446,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1957,
+    "value": 0.9549933911,
+    "low": 0.9061002691,
+    "high": 1.003886513,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1958,
+    "value": 0.9728324999,
+    "low": 0.9171636222,
+    "high": 1.0285013777,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1959,
+    "value": 0.978594098,
+    "low": 0.9243108702,
+    "high": 1.0328773259,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1960,
+    "value": 0.9802982881,
+    "low": 0.9299303149,
+    "high": 1.0306662612,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1961,
+    "value": 0.9992901913,
+    "low": 0.938867675,
+    "high": 1.0597127076,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1962,
+    "value": 1.0256204675,
+    "low": 0.9554279997,
+    "high": 1.0958129352,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1963,
+    "value": 1.0355502027,
+    "low": 0.9650890613,
+    "high": 1.106011344,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1964,
+    "value": 1.0628575936,
+    "low": 0.9860486899,
+    "high": 1.1396664974,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1965,
+    "value": 1.1040291042,
+    "low": 1.0189217273,
+    "high": 1.189136481,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1966,
+    "value": 1.136604468,
+    "low": 1.0503669041,
+    "high": 1.2228420319,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1967,
+    "value": 1.190381316,
+    "low": 1.0993908462,
+    "high": 1.2813717859,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1968,
+    "value": 1.3698447226,
+    "low": 1.2538375102,
+    "high": 1.485851935,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1969,
+    "value": 1.555881777,
+    "low": 1.4157645792,
+    "high": 1.6959989748,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1970,
+    "value": 1.6832269818,
+    "low": 1.5260141633,
+    "high": 1.8404398002,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1971,
+    "value": 1.7748760208,
+    "low": 1.602767343,
+    "high": 1.9469846986,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1972,
+    "value": 1.8088300551,
+    "low": 1.6291439379,
+    "high": 1.9885161723,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1973,
+    "value": 1.706049667,
+    "low": 1.5395799876,
+    "high": 1.8725193464,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1974,
+    "value": 1.5603316968,
+    "low": 1.4135069985,
+    "high": 1.7071563952,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1975,
+    "value": 1.4773863496,
+    "low": 1.3397057968,
+    "high": 1.6150669025,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1976,
+    "value": 1.4074772251,
+    "low": 1.2789390724,
+    "high": 1.5360153778,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1977,
+    "value": 1.3769967369,
+    "low": 1.2536843051,
+    "high": 1.5003091687,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1978,
+    "value": 1.3598283422,
+    "low": 1.2382894597,
+    "high": 1.4813672246,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1979,
+    "value": 1.369168814,
+    "low": 1.246065205,
+    "high": 1.492272423,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1980,
+    "value": 1.3618325148,
+    "low": 1.2425405251,
+    "high": 1.4811245044,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1981,
+    "value": 1.4156177581,
+    "low": 1.288904252,
+    "high": 1.5423312642,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1982,
+    "value": 1.4332634375,
+    "low": 1.3083799023,
+    "high": 1.5581469727,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1983,
+    "value": 1.4844889802,
+    "low": 1.3557339259,
+    "high": 1.6132440345,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1984,
+    "value": 1.5288099255,
+    "low": 1.3984554854,
+    "high": 1.6591643656,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1985,
+    "value": 1.6251126561,
+    "low": 1.4855701135,
+    "high": 1.7646551988,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1986,
+    "value": 1.6791485062,
+    "low": 1.5384140695,
+    "high": 1.8198829428,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1987,
+    "value": 1.8065303179,
+    "low": 1.6562186057,
+    "high": 1.9568420301,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1988,
+    "value": 1.9238205644,
+    "low": 1.7687081065,
+    "high": 2.0789330223,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1989,
+    "value": 2.0427711847,
+    "low": 1.883933103,
+    "high": 2.2016092663,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1990,
+    "value": 2.0965568917,
+    "low": 1.9411167874,
+    "high": 2.251996996,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1991,
+    "value": 2.0945946561,
+    "low": 1.9482272544,
+    "high": 2.2409620578,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1992,
+    "value": 2.0516428798,
+    "low": 1.9171063368,
+    "high": 2.1861794227,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1993,
+    "value": 1.9356517235,
+    "low": 1.8179234666,
+    "high": 2.0533799804,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1994,
+    "value": 1.8502385915,
+    "low": 1.7428857749,
+    "high": 1.957591408,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1995,
+    "value": 1.7772655235,
+    "low": 1.6785895363,
+    "high": 1.8759415106,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1996,
+    "value": 1.7430687737,
+    "low": 1.6481092917,
+    "high": 1.8380282557,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1997,
+    "value": 1.7053819953,
+    "low": 1.6138678602,
+    "high": 1.7968961304,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1998,
+    "value": 1.7307124476,
+    "low": 1.6382552219,
+    "high": 1.8231696733,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1999,
+    "value": 1.7141297195,
+    "low": 1.6243040805,
+    "high": 1.8039553584,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2000,
+    "value": 1.7041041082,
+    "low": 1.6170566812,
+    "high": 1.7911515351,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2001,
+    "value": 1.7151933825,
+    "low": 1.6309855315,
+    "high": 1.7994012335,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2002,
+    "value": 1.7382982796,
+    "low": 1.6542431678,
+    "high": 1.8223533914,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2003,
+    "value": 1.7299006551,
+    "low": 1.6491957314,
+    "high": 1.8106055789,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2004,
+    "value": 1.7740393959,
+    "low": 1.6933452482,
+    "high": 1.8547335437,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2005,
+    "value": 1.8213202041,
+    "low": 1.7395704639,
+    "high": 1.9030699443,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2006,
+    "value": 1.8812469933,
+    "low": 1.797044081,
+    "high": 1.9654499057,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2007,
+    "value": 1.9079477528,
+    "low": 1.823747407,
+    "high": 1.9921480985,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2008,
+    "value": 1.9341801989,
+    "low": 1.8487260888,
+    "high": 2.0196343089,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2009,
+    "value": 1.933264943,
+    "low": 1.8486423207,
+    "high": 2.0178875654,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2010,
+    "value": 1.9069593583,
+    "low": 1.8250856665,
+    "high": 1.98883305,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2011,
+    "value": 1.8609310784,
+    "low": 1.7825443576,
+    "high": 1.9393177992,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2012,
+    "value": 1.823064113,
+    "low": 1.7474572191,
+    "high": 1.8986710069,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2013,
+    "value": 1.8041899349,
+    "low": 1.7307912899,
+    "high": 1.87758858,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2014,
+    "value": 1.7743865522,
+    "low": 1.7030691982,
+    "high": 1.8457039062,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2015,
+    "value": 1.7742713639,
+    "low": 1.7035417206,
+    "high": 1.8450010072,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2016,
+    "value": 1.7619985133,
+    "low": 1.6924640197,
+    "high": 1.831533007,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2017,
+    "value": 1.7660930128,
+    "low": 1.696744065,
+    "high": 1.8354419605,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2018,
+    "value": 1.7668137384,
+    "low": 1.6972032064,
+    "high": 1.8364242705,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2019,
+    "value": 1.7712647697,
+    "low": 1.7016594672,
+    "high": 1.8408700721,
+    "line": "United States",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   }
+  ]
+ }
+}
