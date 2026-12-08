@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 31,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261208T211219Z",
+  "code_commit": "707f7c351279c1be36597db80bbb2a448f70ca8e",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:13:36Z",
+  "iso3": "URY",
+  "known_gaps": [
+    "close: 2 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The verified survey found 17 catalog artists who would join the roster. The survey found 151 catalog-linked songs from 1990 to 2019, with 31 in thin years. Required catalog evidence for country and year. 104 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 15 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 17. 3 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 184,
+  "run_id": "20261208T211220Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 184,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 40,
+    "catalog_year_missing": 1,
+    "close": 2,
+    "held": 945,
+    "held_loose_title": 57,
+    "held_text": 28,
+    "no_title_key": 705,
+    "no_track": 2522,
+    "not_roster": 5046773,
+    "out_of_scope": 11,
+    "same_title": 1730,
+    "short_lyrics": 1,
+    "unverified_artist_country": 2
+  },
+  "source": "genius",
+  "started_utc": "2026-12-08T21:12:20Z",
+  "state": "complete"
+}
