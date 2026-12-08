@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 5,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/musicdel/20261119/",
+  "campaign_id": "20261208T212235Z",
+  "code_commit": "e028989363a2053b921fea9db2304c74f4a9897a",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:28:31Z",
+  "iso3": "IRN",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The current roster has 123 artist identity rows absent from the pre-task roster, which came after the preceding import. The survey found 5 catalog-linked songs from 1990 to 2019, with 3 in thin years. Required catalog evidence for country and year. 3 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 3 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 6,
+  "run_id": "20261208T212754Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 6,
+  "songs_attempted": 60467,
+  "songs_rejected": {
+    "already_linked": 34,
+    "catalog_year_missing": 5,
+    "close": 1,
+    "held": 6383,
+    "held_loose_title": 50,
+    "held_text": 1,
+    "no_artist_key": 3,
+    "no_title_key": 1,
+    "no_track": 5172,
+    "not_roster": 48754,
+    "same_title": 13,
+    "short_lyrics": 44
+  },
+  "source": "musicdel",
+  "started_utc": "2026-12-08T21:27:54Z",
+  "state": "complete"
+}
