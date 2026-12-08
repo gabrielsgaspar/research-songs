@@ -102,7 +102,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IRL](../../countries/IRL/) | 15 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 31139 |
 | [IRN](../../countries/IRN/) | 26 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, musicdel, mustext, old_pipeline, ritmahang, text_copies, zibamatn | 13711 |
 | [IRQ](../../countries/IRQ/) | 18 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 4812 |
-| [ISL](../../countries/ISL/) | 15 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 6984 |
+| [ISL](../../countries/ISL/) | 17 | 2026-12-08 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 7228 |
 | [ISR](../../countries/ISR/) | 29 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 30352 |
 | [ITA](../../countries/ITA/) | 18 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 174637 |
 | [JAM](../../countries/JAM/) | 16 | 2026-12-03 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 42679 |
@@ -221,7 +221,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [VEN](../../countries/VEN/) | 26 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 14442 |
 | [VGB](../../countries/VGB/) | 2 | 2026-11-21 | old_layout | old_pipeline | 2 |
 | [VIR](../../countries/VIR/) | 4 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 22 |
-| [VNM](../../countries/VNM/) | 13 | 2026-11-30 | drop_copies, dump_name, live, old_layout | genius, loibaihat, lrclib, nhac_vn, nhaccuatui, old_pipeline, text_copies, tkaraoke | 7872 |
+| [VNM](../../countries/VNM/) | 14 | 2026-12-08 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, loibaihat, lrclib, nhac_vn, nhaccuatui, old_pipeline, text_copies, tkaraoke | 7872 |
 | [VUT](../../countries/VUT/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [WSM](../../countries/WSM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [XKX](../../countries/XKX/) | 10 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 541 |
