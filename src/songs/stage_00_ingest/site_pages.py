@@ -30,6 +30,7 @@ import json
 import re
 import tarfile
 from collections import Counter
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -45,17 +46,24 @@ from songs.stage_00_ingest.dumps import check_raw_input
 
 # The sources that have a page reader: a module of the same name in this package.
 SITES = (
+    "aama",
+    "afghansonglyrics",
     "cuspajz",
     "geolyrics",
     "georgianlyrics",
+    "gitimala",
     "hopamchuan",
     "hopamviet",
+    "kapanlagi",
     "kyrgyzaudio",
     "loibaihat",
+    "lyricslk",
     "matinder",
     "mediastar",
     "musiburma",
     "pesmarica",
+    "pesninet",
+    "tekstpesnionline",
     "textpesenok",
 )
 CREDIT_COLUMNS = ("provider_song_id", "credit_position", "provider_artist_id", "artist_name")
@@ -93,14 +101,14 @@ def decode(body: bytes, content_type: str | None) -> str | None:
         return None
 
 
-def song_row(
+def song_row[Id: str | None](
     site: ModuleType,
     url: str,
     title: str,
-    artists: list[tuple[str, str]],
+    artists: Sequence[tuple[Id, str]],
     lines: list[str],
     **columns: str | None,
-) -> tuple[dict | None, list[tuple[str, str]], str]:
+) -> tuple[dict | None, list[tuple[Id, str]], str]:
     """Return the row, the performers and '' of a song page, or None, [] and the reason.
 
     `lines` are the text lines as the page shows them; the text squeezes spaces and keeps

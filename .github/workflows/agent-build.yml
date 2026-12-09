@@ -402,7 +402,7 @@ jobs:
             --model ${{ steps.role.outputs.model }}
             --max-turns ${{ steps.role.outputs.max_turns }}
             --tools "Read,Grep,Glob,Edit,Write,Bash"
-            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv sync --all-groups)" "Bash(uv run ruff *)" "Bash(uv run pytest *)" "Bash(git status)" "Bash(git diff)" "Bash(git add *)" "Bash(git rm *)" "Bash(git commit -m *)"
+            --allowedTools "Read" "Grep" "Glob" "Edit(./**)" "Bash(uv sync --all-groups)" "Bash(uv run ruff *)" "Bash(uv run ty *)" "Bash(uv run pytest *)" "Bash(git status)" "Bash(git diff)" "Bash(git add *)" "Bash(git rm *)" "Bash(git commit -m *)"
             --disallowedTools "mcp__*" "NotebookEdit" "WebFetch" "WebSearch" "Edit(./.git/**)" "Edit(./.agent-build/**)" "Bash(git commit *-F *)" "Bash(git commit *--file*)" "Bash(git commit *--template*)" "Bash(git commit *-t *)" "Bash(git * --pathspec-from-file*)" "Read(./.git/config)" "Read(//proc/**)" "Read(//etc/**)" "Read(//root/**)" "Read(//tmp/**)" "Read(//home/runner/.*)" "Read(//home/runner/.*/**)" "Read(//home/runner/work/_temp/**)" "Read(//home/runner/work/_actions/**)" "Read(//home/runner/work/_tool/**)" "Read(//home/runner/runners/**)"
             --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["done","blocked"]},"summary":{"type":"string"}},"required":["status","summary"]}'
           prompt: ${{ steps.role.outputs.prompt }}
@@ -834,7 +834,7 @@ jobs:
           enable-cache: false
           cache-local-path: /home/runner/.cache/uv
 
-      - name: ruff check, ruff format --check, pytest
+      - name: ruff check, ruff format --check, ty check, pytest
         id: checks
         run: |
           set -euo pipefail
@@ -842,6 +842,7 @@ jobs:
           uv sync --locked --all-groups || fail "uv sync --locked failed: pyproject.toml and uv.lock do not match."
           uv run ruff check . || fail "ruff check failed."
           uv run ruff format --check . || fail "ruff format --check failed."
+          uv run ty check || fail "ty check failed."
           uv run pytest || fail "pytest failed."
 
       # pytest ran Claude's code in this checkout, so it is deleted before
@@ -1016,7 +1017,7 @@ jobs:
           print("## Done when (from the plan)\n")
           print(done_when + "\n")
           print("---")
-          print(f"_[Run]({os.environ['RUN_URL']}). verify passed: paths against the plan, secret scan, ruff check, ruff format --check, pytest._")
+          print(f"_[Run]({os.environ['RUN_URL']}). verify passed: paths against the plan, secret scan, ruff check, ruff format --check, ty check, pytest._")
           EOF
           gh pr create --repo "${REPO}" --base "${BASE_BRANCH}" --head "${BRANCH}" \
             --title "${ISSUE_TITLE}" --body-file "${RUNNER_TEMP}/pr-body.md" \

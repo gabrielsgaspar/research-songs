@@ -1,0 +1,5202 @@
+{
+ "figure": "topic_trends_family_f_extended",
+ "note": "Notes: Each panel is one topic of family F Home, place, nature & everyday life: its mean score (0 to 100) by year, in the sample Extended. The label of a panel is the topic. Source: analysis release 20261206. Sample: 65 countries, 1950 to 2019, 3,669,509 songs, of which 2,659 entered by exception. Left out, under 5,000 scored songs: 141 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (3,559 country-years of 65 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 65,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 3669509,
+  "by_exception": 2659,
+  "left_out": {
+   "under 5,000 scored songs": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRQ",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LUX",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 5.0362962812,
+    "low": 4.5037842646,
+    "high": 5.5688082979,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1951,
+    "value": 4.8497625645,
+    "low": 4.3485467004,
+    "high": 5.3509784286,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1952,
+    "value": 4.8297113024,
+    "low": 4.3422245895,
+    "high": 5.3171980154,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1953,
+    "value": 4.6580869143,
+    "low": 4.2287098559,
+    "high": 5.0874639728,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1954,
+    "value": 4.6071361099,
+    "low": 4.2096774536,
+    "high": 5.0045947661,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1955,
+    "value": 4.5057430085,
+    "low": 4.1539230147,
+    "high": 4.8575630023,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1956,
+    "value": 4.4857887703,
+    "low": 4.1640853695,
+    "high": 4.8074921712,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1957,
+    "value": 4.4935210116,
+    "low": 4.203837345,
+    "high": 4.7832046782,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1958,
+    "value": 4.4475563505,
+    "low": 4.1731850876,
+    "high": 4.7219276134,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1959,
+    "value": 4.5443113348,
+    "low": 4.2791197969,
+    "high": 4.8095028728,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1960,
+    "value": 4.5770890961,
+    "low": 4.3222613427,
+    "high": 4.8319168495,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1961,
+    "value": 4.6898480891,
+    "low": 4.4389302976,
+    "high": 4.9407658806,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1962,
+    "value": 4.7159351546,
+    "low": 4.4748160528,
+    "high": 4.9570542565,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1963,
+    "value": 4.8566716256,
+    "low": 4.6223937976,
+    "high": 5.0909494537,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1964,
+    "value": 4.8513045798,
+    "low": 4.6308823892,
+    "high": 5.0717267704,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1965,
+    "value": 4.9004468157,
+    "low": 4.6907401514,
+    "high": 5.1101534799,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1966,
+    "value": 4.9671820074,
+    "low": 4.768627389,
+    "high": 5.1657366257,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1967,
+    "value": 5.0818095415,
+    "low": 4.8904972151,
+    "high": 5.273121868,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1968,
+    "value": 5.1977199213,
+    "low": 5.0105285179,
+    "high": 5.3849113247,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1969,
+    "value": 5.3911991785,
+    "low": 5.2053805775,
+    "high": 5.5770177795,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1970,
+    "value": 5.530173722,
+    "low": 5.3460082991,
+    "high": 5.7143391448,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1971,
+    "value": 5.6247474963,
+    "low": 5.4421445744,
+    "high": 5.8073504182,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1972,
+    "value": 5.6071528853,
+    "low": 5.4272342051,
+    "high": 5.7870715656,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1973,
+    "value": 5.5828282765,
+    "low": 5.4062000521,
+    "high": 5.7594565009,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1974,
+    "value": 5.5780471737,
+    "low": 5.403468076,
+    "high": 5.7526262714,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1975,
+    "value": 5.5365548601,
+    "low": 5.3648458881,
+    "high": 5.7082638321,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1976,
+    "value": 5.4983962696,
+    "low": 5.3288389812,
+    "high": 5.667953558,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1977,
+    "value": 5.4473527629,
+    "low": 5.2816054125,
+    "high": 5.6131001133,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1978,
+    "value": 5.3128285637,
+    "low": 5.1520338256,
+    "high": 5.4736233018,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1979,
+    "value": 5.1365553437,
+    "low": 4.9835450612,
+    "high": 5.2895656262,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1980,
+    "value": 5.0035196014,
+    "low": 4.8572178201,
+    "high": 5.1498213828,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1981,
+    "value": 4.8478143157,
+    "low": 4.7078672487,
+    "high": 4.9877613827,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1982,
+    "value": 4.7645639568,
+    "low": 4.6290951016,
+    "high": 4.900032812,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1983,
+    "value": 4.7220353403,
+    "low": 4.5896686728,
+    "high": 4.8544020078,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1984,
+    "value": 4.6518217826,
+    "low": 4.5232896856,
+    "high": 4.7803538796,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1985,
+    "value": 4.6100412521,
+    "low": 4.4840397729,
+    "high": 4.7360427312,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1986,
+    "value": 4.6202924863,
+    "low": 4.4972536447,
+    "high": 4.743331328,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1987,
+    "value": 4.5910847414,
+    "low": 4.4721377414,
+    "high": 4.7100317415,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1988,
+    "value": 4.5893683732,
+    "low": 4.4733685275,
+    "high": 4.7053682188,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1989,
+    "value": 4.5947964619,
+    "low": 4.4823475525,
+    "high": 4.7072453713,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1990,
+    "value": 4.562246374,
+    "low": 4.454387866,
+    "high": 4.670104882,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1991,
+    "value": 4.4913551062,
+    "low": 4.3887566555,
+    "high": 4.5939535569,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1992,
+    "value": 4.4173344194,
+    "low": 4.3203423594,
+    "high": 4.5143264795,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1993,
+    "value": 4.3431282818,
+    "low": 4.2519401415,
+    "high": 4.4343164221,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1994,
+    "value": 4.2926005406,
+    "low": 4.206031955,
+    "high": 4.3791691263,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1995,
+    "value": 4.2942028459,
+    "low": 4.2108626905,
+    "high": 4.3775430014,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1996,
+    "value": 4.2831515833,
+    "low": 4.2024594692,
+    "high": 4.3638436975,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1997,
+    "value": 4.2769688357,
+    "low": 4.1984828794,
+    "high": 4.3554547919,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1998,
+    "value": 4.2468300934,
+    "low": 4.1703354433,
+    "high": 4.3233247435,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1999,
+    "value": 4.2191057786,
+    "low": 4.1448381526,
+    "high": 4.2933734047,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2000,
+    "value": 4.1928454319,
+    "low": 4.1210121666,
+    "high": 4.2646786971,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2001,
+    "value": 4.1748000737,
+    "low": 4.1056448202,
+    "high": 4.2439553271,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2002,
+    "value": 4.1733515875,
+    "low": 4.1062466289,
+    "high": 4.2404565461,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2003,
+    "value": 4.1928602545,
+    "low": 4.1275922166,
+    "high": 4.2581282924,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2004,
+    "value": 4.2285938255,
+    "low": 4.1647215748,
+    "high": 4.2924660763,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2005,
+    "value": 4.2588527252,
+    "low": 4.1962208549,
+    "high": 4.3214845955,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2006,
+    "value": 4.3171415784,
+    "low": 4.2546217612,
+    "high": 4.3796613955,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2007,
+    "value": 4.3664204329,
+    "low": 4.3040472042,
+    "high": 4.4287936616,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2008,
+    "value": 4.3861580221,
+    "low": 4.3241979742,
+    "high": 4.4481180699,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2009,
+    "value": 4.405639743,
+    "low": 4.3440630477,
+    "high": 4.4672164382,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2010,
+    "value": 4.4016436458,
+    "low": 4.3410497498,
+    "high": 4.4622375418,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2011,
+    "value": 4.3938197748,
+    "low": 4.3342409266,
+    "high": 4.4533986231,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2012,
+    "value": 4.3781213903,
+    "low": 4.3197228101,
+    "high": 4.4365199706,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2013,
+    "value": 4.3747577563,
+    "low": 4.3176427059,
+    "high": 4.4318728068,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2014,
+    "value": 4.3750605477,
+    "low": 4.3189022987,
+    "high": 4.4312187968,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2015,
+    "value": 4.3688578349,
+    "low": 4.3135040847,
+    "high": 4.4242115852,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2016,
+    "value": 4.3421403153,
+    "low": 4.2879301095,
+    "high": 4.3963505211,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2017,
+    "value": 4.3056333006,
+    "low": 4.2524535528,
+    "high": 4.3588130485,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2018,
+    "value": 4.2998753214,
+    "low": 4.2468512299,
+    "high": 4.3528994129,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2019,
+    "value": 4.2518347335,
+    "low": 4.1997517416,
+    "high": 4.3039177253,
+    "line": "Song-weighted",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1950,
+    "value": 6.0715664139,
+    "low": 4.2266861831,
+    "high": 7.9164466447,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1951,
+    "value": 5.6779540717,
+    "low": 4.0803701011,
+    "high": 7.2755380422,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1952,
+    "value": 5.6130900503,
+    "low": 4.1211968896,
+    "high": 7.104983211,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1953,
+    "value": 5.3103136823,
+    "low": 3.984053392,
+    "high": 6.6365739727,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1954,
+    "value": 5.2781273227,
+    "low": 4.0373461208,
+    "high": 6.5189085247,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1955,
+    "value": 5.1640572933,
+    "low": 4.0749148708,
+    "high": 6.2531997158,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1956,
+    "value": 5.256042455,
+    "low": 4.1722875398,
+    "high": 6.3397973702,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1957,
+    "value": 5.2513613196,
+    "low": 4.2012561439,
+    "high": 6.3014664954,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1958,
+    "value": 5.3252175408,
+    "low": 4.2483391405,
+    "high": 6.4020959411,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1959,
+    "value": 5.470454007,
+    "low": 4.4027530836,
+    "high": 6.5381549304,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1960,
+    "value": 5.2460219267,
+    "low": 4.3608047093,
+    "high": 6.1312391442,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1961,
+    "value": 5.2926347858,
+    "low": 4.4223768961,
+    "high": 6.1628926756,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1962,
+    "value": 5.3281683956,
+    "low": 4.4586103059,
+    "high": 6.1977264852,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1963,
+    "value": 5.3933540091,
+    "low": 4.5365585089,
+    "high": 6.2501495092,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1964,
+    "value": 5.3046364326,
+    "low": 4.4713991352,
+    "high": 6.13787373,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1965,
+    "value": 5.4990132078,
+    "low": 4.647152506,
+    "high": 6.3508739096,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1966,
+    "value": 5.6261856764,
+    "low": 4.7316898218,
+    "high": 6.520681531,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1967,
+    "value": 5.8122871415,
+    "low": 4.9243691627,
+    "high": 6.7002051203,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1968,
+    "value": 5.8826423098,
+    "low": 5.0486030382,
+    "high": 6.7166815813,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1969,
+    "value": 6.0728902666,
+    "low": 5.3109181824,
+    "high": 6.8348623508,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1970,
+    "value": 6.0288785632,
+    "low": 5.3141849724,
+    "high": 6.7435721541,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1971,
+    "value": 6.0299172219,
+    "low": 5.4140443216,
+    "high": 6.6457901223,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1972,
+    "value": 5.9711303031,
+    "low": 5.4054725248,
+    "high": 6.5367880814,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1973,
+    "value": 5.9222151031,
+    "low": 5.3649836845,
+    "high": 6.4794465217,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1974,
+    "value": 5.9860022505,
+    "low": 5.3647200438,
+    "high": 6.6072844573,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1975,
+    "value": 6.0134396615,
+    "low": 5.3721929539,
+    "high": 6.6546863692,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1976,
+    "value": 5.9692810841,
+    "low": 5.3094332877,
+    "high": 6.6291288804,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1977,
+    "value": 5.9591803444,
+    "low": 5.2953470741,
+    "high": 6.6230136147,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1978,
+    "value": 5.9062200905,
+    "low": 5.2595024654,
+    "high": 6.5529377155,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1979,
+    "value": 5.6818213347,
+    "low": 5.100232728,
+    "high": 6.2634099414,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1980,
+    "value": 5.5740539444,
+    "low": 5.0165530354,
+    "high": 6.1315548534,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1981,
+    "value": 5.5855060115,
+    "low": 4.9794370637,
+    "high": 6.1915749593,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1982,
+    "value": 5.4951192697,
+    "low": 4.8775176469,
+    "high": 6.1127208925,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1983,
+    "value": 5.4584047472,
+    "low": 4.83602913,
+    "high": 6.0807803643,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1984,
+    "value": 5.4360441783,
+    "low": 4.8078373795,
+    "high": 6.0642509772,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1985,
+    "value": 5.3715602953,
+    "low": 4.7421436479,
+    "high": 6.0009769427,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1986,
+    "value": 5.2833086591,
+    "low": 4.7173512717,
+    "high": 5.8492660465,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1987,
+    "value": 5.2003355247,
+    "low": 4.6669354917,
+    "high": 5.7337355577,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1988,
+    "value": 5.190976182,
+    "low": 4.6680068352,
+    "high": 5.7139455287,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1989,
+    "value": 5.1852014579,
+    "low": 4.6655238664,
+    "high": 5.7048790494,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1990,
+    "value": 5.1565830721,
+    "low": 4.6442306184,
+    "high": 5.6689355259,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1991,
+    "value": 5.088209826,
+    "low": 4.5899193045,
+    "high": 5.5865003475,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1992,
+    "value": 4.9800819358,
+    "low": 4.5033286991,
+    "high": 5.4568351725,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1993,
+    "value": 4.85311833,
+    "low": 4.3910352543,
+    "high": 5.3152014056,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1994,
+    "value": 4.7366058289,
+    "low": 4.3105547061,
+    "high": 5.1626569517,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1995,
+    "value": 4.7280515766,
+    "low": 4.3138483127,
+    "high": 5.1422548404,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1996,
+    "value": 4.6270756491,
+    "low": 4.2190503771,
+    "high": 5.0351009212,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1997,
+    "value": 4.5863403129,
+    "low": 4.1872123429,
+    "high": 4.9854682828,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1998,
+    "value": 4.5370686847,
+    "low": 4.1476477813,
+    "high": 4.9264895881,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1999,
+    "value": 4.5008895071,
+    "low": 4.0964360638,
+    "high": 4.9053429503,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2000,
+    "value": 4.4137932955,
+    "low": 4.0267407149,
+    "high": 4.8008458761,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2001,
+    "value": 4.3763040361,
+    "low": 4.0028081521,
+    "high": 4.7497999202,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2002,
+    "value": 4.3214719448,
+    "low": 3.9628955109,
+    "high": 4.6800483786,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2003,
+    "value": 4.2907210531,
+    "low": 3.9382862598,
+    "high": 4.6431558463,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2004,
+    "value": 4.2562414361,
+    "low": 3.9298489783,
+    "high": 4.5826338939,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2005,
+    "value": 4.2665156564,
+    "low": 3.9449869457,
+    "high": 4.5880443671,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2006,
+    "value": 4.3297931092,
+    "low": 3.9901134795,
+    "high": 4.6694727388,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2007,
+    "value": 4.3729594632,
+    "low": 4.0208612629,
+    "high": 4.7250576635,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2008,
+    "value": 4.4129206933,
+    "low": 4.0630571395,
+    "high": 4.7627842471,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2009,
+    "value": 4.4592236446,
+    "low": 4.1064710413,
+    "high": 4.8119762479,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2010,
+    "value": 4.4464002913,
+    "low": 4.0935369286,
+    "high": 4.799263654,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2011,
+    "value": 4.4170162637,
+    "low": 4.0860427682,
+    "high": 4.7479897593,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2012,
+    "value": 4.3849682005,
+    "low": 4.073379448,
+    "high": 4.6965569531,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2013,
+    "value": 4.3683742005,
+    "low": 4.0514564049,
+    "high": 4.6852919961,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2014,
+    "value": 4.3723763732,
+    "low": 4.0588204946,
+    "high": 4.6859322517,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2015,
+    "value": 4.3672871177,
+    "low": 4.0552279168,
+    "high": 4.6793463186,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2016,
+    "value": 4.3799607659,
+    "low": 4.0546995767,
+    "high": 4.705221955,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2017,
+    "value": 4.3964604644,
+    "low": 4.0686365825,
+    "high": 4.7242843464,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2018,
+    "value": 4.4151022095,
+    "low": 4.0939933672,
+    "high": 4.7362110519,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 2019,
+    "value": 4.3668926479,
+    "low": 4.0463259837,
+    "high": 4.687459312,
+    "line": "Equal per country",
+    "topic_id": "T32",
+    "topic": "Migration, exile & homesickness"
+   },
+   {
+    "year": 1950,
+    "value": 15.8270863726,
+    "low": 14.8944403556,
+    "high": 16.7597323897,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1951,
+    "value": 15.502232535,
+    "low": 14.600512765,
+    "high": 16.4039523051,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1952,
+    "value": 15.503629346,
+    "low": 14.6284748591,
+    "high": 16.3787838329,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1953,
+    "value": 15.5439684225,
+    "low": 14.7300123427,
+    "high": 16.3579245022,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1954,
+    "value": 15.260065537,
+    "low": 14.5152176694,
+    "high": 16.0049134046,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1955,
+    "value": 14.8091527616,
+    "low": 14.1480342142,
+    "high": 15.4702713089,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1956,
+    "value": 14.6271291806,
+    "low": 14.0310495117,
+    "high": 15.2232088496,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1957,
+    "value": 14.4565969682,
+    "low": 13.9211104407,
+    "high": 14.9920834957,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1958,
+    "value": 14.2363517022,
+    "low": 13.7323755687,
+    "high": 14.7403278357,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1959,
+    "value": 14.2846389353,
+    "low": 13.8056424306,
+    "high": 14.7636354399,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1960,
+    "value": 14.2237596893,
+    "low": 13.7666323277,
+    "high": 14.6808870509,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1961,
+    "value": 14.313528173,
+    "low": 13.8706340631,
+    "high": 14.7564222828,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1962,
+    "value": 14.0897318888,
+    "low": 13.6661532281,
+    "high": 14.5133105494,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1963,
+    "value": 14.0389887545,
+    "low": 13.6365223788,
+    "high": 14.4414551302,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1964,
+    "value": 13.8577141587,
+    "low": 13.4801101269,
+    "high": 14.2353181905,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1965,
+    "value": 14.0777899973,
+    "low": 13.7176354717,
+    "high": 14.4379445229,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1966,
+    "value": 14.3943297776,
+    "low": 14.0527738519,
+    "high": 14.7358857032,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1967,
+    "value": 14.961570277,
+    "low": 14.6293185288,
+    "high": 15.2938220253,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1968,
+    "value": 15.5538213128,
+    "low": 15.2273462697,
+    "high": 15.8802963559,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1969,
+    "value": 16.1967913157,
+    "low": 15.8753902847,
+    "high": 16.5181923466,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1970,
+    "value": 16.5292527731,
+    "low": 16.2130232581,
+    "high": 16.8454822881,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1971,
+    "value": 16.6651985175,
+    "low": 16.3531969988,
+    "high": 16.9772000363,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1972,
+    "value": 16.6049213112,
+    "low": 16.2974930711,
+    "high": 16.9123495513,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1973,
+    "value": 16.4555808571,
+    "low": 16.1534368306,
+    "high": 16.7577248836,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1974,
+    "value": 16.2583899401,
+    "low": 15.9615683477,
+    "high": 16.5552115325,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1975,
+    "value": 15.9059388815,
+    "low": 15.6150301099,
+    "high": 16.1968476532,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1976,
+    "value": 15.6239486567,
+    "low": 15.3379595465,
+    "high": 15.9099377668,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1977,
+    "value": 15.3577374604,
+    "low": 15.0777968331,
+    "high": 15.6376780877,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1978,
+    "value": 14.9142848884,
+    "low": 14.6418833414,
+    "high": 15.1866864354,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1979,
+    "value": 14.6138251025,
+    "low": 14.3500803624,
+    "high": 14.8775698427,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1980,
+    "value": 14.4590414157,
+    "low": 14.2030861346,
+    "high": 14.7149966969,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1981,
+    "value": 14.2282567676,
+    "low": 13.9799757104,
+    "high": 14.4765378248,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1982,
+    "value": 13.9860028064,
+    "low": 13.746384145,
+    "high": 14.2256214678,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1983,
+    "value": 13.8834273047,
+    "low": 13.6495833452,
+    "high": 14.1172712642,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1984,
+    "value": 13.6489348879,
+    "low": 13.4222259497,
+    "high": 13.8756438261,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1985,
+    "value": 13.4757301782,
+    "low": 13.2547718389,
+    "high": 13.6966885175,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1986,
+    "value": 13.3361117688,
+    "low": 13.1222883976,
+    "high": 13.5499351399,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1987,
+    "value": 13.2981835998,
+    "low": 13.0904993095,
+    "high": 13.5058678901,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1988,
+    "value": 13.2839822753,
+    "low": 13.081627865,
+    "high": 13.4863366856,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1989,
+    "value": 13.2790368917,
+    "low": 13.0827749736,
+    "high": 13.4752988097,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1990,
+    "value": 13.2299899074,
+    "low": 13.0406338863,
+    "high": 13.4193459285,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1991,
+    "value": 13.3002030062,
+    "low": 13.1171800826,
+    "high": 13.4832259298,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1992,
+    "value": 13.2755183233,
+    "low": 13.1003104652,
+    "high": 13.4507261815,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1993,
+    "value": 13.1937429973,
+    "low": 13.0271106978,
+    "high": 13.3603752968,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1994,
+    "value": 13.2402196907,
+    "low": 13.0799394717,
+    "high": 13.4004999098,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1995,
+    "value": 13.3526177989,
+    "low": 13.197441978,
+    "high": 13.5077936198,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1996,
+    "value": 13.3363954029,
+    "low": 13.1859455663,
+    "high": 13.4868452395,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1997,
+    "value": 13.3063328356,
+    "low": 13.1598907453,
+    "high": 13.4527749258,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1998,
+    "value": 13.2558682386,
+    "low": 13.1128566382,
+    "high": 13.398879839,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1999,
+    "value": 13.1399827277,
+    "low": 13.0011487167,
+    "high": 13.2788167387,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2000,
+    "value": 13.0021835287,
+    "low": 12.8682091465,
+    "high": 13.136157911,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2001,
+    "value": 12.9256390737,
+    "low": 12.7962374547,
+    "high": 13.0550406927,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2002,
+    "value": 12.8560286532,
+    "low": 12.730434285,
+    "high": 12.9816230213,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2003,
+    "value": 12.8600309627,
+    "low": 12.7378217049,
+    "high": 12.9822402205,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2004,
+    "value": 12.8435330925,
+    "low": 12.7244811205,
+    "high": 12.9625850644,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2005,
+    "value": 12.8561396659,
+    "low": 12.7394411668,
+    "high": 12.9728381649,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2006,
+    "value": 12.878967073,
+    "low": 12.7636287045,
+    "high": 12.9943054415,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2007,
+    "value": 12.9392990981,
+    "low": 12.8248593264,
+    "high": 13.0537388698,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2008,
+    "value": 13.0528569804,
+    "low": 12.9387325641,
+    "high": 13.1669813968,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2009,
+    "value": 13.0925702124,
+    "low": 12.979450475,
+    "high": 13.2056899499,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2010,
+    "value": 13.1209159229,
+    "low": 13.009127963,
+    "high": 13.2327038827,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2011,
+    "value": 13.1147052639,
+    "low": 13.0047607446,
+    "high": 13.2246497832,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2012,
+    "value": 13.0801351112,
+    "low": 12.9721419248,
+    "high": 13.1881282976,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2013,
+    "value": 12.9289545777,
+    "low": 12.8237980092,
+    "high": 13.0341111463,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2014,
+    "value": 12.7937089101,
+    "low": 12.6906377739,
+    "high": 12.8967800462,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2015,
+    "value": 12.6184139594,
+    "low": 12.5175300308,
+    "high": 12.719297888,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2016,
+    "value": 12.3985508526,
+    "low": 12.2999517995,
+    "high": 12.4971499056,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2017,
+    "value": 12.1535933696,
+    "low": 12.0571250307,
+    "high": 12.2500617085,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2018,
+    "value": 12.0379053359,
+    "low": 11.9422802068,
+    "high": 12.1335304651,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2019,
+    "value": 11.9211268647,
+    "low": 11.8267121228,
+    "high": 12.0155416066,
+    "line": "Song-weighted",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1950,
+    "value": 18.5851715354,
+    "low": 14.0121711069,
+    "high": 23.1581719638,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1951,
+    "value": 18.1734320656,
+    "low": 13.9143666458,
+    "high": 22.4324974854,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1952,
+    "value": 17.8452250656,
+    "low": 13.8937602899,
+    "high": 21.7966898414,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1953,
+    "value": 17.8621482445,
+    "low": 14.485990271,
+    "high": 21.238306218,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1954,
+    "value": 17.7879230672,
+    "low": 14.8377501296,
+    "high": 20.7380960049,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1955,
+    "value": 17.9434266614,
+    "low": 14.8127742435,
+    "high": 21.0740790793,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1956,
+    "value": 18.5257175098,
+    "low": 15.2612294991,
+    "high": 21.7902055204,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1957,
+    "value": 18.8638563161,
+    "low": 15.7106817005,
+    "high": 22.0170309318,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1958,
+    "value": 19.142788402,
+    "low": 15.8598985928,
+    "high": 22.4256782111,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1959,
+    "value": 19.3127499233,
+    "low": 16.0891778287,
+    "high": 22.5363220179,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1960,
+    "value": 19.4097696848,
+    "low": 16.4766485237,
+    "high": 22.3428908459,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1961,
+    "value": 19.2715245937,
+    "low": 16.6217883293,
+    "high": 21.9212608581,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1962,
+    "value": 19.2746744274,
+    "low": 16.5639509396,
+    "high": 21.9853979152,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1963,
+    "value": 19.0795839986,
+    "low": 16.4559746893,
+    "high": 21.703193308,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1964,
+    "value": 18.9455533868,
+    "low": 16.4034157471,
+    "high": 21.4876910265,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1965,
+    "value": 18.8283689113,
+    "low": 16.3685347869,
+    "high": 21.2882030356,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1966,
+    "value": 19.0431675144,
+    "low": 16.6297046022,
+    "high": 21.4566304266,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1967,
+    "value": 19.5570432525,
+    "low": 17.2216183011,
+    "high": 21.892468204,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1968,
+    "value": 19.7323500769,
+    "low": 17.5279440488,
+    "high": 21.936756105,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1969,
+    "value": 19.9260315288,
+    "low": 17.842810941,
+    "high": 22.0092521167,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1970,
+    "value": 20.283829836,
+    "low": 18.2247507761,
+    "high": 22.342908896,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1971,
+    "value": 20.0614118738,
+    "low": 18.089441367,
+    "high": 22.0333823807,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1972,
+    "value": 19.7602111274,
+    "low": 17.8209132498,
+    "high": 21.699509005,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1973,
+    "value": 19.6615157227,
+    "low": 17.7131994892,
+    "high": 21.6098319562,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1974,
+    "value": 19.6128390149,
+    "low": 17.6854307794,
+    "high": 21.5402472504,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1975,
+    "value": 19.1996572826,
+    "low": 17.2409625317,
+    "high": 21.1583520335,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1976,
+    "value": 18.8409474704,
+    "low": 16.8808711029,
+    "high": 20.8010238379,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1977,
+    "value": 18.734510431,
+    "low": 16.7704530139,
+    "high": 20.6985678481,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1978,
+    "value": 18.4266464303,
+    "low": 16.4764214794,
+    "high": 20.3768713812,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1979,
+    "value": 17.952482542,
+    "low": 16.0101196459,
+    "high": 19.894845438,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1980,
+    "value": 17.62282675,
+    "low": 15.7173520246,
+    "high": 19.5283014755,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1981,
+    "value": 17.4868017932,
+    "low": 15.5725044458,
+    "high": 19.4010991407,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1982,
+    "value": 17.0710368559,
+    "low": 15.2006995312,
+    "high": 18.9413741805,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1983,
+    "value": 16.6963033861,
+    "low": 14.8766973622,
+    "high": 18.51590941,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1984,
+    "value": 16.4462622563,
+    "low": 14.6623798215,
+    "high": 18.230144691,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1985,
+    "value": 16.2034639124,
+    "low": 14.4325904988,
+    "high": 17.974337326,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1986,
+    "value": 15.8924678204,
+    "low": 14.1904884235,
+    "high": 17.5944472173,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1987,
+    "value": 15.7450667462,
+    "low": 14.0598430459,
+    "high": 17.4302904466,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1988,
+    "value": 15.6720904071,
+    "low": 14.0271107206,
+    "high": 17.3170700937,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1989,
+    "value": 15.4952797718,
+    "low": 13.8819748866,
+    "high": 17.1085846571,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1990,
+    "value": 15.4060114776,
+    "low": 13.8497601238,
+    "high": 16.9622628313,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1991,
+    "value": 15.5121393417,
+    "low": 13.9623680553,
+    "high": 17.061910628,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1992,
+    "value": 15.4650255844,
+    "low": 13.9285824246,
+    "high": 17.0014687442,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1993,
+    "value": 15.375697211,
+    "low": 13.8187691742,
+    "high": 16.9326252479,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1994,
+    "value": 15.4184465077,
+    "low": 13.8989157069,
+    "high": 16.9379773085,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1995,
+    "value": 15.4137737295,
+    "low": 13.9008769788,
+    "high": 16.9266704801,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1996,
+    "value": 15.2629541229,
+    "low": 13.7549270162,
+    "high": 16.7709812295,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1997,
+    "value": 14.9962278585,
+    "low": 13.5159406944,
+    "high": 16.4765150226,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1998,
+    "value": 14.7553462946,
+    "low": 13.296633337,
+    "high": 16.2140592522,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1999,
+    "value": 14.4640049059,
+    "low": 13.0074997707,
+    "high": 15.920510041,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2000,
+    "value": 14.1069654439,
+    "low": 12.6797026268,
+    "high": 15.534228261,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2001,
+    "value": 13.8190320195,
+    "low": 12.4168863362,
+    "high": 15.2211777028,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2002,
+    "value": 13.5387278631,
+    "low": 12.1698450058,
+    "high": 14.9076107203,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2003,
+    "value": 13.4204246566,
+    "low": 12.0660143497,
+    "high": 14.7748349634,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2004,
+    "value": 13.2074568227,
+    "low": 11.8810203381,
+    "high": 14.5338933073,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2005,
+    "value": 13.166679854,
+    "low": 11.8299629479,
+    "high": 14.5033967601,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2006,
+    "value": 13.1506911587,
+    "low": 11.8298699716,
+    "high": 14.4715123458,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2007,
+    "value": 13.1732294589,
+    "low": 11.8369743185,
+    "high": 14.5094845992,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2008,
+    "value": 13.2400798876,
+    "low": 11.9158510318,
+    "high": 14.5643087435,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2009,
+    "value": 13.3332846016,
+    "low": 12.0157986785,
+    "high": 14.6507705247,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2010,
+    "value": 13.3090613186,
+    "low": 12.023070404,
+    "high": 14.5950522332,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2011,
+    "value": 13.275398156,
+    "low": 12.0356846983,
+    "high": 14.5151116136,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2012,
+    "value": 13.3037698307,
+    "low": 12.0998256129,
+    "high": 14.5077140485,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2013,
+    "value": 13.2142121999,
+    "low": 12.0344123986,
+    "high": 14.3940120012,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2014,
+    "value": 13.1698802911,
+    "low": 12.0030550598,
+    "high": 14.3367055224,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2015,
+    "value": 13.0825889322,
+    "low": 11.9267219855,
+    "high": 14.2384558788,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2016,
+    "value": 13.0087669598,
+    "low": 11.8404159708,
+    "high": 14.1771179487,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2017,
+    "value": 12.7794421011,
+    "low": 11.6545275726,
+    "high": 13.9043566296,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2018,
+    "value": 12.679712126,
+    "low": 11.5754032584,
+    "high": 13.7840209936,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 2019,
+    "value": 12.5383507051,
+    "low": 11.4544847885,
+    "high": 13.6222166217,
+    "line": "Equal per country",
+    "topic_id": "T33",
+    "topic": "Nature & landscape"
+   },
+   {
+    "year": 1950,
+    "value": 9.1701794092,
+    "low": 8.5727508281,
+    "high": 9.7676079902,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1951,
+    "value": 9.0438528505,
+    "low": 8.4687991953,
+    "high": 9.6189065057,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1952,
+    "value": 9.0074983436,
+    "low": 8.4519454351,
+    "high": 9.563051252,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1953,
+    "value": 8.5924950588,
+    "low": 8.0982937775,
+    "high": 9.0866963401,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1954,
+    "value": 8.755258902,
+    "low": 8.2974768557,
+    "high": 9.2130409483,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1955,
+    "value": 8.7983858853,
+    "low": 8.381049972,
+    "high": 9.2157217986,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1956,
+    "value": 8.8426088619,
+    "low": 8.463754705,
+    "high": 9.2214630187,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1957,
+    "value": 8.8207067119,
+    "low": 8.478813974,
+    "high": 9.1625994498,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1958,
+    "value": 8.8605820496,
+    "low": 8.5340410595,
+    "high": 9.1871230396,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1959,
+    "value": 8.5688085323,
+    "low": 8.2701119471,
+    "high": 8.8675051175,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1960,
+    "value": 8.5039801505,
+    "low": 8.2245684937,
+    "high": 8.7833918072,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1961,
+    "value": 8.3675278336,
+    "low": 8.1026641155,
+    "high": 8.6323915518,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1962,
+    "value": 8.333133132,
+    "low": 8.0808298442,
+    "high": 8.5854364199,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1963,
+    "value": 8.2663932485,
+    "low": 8.0286532423,
+    "high": 8.5041332546,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1964,
+    "value": 8.3316815367,
+    "low": 8.1046296558,
+    "high": 8.5587334175,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1965,
+    "value": 8.4138955768,
+    "low": 8.197207929,
+    "high": 8.6305832247,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1966,
+    "value": 8.6244439433,
+    "low": 8.4168658592,
+    "high": 8.8320220273,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1967,
+    "value": 8.7901848113,
+    "low": 8.5896694452,
+    "high": 8.9907001775,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1968,
+    "value": 9.0953963867,
+    "low": 8.8971202013,
+    "high": 9.2936725722,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1969,
+    "value": 9.3151354706,
+    "low": 9.1207713626,
+    "high": 9.5094995787,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1970,
+    "value": 9.495605443,
+    "low": 9.3035558473,
+    "high": 9.6876550386,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1971,
+    "value": 9.6050418008,
+    "low": 9.4154598244,
+    "high": 9.7946237772,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1972,
+    "value": 9.7279410258,
+    "low": 9.5396427722,
+    "high": 9.9162392794,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1973,
+    "value": 9.859494957,
+    "low": 9.671845212,
+    "high": 10.047144702,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1974,
+    "value": 9.9910830423,
+    "low": 9.8041932358,
+    "high": 10.1779728488,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1975,
+    "value": 9.9794973516,
+    "low": 9.7953929092,
+    "high": 10.163601794,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1976,
+    "value": 10.0318543103,
+    "low": 9.8488558544,
+    "high": 10.2148527661,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1977,
+    "value": 10.0258767394,
+    "low": 9.8454348762,
+    "high": 10.2063186025,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1978,
+    "value": 9.9112264038,
+    "low": 9.7354285603,
+    "high": 10.0870242474,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1979,
+    "value": 9.8176680576,
+    "low": 9.6471187286,
+    "high": 9.9882173866,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1980,
+    "value": 9.7537539014,
+    "low": 9.5871406141,
+    "high": 9.9203671887,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1981,
+    "value": 9.5224310467,
+    "low": 9.361433705,
+    "high": 9.6834283884,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1982,
+    "value": 9.2820306652,
+    "low": 9.1264248897,
+    "high": 9.4376364406,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1983,
+    "value": 9.0275020287,
+    "low": 8.8764281463,
+    "high": 9.1785759112,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1984,
+    "value": 8.7541234602,
+    "low": 8.6076938843,
+    "high": 8.9005530361,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1985,
+    "value": 8.5567927671,
+    "low": 8.4144217474,
+    "high": 8.6991637867,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1986,
+    "value": 8.4092271093,
+    "low": 8.2711985172,
+    "high": 8.5472557015,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1987,
+    "value": 8.2781824153,
+    "low": 8.1450558297,
+    "high": 8.411309001,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1988,
+    "value": 8.2296906685,
+    "low": 8.1001668456,
+    "high": 8.3592144915,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1989,
+    "value": 8.1429342707,
+    "low": 8.0182378072,
+    "high": 8.2676307341,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1990,
+    "value": 8.0288077892,
+    "low": 7.9092928857,
+    "high": 8.1483226927,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1991,
+    "value": 7.9874907105,
+    "low": 7.8726961276,
+    "high": 8.1022852933,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1992,
+    "value": 7.9479407009,
+    "low": 7.8382655712,
+    "high": 8.0576158307,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1993,
+    "value": 7.9145302708,
+    "low": 7.8100339114,
+    "high": 8.0190266301,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1994,
+    "value": 7.9367222028,
+    "low": 7.8360096329,
+    "high": 8.0374347726,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1995,
+    "value": 7.9515171661,
+    "low": 7.8541116116,
+    "high": 8.0489227206,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1996,
+    "value": 7.9067775398,
+    "low": 7.8126447371,
+    "high": 8.0009103426,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1997,
+    "value": 7.838496441,
+    "low": 7.7470482272,
+    "high": 7.9299446547,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1998,
+    "value": 7.7504750451,
+    "low": 7.6615418988,
+    "high": 7.8394081915,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1999,
+    "value": 7.6262836492,
+    "low": 7.5405224238,
+    "high": 7.7120448746,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2000,
+    "value": 7.5396551682,
+    "low": 7.457009336,
+    "high": 7.6223010003,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2001,
+    "value": 7.4775356598,
+    "low": 7.3978373404,
+    "high": 7.5572339792,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2002,
+    "value": 7.4419525574,
+    "low": 7.364664172,
+    "high": 7.5192409428,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2003,
+    "value": 7.4600472098,
+    "low": 7.3845403274,
+    "high": 7.5355540922,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2004,
+    "value": 7.4849474039,
+    "low": 7.4109875408,
+    "high": 7.5589072669,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2005,
+    "value": 7.5031849758,
+    "low": 7.4306118577,
+    "high": 7.5757580939,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2006,
+    "value": 7.5518191432,
+    "low": 7.4798539655,
+    "high": 7.6237843209,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2007,
+    "value": 7.6016258547,
+    "low": 7.5300214725,
+    "high": 7.673230237,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2008,
+    "value": 7.6253110404,
+    "low": 7.5541628171,
+    "high": 7.6964592637,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2009,
+    "value": 7.6660030221,
+    "low": 7.5952520926,
+    "high": 7.7367539517,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2010,
+    "value": 7.6729585765,
+    "low": 7.6031170329,
+    "high": 7.7428001201,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2011,
+    "value": 7.6702893016,
+    "low": 7.6015708672,
+    "high": 7.739007736,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2012,
+    "value": 7.6595735295,
+    "low": 7.5920797142,
+    "high": 7.7270673447,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2013,
+    "value": 7.6461380377,
+    "low": 7.5802060714,
+    "high": 7.712070004,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2014,
+    "value": 7.5892942543,
+    "low": 7.5249415093,
+    "high": 7.6536469993,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2015,
+    "value": 7.5903085966,
+    "low": 7.5269325964,
+    "high": 7.6536845969,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2016,
+    "value": 7.5781548208,
+    "low": 7.516011501,
+    "high": 7.6402981406,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2017,
+    "value": 7.5909766467,
+    "low": 7.5297810885,
+    "high": 7.6521722049,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2018,
+    "value": 7.5902358041,
+    "low": 7.5294163462,
+    "high": 7.651055262,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2019,
+    "value": 7.6287533017,
+    "low": 7.5682066944,
+    "high": 7.689299909,
+    "line": "Song-weighted",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1950,
+    "value": 8.9614699745,
+    "low": 6.0846755643,
+    "high": 11.8382643846,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1951,
+    "value": 8.9309868492,
+    "low": 6.1877188709,
+    "high": 11.6742548275,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1952,
+    "value": 9.1010193007,
+    "low": 6.487608938,
+    "high": 11.7144296635,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1953,
+    "value": 9.0777536774,
+    "low": 6.9263195456,
+    "high": 11.2291878092,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1954,
+    "value": 9.708000506,
+    "low": 7.5628789193,
+    "high": 11.8531220927,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1955,
+    "value": 10.2605632652,
+    "low": 8.1549331542,
+    "high": 12.3661933761,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1956,
+    "value": 10.6789354904,
+    "low": 8.7027019658,
+    "high": 12.655169015,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1957,
+    "value": 10.7229144555,
+    "low": 8.8901753472,
+    "high": 12.5556535639,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1958,
+    "value": 10.6881289759,
+    "low": 8.8499437654,
+    "high": 12.5263141864,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1959,
+    "value": 10.0906444834,
+    "low": 8.5328926797,
+    "high": 11.6483962871,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1960,
+    "value": 10.0018811582,
+    "low": 8.4997078198,
+    "high": 11.5040544966,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1961,
+    "value": 9.8244230917,
+    "low": 8.4223255212,
+    "high": 11.2265206622,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1962,
+    "value": 9.820511348,
+    "low": 8.4569235181,
+    "high": 11.1840991779,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1963,
+    "value": 9.8499521901,
+    "low": 8.6048064361,
+    "high": 11.0950979441,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1964,
+    "value": 9.9340724539,
+    "low": 8.6995795956,
+    "high": 11.1685653123,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1965,
+    "value": 9.6306699589,
+    "low": 8.5444505291,
+    "high": 10.7168893888,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1966,
+    "value": 9.5509976932,
+    "low": 8.5180446727,
+    "high": 10.5839507136,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1967,
+    "value": 9.6091239997,
+    "low": 8.639312671,
+    "high": 10.5789353284,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1968,
+    "value": 9.7209571015,
+    "low": 8.7561478517,
+    "high": 10.6857663514,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1969,
+    "value": 9.916243105,
+    "low": 8.913006015,
+    "high": 10.919480195,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1970,
+    "value": 10.0702213613,
+    "low": 9.0563578058,
+    "high": 11.0840849168,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1971,
+    "value": 10.0998966651,
+    "low": 9.0728572438,
+    "high": 11.1269360865,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1972,
+    "value": 10.1695216333,
+    "low": 9.0623834805,
+    "high": 11.2766597861,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1973,
+    "value": 10.3278385954,
+    "low": 9.1903848561,
+    "high": 11.4652923347,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1974,
+    "value": 10.5553432307,
+    "low": 9.4224318768,
+    "high": 11.6882545847,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1975,
+    "value": 10.7599206637,
+    "low": 9.6032549009,
+    "high": 11.9165864265,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1976,
+    "value": 10.9856100046,
+    "low": 9.8075246939,
+    "high": 12.1636953153,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1977,
+    "value": 11.1264759671,
+    "low": 9.9775880446,
+    "high": 12.2753638896,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1978,
+    "value": 11.0550672055,
+    "low": 9.9449745457,
+    "high": 12.1651598652,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1979,
+    "value": 10.9280415749,
+    "low": 9.8700310265,
+    "high": 11.9860521233,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1980,
+    "value": 10.8268926229,
+    "low": 9.8091991824,
+    "high": 11.8445860634,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1981,
+    "value": 10.6311784639,
+    "low": 9.6538450229,
+    "high": 11.6085119049,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1982,
+    "value": 10.3777771642,
+    "low": 9.4621456438,
+    "high": 11.2934086847,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1983,
+    "value": 10.1620795802,
+    "low": 9.2620847331,
+    "high": 11.0620744272,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1984,
+    "value": 9.8797578244,
+    "low": 8.9962673651,
+    "high": 10.7632482836,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1985,
+    "value": 9.676925053,
+    "low": 8.814551296,
+    "high": 10.53929881,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1986,
+    "value": 9.4571291795,
+    "low": 8.6118787323,
+    "high": 10.3023796267,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1987,
+    "value": 9.1800162924,
+    "low": 8.3429333341,
+    "high": 10.0170992507,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1988,
+    "value": 9.0151796652,
+    "low": 8.1989133404,
+    "high": 9.8314459901,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1989,
+    "value": 8.8278684646,
+    "low": 8.0471267674,
+    "high": 9.6086101619,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1990,
+    "value": 8.6222800161,
+    "low": 7.8709601756,
+    "high": 9.3735998565,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1991,
+    "value": 8.5055029382,
+    "low": 7.7872229266,
+    "high": 9.2237829498,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1992,
+    "value": 8.4157502154,
+    "low": 7.7317627889,
+    "high": 9.0997376419,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1993,
+    "value": 8.2712211333,
+    "low": 7.626707797,
+    "high": 8.9157344696,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1994,
+    "value": 8.2263712363,
+    "low": 7.6072701115,
+    "high": 8.8454723611,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1995,
+    "value": 8.1299602439,
+    "low": 7.5277233448,
+    "high": 8.732197143,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1996,
+    "value": 8.0179452206,
+    "low": 7.4378595026,
+    "high": 8.5980309387,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1997,
+    "value": 7.8809839202,
+    "low": 7.3230016998,
+    "high": 8.4389661406,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1998,
+    "value": 7.7521905763,
+    "low": 7.2142410482,
+    "high": 8.2901401045,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1999,
+    "value": 7.6127292536,
+    "low": 7.0871916737,
+    "high": 8.1382668335,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2000,
+    "value": 7.5117504811,
+    "low": 7.0015399949,
+    "high": 8.0219609674,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2001,
+    "value": 7.423417485,
+    "low": 6.9171156996,
+    "high": 7.9297192704,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2002,
+    "value": 7.3580522951,
+    "low": 6.8592950684,
+    "high": 7.8568095218,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2003,
+    "value": 7.3431091513,
+    "low": 6.8509266359,
+    "high": 7.8352916667,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2004,
+    "value": 7.3042280035,
+    "low": 6.8102227392,
+    "high": 7.7982332678,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2005,
+    "value": 7.2968242419,
+    "low": 6.8024642154,
+    "high": 7.7911842684,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2006,
+    "value": 7.339128387,
+    "low": 6.8504554858,
+    "high": 7.8278012883,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2007,
+    "value": 7.4024372427,
+    "low": 6.9105833365,
+    "high": 7.8942911488,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2008,
+    "value": 7.4577999925,
+    "low": 6.9633729835,
+    "high": 7.9522270015,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2009,
+    "value": 7.4942997148,
+    "low": 7.0139642246,
+    "high": 7.9746352049,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2010,
+    "value": 7.5270025681,
+    "low": 7.0506150991,
+    "high": 8.0033900372,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2011,
+    "value": 7.5724738918,
+    "low": 7.0993151415,
+    "high": 8.0456326422,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2012,
+    "value": 7.5876396708,
+    "low": 7.1186152319,
+    "high": 8.0566641097,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2013,
+    "value": 7.5392695221,
+    "low": 7.0735607314,
+    "high": 8.0049783128,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2014,
+    "value": 7.5373406744,
+    "low": 7.0730789158,
+    "high": 8.001602433,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2015,
+    "value": 7.5392197771,
+    "low": 7.0793695076,
+    "high": 7.9990700467,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2016,
+    "value": 7.4776901356,
+    "low": 7.0328954212,
+    "high": 7.9224848499,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2017,
+    "value": 7.477355441,
+    "low": 7.0248751301,
+    "high": 7.9298357519,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2018,
+    "value": 7.5053680366,
+    "low": 7.0558968472,
+    "high": 7.9548392259,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 2019,
+    "value": 7.5111753441,
+    "low": 7.0605346603,
+    "high": 7.9618160279,
+    "line": "Equal per country",
+    "topic_id": "T34",
+    "topic": "Everyday life & simple living"
+   },
+   {
+    "year": 1950,
+    "value": 1.0940342909,
+    "low": 0.9925056685,
+    "high": 1.1955629132,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1951,
+    "value": 1.0793650725,
+    "low": 0.9928973714,
+    "high": 1.1658327736,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1952,
+    "value": 1.0690878447,
+    "low": 0.9887279225,
+    "high": 1.1494477669,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1953,
+    "value": 1.0817540451,
+    "low": 1.0052669969,
+    "high": 1.1582410933,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1954,
+    "value": 1.0600621642,
+    "low": 1.0024108991,
+    "high": 1.1177134292,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1955,
+    "value": 1.0513888777,
+    "low": 1.0009332278,
+    "high": 1.1018445276,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1956,
+    "value": 1.0392903147,
+    "low": 0.9936612637,
+    "high": 1.0849193656,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1957,
+    "value": 1.0354744227,
+    "low": 0.9951829918,
+    "high": 1.0757658536,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1958,
+    "value": 1.0196923237,
+    "low": 0.9837020239,
+    "high": 1.0556826234,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1959,
+    "value": 1.0235713466,
+    "low": 0.9880998108,
+    "high": 1.0590428824,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1960,
+    "value": 1.0288152083,
+    "low": 0.9932945524,
+    "high": 1.0643358642,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1961,
+    "value": 1.0433381737,
+    "low": 1.0022375701,
+    "high": 1.0844387773,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1962,
+    "value": 1.0707202722,
+    "low": 1.0229175258,
+    "high": 1.1185230187,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1963,
+    "value": 1.0858571181,
+    "low": 1.0377720394,
+    "high": 1.1339421968,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1964,
+    "value": 1.1100258528,
+    "low": 1.0586564959,
+    "high": 1.1613952096,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1965,
+    "value": 1.1379116914,
+    "low": 1.0856869216,
+    "high": 1.1901364612,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1966,
+    "value": 1.1774239989,
+    "low": 1.1238870395,
+    "high": 1.2309609582,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1967,
+    "value": 1.2056593439,
+    "low": 1.1534107129,
+    "high": 1.2579079749,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1968,
+    "value": 1.3140821818,
+    "low": 1.2533233871,
+    "high": 1.3748409765,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1969,
+    "value": 1.4534066436,
+    "low": 1.3837696751,
+    "high": 1.5230436121,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1970,
+    "value": 1.5725953534,
+    "low": 1.4947785843,
+    "high": 1.6504121226,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1971,
+    "value": 1.6696358881,
+    "low": 1.5849941175,
+    "high": 1.7542776587,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1972,
+    "value": 1.7441886818,
+    "low": 1.6543763254,
+    "high": 1.8340010381,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1973,
+    "value": 1.7307045358,
+    "low": 1.64399364,
+    "high": 1.8174154316,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1974,
+    "value": 1.665292798,
+    "low": 1.5843869286,
+    "high": 1.7461986674,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1975,
+    "value": 1.6248115164,
+    "low": 1.5475917876,
+    "high": 1.7020312452,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1976,
+    "value": 1.5964971761,
+    "low": 1.5218429098,
+    "high": 1.6711514425,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1977,
+    "value": 1.5852497086,
+    "low": 1.5125840813,
+    "high": 1.6579153359,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1978,
+    "value": 1.5960080833,
+    "low": 1.5233892633,
+    "high": 1.6686269033,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1979,
+    "value": 1.6289182101,
+    "low": 1.555544817,
+    "high": 1.7022916032,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1980,
+    "value": 1.6505301622,
+    "low": 1.5778786863,
+    "high": 1.7231816381,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1981,
+    "value": 1.6745532903,
+    "low": 1.6019315232,
+    "high": 1.7471750574,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1982,
+    "value": 1.6931806385,
+    "low": 1.6209223446,
+    "high": 1.7654389324,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1983,
+    "value": 1.7021965646,
+    "low": 1.6307084782,
+    "high": 1.773684651,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1984,
+    "value": 1.6944023571,
+    "low": 1.6249452768,
+    "high": 1.7638594375,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1985,
+    "value": 1.726318381,
+    "low": 1.6561470036,
+    "high": 1.7964897585,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1986,
+    "value": 1.7633820122,
+    "low": 1.6922874971,
+    "high": 1.8344765273,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1987,
+    "value": 1.8521318,
+    "low": 1.7781281296,
+    "high": 1.9261354704,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1988,
+    "value": 1.9677919181,
+    "low": 1.8897858427,
+    "high": 2.0457979936,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1989,
+    "value": 2.0939350062,
+    "low": 2.0119752989,
+    "high": 2.1758947134,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1990,
+    "value": 2.1496061044,
+    "low": 2.0675921808,
+    "high": 2.2316200279,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1991,
+    "value": 2.1766034005,
+    "low": 2.0967732279,
+    "high": 2.2564335731,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1992,
+    "value": 2.1288362643,
+    "low": 2.0543641163,
+    "high": 2.2033084124,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1993,
+    "value": 2.0362113018,
+    "low": 1.9690484718,
+    "high": 2.1033741318,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1994,
+    "value": 1.9512776002,
+    "low": 1.890191432,
+    "high": 2.0123637685,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1995,
+    "value": 1.8840076482,
+    "low": 1.8280780312,
+    "high": 1.9399372652,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1996,
+    "value": 1.844717616,
+    "low": 1.7920740396,
+    "high": 1.8973611925,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1997,
+    "value": 1.8237440032,
+    "low": 1.7733417402,
+    "high": 1.8741462661,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1998,
+    "value": 1.8201874245,
+    "low": 1.771113122,
+    "high": 1.869261727,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1999,
+    "value": 1.8051342178,
+    "low": 1.757878595,
+    "high": 1.8523898407,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2000,
+    "value": 1.7995300871,
+    "low": 1.7538041489,
+    "high": 1.8452560253,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2001,
+    "value": 1.7962781894,
+    "low": 1.7522109819,
+    "high": 1.8403453969,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2002,
+    "value": 1.8143708642,
+    "low": 1.7711686253,
+    "high": 1.857573103,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2003,
+    "value": 1.8147347356,
+    "low": 1.7728956108,
+    "high": 1.8565738604,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2004,
+    "value": 1.838487759,
+    "low": 1.7971538103,
+    "high": 1.8798217077,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2005,
+    "value": 1.882889984,
+    "low": 1.8412732503,
+    "high": 1.9245067178,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2006,
+    "value": 1.9363127295,
+    "low": 1.8938261982,
+    "high": 1.9787992608,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2007,
+    "value": 1.9562532427,
+    "low": 1.9137017687,
+    "high": 1.9988047168,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2008,
+    "value": 1.9994494955,
+    "low": 1.9559616655,
+    "high": 2.0429373255,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2009,
+    "value": 2.0275013893,
+    "low": 1.9836197973,
+    "high": 2.0713829813,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2010,
+    "value": 2.0280747112,
+    "low": 1.9848097756,
+    "high": 2.0713396467,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2011,
+    "value": 1.9936469073,
+    "low": 1.952018547,
+    "high": 2.0352752677,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2012,
+    "value": 1.9748321819,
+    "low": 1.9343055349,
+    "high": 2.015358829,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2013,
+    "value": 1.9503798923,
+    "low": 1.9111625724,
+    "high": 1.9895972122,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2014,
+    "value": 1.9286838806,
+    "low": 1.8905729998,
+    "high": 1.9667947614,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2015,
+    "value": 1.9149825652,
+    "low": 1.8776217761,
+    "high": 1.9523433543,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2016,
+    "value": 1.9068944051,
+    "low": 1.8700956275,
+    "high": 1.9436931827,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2017,
+    "value": 1.9217097645,
+    "low": 1.8847288908,
+    "high": 1.9586906382,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2018,
+    "value": 1.9268926619,
+    "low": 1.8899112029,
+    "high": 1.9638741209,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2019,
+    "value": 1.9258982735,
+    "low": 1.8890750246,
+    "high": 1.9627215224,
+    "line": "Song-weighted",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1950,
+    "value": 1.1205314828,
+    "low": 0.955859012,
+    "high": 1.2852039537,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1951,
+    "value": 1.1066029854,
+    "low": 0.9549208393,
+    "high": 1.2582851315,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1952,
+    "value": 1.0893054954,
+    "low": 0.9531241432,
+    "high": 1.2254868475,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1953,
+    "value": 1.0794483295,
+    "low": 0.9521958005,
+    "high": 1.2067008586,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1954,
+    "value": 1.0603673776,
+    "low": 0.9542309027,
+    "high": 1.1665038525,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1955,
+    "value": 1.0487409631,
+    "low": 0.9605416685,
+    "high": 1.1369402577,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1956,
+    "value": 1.0325222795,
+    "low": 0.9599467652,
+    "high": 1.1050977938,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1957,
+    "value": 1.0400833316,
+    "low": 0.9681904441,
+    "high": 1.1119762192,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1958,
+    "value": 1.0393927687,
+    "low": 0.9749010371,
+    "high": 1.1038845003,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1959,
+    "value": 1.043535223,
+    "low": 0.9781090501,
+    "high": 1.1089613959,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1960,
+    "value": 1.0676558924,
+    "low": 0.9921138385,
+    "high": 1.1431979463,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1961,
+    "value": 1.0754466625,
+    "low": 0.9940582468,
+    "high": 1.1568350781,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1962,
+    "value": 1.1022104656,
+    "low": 1.0063623869,
+    "high": 1.1980585444,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1963,
+    "value": 1.1097765045,
+    "low": 1.0123080767,
+    "high": 1.2072449323,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1964,
+    "value": 1.1210385864,
+    "low": 1.0184707856,
+    "high": 1.2236063872,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1965,
+    "value": 1.1115017053,
+    "low": 1.0219989856,
+    "high": 1.201004425,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1966,
+    "value": 1.1425010105,
+    "low": 1.0501486404,
+    "high": 1.2348533806,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1967,
+    "value": 1.1614775436,
+    "low": 1.0660773224,
+    "high": 1.2568777649,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1968,
+    "value": 1.2497383905,
+    "low": 1.1233574214,
+    "high": 1.3761193597,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1969,
+    "value": 1.3521736193,
+    "low": 1.1925981795,
+    "high": 1.5117490592,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1970,
+    "value": 1.4393315619,
+    "low": 1.2561514861,
+    "high": 1.6225116377,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1971,
+    "value": 1.5407839748,
+    "low": 1.3301722647,
+    "high": 1.7513956849,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1972,
+    "value": 1.6141155248,
+    "low": 1.3914757942,
+    "high": 1.8367552555,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1973,
+    "value": 1.6105309301,
+    "low": 1.4009332284,
+    "high": 1.8201286317,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1974,
+    "value": 1.6078766683,
+    "low": 1.4017251452,
+    "high": 1.8140281913,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1975,
+    "value": 1.6472926084,
+    "low": 1.4204254757,
+    "high": 1.8741597411,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1976,
+    "value": 1.6506666878,
+    "low": 1.4197921072,
+    "high": 1.8815412685,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1977,
+    "value": 1.6700138064,
+    "low": 1.4312953125,
+    "high": 1.9087323002,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1978,
+    "value": 1.6630968169,
+    "low": 1.4259443656,
+    "high": 1.9002492682,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1979,
+    "value": 1.6650346121,
+    "low": 1.4417336783,
+    "high": 1.8883355459,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1980,
+    "value": 1.6581856916,
+    "low": 1.4488811136,
+    "high": 1.8674902696,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1981,
+    "value": 1.6547653547,
+    "low": 1.4535960271,
+    "high": 1.8559346823,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1982,
+    "value": 1.6671663933,
+    "low": 1.4742465787,
+    "high": 1.860086208,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1983,
+    "value": 1.6761524051,
+    "low": 1.4825097563,
+    "high": 1.8697950539,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1984,
+    "value": 1.6596742708,
+    "low": 1.4745141085,
+    "high": 1.8448344331,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1985,
+    "value": 1.6841004742,
+    "low": 1.5040524553,
+    "high": 1.8641484931,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1986,
+    "value": 1.6997318927,
+    "low": 1.5171690817,
+    "high": 1.8822947037,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1987,
+    "value": 1.7322109373,
+    "low": 1.5520503788,
+    "high": 1.9123714957,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1988,
+    "value": 1.8323603197,
+    "low": 1.6339580959,
+    "high": 2.0307625435,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1989,
+    "value": 1.9402026509,
+    "low": 1.7197207028,
+    "high": 2.160684599,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1990,
+    "value": 1.9751016994,
+    "low": 1.7497011527,
+    "high": 2.200502246,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1991,
+    "value": 1.9999403797,
+    "low": 1.7714384488,
+    "high": 2.2284423105,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1992,
+    "value": 1.9547319101,
+    "low": 1.7382464326,
+    "high": 2.1712173876,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1993,
+    "value": 1.9152660905,
+    "low": 1.7130976084,
+    "high": 2.1174345726,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1994,
+    "value": 1.8548979205,
+    "low": 1.6697056298,
+    "high": 2.0400902112,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1995,
+    "value": 1.7846252402,
+    "low": 1.6223449801,
+    "high": 1.9469055003,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1996,
+    "value": 1.7624396826,
+    "low": 1.6151088696,
+    "high": 1.9097704957,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1997,
+    "value": 1.7465361361,
+    "low": 1.6017709101,
+    "high": 1.8913013622,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1998,
+    "value": 1.7259073386,
+    "low": 1.5809775654,
+    "high": 1.8708371117,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 1999,
+    "value": 1.7142999063,
+    "low": 1.5645446967,
+    "high": 1.8640551159,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2000,
+    "value": 1.6947908452,
+    "low": 1.5485801498,
+    "high": 1.8410015405,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2001,
+    "value": 1.6728937193,
+    "low": 1.5323484835,
+    "high": 1.8134389551,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2002,
+    "value": 1.6820778399,
+    "low": 1.5408938196,
+    "high": 1.8232618602,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2003,
+    "value": 1.6568750916,
+    "low": 1.5281072666,
+    "high": 1.7856429167,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2004,
+    "value": 1.6454561956,
+    "low": 1.5279537794,
+    "high": 1.7629586118,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2005,
+    "value": 1.6817319325,
+    "low": 1.5612438865,
+    "high": 1.8022199784,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2006,
+    "value": 1.7146615683,
+    "low": 1.5885101391,
+    "high": 1.8408129974,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2007,
+    "value": 1.7348211091,
+    "low": 1.6066693126,
+    "high": 1.8629729057,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2008,
+    "value": 1.796277403,
+    "low": 1.6594459804,
+    "high": 1.9331088255,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2009,
+    "value": 1.843731969,
+    "low": 1.702463916,
+    "high": 1.985000022,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2010,
+    "value": 1.8654193929,
+    "low": 1.723405639,
+    "high": 2.0074331467,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2011,
+    "value": 1.8469570531,
+    "low": 1.7115531431,
+    "high": 1.9823609631,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2012,
+    "value": 1.8484934055,
+    "low": 1.7170983205,
+    "high": 1.9798884906,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2013,
+    "value": 1.8176068033,
+    "low": 1.6890406552,
+    "high": 1.9461729514,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2014,
+    "value": 1.7971840952,
+    "low": 1.6711161329,
+    "high": 1.9232520575,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2015,
+    "value": 1.7947937622,
+    "low": 1.6632793999,
+    "high": 1.9263081246,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2016,
+    "value": 1.7952233307,
+    "low": 1.663892137,
+    "high": 1.9265545244,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2017,
+    "value": 1.7858102725,
+    "low": 1.654109509,
+    "high": 1.917511036,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2018,
+    "value": 1.7963548122,
+    "low": 1.6654458732,
+    "high": 1.9272637512,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   },
+   {
+    "year": 2019,
+    "value": 1.7967053358,
+    "low": 1.6647271136,
+    "high": 1.9286835581,
+    "line": "Equal per country",
+    "topic_id": "T35",
+    "topic": "Environmental concern"
+   }
+  ]
+ }
+}

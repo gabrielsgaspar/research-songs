@@ -13,6 +13,7 @@ The independence years and the USSR and Yugoslavia list are in
 `eligible_songs.classify`; this module only applies the rule to the counts.
 """
 
+from collections.abc import Mapping
 from pathlib import Path
 
 import pandas as pd
@@ -90,3 +91,21 @@ def row_counts(tiers: pd.DataFrame) -> dict[str, int]:
         "tier_total": int((tiers["analysis_tier"] == TOTAL).sum()),
         "left_out": int((~tiers["analysis_included"]).sum()),
     }
+
+
+def split_sample(
+    frame: pd.DataFrame, reasons: Mapping[str, pd.Series]
+) -> tuple[pd.DataFrame, dict[str, list[str]]]:
+    """Return the rows of `frame` that stay, and the countries left out for each reason.
+
+    `reasons` maps a reason to a series that is true for the rows to leave out. The
+    order counts: a country is named under the first reason that removes its last row.
+    Every figure and regression makes its sample with this function, so that each
+    one states the same reasons in the same order.
+    """
+    kept, left_out = frame, {}
+    for reason, fails in reasons.items():
+        after = kept[~fails.reindex(kept.index).fillna(False).astype(bool)]
+        left_out[reason] = sorted(set(kept["country_iso3"]) - set(after["country_iso3"]))
+        kept = after
+    return kept, left_out

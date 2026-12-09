@@ -335,4 +335,15 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Link: <https://metabrainz.org/datasets>
 - Raw files: `clean/catalog/musicbrainz/20260624/`
 - Checked: no
-- Notes: Used for artist names in other scripts and for country rosters. The version is read from a folder name.
+- Notes: Used for artist names in other scripts and for country rosters. `songs lyrics date-held` also reads the first release date of a recording, for a song with no Discogs year. The version is read from a folder name.
+
+## Release year of a song with no catalog year
+
+### `catalog_itunes` (supplementary)
+
+- Source: iTunes Search API, one search for each artist name
+- Version: not stated
+- Link: <https://itunes.apple.com/search>
+- Raw files: `raw/itunes/`
+- Checked: no
+- Notes: `songs lyrics itunes-years` writes one dated folder for each download. `songs lyrics date-held` reads every folder. A search returns at most 200 songs of an artist. The release date is often the date of a later release.

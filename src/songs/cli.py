@@ -23,6 +23,9 @@ app.add_typer(panel_app, name="panel")
 analysis_app = typer.Typer(no_args_is_help=True, help="Analysis releases.")
 app.add_typer(analysis_app, name="analysis")
 
+figures_app = typer.Typer(no_args_is_help=True, help="Figures for the paper and the presentation.")
+app.add_typer(figures_app, name="figures")
+
 dumps_app = typer.Typer(no_args_is_help=True, help="Lyric dumps in the uniform format.")
 app.add_typer(dumps_app, name="dumps")
 
@@ -268,13 +271,16 @@ def lyrics_import_dump(
             help="Folder of Discogs tables. The default is the newest clean/catalog/discogs/."
         ),
     ] = None,
+    discogs_only: Annotated[bool, typer.Option(help="Use only the Discogs catalog.")] = False,
+    repeat_reason: Annotated[
+        str | None, typer.Option(help="Why this source needs another run.")
+    ] = None,
 ) -> None:
-    """Add the songs of the newest dump that match a Discogs track of their roster artist.
+    """Import songs from the newest held dump using the country roster and track rules.
 
-    The command writes a new folder lyrics/<ISO3>/songs/<run id>/ in the data folder, with
-    the full tables of the country and a manifest, and one run record with the route
-    dump_name. Only exact and loose title matches are added. It never changes an earlier
-    folder.
+    Use Discogs first for artist country, track and year. MusicBrainz can supply a
+    missing answer unless --discogs-only is set. The import writes one country
+    version and one run record.
     """
     import os
 
@@ -293,7 +299,15 @@ def lyrics_import_dump(
             else folder.name
         )
     try:
-        result = dump_match.import_dump(data_root(), source, code, discogs, discogs_label=label)
+        result = dump_match.import_dump(
+            data_root(),
+            source,
+            code,
+            discogs,
+            discogs_label=label,
+            discogs_only=discogs_only,
+            repeat_reason=repeat_reason,
+        )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
@@ -304,6 +318,100 @@ def lyrics_import_dump(
     for name, value in result["rejected"].items():
         if value:
             typer.echo(f"not added, {name}: {value}")
+
+
+@lyrics_app.command("date-held")
+def lyrics_date_held(
+    iso3: Annotated[str, typer.Argument(help="Country code, three capital letters.")],
+    reason: Annotated[
+        str | None,
+        typer.Option(help="Why the match runs again with the same Discogs folder."),
+    ] = None,
+    recheck: Annotated[
+        bool,
+        typer.Option(
+            "--recheck",
+            help="Look up again each song that has a year of MusicBrainz by artist and title.",
+        ),
+    ] = False,
+) -> None:
+    """Give a year to the songs of a country that have no year.
+
+    The command looks up each such song with no Discogs link in the Discogs tracks of its
+    roster artist, with the title rules of import-dump. A song with no such track takes
+    the year of a song with the same artist and title in MusicBrainz, then in the Genius
+    dump, then the year that its own source prints, then the year of iTunes. The command
+    writes a new folder lyrics/<ISO3>/songs/<run id>/ and one run record with the route
+    held_title. It adds no song.
+
+    A song that MusicBrainz has under another artist with the same name gets no year. With
+    --recheck, a song that got a MusicBrainz year in an earlier run and gets none now
+    loses that year.
+    """
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import dump_match
+
+    code = _country(iso3)
+    try:
+        result = dump_match.date_held_songs(
+            data_root(), code, repeat_reason=reason, recheck=recheck
+        )
+    except FileNotFoundError as error:
+        typer.echo(f"error: {error}", err=True)
+        raise typer.Exit(1) from error
+    if result["path"] is None:
+        typer.echo(f"wrote nothing: 0 of {result['songs_attempted']} songs with no year got a year")
+    else:
+        typer.echo(
+            f"wrote {result['path']} ({result['songs_attempted']} songs with no year read, "
+            f"{result['songs_dated']} got a year, {result['songs_dated_by_source_year']} of them "
+            f"from the year that their source prints, {result['songs']} songs in the country)"
+        )
+        for name, value in result["songs_dated_by_title"].items():
+            typer.echo(f"year from a song of {name} with the same artist and title: {value}")
+        typer.echo(f"lost a MusicBrainz year: {result['songs_undated']}")
+    for name, value in result["rejected"].items():
+        typer.echo(f"no year, {name}: {value}")
+
+
+@lyrics_app.command("itunes-years")
+def lyrics_itunes_years(
+    iso3: Annotated[list[str], typer.Argument(help="Country codes, three capital letters each.")],
+    day: Annotated[
+        str | None,
+        typer.Option(
+            "--day", help="Date of the new folder, YYYYMMDD. The default is today in UTC."
+        ),
+    ] = None,
+) -> None:
+    """Ask iTunes for the songs of each artist that has a song with a title and no year.
+
+    The command sends one request for each artist name, 3.1 seconds apart, and keeps each
+    answer in a new raw/itunes/<YYYYMMDD>/. It asks no name twice. It gives no year:
+    date-held reads the answers.
+    """
+    from datetime import UTC, datetime
+
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import year_lookup
+
+    data = data_root()
+    codes = [_country(code) for code in iso3]
+    try:
+        artists = {code: year_lookup.artists_without_year(data, code) for code in codes}
+        result = year_lookup.fetch_itunes(
+            data, artists, day or datetime.now(UTC).strftime("%Y%m%d")
+        )
+    except (FileExistsError, FileNotFoundError, ValueError) as error:
+        typer.echo(f"error: {error}", err=True)
+        raise typer.Exit(1) from error
+    path, stopped = result.pop("path"), result.pop("stopped")
+    for name, number in result.items():
+        typer.echo(f"{name}: {number}")
+    typer.echo(f"wrote {path}" if path else "wrote nothing: no artist name is new")
+    if stopped:
+        typer.echo(stopped, err=True)
+        raise typer.Exit(1)
 
 
 @lyrics_app.command("collect")
@@ -322,6 +430,10 @@ def lyrics_collect(
     reason: Annotated[
         str | None,
         typer.Option(help="Why the site is collected again. Needed to repeat a complete run."),
+    ] = None,
+    seed_url: Annotated[
+        list[str] | None,
+        typer.Option("--seed-url", help="Collect only these song pages. Repeat for each URL."),
     ] = None,
 ) -> None:
     """Collect the pages of a lyric site into a new folder raw/<source>/<YYYYMMDD>/.
@@ -345,6 +457,8 @@ def lyrics_collect(
     data = data_root()
     try:
         if source == dainutekstai.SOURCE:
+            if seed_url:
+                raise ValueError("this collector does not accept --seed-url")
             result = dainutekstai.collect(
                 data,
                 code,
@@ -358,6 +472,7 @@ def lyrics_collect(
                 data,
                 source,
                 code,
+                seed_urls=seed_url,
                 delay=delay,
                 artist_limit=artist_limit,
                 song_limit=song_limit,
@@ -470,6 +585,58 @@ def analysis_release() -> None:
     typer.echo(f"wrote {result['folder']}")
     for name, number in result["counts"].items():
         typer.echo(f"{name}: {number}")
+
+
+# Group of figures: the module of songs.stage_50_analysis that draws it.
+FIGURE_GROUPS = {
+    "counts": "count_figures",
+    "core-gap": "core_gap_figures",
+    "trends": "topic_trend_figures",
+    "correlations": "topic_correlation_figures",
+    "topic-gdp": "topic_gdp_figures",
+    "gdp-cross-section": "gdp_cross_section_figures",
+    "gdp-panel": "gdp_panel_figures",
+    "year-effects": "year_effect_figures",
+}
+
+
+@figures_app.command("draw")
+def figures_draw(
+    group: Annotated[
+        str, typer.Argument(help=f"One of: {', '.join(FIGURE_GROUPS)}. The default draws all.")
+    ] = "all",
+) -> None:
+    """Write the figures of a group to exhibits/figures/, from the newest analysis release."""
+    # Imported here so that the lyrics commands do not load the data libraries.
+    from importlib import import_module
+
+    from songs.common.paths import data_root
+
+    if group != "all" and group not in FIGURE_GROUPS:
+        raise typer.BadParameter(f"group must be all or one of: {', '.join(FIGURE_GROUPS)}")
+    folder = resolve_project_root() / "exhibits" / "figures"
+    for name in FIGURE_GROUPS if group == "all" else [group]:
+        module = import_module(f"songs.stage_50_analysis.{FIGURE_GROUPS[name]}")
+        for report in module.build(data_root(), folder):
+            typer.echo(
+                f"{name}: wrote {report['figure']}: {report['countries_in']} countries in, "
+                f"{report['countries_out']} out, {report['songs']} songs "
+                f"({report['songs_by_exception']} by exception)"
+            )
+            for reason, codes in report["left_out"].items():
+                typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+
+
+@figures_app.command("to-presentation")
+def figures_to_presentation() -> None:
+    """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""
+    from songs.common import exhibits
+
+    resources = resolve_project_root() / "overleaf" / "00_resources"
+    if not resources.is_dir():
+        raise typer.BadParameter(f"{resources} is not a folder; clone the Overleaf project first")
+    for path in exhibits.copy_to_presentation(resources / "figures"):
+        typer.echo(f"copied {path}")
 
 
 def _bucket():
@@ -909,6 +1076,24 @@ def lyrics_gaps(
     )
 
 
+@lyrics_app.command("catalog-agreement")
+def lyrics_catalog_agreement(day: str) -> None:
+    """Compare catalog countries and years against a dated analysis release."""
+    from songs.common import paths
+    from songs.stage_00_ingest import catalog_comparison
+
+    data = paths.data_root()
+    tables = catalog_comparison.agreement(data, paths.analysis_dir(data, day))
+    for name, columns in [
+        ("countries", "country pairs agree conflict"),
+        ("conflicts", "artist discogs_id discogs_country musicbrainz_country eligible_songs"),
+        ("years", "country discogs_years paired exact within_one"),
+    ]:
+        typer.echo("\t".join(columns.split()))
+        for row in tables[name]:
+            typer.echo("\t".join(str(v or 0) for v in row))
+
+
 @lyrics_app.command("roster-check")
 def lyrics_roster_check(
     write: Annotated[
@@ -933,7 +1118,9 @@ def lyrics_roster_check(
     typer.echo(f"countries: {counts['countries']}")
     typer.echo(f"roster artists in: {counts['artists_in']}")
     typer.echo(f"with a Discogs id (rows out): {counts['artists_with_discogs_id']}")
-    typer.echo(f"left out, no Discogs id: {counts['left_out_no_discogs_id']}")
+    typer.echo(f"checked from MusicBrainz: {counts['artists_checked_from_musicbrainz']}")
+    typer.echo(f"unresolved MusicBrainz area: {counts['unresolved_musicbrainz_area']}")
+    typer.echo(f"left out, no catalog id: {counts['left_out_no_catalog_id']}")
     typer.echo(
         f"other_country: {counts['other_country_artists']} artists, "
         f"{counts['other_country_artists_with_songs']} of them with songs"
@@ -958,11 +1145,11 @@ def lyrics_copy_check(
 ) -> None:
     """Mark the songs of every country whose text is a copy of another song.
 
-    The rule compares the letters and digits of each text. It takes about 3 minutes.
+    The rule compares the letters and digits of each text. It takes about 25 minutes.
     With --write, the command writes clean/quality/text_copies/<YYYYMMDD>/ in the data folder.
     """
     from songs.common.paths import data_root
-    from songs.common.schemas import SAME_ARTIST_START, SAME_TEXT
+    from songs.common.schemas import SAME_ARTIST_LINES, SAME_ARTIST_START, SAME_TEXT
     from songs.stage_10_clean import text_copies
 
     try:
@@ -975,7 +1162,7 @@ def lyrics_copy_check(
     typer.echo(f"songs in: {counts['songs_in']}, campaign songs: {counts['campaign_songs']}")
     typer.echo(f"left out, text with no key: {counts['songs_no_key']}")
     typer.echo(f"copies (rows out): {counts['copies']}")
-    for reason in (SAME_TEXT, SAME_ARTIST_START):
+    for reason in (SAME_TEXT, SAME_ARTIST_START, SAME_ARTIST_LINES):
         typer.echo(f"  {reason}: {counts[reason]}")
     typer.echo(f"  campaign songs: {counts['campaign_copies']}")
     typer.echo(f"  older songs: {counts['copies'] - counts['campaign_copies']}")
@@ -984,6 +1171,42 @@ def lyrics_copy_check(
     for code, (copies, songs) in by_share[:15]:
         typer.echo(f"{code}	{copies}	{songs}	{100 * copies / songs:.1f}%")
     typer.echo(f"wrote {result['folder']}" if write else "dry run: nothing written")
+
+
+@lyrics_app.command("drop-copies")
+def lyrics_drop_copies(
+    countries: Annotated[list[str], typer.Argument(help="Country codes, three capital letters.")],
+    write: Annotated[
+        bool,
+        typer.Option("--write", help="Write the folders. Without it, the command only prints."),
+    ] = False,
+    reason: Annotated[
+        str | None, typer.Option(help="Why the run repeats with the same table of copies.")
+    ] = None,
+) -> None:
+    """Write a songs folder of each country without the text copies of a linked song.
+
+    A copy stays when its kept song has no Discogs link, or when only the copy has a score.
+    The earlier folders keep every row. Run `songs lyrics copy-check --write` first.
+    """
+    from songs.common.paths import data_root
+    from songs.stage_10_clean import text_copies
+
+    typer.echo("country	songs	copies	dropped	stay: " + ", ".join(text_copies.STAYS))
+    for code in map(_country, countries):
+        try:
+            found = text_copies.drop_copies(data_root(), code, write=write, repeat_reason=reason)
+        except (FileNotFoundError, ValueError) as error:
+            typer.echo(f"error: {error}", err=True)
+            raise typer.Exit(1) from error
+        stays = ", ".join(str(found["stays"][name]) for name in text_copies.STAYS)
+        typer.echo(
+            f"{code}	{found['songs']}	{found['copies']}	{found['dropped']}	{stays}"
+        )
+        if found["path"] is not None:
+            typer.echo(f"wrote {found['path']}")
+    if not write:
+        typer.echo("dry run: nothing written")
 
 
 @lyrics_app.command("credit-check")
@@ -1110,31 +1333,66 @@ def score_prepare(
     max_requests: Annotated[
         int, typer.Option(help="Most requests in the batch. The other songs wait.")
     ] = 1_000,
+    max_runs: Annotated[
+        int,
+        typer.Option(help="Most runs to write. Each run has at most --max-requests requests."),
+    ] = 1,
     decade: Annotated[
         list[str] | None,
         typer.Option(help="Take only the songs of this decade, such as 1980s. Repeat for more."),
     ] = None,
+    years_file: Annotated[
+        Path | None,
+        typer.Option(
+            help="A CSV file with the columns iso3 and year, and the column take (the most "
+            "songs of that year; empty for all). A country that it names takes only the "
+            "songs of those years; the other countries keep all their years."
+        ),
+    ] = None,
 ) -> None:
     """Write the batch file of the eligible songs that have no current score. Sends nothing."""
+    import csv
+
     from songs.common.paths import data_root
     from songs.stage_30_topics import scoring_run
 
-    plan = scoring_run.prepare(data_root(), countries, max_requests, decades=decade)
+    years: dict[str, dict[int, int | None]] = {}
+    if years_file is not None:
+        with years_file.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                take = row.get("take") or None
+                years.setdefault(row["iso3"].upper(), {})[int(row["year"])] = take and int(take)
+    plan = scoring_run.prepare(
+        data_root(),
+        countries,
+        max_requests,
+        max_runs=max_runs,
+        decades=decade,
+        years=years or None,
+    )
+    plans = [plan, *plan["more_runs"]]
     for code, counts in plan["countries"].items():
+        later = sum(other["countries"][code]["songs_to_score"] for other in plans[1:])
+        counts = counts | {
+            "requests": sum(found["countries"][code]["requests"] for found in plans),
+            "songs_to_score": counts["songs_to_score"] + later,
+            "left_for_next_run": counts["left_for_next_run"] - later,
+        }
         typer.echo(
             f"{code}: "
             + ", ".join(f"{key} {value}" for key, value in counts.items() if isinstance(value, int))
         )
     for folder in plan["reused_written"]:
         typer.echo(f"wrote {folder} with the reused scores")
-    estimate = plan["estimate"]
     if not plan["requests"]:
         typer.echo("nothing to score; no run was written")
         return
-    typer.echo(
-        f"run {plan['run_id']}: {plan['requests']} requests, about {estimate['usd']} USD "
-        f"({estimate['input_tokens']} input and {estimate['output_tokens']} output tokens)"
-    )
+    for found in plans:
+        estimate = found["estimate"]
+        typer.echo(
+            f"run {found['run_id']}: {found['requests']} requests, about {estimate['usd']} USD "
+            f"({estimate['input_tokens']} input and {estimate['output_tokens']} output tokens)"
+        )
 
 
 @score_app.command("status")

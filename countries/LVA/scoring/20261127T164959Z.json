@@ -1,0 +1,41 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 77,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 280005,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 42232,
+    "reasoning_tokens": 25908,
+    "request_error": 0,
+    "requests": 77,
+    "songs_song_lyrics": 77
+  },
+  "collected_utc": "2026-11-27T20:57:32Z",
+  "decades": [],
+  "iso3": "LVA",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 4780,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 268,
+    "requests": 77,
+    "reused": 0,
+    "scored": 4435,
+    "scores_folder": "lyrics/LVA/scores/20261125T172254Z/",
+    "songs": 5259,
+    "songs_folder": "lyrics/LVA/songs/20261126T074352Z/",
+    "songs_to_score": 77
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0715,
+  "run_id": "20261127T164959Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/LVA/scores/20261127T205737Z/",
+  "usage_usd": 0.0533
+}

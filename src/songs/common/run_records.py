@@ -27,6 +27,8 @@ ROUTES = (
     "lrclib_local",
     "archive",
     "dump_name",
+    "held_title",
+    "drop_copies",
     "local_source",
     "manual_review",
     "old_layout",
@@ -94,6 +96,15 @@ class RunRecord:
             problems.append("bulk_file is a path inside the bucket, without scheme or bucket name")
         if problems:
             raise ValueError("; ".join(problems))
+
+    @property
+    def corrects_existing_songs(self) -> bool:
+        """Identify a review manifest applied to existing rows with no new songs."""
+        return (
+            self.route == "manual_review"
+            and self.rows_added == 0
+            and (self.bulk_file or "").startswith("raw/reviewed_corrections/")
+        )
 
     @property
     def file_name(self) -> str:

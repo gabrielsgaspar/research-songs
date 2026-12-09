@@ -138,11 +138,11 @@ What the commands do:
 
 ### Artists with no Discogs id
 
-A roster artist with no Discogs id gets one when exactly one Discogs artist has the same name key. No other roster artist may hold that id. A release of the country must credit that Discogs artist, so an artist of another country with the same name gets no id. When several Discogs artists have the name key, the roster artist gets the id of the one that two or more releases of the country credit, when these are at least 0.5% of its releases and no other of them has a release of the country, or when the next of them has fewer than one fifth of its releases of the country (`DOMINANCE`). When neither holds, the roster artist gets the id of the only one whose Discogs profile starts by stating the country itself. Two roster artists of the country with the same name key get the same id. On 2026-11-25, in a sample of 50 artists of the Spanish-speaking countries that got an id by the last three rules, 48 were right and 2 doubtful. These rules brought in, for example, Luis Miguel, Alejandro Fernández, Mecano and Ricky Martin. The share keeps out a world star with a few local releases, such as Madonna for DZA. On 2026-11-24, in a sample of 100 such pairs in 22 countries, 1 was wrong and 4 were doubtful; with one release of the country as the minimum, 3 of 16 were wrong. The file `resources/lyrics/discogs_countries.csv` lists the release countries of Discogs that count for each country; a state that no longer exists, such as the USSR, counts for each country that followed it. The songs of the artist still need a title match with a track of that artist. The links of these songs carry a match method that ends with `_artist_by_name`. The import writes the Discogs id of such an artist to the roster of its new folder (`discogs_artist_id` in `artists.parquet`), for each artist that gets a song or that has a link of an earlier import. The match method of the links still shows that the id was found by name.
+A roster name with a homonym mark of Discogs, such as "WizKid (4)", is the full name of one Discogs artist. A roster artist with such a name and no Discogs id gets the id of that artist (`by_mark`), with no other condition, and a dump credit "WizKid" is a credit of it. Every other roster artist with no Discogs id gets one when exactly one Discogs artist has the same name key. No other roster artist may hold that id. A release of the country must credit that Discogs artist, so an artist of another country with the same name gets no id. When several Discogs artists have the name key, the roster artist gets the id of the one that two or more releases of the country credit, when these are at least 0.5% of its releases and no other of them has a release of the country, or when the next of them has fewer than one fifth of its releases of the country (`DOMINANCE`). When neither holds, the roster artist gets the id of the only one whose Discogs profile starts by stating the country itself. When exactly one Discogs artist has the name key and no release of the country credits it, the roster artist still gets its id when the key has two words, or 8 letters or more (`by_only_name`): the roster gives the country and the name gives the artist. This rule does not apply to a roster artist with the tag `source_profile_unverified`. Only a lyric site gives the country of such an artist, and on 2026-11-29 the rule brought 361 songs of 4 artists of the USA into NGA through such names. Run `songs lyrics roster-check --write` after an import with this rule. Two roster artists of the country with the same name key get the same id. On 2026-11-25, in a sample of 50 artists of the Spanish-speaking countries that got an id by the last three rules, 48 were right and 2 doubtful. These rules brought in, for example, Luis Miguel, Alejandro Fernández, Mecano and Ricky Martin. The share keeps out a world star with a few local releases, such as Madonna for DZA. On 2026-11-24, in a sample of 100 such pairs in 22 countries, 1 was wrong and 4 were doubtful; with one release of the country as the minimum, 3 of 16 were wrong. The file `resources/lyrics/discogs_countries.csv` lists the release countries of Discogs that count for each country; a state that no longer exists, such as the USSR, counts for each country that followed it. The songs of the artist still need a title match with a track of that artist. The links of these songs carry a match method that ends with `_artist_by_name`. The import writes the Discogs id of such an artist to the roster of its new folder (`discogs_artist_id` in `artists.parquet`), for each artist that gets a song or that has a link of an earlier import. The match method of the links still shows that the id was found by name.
 
 ### Other names of an artist
 
-A dump can credit a roster artist under another name: "Jesse y Joy" for the roster artist "Jesse & Joy", or "Camarón de la Isla" for "El Camarón De La Isla". A roster artist with a Discogs id also matches a dump credit under each name variation of that Discogs id, each name that a release credits it with, its name with or without a leading article (el, la, los, las), its name without an inner "y", "and" or "e", and its name without text in brackets (`dump_match.variant_keys`). Such a name must have 4 characters or more, must not be the name key of a roster artist of the country, and must come from one Discogs id only. A name of one word must also be the name key of no other Discogs artist, because a name such as "Soraya" is the name of many artists. A dump name whose `dump_match.spelling_key` is the spelling key of the names of one Discogs id only is a name of that artist too. The spelling key joins two transliterations of one name: it drops the apostrophes, writes Cyrillic in Latin letters, joins letter groups such as "kh" and "x", and keeps the consonants of each word, so "Sherali Jo'rayev", "Sherali Juraev" and "Шерали Жураев" share one key. A name of one word, or of fewer than 6 key letters, has no spelling key. The apostrophe letters of Uzbek Latin (ʻ, ʼ) count as apostrophes in every name key. The songs still need a title match with a track of that Discogs id. On 2026-11-25 a sample of 40 artists of the Spanish-speaking countries with the most songs from these names gave 33 right and 7 doubtful; of the songs that MEX would add, 780 came under another name.
+A dump can credit a roster artist under another name: "Jesse y Joy" for the roster artist "Jesse & Joy", or "Camarón de la Isla" for "El Camarón De La Isla". A roster artist with a Discogs id also matches a dump credit under each name variation of that Discogs id, each name that a release credits it with, its name with or without a leading article (el, la, los, las), its name without an inner "y", "and" or "e", and its name without text in brackets (`dump_match.variant_keys`). Such a name must have 4 characters or more, must not be the name key of a roster artist of the country, and must come from one Discogs id only. A name of one word must also be the name key of no other Discogs artist, because a name such as "Soraya" is the name of many artists. A dump name whose `dump_match.spelling_key` is the spelling key of the names of one Discogs id only is a name of that artist too. The spelling key joins two transliterations of one name: it drops the apostrophes, writes Cyrillic in Latin letters, joins letter groups such as "kh" and "x", and keeps the consonants of each word, so "Sherali Jo'rayev", "Sherali Juraev" and "Шерали Жураев" share one key. A name of one word, or of fewer than 6 key letters, has no spelling key. The apostrophe letters of Uzbek Latin (ʻ, ʼ) count as apostrophes in every name key. A dump credit "A (B)" whose two parts are in two scripts, such as "Bird Thongchai (เบิร์ด ธงไชย)", gives A and B as other names of that dump artist: the dump build writes them to `artist_names.parquet` (`dumps._TWO_SCRIPT_ALIASES`). The songs still need a title match with a track of that Discogs id. On 2026-11-25 a sample of 40 artists of the Spanish-speaking countries with the most songs from these names gave 33 right and 7 doubtful; of the songs that MEX would add, 780 came under another name.
 
 ### Artists on no roster
 
@@ -168,6 +168,52 @@ A kept text of fewer than 30 characters has no key and is never a copy. Of two c
 ### Close title matches
 
 A dump song can match a Discogs track of its artist only by close spelling: the loose title keys are 90% similar or more (`CLOSE_CUTOFF`), for example "Tu Tenias Razón" and "Tu Tenia Razon". An import adds such a song when both titles hold the same numbers in the same order (`dump_match.same_numbers`). A song whose numbers differ, such as "Saludo 2010 (En Vivo)" and "Saludo 2004", stays out with the class `close`. A decision in `resources/lyrics/reviewed_close_matches.csv` wins over the rule for its track: `reject` keeps a song out, and `accept` adds it. The link of such a song has the match method `dump_discogs_close_title` and its similarity as the score. On 2026-11-25, a sample of 130 close matches of the `musica` dump (70, in DOM, URY, ECU, PAN, CRI, NIC, PRY and SLV) and the `lrclib` dump (60, in ECU and URY) gave these counts: the rule added 126 songs, of which 2 were another song ("No hice nada" and "No dice nada") and 4 were doubtful. It kept out 4 songs, of which 2 were wrong and 2 were right with a track number in the dump title.
+
+### Titles in two scripts or two spellings
+
+A dump title and a Discogs title of one song can differ in script or in spelling: an Arabic title against its Latin transliteration, or two Arabic spellings of one word. When no exact or loose title key matches, an import looks for a track of the same artist in three steps (`bridge` in `dump_match.match_discogs`):
+
+1. A dump title with two scripts around " / ", such as a Thai title and its Latin form, matches a track by one of its parts.
+2. The fold key (`dump_match.fold_key`) is the loose key with no spaces and with one letter for each pair of Arabic letters that spellings exchange (ة and ه, ى and ي).
+3. The skeleton key (`dump_match.skeleton_key`) joins a Latin title and a title in Arabic, Bengali, Devanagari, Sinhala or Ethiopic script. It keeps one letter for each group of consonants and drops the vowels. It needs 4 letters or more, and the two titles must be in different scripts.
+
+A fold key or a skeleton key names a track only when one title of the artist has it. The link of such a song has the match method `dump_discogs_bridge_title` and the score 90. On 2026-11-28, a sample of 139 such songs (70 with an Arabic title, 12 Thai, 57 Latin to Ethiopic, Sinhala, Bengali or Devanagari) gave 135 right, 1 wrong and 3 doubtful. The wrong song had a skeleton of 4 letters. The key does not join artist names: in a test of 2026-11-27, 4 of 45 Arabic name pairs were right.
+
+### MusicBrainz as the secondary catalog
+
+Use Discogs first for each of three decisions.
+
+| Decision | Use MusicBrainz when Discogs gives no answer |
+| --- | --- |
+| Artist country | Use one country from the current artist area. Ignore birth, formation, and end areas. Store the artist MBID and the country tag `musicbrainz_artist_area`. A one-to-one Discogs artist URL joins the two catalog names under the same roster ID. |
+| Track | Match one recording of the identified artist by its loose title key. Reject ambiguous recordings and titles shared by artists of the same name. Store the recording MBID and the method `dump_musicbrainz_recording`. A recording can have no year. Existing text, artist, and track exclusions still apply. |
+| Year | Use the first release year of the identified recording. Store `year_source=musicbrainz` and `year_basis=artist_title_match`. Keep the Discogs release and track index when only the year comes from MusicBrainz. |
+
+Use `--discogs-only` for a dump import that must use Discogs alone. The roster check also reads the current area of MusicBrainz entrants. It reports unresolved areas separately. For text copies, the strongest verified link wins after the shared eligibility checks. A Discogs track ranks first, a verified MusicBrainz recording ranks second, and a source-only link ranks last. [Decision 0018](../docs/decisions/0018-discogs-first-musicbrainz-second.md)
+
+The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
+
+### A year for songs that the country holds
+
+A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` gives a year to such songs. It writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song.
+
+A song takes the year of the first source in this list that has it. The columns `year_source` and `year_basis` of the song state the source.
+
+| Order | Source of the year | `year_source` | `year_basis` | Agreement with the Discogs year |
+| --- | --- | --- | --- | --- |
+| 1 | A Discogs track of the roster artist, by the title rules of an import: the exact key, the loose key and the bridge. Only for a song with no Discogs link. The song gets a link with a match method that starts with `held_` | `discogs` | `discogs_earliest_release` | It is the Discogs year |
+| 2 | The first release date of one recording under the identified MusicBrainz artist | `musicbrainz` | `artist_title_match` | See the comparison in decision 0018 |
+| 3 | A song of the Genius dump with the same artist key and loose title key: the earliest year that the dump prints | `genius` | `artist_title_match` | Within 1 year for 82% of 6,145 songs in 53 countries, same decade for 86% |
+| 4 | The year that the dump of the own source of the song prints for its `source_song_id` | the source key, for example `songnu` | `source_printed_unverified` | Within 1 year for 76% (`karaoketexty`, `nashe_com_ua`, `pisni_org_ua`) to 93% (`stixoi`) |
+| 5 | A song of the same artist and title in the kept iTunes answers: the earliest release date. Only for an artist that iTunes dates well | `itunes` | `artist_title_match` | See below |
+
+The agreement was measured on 2026-11-30 (sources 2, 3 and 5) and on 2026-11-29 (source 4), on the songs that have a Discogs year and a year of the source. A song with a Discogs link whose track has no year takes part in sources 2 to 5 and keeps its link. The sources `todotango` and `zemereshet` print the year of composition (`dump_match.COMPOSITION_YEAR_SOURCES`), so source 4 does not read them. Every analysis reads these years as it reads a Discogs year. An analysis that needs sure years can leave out the songs with the `year_basis` `source_printed_unverified` or `artist_title_match`.
+
+A song from the old pipeline can also have no title, and a song with no title gets no year from sources 1, 2, 3 and 5. The command takes the title from the newest dump of the source of the song: the dump row with the same `source_song_id`. Some dumps keep other ids than the old pipeline did (`letras`, `fnanen`, `musica`, `parolesnet`). For them the dump row of the same page counts: the same path of `song_url` and the same name key of the artist. On 2026-11-30, 53,951 songs had no year and no title, and the page gave a title to 6,984 of them (`letras` 3,463, `fnanen` 3,073, `musica` 216, `parolesnet` 212). For 2,277 of 5,740 `letras` pages the artist of the page had another name key than the roster artist: such a song gets no title.
+
+A name can belong to two artists, and the old pipeline took a song by the name of its artist. So source 2 checks the artist: MusicBrainz links an artist to its Discogs artist, and the roster has the Discogs id of most artists. When MusicBrainz has the title only under another artist with the name, the song gets no year from any source. Its reason in the run record is `other_artist_of_name`. `uv run songs lyrics date-held <ISO3> --recheck` also looks up again each song that has a MusicBrainz year: a song that gets no year now loses its year. On 2026-11-30, 22,790 songs in 87 countries had a MusicBrainz year by the name alone. For 18,191 of them an artist with the name had a link to the Discogs artist of the roster. The check took the year from 1,304 songs (ITA 893): for example, ITA held the songs of two Korean groups under Italian artists with the same names. On 181,017 songs with a Discogs year in 10 countries, the check kept 180,582 MusicBrainz years, and the agreement within 1 year was 88.5% without the check and 88.6% with it. Sources 3 and 5 know an artist only by the name.
+
+`uv run songs lyrics itunes-years <ISO3> [<ISO3> ...]` asks the iTunes search service for the songs of each artist that has a song with a title and no year. It sends one request for each artist name, 3.1 seconds apart, and keeps each answer in a new `raw/itunes/<YYYYMMDD>/`. It asks no name twice. One answer has at most 200 songs. iTunes often has the date of a later release: in a test with 360 artists of 8 countries, its year was within 1 year of the Discogs year for 64% of 5,611 songs. So iTunes gives a year only for an artist that it dates well: iTunes has 5 or more songs of the artist that have a Discogs year, and its year is within 1 year for 80% of them or more (`year_lookup.ITUNES_MIN_KNOWN`, `ITUNES_MIN_SHARE`). With each song left out in turn, this rule kept 2,098 of the 5,611 songs. The year was within 1 year for 91% of them and in the same decade for 94%.
 
 ### Limits of a campaign
 
@@ -211,6 +257,15 @@ Campaigns for 53 countries (the former USSR, the Balkans, Bulgaria, the Czech Re
 - About 7% of the `letras` songs of BRA came through a close title match, and some of them are other songs ("Coração Vadio" matched "Coração Vazio"). A rule for close titles of letras is the next quality check.
 - The famous-artist check of 1,236 artists in 30 countries found 709 covered. The gaps that remain are mostly in GEO, MOZ, UZB, ARM, MNE, MDA, AZE and KAZ, artists on the SUN or YUG roster (Ekatarina Velika, Агата Кристи), and roster artists that hold the Discogs id of a homonym (Rasta and Coby in SRB).
 
+### Lessons of the new-rules pass of 2026-11-27
+
+One round of `lrclib`, `genius` and the local dumps, with the rules of pull requests 108 to 136, added 180,423 songs to 14 countries whose last campaign came before those rules: GBR 61,495, DEU 37,025, JPN 19,594, ITA 18,836, POL 13,549, NLD 13,211, ISR 7,295, ROU 3,094, HUN 2,111, TUR 2,037, THA 661, IDN 631, MYS 502 and CYP 382. The USA was left out, because its estimate alone takes about 2 h 45 min. Read these lessons before the next campaign.
+
+- Run a survey again after every change of the match rules, also for a country whose dumps are "used". The new rules found Hebrew, Japanese and Greek names of roster artists that carry a Latin name on Discogs: `hebrew_lyrics_hf` added 6,265 songs to ISR, where it had added 2,676 before.
+- Most new songs are from after 2000. lrclib and genius add few songs before 1990 in any country.
+- A sample of the largest groups of songs with another dump name was right, except a few cases: 13 songs of the Italian Nino D'Angelo went to the German Nino de Angelo, 53 songs of Yoko Ono to The Plastic Ono Band (GBR), and 38 Genius poem pages of A. E. Housman to song settings of his poems (GBR).
+- `stixoi` serves CYP: it added 256 songs, all of Anna Vissi and Evridiki. `deungdutjai` added only 40 songs to THA. Its titles are in Thai script, and the Discogs tracks of Thai artists mostly have Latin titles, so 2,407 songs of roster artists find no track.
+
 ## Collect a lyric site
 
 A site with no dump on this disk is collected first. One collector exists, for `dainutekstai` (LTU). Only a person starts it, because it sends requests to the site:
@@ -234,7 +289,7 @@ The command prints the two commands that follow it. `songs dumps build` turns th
 
 ## Read a saved site
 
-Some sites are on this disk as saved pages, packed into `pages-*.tar.gz` parts. `songs dumps build` cannot read pages, so one command reads them first. `songs.stage_00_ingest.site_pages` reads the packed parts of every site, and one small module for each site reads its pages: `textpesenok`, `cuspajz`, `pesmarica`, `kyrgyzaudio`, `matinder`, `mediastar`, `georgianlyrics` and `geolyrics` (`site_pages.SITES`). For example:
+Some sites are on this disk as saved pages, packed into `pages-*.tar.gz` parts. `songs dumps build` cannot read pages, so one command reads them first. `songs.stage_00_ingest.site_pages` reads the packed parts of every site, and one small module for each site reads its pages: `textpesenok`, `cuspajz`, `pesmarica`, `kyrgyzaudio`, `matinder`, `mediastar`, `georgianlyrics`, `geolyrics`, `gitimala`, `afghansonglyrics`, `aama` and `lyricslk` (`site_pages.SITES`). For example:
 
 ```bash
 uv run songs dumps parse textpesenok raw/textpesenok/20261004/
@@ -246,6 +301,14 @@ uv run songs dumps parse textpesenok raw/textpesenok/20261004/
 - A title with the word "перевод" (translation) or "аккорды" (chords) gives the text kind `translation` or `chords`. `songs dumps build` leaves such a text out.
 
 The command prints the `songs dumps build` command that follows it.
+
+## Russian-language sites for other countries
+
+Use the artist's country evidence to choose the country folder. Search the artist's local name and the names on their Discogs profile. On GeoLyrics, read both the Georgian song title and the Russian title on the artist index. Confirm the performer on the Discogs track. A sole release artist can supply the credit when the track has no separate performer. Keep a duet under review if its performers or country assignment are unclear.
+
+For Naizust and Pesni.net, give the collector one `--seed-url` per selected song. It checks the site's robots file and reads only those song pages. Use the current Naizust host for the source key `tekstpesnionline`. Keep the original performed text. Compare the source URL, credited track, local title variants and normalized text against existing holdings. A later issue can verify a recording without establishing its first release year.
+
+On 2026-11-27, six priority artists yielded 3 songs for Kyrgyzstan, 1 for Uzbekistan and 5 for Georgia. A second review of 64 GeoLyrics pages for Mgzavrebi and Nino Katamadze yielded 11 songs. The country already held 44 songs, and 9 pages still needed review.
 
 ## Run records
 
@@ -291,9 +354,19 @@ Records of schema version 1 do not have the fields from `campaign_id` to `limits
 | `lrclib_local` | Match against a local copy of the LRCLIB database |
 | `archive` | Import from a whole-site archive collected earlier |
 | `dump_name` | Match by artist and title against a bulk file |
+| `held_title` | A year for the songs that the country holds with no year: from the Discogs tracks of their artist, then from MusicBrainz, the Genius dump, their own source and iTunes. It adds no song |
+| `drop_copies` | A new songs folder without the text copies of a song that has a Discogs link (`uv run songs lyrics drop-copies <ISO3>`). It adds no song |
 | `local_source` | Import from a dataset that someone gave to the project |
 | `manual_review` | Import of the songs that a person added to a country review workbook |
 | `old_layout` | Import of the state of a country from the files of the old pipeline. The old files do not record how each song was first collected |
+
+## Reviewer-selected songs
+
+The November 27, 2026 campaign checked 13 country workbooks and added 7,374 songs in 12 countries. Benin had no additions. Each new song has `route=manual_review`. Its run record has `source=review_workbook` and names the frozen workbook in `bulk_file`. The song keeps the lyric provider and source URL. Its ID is derived from the URL. A local dump can supply or verify lyrics for a song that a reviewer selected.
+
+The private crosswalk records the country, workbook hash, sheet row, song ID, artist ID, Discogs ID and run ID. The private review tables keep country disagreements and uncertain song matches out of the import. The campaign checked source IDs, artist and title, text hashes, and the first 300 normalized lyric characters against the stored songs. A matching prefix calls for review. It does not establish that two recordings are identical.
+
+The checked selection writer in `songs.stage_00_ingest.review_selection` verifies the new country tables before it writes the manifest. It checks that the parent songs survive and that replay adds zero rows. An approved country in `resources/lyrics/eligibility_exceptions.csv` admits eligible reviewer selections by exception. A workbook run preserves any earlier hold on dump songs.
 
 ## Coverage page
 

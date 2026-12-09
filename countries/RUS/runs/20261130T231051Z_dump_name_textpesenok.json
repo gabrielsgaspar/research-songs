@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 122,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/textpesenok/20261125/",
+  "campaign_id": "20261130T222803Z",
+  "code_commit": "c22a63849e99eebefc427f0c866924b18dd86362",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T23:16:28Z",
+  "iso3": "RUS",
+  "known_gaps": [
+    "close: 4 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 257 songs to add. 166 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 170 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 3 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 257,
+  "run_id": "20261130T231051Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 257,
+  "songs_attempted": 203135,
+  "songs_rejected": {
+    "already_linked": 138,
+    "close": 4,
+    "held": 2734,
+    "held_loose_title": 876,
+    "held_text": 456,
+    "no_title_key": 3,
+    "no_track": 4679,
+    "not_roster": 189584,
+    "out_of_scope": 20,
+    "same_title": 4370,
+    "track_taken": 14
+  },
+  "source": "textpesenok",
+  "started_utc": "2026-11-30T23:10:51Z",
+  "state": "complete"
+}

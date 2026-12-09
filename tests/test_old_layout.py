@@ -249,6 +249,7 @@ def test_the_command_maps_each_column_and_writes_a_manifest_and_one_run_record(
     ]
 
     link_row = {
+        "musicbrainz_recording_id": None,
         "country_iso3": "TGO",
         "song_id": "s1",
         "artist_id": BAND_ONE,

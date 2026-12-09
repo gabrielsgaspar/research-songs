@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 73,
+  "backfilled": false,
+  "bulk_file": "clean/catalog/discogs/20260601/",
+  "campaign_id": "20261130T133022Z",
+  "code_commit": "184b36ebf37bcd28ba6601337b37c03244e0dadb",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T13:30:34Z",
+  "iso3": "SRB",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "2 songs that the country held got a year: 0 from a Discogs track, {'musicbrainz': 2} from a song of the same artist and title (year_basis artist_title_match) and 0 from the year that their source prints (year_basis source_printed_unverified). No song was added.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "held_title",
+  "rows_added": 0,
+  "run_id": "20261130T133033Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 2,
+  "songs_attempted": 678,
+  "songs_rejected": {
+    "already_linked": 207,
+    "close": 26,
+    "linked_track_without_year": 144,
+    "no_title_key": 6,
+    "no_track": 293
+  },
+  "source": "held_songs",
+  "started_utc": "2026-11-30T13:30:33Z",
+  "state": "complete"
+}

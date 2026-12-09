@@ -1,0 +1,5239 @@
+{
+ "figure": "topic_trends_family_g_core",
+ "note": "Notes: Each panel is one topic of family G Pleasure, escape & excess: its mean score (0 to 100) by year, in the sample Core. The label of a panel is the topic. Source: analysis release 20261206. Sample: 28 countries, 1950 to 2019, 2,989,984 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (1,774 country-years of 28 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 28,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 2989984,
+  "by_exception": 445,
+  "left_out": {
+   "not in the Core sample (under 100 songs in a required decade)": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AUS",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BGR",
+    "BHR",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CHE",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DNK",
+    "DOM",
+    "DZA",
+    "ECU",
+    "EGY",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HKG",
+    "HND",
+    "HRV",
+    "HTI",
+    "HUN",
+    "IDN",
+    "IRL",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NAM",
+    "NER",
+    "NGA",
+    "NIC",
+    "NOR",
+    "NPL",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PHL",
+    "PNG",
+    "POL",
+    "PRI",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "ROU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SRB",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SVK",
+    "SVN",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TUR",
+    "TWN",
+    "TZA",
+    "UGA",
+    "UKR",
+    "URY",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "VNM",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZAF",
+    "ZMB"
+   ]
+  }
+ },
+ "values": {
+  "y": "Mean score",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 11.0872813707,
+    "low": 10.1669858511,
+    "high": 12.0075768903,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1951,
+    "value": 10.9123384524,
+    "low": 10.0258767984,
+    "high": 11.7988001063,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1952,
+    "value": 10.8058158941,
+    "low": 9.9499499352,
+    "high": 11.6616818529,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1953,
+    "value": 10.4726178735,
+    "low": 9.6923989855,
+    "high": 11.2528367614,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1954,
+    "value": 10.4645323508,
+    "low": 9.7486241268,
+    "high": 11.1804405748,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1955,
+    "value": 10.3954293269,
+    "low": 9.7509943506,
+    "high": 11.0398643032,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1956,
+    "value": 10.5512798065,
+    "low": 9.9592624428,
+    "high": 11.1432971702,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1957,
+    "value": 10.3621388783,
+    "low": 9.8291078344,
+    "high": 10.8951699222,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1958,
+    "value": 10.1680619782,
+    "low": 9.6655635149,
+    "high": 10.6705604415,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1959,
+    "value": 9.9289214088,
+    "low": 9.4588156865,
+    "high": 10.3990271312,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1960,
+    "value": 9.9844784404,
+    "low": 9.533929379,
+    "high": 10.4350275019,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1961,
+    "value": 9.7603525077,
+    "low": 9.3317971195,
+    "high": 10.1889078959,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1962,
+    "value": 9.7667103357,
+    "low": 9.3526621525,
+    "high": 10.1807585189,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1963,
+    "value": 9.703128731,
+    "low": 9.3074405515,
+    "high": 10.0988169106,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1964,
+    "value": 9.2976604228,
+    "low": 8.9320187523,
+    "high": 9.6633020933,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1965,
+    "value": 8.8817746389,
+    "low": 8.5452688399,
+    "high": 9.2182804379,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1966,
+    "value": 8.4690309475,
+    "low": 8.1620409641,
+    "high": 8.7760209309,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1967,
+    "value": 8.1096818652,
+    "low": 7.8254343857,
+    "high": 8.3939293447,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1968,
+    "value": 7.980832787,
+    "low": 7.7102202099,
+    "high": 8.2514453641,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1969,
+    "value": 7.9203094652,
+    "low": 7.6602972229,
+    "high": 8.1803217076,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1970,
+    "value": 7.9490321733,
+    "low": 7.6956937734,
+    "high": 8.2023705732,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1971,
+    "value": 8.081818787,
+    "low": 7.8304413417,
+    "high": 8.3331962323,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1972,
+    "value": 8.4291013892,
+    "low": 8.1734295471,
+    "high": 8.6847732313,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1973,
+    "value": 8.7397855175,
+    "low": 8.4811751067,
+    "high": 8.9983959283,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1974,
+    "value": 9.2311198577,
+    "low": 8.9661466822,
+    "high": 9.4960930333,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1975,
+    "value": 9.5289554436,
+    "low": 9.2610507311,
+    "high": 9.7968601562,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1976,
+    "value": 9.8877510426,
+    "low": 9.615922074,
+    "high": 10.1595800111,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1977,
+    "value": 10.1782559067,
+    "low": 9.9047322816,
+    "high": 10.4517795318,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1978,
+    "value": 10.347007349,
+    "low": 10.0734191291,
+    "high": 10.6205955689,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1979,
+    "value": 10.2935794039,
+    "low": 10.0266554395,
+    "high": 10.5605033684,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1980,
+    "value": 10.3180109339,
+    "low": 10.056112379,
+    "high": 10.5799094889,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1981,
+    "value": 10.2117435124,
+    "low": 9.9563612453,
+    "high": 10.4671257794,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1982,
+    "value": 10.0515319197,
+    "low": 9.8033962475,
+    "high": 10.2996675919,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1983,
+    "value": 9.871165328,
+    "low": 9.6290836217,
+    "high": 10.1132470343,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1984,
+    "value": 9.7759924289,
+    "low": 9.538041343,
+    "high": 10.0139435148,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1985,
+    "value": 9.6544803085,
+    "low": 9.42045549,
+    "high": 9.888505127,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1986,
+    "value": 9.5083960495,
+    "low": 9.2801751197,
+    "high": 9.7366169793,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1987,
+    "value": 9.390283425,
+    "low": 9.1686864931,
+    "high": 9.6118803569,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1988,
+    "value": 9.3778844952,
+    "low": 9.1612717681,
+    "high": 9.5944972222,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1989,
+    "value": 9.2804597319,
+    "low": 9.0717761101,
+    "high": 9.4891433536,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1990,
+    "value": 9.1803605817,
+    "low": 8.9801586313,
+    "high": 9.380562532,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1991,
+    "value": 9.1152202002,
+    "low": 8.9237009103,
+    "high": 9.3067394901,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1992,
+    "value": 9.0263561712,
+    "low": 8.8447249964,
+    "high": 9.207987346,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1993,
+    "value": 8.9234755663,
+    "low": 8.7513931239,
+    "high": 9.0955580088,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1994,
+    "value": 8.9694938529,
+    "low": 8.8034142846,
+    "high": 9.1355734213,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1995,
+    "value": 9.0014193618,
+    "low": 8.8403850096,
+    "high": 9.162453714,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1996,
+    "value": 9.1132192683,
+    "low": 8.9547205188,
+    "high": 9.2717180178,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1997,
+    "value": 9.1595461157,
+    "low": 9.0039901477,
+    "high": 9.3151020837,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1998,
+    "value": 9.2854790404,
+    "low": 9.1313083318,
+    "high": 9.4396497489,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1999,
+    "value": 9.2894998655,
+    "low": 9.1383790689,
+    "high": 9.4406206622,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2000,
+    "value": 9.3101691655,
+    "low": 9.1625323232,
+    "high": 9.4578060078,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2001,
+    "value": 9.2563177438,
+    "low": 9.1135309978,
+    "high": 9.3991044898,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2002,
+    "value": 9.2550230361,
+    "low": 9.1157506919,
+    "high": 9.3942953804,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2003,
+    "value": 9.1919642821,
+    "low": 9.0568591973,
+    "high": 9.3270693669,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2004,
+    "value": 9.2228733331,
+    "low": 9.0910879788,
+    "high": 9.3546586875,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2005,
+    "value": 9.2715566555,
+    "low": 9.1423957417,
+    "high": 9.4007175692,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2006,
+    "value": 9.3402061436,
+    "low": 9.2121039014,
+    "high": 9.4683083858,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2007,
+    "value": 9.4175937532,
+    "low": 9.2903493836,
+    "high": 9.5448381228,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2008,
+    "value": 9.6327319426,
+    "low": 9.504775795,
+    "high": 9.7606880902,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2009,
+    "value": 9.8783605618,
+    "low": 9.7496390006,
+    "high": 10.007082123,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2010,
+    "value": 10.1531935534,
+    "low": 10.0240437045,
+    "high": 10.2823434024,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2011,
+    "value": 10.4223545667,
+    "low": 10.2934540027,
+    "high": 10.5512551308,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2012,
+    "value": 10.7034999839,
+    "low": 10.5746141064,
+    "high": 10.8323858614,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2013,
+    "value": 10.8730834259,
+    "low": 10.7462320551,
+    "high": 10.9999347967,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2014,
+    "value": 10.9255546877,
+    "low": 10.8009871868,
+    "high": 11.0501221885,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2015,
+    "value": 10.9446283678,
+    "low": 10.8225790592,
+    "high": 11.0666776764,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2016,
+    "value": 11.0451633504,
+    "low": 10.9248888543,
+    "high": 11.1654378464,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2017,
+    "value": 11.0869836766,
+    "low": 10.9688356159,
+    "high": 11.2051317373,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2018,
+    "value": 11.0832132614,
+    "low": 10.9658712654,
+    "high": 11.2005552575,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2019,
+    "value": 11.1589141508,
+    "low": 11.0421659311,
+    "high": 11.2756623705,
+    "line": "Song-weighted",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1950,
+    "value": 12.3554423242,
+    "low": 8.2698341485,
+    "high": 16.4410504998,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1951,
+    "value": 12.0219917049,
+    "low": 8.5819298389,
+    "high": 15.4620535709,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1952,
+    "value": 11.9434628274,
+    "low": 8.4942764314,
+    "high": 15.3926492233,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1953,
+    "value": 11.842336982,
+    "low": 8.6942334556,
+    "high": 14.9904405085,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1954,
+    "value": 11.9087772786,
+    "low": 9.3507706941,
+    "high": 14.4667838631,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1955,
+    "value": 12.1989339084,
+    "low": 9.7020613659,
+    "high": 14.6958064509,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1956,
+    "value": 12.340049933,
+    "low": 9.6797263423,
+    "high": 15.0003735238,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1957,
+    "value": 12.1476040967,
+    "low": 9.9286824572,
+    "high": 14.3665257362,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1958,
+    "value": 11.7250666575,
+    "low": 9.7879637283,
+    "high": 13.6621695867,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1959,
+    "value": 11.209061517,
+    "low": 9.3229363535,
+    "high": 13.0951866805,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1960,
+    "value": 11.0950610946,
+    "low": 9.2647105918,
+    "high": 12.9254115973,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1961,
+    "value": 11.0202449086,
+    "low": 9.2012753033,
+    "high": 12.8392145139,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1962,
+    "value": 10.8353445939,
+    "low": 8.9638529337,
+    "high": 12.7068362541,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1963,
+    "value": 10.7674983382,
+    "low": 8.8537607278,
+    "high": 12.6812359487,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1964,
+    "value": 10.3418235653,
+    "low": 8.647493976,
+    "high": 12.0361531547,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1965,
+    "value": 9.8969682114,
+    "low": 8.2474704287,
+    "high": 11.546465994,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1966,
+    "value": 9.4816114272,
+    "low": 7.9809997925,
+    "high": 10.9822230619,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1967,
+    "value": 9.3896052382,
+    "low": 7.9453412127,
+    "high": 10.8338692638,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1968,
+    "value": 9.099525501,
+    "low": 7.808878719,
+    "high": 10.3901722831,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1969,
+    "value": 9.1156319842,
+    "low": 7.7166774802,
+    "high": 10.5145864882,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1970,
+    "value": 9.1361926761,
+    "low": 7.7481195148,
+    "high": 10.5242658373,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1971,
+    "value": 9.0957105728,
+    "low": 7.7602302162,
+    "high": 10.4311909293,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1972,
+    "value": 9.1927967304,
+    "low": 7.8210721032,
+    "high": 10.5645213577,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1973,
+    "value": 9.4112474935,
+    "low": 8.0354458235,
+    "high": 10.7870491635,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1974,
+    "value": 9.7771293247,
+    "low": 8.4900911565,
+    "high": 11.0641674929,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1975,
+    "value": 9.9592391599,
+    "low": 8.7218188583,
+    "high": 11.1966594615,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1976,
+    "value": 10.3677172643,
+    "low": 9.1305715224,
+    "high": 11.6048630062,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1977,
+    "value": 10.5426697334,
+    "low": 9.3391368198,
+    "high": 11.746202647,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1978,
+    "value": 10.6998611197,
+    "low": 9.4732619182,
+    "high": 11.9264603212,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1979,
+    "value": 10.6184037896,
+    "low": 9.4474906908,
+    "high": 11.7893168884,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1980,
+    "value": 10.7081721339,
+    "low": 9.5613374322,
+    "high": 11.8550068357,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1981,
+    "value": 10.6251648086,
+    "low": 9.463403487,
+    "high": 11.7869261301,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1982,
+    "value": 10.603911687,
+    "low": 9.531564119,
+    "high": 11.676259255,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1983,
+    "value": 10.5244553157,
+    "low": 9.4890116802,
+    "high": 11.5598989511,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1984,
+    "value": 10.4276996006,
+    "low": 9.4069763073,
+    "high": 11.4484228939,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1985,
+    "value": 10.3700456005,
+    "low": 9.3074592583,
+    "high": 11.4326319427,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1986,
+    "value": 10.1422850558,
+    "low": 9.2013593777,
+    "high": 11.0832107339,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1987,
+    "value": 10.1060326882,
+    "low": 9.0985548547,
+    "high": 11.1135105216,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1988,
+    "value": 10.0960150983,
+    "low": 9.1372254052,
+    "high": 11.0548047914,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1989,
+    "value": 10.0415619585,
+    "low": 9.0660557269,
+    "high": 11.0170681901,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1990,
+    "value": 9.9789616526,
+    "low": 8.9918482119,
+    "high": 10.9660750933,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1991,
+    "value": 10.025783007,
+    "low": 8.928911795,
+    "high": 11.122654219,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1992,
+    "value": 9.9282103224,
+    "low": 8.8466611981,
+    "high": 11.0097594467,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1993,
+    "value": 9.7846726603,
+    "low": 8.6209485044,
+    "high": 10.9483968162,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1994,
+    "value": 9.7603417999,
+    "low": 8.5371581543,
+    "high": 10.9835254454,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1995,
+    "value": 9.7251740836,
+    "low": 8.4871337307,
+    "high": 10.9632144365,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1996,
+    "value": 9.7787162544,
+    "low": 8.4973280129,
+    "high": 11.060104496,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1997,
+    "value": 9.7385627692,
+    "low": 8.4433091052,
+    "high": 11.0338164332,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1998,
+    "value": 9.7631782452,
+    "low": 8.5225535891,
+    "high": 11.0038029013,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1999,
+    "value": 9.7890415473,
+    "low": 8.5924601548,
+    "high": 10.9856229397,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2000,
+    "value": 9.7613905818,
+    "low": 8.5713997913,
+    "high": 10.9513813724,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2001,
+    "value": 9.6131322302,
+    "low": 8.451488172,
+    "high": 10.7747762883,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2002,
+    "value": 9.6061315152,
+    "low": 8.4112737366,
+    "high": 10.8009892937,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2003,
+    "value": 9.5540802246,
+    "low": 8.3747159049,
+    "high": 10.7334445443,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2004,
+    "value": 9.5951953114,
+    "low": 8.3889280814,
+    "high": 10.8014625414,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2005,
+    "value": 9.5919370982,
+    "low": 8.4075913437,
+    "high": 10.7762828528,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2006,
+    "value": 9.7194873197,
+    "low": 8.54523791,
+    "high": 10.8937367294,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2007,
+    "value": 9.7779886712,
+    "low": 8.6786879825,
+    "high": 10.8772893598,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2008,
+    "value": 9.9785206333,
+    "low": 8.8900510744,
+    "high": 11.0669901922,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2009,
+    "value": 10.1405121304,
+    "low": 9.0806252664,
+    "high": 11.2003989944,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2010,
+    "value": 10.4032494306,
+    "low": 9.2990762639,
+    "high": 11.5074225972,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2011,
+    "value": 10.6144842419,
+    "low": 9.5267389175,
+    "high": 11.7022295663,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2012,
+    "value": 10.8371880491,
+    "low": 9.6961297693,
+    "high": 11.9782463289,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2013,
+    "value": 11.0848832221,
+    "low": 9.8360900267,
+    "high": 12.3336764175,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2014,
+    "value": 11.4055383874,
+    "low": 9.9838558326,
+    "high": 12.8272209421,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2015,
+    "value": 11.5666139804,
+    "low": 10.1204985359,
+    "high": 13.0127294249,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2016,
+    "value": 11.8524005012,
+    "low": 10.3827442803,
+    "high": 13.3220567221,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2017,
+    "value": 12.138031668,
+    "low": 10.6971301181,
+    "high": 13.578933218,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2018,
+    "value": 12.2322574037,
+    "low": 10.799137935,
+    "high": 13.6653768724,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 2019,
+    "value": 12.2178637404,
+    "low": 10.9473520164,
+    "high": 13.4883754644,
+    "line": "Equal per country",
+    "topic_id": "T36",
+    "topic": "Partying & celebration"
+   },
+   {
+    "year": 1950,
+    "value": 8.0663692723,
+    "low": 7.5052725827,
+    "high": 8.6274659619,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1951,
+    "value": 7.9532874274,
+    "low": 7.4134379294,
+    "high": 8.4931369255,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1952,
+    "value": 8.0349618255,
+    "low": 7.5058027377,
+    "high": 8.5641209133,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1953,
+    "value": 8.0492151339,
+    "low": 7.5634937194,
+    "high": 8.5349365483,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1954,
+    "value": 8.053501969,
+    "low": 7.6047805812,
+    "high": 8.5022233569,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1955,
+    "value": 8.0578548479,
+    "low": 7.6513549073,
+    "high": 8.4643547885,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1956,
+    "value": 8.0070189858,
+    "low": 7.6366567219,
+    "high": 8.3773812496,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1957,
+    "value": 7.8486614113,
+    "low": 7.5181205249,
+    "high": 8.1792022976,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1958,
+    "value": 7.6507981973,
+    "low": 7.3402808156,
+    "high": 7.961315579,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1959,
+    "value": 7.5357377317,
+    "low": 7.2469704684,
+    "high": 7.824504995,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1960,
+    "value": 7.4908992225,
+    "low": 7.2143256201,
+    "high": 7.7674728249,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1961,
+    "value": 7.459650508,
+    "low": 7.194154906,
+    "high": 7.72514611,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1962,
+    "value": 7.2754369968,
+    "low": 7.0261108618,
+    "high": 7.5247631318,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1963,
+    "value": 7.2495607021,
+    "low": 7.0139978348,
+    "high": 7.4851235693,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1964,
+    "value": 7.2811274587,
+    "low": 7.0545495017,
+    "high": 7.5077054157,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1965,
+    "value": 7.5892607903,
+    "low": 7.3668002935,
+    "high": 7.8117212871,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1966,
+    "value": 8.041977401,
+    "low": 7.8209832122,
+    "high": 8.2629715898,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1967,
+    "value": 8.5255401175,
+    "low": 8.302035784,
+    "high": 8.7490444511,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1968,
+    "value": 8.9106658246,
+    "low": 8.6878349608,
+    "high": 9.1334966885,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1969,
+    "value": 9.2918442036,
+    "low": 9.0687771027,
+    "high": 9.5149113045,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1970,
+    "value": 9.3535049891,
+    "low": 9.1370265962,
+    "high": 9.569983382,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1971,
+    "value": 9.327988721,
+    "low": 9.1173774034,
+    "high": 9.5386000386,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1972,
+    "value": 9.4536993911,
+    "low": 9.2445801616,
+    "high": 9.6628186206,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1973,
+    "value": 9.6176891852,
+    "low": 9.4092356673,
+    "high": 9.8261427031,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1974,
+    "value": 9.7087175813,
+    "low": 9.5016444877,
+    "high": 9.9157906749,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1975,
+    "value": 9.7801256545,
+    "low": 9.5738046201,
+    "high": 9.9864466889,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1976,
+    "value": 9.9208353342,
+    "low": 9.7142571774,
+    "high": 10.127413491,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1977,
+    "value": 9.9900135134,
+    "low": 9.7858507174,
+    "high": 10.1941763095,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1978,
+    "value": 9.9398711025,
+    "low": 9.7386465164,
+    "high": 10.1410956885,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1979,
+    "value": 10.0231681209,
+    "low": 9.8258242749,
+    "high": 10.220511967,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1980,
+    "value": 10.1805528994,
+    "low": 9.9858783549,
+    "high": 10.3752274439,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1981,
+    "value": 10.3364360862,
+    "low": 10.143400844,
+    "high": 10.5294713284,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1982,
+    "value": 10.5361935409,
+    "low": 10.3438391279,
+    "high": 10.7285479538,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1983,
+    "value": 10.6939321354,
+    "low": 10.5027428468,
+    "high": 10.8851214239,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1984,
+    "value": 10.8474340689,
+    "low": 10.6564755624,
+    "high": 11.0383925755,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1985,
+    "value": 10.9142651259,
+    "low": 10.7237832464,
+    "high": 11.1047470053,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1986,
+    "value": 10.8425007655,
+    "low": 10.6559023733,
+    "high": 11.0290991577,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1987,
+    "value": 10.7814022054,
+    "low": 10.5993695336,
+    "high": 10.9634348773,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1988,
+    "value": 10.6387476942,
+    "low": 10.4617542386,
+    "high": 10.8157411498,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1989,
+    "value": 10.5018388699,
+    "low": 10.331791418,
+    "high": 10.6718863217,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1990,
+    "value": 10.4469815759,
+    "low": 10.2835981481,
+    "high": 10.6103650037,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1991,
+    "value": 10.4360630621,
+    "low": 10.2798343912,
+    "high": 10.5922917329,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1992,
+    "value": 10.3901600407,
+    "low": 10.2415790683,
+    "high": 10.5387410131,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1993,
+    "value": 10.4964254709,
+    "low": 10.3538873302,
+    "high": 10.6389636116,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1994,
+    "value": 10.6603268524,
+    "low": 10.5218365388,
+    "high": 10.7988171661,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1995,
+    "value": 10.8609795626,
+    "low": 10.7256535221,
+    "high": 10.9963056032,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1996,
+    "value": 11.0579779964,
+    "low": 10.9244140903,
+    "high": 11.1915419025,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1997,
+    "value": 11.2793537928,
+    "low": 11.1472385989,
+    "high": 11.4114689866,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1998,
+    "value": 11.381397879,
+    "low": 11.2510977879,
+    "high": 11.5116979701,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1999,
+    "value": 11.463380154,
+    "low": 11.3353424809,
+    "high": 11.591417827,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2000,
+    "value": 11.470406519,
+    "low": 11.3459839117,
+    "high": 11.5948291263,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2001,
+    "value": 11.4974603293,
+    "low": 11.3772603097,
+    "high": 11.617660349,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2002,
+    "value": 11.4440097684,
+    "low": 11.3278543717,
+    "high": 11.560165165,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2003,
+    "value": 11.4783549634,
+    "low": 11.3654329524,
+    "high": 11.5912769745,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2004,
+    "value": 11.4673405685,
+    "low": 11.3580176647,
+    "high": 11.5766634723,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2005,
+    "value": 11.4868901736,
+    "low": 11.3802706922,
+    "high": 11.593509655,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2006,
+    "value": 11.532689506,
+    "low": 11.4272598139,
+    "high": 11.6381191981,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2007,
+    "value": 11.6367788983,
+    "low": 11.5322308039,
+    "high": 11.7413269927,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2008,
+    "value": 11.7976442071,
+    "low": 11.693224392,
+    "high": 11.9020640222,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2009,
+    "value": 11.993852707,
+    "low": 11.8895998939,
+    "high": 12.0981055201,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2010,
+    "value": 12.181439443,
+    "low": 12.0777004839,
+    "high": 12.2851784021,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2011,
+    "value": 12.37499835,
+    "low": 12.2722227797,
+    "high": 12.4777739204,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2012,
+    "value": 12.552402687,
+    "low": 12.4502544121,
+    "high": 12.6545509619,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2013,
+    "value": 12.6331435895,
+    "low": 12.5328216665,
+    "high": 12.7334655124,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2014,
+    "value": 12.6728127154,
+    "low": 12.5738462971,
+    "high": 12.7717791336,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2015,
+    "value": 12.7178637905,
+    "low": 12.6199950611,
+    "high": 12.8157325199,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2016,
+    "value": 12.7007407943,
+    "low": 12.6044897389,
+    "high": 12.7969918497,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2017,
+    "value": 12.656849319,
+    "low": 12.562185175,
+    "high": 12.751513463,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2018,
+    "value": 12.6580670465,
+    "low": 12.56378744,
+    "high": 12.752346653,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2019,
+    "value": 12.6440730918,
+    "low": 12.550638628,
+    "high": 12.7375075556,
+    "line": "Song-weighted",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1950,
+    "value": 8.0212119478,
+    "low": 6.1015486159,
+    "high": 9.9408752798,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1951,
+    "value": 7.8768655942,
+    "low": 6.0425082019,
+    "high": 9.7112229865,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1952,
+    "value": 7.8730154773,
+    "low": 6.1220995766,
+    "high": 9.623931378,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1953,
+    "value": 7.7302139997,
+    "low": 6.2719609724,
+    "high": 9.188467027,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1954,
+    "value": 7.7597054995,
+    "low": 6.3653608837,
+    "high": 9.1540501153,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1955,
+    "value": 7.9008435072,
+    "low": 6.5032230938,
+    "high": 9.2984639207,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1956,
+    "value": 8.0937988838,
+    "low": 6.7855655404,
+    "high": 9.4020322272,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1957,
+    "value": 8.0580985818,
+    "low": 6.8383819137,
+    "high": 9.2778152499,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1958,
+    "value": 8.131003963,
+    "low": 6.9850568484,
+    "high": 9.2769510775,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1959,
+    "value": 8.1984371693,
+    "low": 7.0958659512,
+    "high": 9.3010083873,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1960,
+    "value": 8.1642221608,
+    "low": 7.0564137504,
+    "high": 9.2720305711,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1961,
+    "value": 8.082770528,
+    "low": 6.9537104121,
+    "high": 9.211830644,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1962,
+    "value": 7.8880010539,
+    "low": 6.79026814,
+    "high": 8.9857339678,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1963,
+    "value": 7.7358450948,
+    "low": 6.6367575236,
+    "high": 8.834932666,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1964,
+    "value": 7.7164083094,
+    "low": 6.5766577986,
+    "high": 8.8561588201,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1965,
+    "value": 7.8146337012,
+    "low": 6.7145475549,
+    "high": 8.9147198475,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1966,
+    "value": 8.0293802182,
+    "low": 6.9414488837,
+    "high": 9.1173115526,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1967,
+    "value": 8.5764521013,
+    "low": 7.4227800539,
+    "high": 9.7301241488,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1968,
+    "value": 8.9692692791,
+    "low": 7.8153849759,
+    "high": 10.1231535823,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1969,
+    "value": 9.2341110034,
+    "low": 8.0801607734,
+    "high": 10.3880612334,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1970,
+    "value": 9.4411857139,
+    "low": 8.2792862402,
+    "high": 10.6030851876,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1971,
+    "value": 9.5319344441,
+    "low": 8.3427908994,
+    "high": 10.7210779888,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1972,
+    "value": 9.5535372269,
+    "low": 8.3509503576,
+    "high": 10.7561240962,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1973,
+    "value": 9.574021309,
+    "low": 8.3378663277,
+    "high": 10.8101762903,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1974,
+    "value": 9.6198718634,
+    "low": 8.3776709771,
+    "high": 10.8620727498,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1975,
+    "value": 9.5743580286,
+    "low": 8.2729024192,
+    "high": 10.875813638,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1976,
+    "value": 9.6272351947,
+    "low": 8.3312761864,
+    "high": 10.9231942029,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1977,
+    "value": 9.6851245186,
+    "low": 8.3956734363,
+    "high": 10.974575601,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1978,
+    "value": 9.8171490195,
+    "low": 8.5103816839,
+    "high": 11.1239163552,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1979,
+    "value": 9.9124065771,
+    "low": 8.6191748904,
+    "high": 11.2056382638,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1980,
+    "value": 10.1059731081,
+    "low": 8.8643834247,
+    "high": 11.3475627916,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1981,
+    "value": 10.4179442557,
+    "low": 9.1380153803,
+    "high": 11.6978731311,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1982,
+    "value": 10.6031055971,
+    "low": 9.2850842959,
+    "high": 11.9211268984,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1983,
+    "value": 10.6946462225,
+    "low": 9.3636167543,
+    "high": 12.0256756908,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1984,
+    "value": 10.8583787019,
+    "low": 9.5249843941,
+    "high": 12.1917730097,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1985,
+    "value": 10.9307943078,
+    "low": 9.6058557684,
+    "high": 12.2557328471,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1986,
+    "value": 10.7715706583,
+    "low": 9.5004837869,
+    "high": 12.0426575297,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1987,
+    "value": 10.8520565447,
+    "low": 9.6368185744,
+    "high": 12.067294515,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1988,
+    "value": 10.7734237929,
+    "low": 9.628431874,
+    "high": 11.9184157118,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1989,
+    "value": 10.7350481582,
+    "low": 9.6127468009,
+    "high": 11.8573495155,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1990,
+    "value": 10.6874884472,
+    "low": 9.5614523199,
+    "high": 11.8135245746,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1991,
+    "value": 10.7596121896,
+    "low": 9.6639062225,
+    "high": 11.8553181568,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1992,
+    "value": 10.6374279778,
+    "low": 9.5207670015,
+    "high": 11.754088954,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1993,
+    "value": 10.7909590253,
+    "low": 9.652245932,
+    "high": 11.9296721186,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1994,
+    "value": 10.8960177245,
+    "low": 9.723412171,
+    "high": 12.0686232779,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1995,
+    "value": 11.0993348435,
+    "low": 9.9048034421,
+    "high": 12.2938662449,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1996,
+    "value": 11.1695148008,
+    "low": 9.9182690744,
+    "high": 12.4207605272,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1997,
+    "value": 11.4067823126,
+    "low": 10.143132968,
+    "high": 12.6704316572,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1998,
+    "value": 11.4074170792,
+    "low": 10.1131906077,
+    "high": 12.7016435508,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1999,
+    "value": 11.4796230475,
+    "low": 10.230202917,
+    "high": 12.729043178,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2000,
+    "value": 11.4471284275,
+    "low": 10.2571283016,
+    "high": 12.6371285533,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2001,
+    "value": 11.5339908236,
+    "low": 10.4050581482,
+    "high": 12.6629234989,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2002,
+    "value": 11.4380416805,
+    "low": 10.3743360591,
+    "high": 12.5017473018,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2003,
+    "value": 11.5084036935,
+    "low": 10.5191848667,
+    "high": 12.4976225202,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2004,
+    "value": 11.4441533241,
+    "low": 10.4829151755,
+    "high": 12.4053914727,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2005,
+    "value": 11.3609210352,
+    "low": 10.379562907,
+    "high": 12.3422791634,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2006,
+    "value": 11.2764515465,
+    "low": 10.309088214,
+    "high": 12.2438148791,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2007,
+    "value": 11.3178911107,
+    "low": 10.3485159932,
+    "high": 12.2872662282,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2008,
+    "value": 11.3730857231,
+    "low": 10.3954359479,
+    "high": 12.3507354982,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2009,
+    "value": 11.5000841815,
+    "low": 10.5011394032,
+    "high": 12.4990289598,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2010,
+    "value": 11.7330489095,
+    "low": 10.7632831371,
+    "high": 12.702814682,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2011,
+    "value": 11.9332942662,
+    "low": 10.9468050517,
+    "high": 12.9197834808,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2012,
+    "value": 12.0631871859,
+    "low": 11.0620032042,
+    "high": 13.0643711677,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2013,
+    "value": 12.137630855,
+    "low": 11.1168266303,
+    "high": 13.1584350797,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2014,
+    "value": 12.2065502492,
+    "low": 11.1907724119,
+    "high": 13.2223280866,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2015,
+    "value": 12.207353953,
+    "low": 11.16845674,
+    "high": 13.246251166,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2016,
+    "value": 12.1816415663,
+    "low": 11.1496906375,
+    "high": 13.213592495,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2017,
+    "value": 12.1921931047,
+    "low": 11.1619649661,
+    "high": 13.2224212433,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2018,
+    "value": 12.1919427162,
+    "low": 11.1733542642,
+    "high": 13.2105311681,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 2019,
+    "value": 12.1887975463,
+    "low": 11.1741960917,
+    "high": 13.203399001,
+    "line": "Equal per country",
+    "topic_id": "T37",
+    "topic": "Escapism & fantasy"
+   },
+   {
+    "year": 1950,
+    "value": 3.6163548811,
+    "low": 3.1006597236,
+    "high": 4.1320500387,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1951,
+    "value": 3.6694034766,
+    "low": 3.1595160092,
+    "high": 4.179290944,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1952,
+    "value": 3.6005612557,
+    "low": 3.1111626246,
+    "high": 4.0899598868,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1953,
+    "value": 3.5646251235,
+    "low": 3.1200409808,
+    "high": 4.0092092662,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1954,
+    "value": 3.5087804315,
+    "low": 3.1014018304,
+    "high": 3.9161590325,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1955,
+    "value": 3.4457813668,
+    "low": 3.0835450787,
+    "high": 3.808017655,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1956,
+    "value": 3.3027168048,
+    "low": 2.9882144201,
+    "high": 3.6172191895,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1957,
+    "value": 3.23765238,
+    "low": 2.9573830117,
+    "high": 3.5179217483,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1958,
+    "value": 3.1308225236,
+    "low": 2.8679629405,
+    "high": 3.3936821067,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1959,
+    "value": 3.1317412614,
+    "low": 2.880905474,
+    "high": 3.3825770487,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1960,
+    "value": 3.1342597468,
+    "low": 2.8956181091,
+    "high": 3.3729013845,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1961,
+    "value": 3.06273794,
+    "low": 2.8362655796,
+    "high": 3.2892103004,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1962,
+    "value": 3.0903017148,
+    "low": 2.8711250938,
+    "high": 3.3094783358,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1963,
+    "value": 3.1502118414,
+    "low": 2.9404951706,
+    "high": 3.3599285123,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1964,
+    "value": 3.2307775581,
+    "low": 3.0275794743,
+    "high": 3.4339756419,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1965,
+    "value": 3.3800848675,
+    "low": 3.1801991377,
+    "high": 3.5799705974,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1966,
+    "value": 3.6137318861,
+    "low": 3.4137278787,
+    "high": 3.8137358935,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1967,
+    "value": 3.7653024286,
+    "low": 3.5683544335,
+    "high": 3.9622504237,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1968,
+    "value": 3.9762449711,
+    "low": 3.778958949,
+    "high": 4.1735309932,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1969,
+    "value": 4.1846538116,
+    "low": 3.986051761,
+    "high": 4.3832558622,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1970,
+    "value": 4.3199409762,
+    "low": 4.1229904601,
+    "high": 4.5168914922,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1971,
+    "value": 4.4969580583,
+    "low": 4.2986642904,
+    "high": 4.6952518262,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1972,
+    "value": 4.638133876,
+    "low": 4.437752898,
+    "high": 4.838514854,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1973,
+    "value": 4.7559321645,
+    "low": 4.5559381133,
+    "high": 4.9559262156,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1974,
+    "value": 4.82179817,
+    "low": 4.6239746814,
+    "high": 5.0196216587,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1975,
+    "value": 4.885994738,
+    "low": 4.6888619537,
+    "high": 5.0831275224,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1976,
+    "value": 4.9689922313,
+    "low": 4.77176683,
+    "high": 5.1662176327,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1977,
+    "value": 5.100388054,
+    "low": 4.9023659731,
+    "high": 5.298410135,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1978,
+    "value": 5.1090831962,
+    "low": 4.9129460495,
+    "high": 5.305220343,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1979,
+    "value": 5.1968909068,
+    "low": 5.0022130913,
+    "high": 5.3915687224,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1980,
+    "value": 5.2275052565,
+    "low": 5.036178869,
+    "high": 5.4188316441,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1981,
+    "value": 5.1962274636,
+    "low": 5.0089075292,
+    "high": 5.3835473981,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1982,
+    "value": 5.1448932868,
+    "low": 4.9616892172,
+    "high": 5.3280973564,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1983,
+    "value": 5.0775467449,
+    "low": 4.8981915981,
+    "high": 5.2569018917,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1984,
+    "value": 4.9864468644,
+    "low": 4.8107263006,
+    "high": 5.1621674281,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1985,
+    "value": 4.9790397756,
+    "low": 4.8044993624,
+    "high": 5.1535801888,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1986,
+    "value": 5.0025342355,
+    "low": 4.8300895016,
+    "high": 5.1749789693,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1987,
+    "value": 5.1256303359,
+    "low": 4.9540786382,
+    "high": 5.2971820336,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1988,
+    "value": 5.3319739085,
+    "low": 5.1596363524,
+    "high": 5.5043114645,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1989,
+    "value": 5.5412680064,
+    "low": 5.3702196753,
+    "high": 5.7123163374,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1990,
+    "value": 5.8057768717,
+    "low": 5.6360711255,
+    "high": 5.9754826178,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1991,
+    "value": 6.1261518847,
+    "low": 5.9578882789,
+    "high": 6.2944154906,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1992,
+    "value": 6.4627563978,
+    "low": 6.2971739799,
+    "high": 6.6283388157,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1993,
+    "value": 6.7662027447,
+    "low": 6.6038746924,
+    "high": 6.9285307971,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1994,
+    "value": 7.0866121661,
+    "low": 6.9258963106,
+    "high": 7.2473280216,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1995,
+    "value": 7.3273283709,
+    "low": 7.1688676164,
+    "high": 7.4857891254,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1996,
+    "value": 7.5313815414,
+    "low": 7.3747738092,
+    "high": 7.6879892736,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1997,
+    "value": 7.6045380315,
+    "low": 7.4508753775,
+    "high": 7.7582006854,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1998,
+    "value": 7.7069340255,
+    "low": 7.5552037389,
+    "high": 7.8586643121,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1999,
+    "value": 7.7480621898,
+    "low": 7.5993267645,
+    "high": 7.8967976152,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2000,
+    "value": 7.7177376171,
+    "low": 7.5734103087,
+    "high": 7.8620649255,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2001,
+    "value": 7.7024705089,
+    "low": 7.5627844192,
+    "high": 7.8421565986,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2002,
+    "value": 7.7381804602,
+    "low": 7.6019364926,
+    "high": 7.8744244278,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2003,
+    "value": 7.7536679001,
+    "low": 7.6210177778,
+    "high": 7.8863180224,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2004,
+    "value": 7.882145823,
+    "low": 7.7517924227,
+    "high": 8.0124992234,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2005,
+    "value": 8.0978808397,
+    "low": 7.9682527183,
+    "high": 8.2275089612,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2006,
+    "value": 8.2579265034,
+    "low": 8.1281261412,
+    "high": 8.3877268656,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2007,
+    "value": 8.4488428202,
+    "low": 8.3183442962,
+    "high": 8.5793413441,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2008,
+    "value": 8.6844639899,
+    "low": 8.5528109544,
+    "high": 8.8161170253,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2009,
+    "value": 9.0675465321,
+    "low": 8.9336777933,
+    "high": 9.2014152709,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2010,
+    "value": 9.5414637974,
+    "low": 9.4053320446,
+    "high": 9.6775955502,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2011,
+    "value": 10.1351573665,
+    "low": 9.9964516484,
+    "high": 10.2738630846,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2012,
+    "value": 10.7790707881,
+    "low": 10.6373178197,
+    "high": 10.9208237564,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2013,
+    "value": 11.509012716,
+    "low": 11.3647290814,
+    "high": 11.6532963506,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2014,
+    "value": 12.1409707861,
+    "low": 11.9944810853,
+    "high": 12.287460487,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2015,
+    "value": 12.7086738501,
+    "low": 12.5606523133,
+    "high": 12.8566953869,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2016,
+    "value": 13.2557351466,
+    "low": 13.1065266829,
+    "high": 13.4049436103,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2017,
+    "value": 13.754910716,
+    "low": 13.6050208898,
+    "high": 13.9048005421,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2018,
+    "value": 13.9744523326,
+    "low": 13.8239842439,
+    "high": 14.1249204213,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2019,
+    "value": 14.1610004732,
+    "low": 14.0108417324,
+    "high": 14.311159214,
+    "line": "Song-weighted",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1950,
+    "value": 4.4370123472,
+    "low": 2.3415732432,
+    "high": 6.5324514512,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1951,
+    "value": 4.2560793884,
+    "low": 2.3990161946,
+    "high": 6.1131425823,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1952,
+    "value": 4.0938120538,
+    "low": 2.3624497163,
+    "high": 5.8251743914,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1953,
+    "value": 3.7726104184,
+    "low": 2.4102287708,
+    "high": 5.134992066,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1954,
+    "value": 3.5683325401,
+    "low": 2.4153679852,
+    "high": 4.721297095,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1955,
+    "value": 3.6268899658,
+    "low": 2.5799148451,
+    "high": 4.6738650866,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1956,
+    "value": 3.6529299547,
+    "low": 2.6415385904,
+    "high": 4.664321319,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1957,
+    "value": 3.6259853541,
+    "low": 2.7155529801,
+    "high": 4.5364177281,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1958,
+    "value": 3.6693979465,
+    "low": 2.8103304179,
+    "high": 4.5284654751,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1959,
+    "value": 3.7216016241,
+    "low": 2.8784161717,
+    "high": 4.5647870766,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1960,
+    "value": 3.5189729323,
+    "low": 2.72909103,
+    "high": 4.3088548346,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1961,
+    "value": 3.4270311512,
+    "low": 2.70104579,
+    "high": 4.1530165124,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1962,
+    "value": 3.4559460878,
+    "low": 2.7559001959,
+    "high": 4.1559919797,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1963,
+    "value": 3.4441984954,
+    "low": 2.7808358934,
+    "high": 4.1075610973,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1964,
+    "value": 3.4507807042,
+    "low": 2.8041949647,
+    "high": 4.0973664437,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1965,
+    "value": 3.6034096704,
+    "low": 2.9213178888,
+    "high": 4.285501452,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1966,
+    "value": 3.6964206231,
+    "low": 3.0259443864,
+    "high": 4.3668968599,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1967,
+    "value": 3.8971366844,
+    "low": 3.2149302648,
+    "high": 4.5793431041,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1968,
+    "value": 4.0206766667,
+    "low": 3.3699543685,
+    "high": 4.6713989649,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1969,
+    "value": 4.1647780064,
+    "low": 3.5343197953,
+    "high": 4.7952362175,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1970,
+    "value": 4.2297107736,
+    "low": 3.6335847195,
+    "high": 4.8258368276,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1971,
+    "value": 4.3557081276,
+    "low": 3.7400253463,
+    "high": 4.9713909088,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1972,
+    "value": 4.3339462623,
+    "low": 3.706215839,
+    "high": 4.9616766855,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1973,
+    "value": 4.5274567902,
+    "low": 3.8247209615,
+    "high": 5.2301926188,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1974,
+    "value": 4.6996510511,
+    "low": 3.92887936,
+    "high": 5.4704227422,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1975,
+    "value": 4.8722378984,
+    "low": 4.0734093496,
+    "high": 5.6710664472,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1976,
+    "value": 5.049278752,
+    "low": 4.1785488173,
+    "high": 5.9200086867,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1977,
+    "value": 5.28310022,
+    "low": 4.351729241,
+    "high": 6.214471199,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1978,
+    "value": 5.286524999,
+    "low": 4.3742977101,
+    "high": 6.1987522879,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1979,
+    "value": 5.4124252521,
+    "low": 4.4405759603,
+    "high": 6.3842745439,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1980,
+    "value": 5.5029228566,
+    "low": 4.5061806769,
+    "high": 6.4996650362,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1981,
+    "value": 5.4608282603,
+    "low": 4.5242637149,
+    "high": 6.3973928057,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1982,
+    "value": 5.5202598717,
+    "low": 4.5797918203,
+    "high": 6.4607279231,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1983,
+    "value": 5.451696531,
+    "low": 4.5387310618,
+    "high": 6.3646620003,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1984,
+    "value": 5.2965802475,
+    "low": 4.4705656852,
+    "high": 6.1225948098,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1985,
+    "value": 5.2588189277,
+    "low": 4.4591577699,
+    "high": 6.0584800855,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1986,
+    "value": 5.2892637007,
+    "low": 4.4610261497,
+    "high": 6.1175012518,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1987,
+    "value": 5.278033209,
+    "low": 4.5281863868,
+    "high": 6.0278800311,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1988,
+    "value": 5.4090863293,
+    "low": 4.6387569017,
+    "high": 6.1794157569,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1989,
+    "value": 5.5326413935,
+    "low": 4.7369132509,
+    "high": 6.3283695362,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1990,
+    "value": 5.6549813775,
+    "low": 4.8431439534,
+    "high": 6.4668188016,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1991,
+    "value": 5.8214966243,
+    "low": 5.0087230527,
+    "high": 6.634270196,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1992,
+    "value": 5.8719821089,
+    "low": 5.0122764438,
+    "high": 6.731687774,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1993,
+    "value": 5.9874397985,
+    "low": 5.1138159997,
+    "high": 6.8610635974,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1994,
+    "value": 6.0362978854,
+    "low": 5.1635532801,
+    "high": 6.9090424907,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1995,
+    "value": 6.1574799573,
+    "low": 5.2890144176,
+    "high": 7.0259454969,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1996,
+    "value": 6.1769464739,
+    "low": 5.305331117,
+    "high": 7.0485618308,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1997,
+    "value": 6.2493831545,
+    "low": 5.3896944152,
+    "high": 7.1090718938,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1998,
+    "value": 6.3151570539,
+    "low": 5.4579745797,
+    "high": 7.1723395281,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1999,
+    "value": 6.4605356772,
+    "low": 5.6157864316,
+    "high": 7.3052849229,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2000,
+    "value": 6.389845473,
+    "low": 5.5227359765,
+    "high": 7.2569549696,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2001,
+    "value": 6.4337909593,
+    "low": 5.5751552027,
+    "high": 7.2924267159,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2002,
+    "value": 6.4534778535,
+    "low": 5.5759758799,
+    "high": 7.3309798271,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2003,
+    "value": 6.4855747217,
+    "low": 5.5959944901,
+    "high": 7.3751549533,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2004,
+    "value": 6.5617547412,
+    "low": 5.6500580743,
+    "high": 7.4734514082,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2005,
+    "value": 6.7377137275,
+    "low": 5.8155061245,
+    "high": 7.6599213306,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2006,
+    "value": 6.8907964312,
+    "low": 5.9269870604,
+    "high": 7.8546058021,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2007,
+    "value": 7.0428171611,
+    "low": 6.0532679276,
+    "high": 8.0323663945,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2008,
+    "value": 7.2837286508,
+    "low": 6.2334692738,
+    "high": 8.3339880279,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2009,
+    "value": 7.4721080415,
+    "low": 6.3693397361,
+    "high": 8.5748763468,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2010,
+    "value": 7.7903269952,
+    "low": 6.6039992735,
+    "high": 8.976654717,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2011,
+    "value": 8.1265205161,
+    "low": 6.8531109773,
+    "high": 9.3999300548,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2012,
+    "value": 8.5223719988,
+    "low": 7.1319122419,
+    "high": 9.9128317556,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2013,
+    "value": 8.9571638541,
+    "low": 7.3975706294,
+    "high": 10.5167570788,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2014,
+    "value": 9.5289969465,
+    "low": 7.857889867,
+    "high": 11.200104026,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2015,
+    "value": 9.9045974354,
+    "low": 8.14564678,
+    "high": 11.6635480907,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2016,
+    "value": 10.3146483789,
+    "low": 8.4855864345,
+    "high": 12.1437103233,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2017,
+    "value": 10.8634297942,
+    "low": 8.9618652335,
+    "high": 12.7649943549,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2018,
+    "value": 11.0586690039,
+    "low": 9.1996481521,
+    "high": 12.9176898556,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 2019,
+    "value": 11.1604587431,
+    "low": 9.2693938108,
+    "high": 13.0515236754,
+    "line": "Equal per country",
+    "topic_id": "T38",
+    "topic": "Substance use & addiction"
+   },
+   {
+    "year": 1950,
+    "value": 5.1873475886,
+    "low": 4.7244795066,
+    "high": 5.6502156705,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1951,
+    "value": 5.2645409474,
+    "low": 4.8021820188,
+    "high": 5.7268998761,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1952,
+    "value": 5.4110305498,
+    "low": 4.9497706107,
+    "high": 5.8722904889,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1953,
+    "value": 5.3846209368,
+    "low": 4.9574234108,
+    "high": 5.8118184628,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1954,
+    "value": 5.5878578839,
+    "low": 5.1725903542,
+    "high": 6.0031254136,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1955,
+    "value": 5.5714913304,
+    "low": 5.1949581146,
+    "high": 5.9480245462,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1956,
+    "value": 5.4735840452,
+    "low": 5.1357059487,
+    "high": 5.8114621416,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1957,
+    "value": 5.303899501,
+    "low": 5.005736101,
+    "high": 5.6020629009,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1958,
+    "value": 5.2420164718,
+    "low": 4.958623296,
+    "high": 5.5254096476,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1959,
+    "value": 5.0471662121,
+    "low": 4.7881905677,
+    "high": 5.3061418565,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1960,
+    "value": 4.9836177031,
+    "low": 4.7390121732,
+    "high": 5.2282232331,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1961,
+    "value": 4.9173574549,
+    "low": 4.683901069,
+    "high": 5.1508138408,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1962,
+    "value": 4.890602537,
+    "low": 4.6683393078,
+    "high": 5.1128657662,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1963,
+    "value": 4.8278866943,
+    "low": 4.6187344392,
+    "high": 5.0370389494,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1964,
+    "value": 4.9048131109,
+    "low": 4.7037017514,
+    "high": 5.1059244704,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1965,
+    "value": 4.9485311704,
+    "low": 4.7556701544,
+    "high": 5.1413921863,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1966,
+    "value": 5.059936777,
+    "low": 4.8750389432,
+    "high": 5.2448346109,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1967,
+    "value": 5.1013675029,
+    "low": 4.9230838377,
+    "high": 5.2796511682,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1968,
+    "value": 5.2343021241,
+    "low": 5.0589167908,
+    "high": 5.4096874574,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1969,
+    "value": 5.2753391537,
+    "low": 5.1060700556,
+    "high": 5.4446082518,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1970,
+    "value": 5.3673435936,
+    "low": 5.2012620658,
+    "high": 5.5334251214,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1971,
+    "value": 5.4825265441,
+    "low": 5.3174897861,
+    "high": 5.6475633022,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1972,
+    "value": 5.6684710963,
+    "low": 5.5020295781,
+    "high": 5.8349126146,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1973,
+    "value": 5.8948944194,
+    "low": 5.7254322824,
+    "high": 6.0643565564,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1974,
+    "value": 6.052746733,
+    "low": 5.8817505681,
+    "high": 6.2237428978,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1975,
+    "value": 6.2233122624,
+    "low": 6.0501529939,
+    "high": 6.3964715308,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1976,
+    "value": 6.368015434,
+    "low": 6.1936814166,
+    "high": 6.5423494514,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1977,
+    "value": 6.5086762638,
+    "low": 6.3342338434,
+    "high": 6.6831186842,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1978,
+    "value": 6.6054026535,
+    "low": 6.4311425716,
+    "high": 6.7796627355,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1979,
+    "value": 6.7127868482,
+    "low": 6.5402825711,
+    "high": 6.8852911253,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1980,
+    "value": 6.7306625741,
+    "low": 6.5625990818,
+    "high": 6.8987260664,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1981,
+    "value": 6.7720193417,
+    "low": 6.6059595951,
+    "high": 6.9380790883,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1982,
+    "value": 6.7307977563,
+    "low": 6.5682661714,
+    "high": 6.8933293412,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1983,
+    "value": 6.6643297034,
+    "low": 6.5056269972,
+    "high": 6.8230324097,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1984,
+    "value": 6.6445000229,
+    "low": 6.4880419129,
+    "high": 6.8009581329,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1985,
+    "value": 6.6922281548,
+    "low": 6.5354873242,
+    "high": 6.8489689854,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1986,
+    "value": 6.7761026408,
+    "low": 6.6204466476,
+    "high": 6.9317586339,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1987,
+    "value": 6.9126540685,
+    "low": 6.758040135,
+    "high": 7.067268002,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1988,
+    "value": 7.0242534991,
+    "low": 6.8708436351,
+    "high": 7.177663363,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1989,
+    "value": 7.1396201641,
+    "low": 6.9887475236,
+    "high": 7.2904928045,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1990,
+    "value": 7.2458444025,
+    "low": 7.09853905,
+    "high": 7.3931497549,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1991,
+    "value": 7.2681825058,
+    "low": 7.126789502,
+    "high": 7.4095755097,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1992,
+    "value": 7.2946121912,
+    "low": 7.1594263356,
+    "high": 7.4297980469,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1993,
+    "value": 7.3821432988,
+    "low": 7.2519671492,
+    "high": 7.5123194485,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1994,
+    "value": 7.5412238142,
+    "low": 7.4133936229,
+    "high": 7.6690540055,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1995,
+    "value": 7.692035896,
+    "low": 7.5655779139,
+    "high": 7.8184938781,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1996,
+    "value": 7.9617689462,
+    "low": 7.8342744316,
+    "high": 8.0892634609,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1997,
+    "value": 8.1818282942,
+    "low": 8.0536396283,
+    "high": 8.31001696,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1998,
+    "value": 8.4133024369,
+    "low": 8.2841933282,
+    "high": 8.5424115455,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1999,
+    "value": 8.5303083771,
+    "low": 8.402411692,
+    "high": 8.6582050621,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2000,
+    "value": 8.6048488586,
+    "low": 8.4793340007,
+    "high": 8.7303637164,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2001,
+    "value": 8.6589916094,
+    "low": 8.5364909788,
+    "high": 8.7814922401,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2002,
+    "value": 8.7777434502,
+    "low": 8.6571520141,
+    "high": 8.8983348862,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2003,
+    "value": 8.8716407183,
+    "low": 8.7532780514,
+    "high": 8.9900033851,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2004,
+    "value": 9.118198626,
+    "low": 9.0001994054,
+    "high": 9.2361978466,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2005,
+    "value": 9.3865981491,
+    "low": 9.2683024683,
+    "high": 9.5048938299,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2006,
+    "value": 9.6138064708,
+    "low": 9.4945757712,
+    "high": 9.7330371705,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2007,
+    "value": 9.8406741898,
+    "low": 9.7201112318,
+    "high": 9.9612371479,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2008,
+    "value": 10.0918940859,
+    "low": 9.9697630237,
+    "high": 10.2140251482,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2009,
+    "value": 10.4349906771,
+    "low": 10.3109547152,
+    "high": 10.559026639,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2010,
+    "value": 10.9332216761,
+    "low": 10.8068313585,
+    "high": 11.0596119938,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2011,
+    "value": 11.4804117328,
+    "low": 11.3514896905,
+    "high": 11.6093337752,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2012,
+    "value": 12.0071985355,
+    "low": 11.8760872371,
+    "high": 12.1383098339,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2013,
+    "value": 12.7278971947,
+    "low": 12.5940055755,
+    "high": 12.861788814,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2014,
+    "value": 13.3824146318,
+    "low": 13.2458179303,
+    "high": 13.5190113333,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2015,
+    "value": 13.9782881175,
+    "low": 13.8392671732,
+    "high": 14.1173090618,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2016,
+    "value": 14.7203408167,
+    "low": 14.5784354544,
+    "high": 14.862246179,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2017,
+    "value": 15.5233785978,
+    "low": 15.3781343211,
+    "high": 15.6686228746,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2018,
+    "value": 15.8737552013,
+    "low": 15.7267577376,
+    "high": 16.020752665,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2019,
+    "value": 16.2319221537,
+    "low": 16.083643245,
+    "high": 16.3802010623,
+    "line": "Song-weighted",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1950,
+    "value": 5.0941950746,
+    "low": 3.8674410921,
+    "high": 6.320949057,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1951,
+    "value": 5.1484920116,
+    "low": 3.9229278912,
+    "high": 6.374056132,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1952,
+    "value": 5.3036395503,
+    "low": 3.943963232,
+    "high": 6.6633158687,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1953,
+    "value": 5.294921873,
+    "low": 4.0668662251,
+    "high": 6.5229775208,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1954,
+    "value": 5.4872090107,
+    "low": 4.1986174637,
+    "high": 6.7758005578,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1955,
+    "value": 5.5049008004,
+    "low": 4.2396592045,
+    "high": 6.7701423964,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1956,
+    "value": 5.5144427864,
+    "low": 4.2993486187,
+    "high": 6.729536954,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1957,
+    "value": 5.3631733885,
+    "low": 4.3672720614,
+    "high": 6.3590747155,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1958,
+    "value": 5.2909908494,
+    "low": 4.3948304323,
+    "high": 6.1871512666,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1959,
+    "value": 5.1775974398,
+    "low": 4.3697314862,
+    "high": 5.9854633935,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1960,
+    "value": 5.1840714522,
+    "low": 4.3760643968,
+    "high": 5.9920785076,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1961,
+    "value": 5.0704228071,
+    "low": 4.2890711505,
+    "high": 5.8517744637,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1962,
+    "value": 4.9729358862,
+    "low": 4.2295205193,
+    "high": 5.7163512532,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1963,
+    "value": 4.7904289167,
+    "low": 4.0464292183,
+    "high": 5.5344286151,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1964,
+    "value": 4.7881052961,
+    "low": 4.0402100852,
+    "high": 5.5360005069,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1965,
+    "value": 4.7032215198,
+    "low": 3.9725876499,
+    "high": 5.4338553897,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1966,
+    "value": 4.7592095921,
+    "low": 4.0497922018,
+    "high": 5.4686269823,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1967,
+    "value": 4.8918671791,
+    "low": 4.1587961309,
+    "high": 5.6249382273,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1968,
+    "value": 5.1166843723,
+    "low": 4.4026163172,
+    "high": 5.8307524274,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1969,
+    "value": 5.269847551,
+    "low": 4.5721294938,
+    "high": 5.9675656082,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1970,
+    "value": 5.4201635356,
+    "low": 4.6829305011,
+    "high": 6.15739657,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1971,
+    "value": 5.534677582,
+    "low": 4.7947007085,
+    "high": 6.2746544555,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1972,
+    "value": 5.7100331203,
+    "low": 4.9478939894,
+    "high": 6.4721722511,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1973,
+    "value": 5.949549545,
+    "low": 5.089986133,
+    "high": 6.8091129571,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1974,
+    "value": 6.0129473845,
+    "low": 5.1443770316,
+    "high": 6.8815177375,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1975,
+    "value": 6.2410541217,
+    "low": 5.3322666202,
+    "high": 7.1498416232,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1976,
+    "value": 6.4306093883,
+    "low": 5.4718005455,
+    "high": 7.3894182312,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1977,
+    "value": 6.5471659642,
+    "low": 5.5792300463,
+    "high": 7.515101882,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1978,
+    "value": 6.560024225,
+    "low": 5.6364601599,
+    "high": 7.4835882902,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1979,
+    "value": 6.7206459906,
+    "low": 5.7789672331,
+    "high": 7.6623247481,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1980,
+    "value": 6.6334452371,
+    "low": 5.7430844522,
+    "high": 7.5238060219,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1981,
+    "value": 6.5548711059,
+    "low": 5.7128343733,
+    "high": 7.3969078385,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1982,
+    "value": 6.4762499084,
+    "low": 5.6655380547,
+    "high": 7.2869617621,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1983,
+    "value": 6.4358321053,
+    "low": 5.6160678071,
+    "high": 7.2555964036,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1984,
+    "value": 6.3601596642,
+    "low": 5.5682835856,
+    "high": 7.1520357428,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1985,
+    "value": 6.3907918906,
+    "low": 5.6217922182,
+    "high": 7.159791563,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1986,
+    "value": 6.4664055078,
+    "low": 5.6726582634,
+    "high": 7.2601527522,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1987,
+    "value": 6.484477988,
+    "low": 5.6923602693,
+    "high": 7.2765957066,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1988,
+    "value": 6.454421619,
+    "low": 5.6982233948,
+    "high": 7.2106198432,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1989,
+    "value": 6.5086051553,
+    "low": 5.7640582183,
+    "high": 7.2531520923,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1990,
+    "value": 6.5077845385,
+    "low": 5.7517733221,
+    "high": 7.2637957549,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1991,
+    "value": 6.4480359702,
+    "low": 5.7293574338,
+    "high": 7.1667145066,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1992,
+    "value": 6.3747335709,
+    "low": 5.6529690097,
+    "high": 7.0964981322,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1993,
+    "value": 6.3550715054,
+    "low": 5.6184993597,
+    "high": 7.0916436511,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1994,
+    "value": 6.2968032223,
+    "low": 5.5648518023,
+    "high": 7.0287546423,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1995,
+    "value": 6.3761325029,
+    "low": 5.6129444756,
+    "high": 7.1393205303,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1996,
+    "value": 6.44440598,
+    "low": 5.6117857372,
+    "high": 7.2770262229,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1997,
+    "value": 6.5659093858,
+    "low": 5.6966883385,
+    "high": 7.435130433,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1998,
+    "value": 6.6750223835,
+    "low": 5.7590024242,
+    "high": 7.5910423427,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 1999,
+    "value": 6.782693153,
+    "low": 5.7923929119,
+    "high": 7.772993394,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2000,
+    "value": 6.8007851298,
+    "low": 5.7504316765,
+    "high": 7.851138583,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2001,
+    "value": 6.9189015253,
+    "low": 5.8475991627,
+    "high": 7.990203888,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2002,
+    "value": 7.0523712356,
+    "low": 5.936761927,
+    "high": 8.1679805442,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2003,
+    "value": 7.168016877,
+    "low": 6.0410413516,
+    "high": 8.2949924023,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2004,
+    "value": 7.3285232288,
+    "low": 6.1825685609,
+    "high": 8.4744778968,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2005,
+    "value": 7.4786701387,
+    "low": 6.3488707683,
+    "high": 8.6084695091,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2006,
+    "value": 7.6891590379,
+    "low": 6.553343743,
+    "high": 8.8249743327,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2007,
+    "value": 7.8380033936,
+    "low": 6.6934696538,
+    "high": 8.9825371334,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2008,
+    "value": 8.0987595556,
+    "low": 6.9118256574,
+    "high": 9.2856934538,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2009,
+    "value": 8.3434493232,
+    "low": 7.1294265577,
+    "high": 9.5574720886,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2010,
+    "value": 8.7332976802,
+    "low": 7.429526148,
+    "high": 10.0370692125,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2011,
+    "value": 9.0266163887,
+    "low": 7.6137931374,
+    "high": 10.43943964,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2012,
+    "value": 9.3725084329,
+    "low": 7.868411415,
+    "high": 10.8766054507,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2013,
+    "value": 9.7867858011,
+    "low": 8.1336047914,
+    "high": 11.4399668108,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2014,
+    "value": 10.3874775936,
+    "low": 8.5735185785,
+    "high": 12.2014366087,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2015,
+    "value": 10.7587970665,
+    "low": 8.8837219552,
+    "high": 12.6338721779,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2016,
+    "value": 11.3700026784,
+    "low": 9.4552957209,
+    "high": 13.284709636,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2017,
+    "value": 12.0854812827,
+    "low": 10.0837129501,
+    "high": 14.0872496154,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2018,
+    "value": 12.4119932698,
+    "low": 10.4227456669,
+    "high": 14.4012408726,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   },
+   {
+    "year": 2019,
+    "value": 12.5753530778,
+    "low": 10.6220138423,
+    "high": 14.5286923133,
+    "line": "Equal per country",
+    "topic_id": "T27",
+    "topic": "Wealth, status & fame"
+   }
+  ]
+ }
+}

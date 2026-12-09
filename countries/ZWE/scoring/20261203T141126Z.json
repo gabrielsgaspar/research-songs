@@ -1,0 +1,43 @@
+{
+  "batch_status": "completed",
+  "code_commit": "488dbbe56df578914d0dc9ed46edfa40a8820c47",
+  "collected": {
+    "answers": 72,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 266329,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 34227,
+    "reasoning_tokens": 18964,
+    "request_error": 0,
+    "requests": 72,
+    "songs_non_song": 1,
+    "songs_song_lyrics": 71
+  },
+  "collected_utc": "2026-12-03T16:47:03Z",
+  "decades": [],
+  "iso3": "ZWE",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 1582,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 0,
+    "requests": 72,
+    "reused": 0,
+    "reused_copy": 0,
+    "scored": 1510,
+    "scores_folder": "lyrics/ZWE/scores/20261203T135508Z/",
+    "songs": 1622,
+    "songs_folder": "lyrics/ZWE/songs/20261201T154918Z/",
+    "songs_to_score": 72
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 4.1232,
+  "run_id": "20261203T141126Z",
+  "run_requests": 4049,
+  "scores_folder": "lyrics/ZWE/scores/20261203T164716Z/",
+  "usage_usd": 0.0472
+}

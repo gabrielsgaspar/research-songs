@@ -73,7 +73,9 @@ with the country tag `COUNTRY_TAG`.
 import csv
 import functools
 import re
+import uuid
 from collections import Counter, defaultdict
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import duckdb
@@ -184,8 +186,14 @@ def home_artists(
     return found
 
 
-def _rosters(data: Path, root: Path | None = None) -> dict[str, list[tuple[str, str | None]]]:
+def _rosters(
+    data: Path, root: Path | None = None, discogs: Path | None = None
+) -> dict[str, list[tuple[str, str | None]]]:
     """Return the name and the Discogs id of each roster artist, for each country.
+
+    With the Discogs folder `discogs`, a roster name with a homonym mark and no id, such
+    as "WizKid (4)", has the id of the Discogs artist with that full name
+    (`dump_match.discogs_ids`), so no rule adds that Discogs artist a second time.
 
     An artist that `dump_match.ARTIST_COUNTRIES_FILE` gives another country is on no
     roster here: the roster that holds it imports none of its songs, and the country
@@ -213,6 +221,30 @@ def _rosters(data: Path, root: Path | None = None) -> dict[str, list[tuple[str, 
                     for artist, name, number in rows
                     if named.get(artist, parent.name) == parent.name
                 ]
+        marked = sorted(
+            {
+                name
+                for roster in rosters.values()
+                for name, number in roster
+                if not number and re.search(dump_match._HOMONYM, name)
+            }
+        )
+        if marked and discogs is not None and (discogs / "artists.parquet").is_file():
+            dump_match._table(connection, "marked", "str", marked)
+            artists = dump_match._quoted(discogs / "artists.parquet")
+            ids = dict(
+                connection.sql(
+                    f"SELECT name, artist_id FROM {artists} "
+                    "WHERE name IN (SELECT value FROM marked)"
+                ).fetchall()
+            )
+            rosters = {
+                code: [
+                    (name, number or (str(ids[name]) if name in ids else None))
+                    for name, number in roster
+                ]
+                for code, roster in rosters.items()
+            }
     return rosters
 
 
@@ -227,11 +259,16 @@ def served_countries(source: str, root: Path | None = None) -> frozenset[str] | 
     return None
 
 
-def _dump_names(dump: Path) -> dict[str, tuple[str, int]]:
-    """Return the most common spelling and the songs of each name key of the dump.
+@functools.lru_cache(maxsize=8)
+def _dump_names(dump: Path) -> dict[str, tuple[str, int, str, str]]:
+    """Return, for each name key of the dump, its most common spelling, songs and two more keys.
 
-    Only a key with `MIN_DUMP_SONGS` or more songs is in the result. Only the credited
-    names and the song ids are read.
+    The two keys are `loose_key` and `dump_match.spelling_key` of the spelling. Only a
+    key with `MIN_DUMP_SONGS` or more songs is in the result. Only the credited names
+    and the song ids are read. The result stays in memory for each dump folder, because
+    the keys of a large dump take minutes and each country of a campaign asks for the
+    same dump. A dump folder is write-once (`schemas.write_table`), so the result does
+    not go out of date.
     """
     with duckdb.connect() as connection:
         connection.create_function(
@@ -253,7 +290,10 @@ def _dump_names(dump: Path) -> dict[str, tuple[str, int]]:
             HAVING count(DISTINCT source_song_id) >= {int(MIN_DUMP_SONGS)}
             """
         ).fetchall()
-    return {key: (name, songs) for key, name, songs in rows}
+    return {
+        key: (name, songs, loose_key(name), dump_match.spelling_key(name))
+        for key, name, songs in rows
+    }
 
 
 def _country_of(
@@ -304,18 +344,19 @@ def dump_artists(
                 taken_ids.add(str(number))
                 if near:
                     keys_with_id.add(dump_match.name_key(name))
+    names = _dump_names(dump)
     free = {
-        key: (name, songs, loose_key(name))
-        for key, (name, songs) in _dump_names(dump).items()
-        if key not in held and loose_key(name) not in held
+        key: (name, songs, loose)
+        for key, (name, songs, loose, _) in names.items()
+        if key not in held and loose not in held
     }
     if not free or not (discogs / "artists.parquet").is_file():
         return {}
     by_loose, by_spelling = defaultdict(set), defaultdict(set)
-    for key, (name, _, loose) in free.items():
+    for key, (_, _, loose) in free.items():
         if loose:
             by_loose[loose].add(key)
-        by_spelling[dump_match.spelling_key(name)].add(key)
+        by_spelling[names[key][3]].add(key)
     by_spelling = {key: keys for key, keys in by_spelling.items() if key and len(keys) == 1}
     table = {
         name: dump_match._quoted(discogs / f"{name}.parquet")
@@ -429,7 +470,7 @@ def new_artists(
     """
     iso3 = paths.check_iso3(iso3)
     found = home_artists(discogs.resolve(), iso3, min_releases, min_share)
-    rosters = _rosters(data) if found or dump is not None else {}
+    rosters = _rosters(data, discogs=discogs) if found or dump is not None else {}
     taken_ids, taken_keys = set(), set()
     for code, roster in rosters.items():
         keyed = [(dump_match.name_key(name), number) for name, number in roster]
@@ -448,4 +489,146 @@ def new_artists(
             for artist, pair in dump_artists(discogs.resolve(), iso3, dump, rosters).items()
             if artist not in result
         }
+    return result
+
+
+MUSICBRAINZ_TAG = "musicbrainz_artist_area"
+
+
+@dataclass
+class SecondaryArtists:
+    added: dict[str, tuple[str, str | None]] = field(default_factory=dict)
+    artist_ids: dict[str, str] = field(default_factory=dict)
+    variants: dict[str, str] = field(default_factory=dict)
+    discogs_ids: dict[str, int] = field(default_factory=dict)
+
+
+def secondary_artists(
+    data: Path, country: Path, iso3: str, discogs: Path, mb: Path, primary: dict
+) -> SecondaryArtists:
+    """Resolve aliases by ID. Admit new artists only on independent country evidence."""
+    from songs.stage_00_ingest import catalog_comparison as catalogs
+    from songs.stage_00_ingest import year_lookup
+
+    result = SecondaryArtists()
+    with duckdb.connect() as con:
+        con.execute("SET memory_limit='4GB'")
+        catalogs.artist_links(con, mb)
+        rows = (
+            schemas.read_table(schemas.COUNTRY_ARTISTS, country, con)
+            .project("artist_id, artist_name, discogs_artist_id, musicbrainz_artist_id")
+            .fetchall()
+        )
+        rows += [(artist, name, dg, None) for artist, (name, dg) in primary.items()]
+        resolved = dump_match.discogs_ids(country.resolve(), discogs.resolve(), iso3)["ids"]
+        by_dg = {int(dg or resolved[a]): a for a, _, dg, _ in rows if dg or a in resolved}
+        stored = {a: m for a, _, _, m in rows if m}
+        dump_match._table(con, "local_dg", "int64", list(by_dg))
+        dump_match._table(con, "stored_mb", "str", list(stored.values()))
+        bridges = dict(
+            con.sql("""SELECT dg,artist_mbid FROM catalog_ids
+            WHERE dg IN (FROM local_dg) OR artist_mbid IN (FROM stored_mb)""").fetchall()
+        )
+        by_mb = {m: d for d, m in bridges.items()}
+        local = {}
+        for artist, _, dg, mbid in rows:
+            number = int(dg or resolved[artist]) if dg or artist in resolved else None
+            if number is not None:
+                bridged = bridges.get(number)
+                if bridged and (not mbid or mbid == bridged):
+                    local[artist] = bridged
+            elif mbid:
+                local[artist] = mbid
+                if mbid in by_mb and by_mb[mbid] not in by_dg:
+                    result.discogs_ids[artist] = by_mb[mbid]
+                    by_dg[by_mb[mbid]] = artist
+        result.artist_ids.update(local)
+        name_keys = year_lookup._musicbrainz_keys(con, mb)
+        dgkeys = (
+            dump_match._discogs_keys(con, discogs)
+            if (discogs / "artists.parquet").is_file()
+            else None
+        )
+        if (mb / "artist_area_links.parquet").is_file() and (mb / "areas.parquet").is_file():
+            catalogs.artist_areas(con, data, mb)
+            artists = dump_match._quoted(mb / "artists.parquet")
+            con.execute(
+                f"""CREATE TEMP TABLE candidates AS SELECT a.artist_mbid,a.name,x.dg
+                FROM {artists} a JOIN catalog_areas e USING(artist_mbid)
+                LEFT JOIN catalog_ids x USING(artist_mbid) WHERE e.iso=?
+                AND coalesce(a.type,'Person') IN ('Person','Group') AND
+                (x.dg IS NOT NULL OR NOT EXISTS (SELECT 1 FROM catalog_urls u
+                 WHERE u.artist_mbid=a.artist_mbid))""",
+                [iso3],
+            )
+            con.execute(
+                "CREATE TEMP TABLE wanted_ids AS SELECT DISTINCT dg FROM candidates "
+                "WHERE dg IS NOT NULL"
+            )
+            if con.sql("FROM wanted_ids LIMIT 1").fetchall():
+                catalogs.discogs_countries(con, discogs)
+                if dgkeys is None:
+                    raise FileNotFoundError(discogs / "artists.parquet")
+                catalogs.dump_country_ids(con, data, dgkeys)
+                con.execute(
+                    """DELETE FROM candidates WHERE dg IN (SELECT dg FROM discogs_evidence
+                    WHERE excluded OR home IS NOT NULL
+                    OR (dg IN (FROM frequent) AND (stated<>'' OR market IS NOT NULL))
+                    OR (stated<>'' AND stated<>?))""",
+                    [iso3],
+                )
+            rosters = _rosters(data, discogs=discogs)
+            held_ids = {int(n) for roster in rosters.values() for _, n in roster if n}
+            held_keys = {dump_match.roster_key(n) for roster in rosters.values() for n, _ in roster}
+            dump_match._table(con, "held_keys", "str", sorted(held_keys - {""}))
+            blocked_mb = set(local.values())
+            for parent in (data / "lyrics").iterdir():
+                if not paths.ISO3.fullmatch(parent.name):
+                    continue
+                folder = paths.latest_country_songs_dir(data, parent.name)
+                if folder is not None:
+                    blocked_mb.update(
+                        m
+                        for (m,) in schemas.read_table(schemas.COUNTRY_ARTISTS, folder, con)
+                        .filter("musicbrainz_artist_id IS NOT NULL")
+                        .project("musicbrainz_artist_id")
+                        .fetchall()
+                    )
+            for mbid, name, dg in con.sql(f"""SELECT * FROM candidates c WHERE NOT EXISTS (
+                SELECT 1 FROM {name_keys} k JOIN held_keys h ON k.key=h.value
+                WHERE k.artist_mbid=c.artist_mbid)""").fetchall():
+                if mbid in blocked_mb or dg in held_ids or dg in by_dg:
+                    continue
+                artist = (
+                    review_workbooks.artist_id(iso3, name, str(dg))
+                    if dg
+                    else str(
+                        uuid.uuid5(uuid.NAMESPACE_URL, f"https://musicbrainz.org/artist/{mbid}")
+                    )
+                )
+                result.added[artist] = (name, str(dg) if dg else None)
+                result.artist_ids[artist] = mbid
+        multiplicity = Counter(result.artist_ids.values())
+        by_mb = {
+            mbid: artist for artist, mbid in result.artist_ids.items() if multiplicity[mbid] == 1
+        }
+        dump_match._table(con, "local_mb", "str", list(by_mb))
+        keys = con.sql(f"""SELECT k.key,min(k.artist_mbid) FROM {name_keys} k WHERE k.key<>'' AND
+            k.key IN (SELECT key FROM {name_keys} WHERE artist_mbid IN (SELECT value FROM local_mb))
+            GROUP BY k.key HAVING count(DISTINCT k.artist_mbid)=1""").fetchall()
+        conflicts = {}
+        if dgkeys is not None:
+            dump_match._table(con, "aliases", "str", [k for k, _ in keys])
+            conflicts = dict(
+                con.sql(f"""SELECT key,list(DISTINCT artist_id) FROM {dgkeys}
+                WHERE key IN (SELECT value FROM aliases) GROUP BY key""").fetchall()
+            )
+        numbers = {artist: dg for dg, artist in by_dg.items()} | {
+            artist: int(dg) for artist, (_, dg) in result.added.items() if dg
+        }
+        for key, mbid in keys:
+            artist = by_mb[mbid]
+            if any(n != numbers.get(artist) for n in conflicts.get(key, ())):
+                continue
+            result.variants[key] = artist
     return result

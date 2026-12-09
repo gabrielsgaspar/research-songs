@@ -520,6 +520,13 @@ def import_with_review(root: Path, reviewed: dict, close_title: str = "Another N
     )
 
 
+def test_reviewed_wrong_artist_blocks_an_exact_track(tmp_path):
+    result = import_with_review(tmp_path, {("kasilyrics", "ISL", "d3", "200", "3"): "reject"})
+    counts = manifests.read_manifest(result["path"]).counts
+    assert counts["songs_added"] == 1
+    assert counts["dump_songs_review_rejected"] == 1
+
+
 def test_import_dump_adds_a_close_match_only_for_the_reviewed_track(tmp_path):
     other_track = import_with_review(
         tmp_path / "a", {("kasilyrics", "ISL", "d4", "200", "3"): "accept"}
@@ -1213,3 +1220,311 @@ def test_variant_keys_add_the_dump_names_that_spell_a_roster_artist_another_way(
 def test_an_apostrophe_letter_is_an_apostrophe_in_a_key():
     names = ["Sherali Joʻrayev", "Sherali Jo'rayev", "Sherali Jo’rayev", "Sherali Joʼrayev"]
     assert {dump_match.name_key(name) for name in names} == {"sherali jo rayev"}
+
+
+def test_the_only_discogs_artist_of_a_long_name_gets_the_id_with_no_home_release(tmp_path):
+    country = tmp_path / "country"
+    write(
+        schemas.COUNTRY_ARTISTS,
+        country,
+        [
+            artist("a1", "Hanna Gunnarsdottir"),
+            artist("a2", "Hanna"),
+            artist("a3", "Gunnhildur"),
+            # Only a lyric site gives the country of this artist.
+            artist("a4", "Sigrun Halldorsdottir") | {"country_tag": dump_match.UNVERIFIED_TAG},
+        ],
+    )
+    # No release in Iceland credits one of the four Discogs artists.
+    write_named_discogs(
+        tmp_path / "discogs",
+        "(81, 'Hanna Gunnarsdottir'), (82, 'Hanna'), (83, 'Gunnhildur (2)'), "
+        "(84, 'Sigrun Halldorsdottir')",
+    )
+
+    found = dump_match.discogs_ids(country, tmp_path / "discogs", "ISL")
+
+    assert found["by_name"] == {"a1": (81, "Hanna Gunnarsdottir"), "a3": (83, "Gunnhildur (2)")}
+    assert (found["by_only_name"], found["no_home_release"]) == (2, 2)
+
+
+def test_a_title_meets_its_track_in_another_script_or_spelling(tmp_path):
+    country = tmp_path / "country"
+    write(
+        schemas.COUNTRY_ARTISTS, country, [artist("a1", "Anna Jóns") | {"discogs_artist_id": "11"}]
+    )
+    write(schemas.COUNTRY_LINKS, country, [])
+    write(schemas.COUNTRY_SONGS, country, [])
+    write_discogs(tmp_path / "discogs")
+    # Invented words. Tracks 3 and 4 have one skeleton, so that skeleton names no track.
+    titles = [
+        "دالم كتابن ساراف",
+        "Bolam Kitar Sunaf",
+        "Tamir Kolan Dasuf",
+        "Tamer Kulan Dasef",
+        "مدرسة كبيرى",
+        "กขคง",
+        "Gamal",
+    ]
+    values = ", ".join(f"(100, {index}, '{title}')" for index, title in enumerate(titles, 1))
+    duckdb.sql(
+        f"SELECT * FROM (VALUES {values}) AS t(release_id, track_index, title)"
+    ).write_parquet(str(tmp_path / "discogs" / "release_tracklist.parquet"))
+    songs = [
+        {
+            "source_song_id": key,
+            "class": "roster_new",
+            "song_name": title,
+            "roster_artist_ids": ["a1"],
+        }
+        for key, title in {
+            "latin_to_arabic": "Dalam Kitaban Saraf",
+            "arabic_to_latin": "بولم كتار سناف",
+            "two_tracks": "تامر كولان داسف",
+            "same_script": "Bulem Ketor Sonif",
+            "fold": "مدرسه كبيري",
+            "part": "กขคง / Ko Kho (Invented)",
+            "short": "جمل",
+        }.items()
+    ]
+
+    rows = {
+        row["source_song_id"]: row
+        for row in match_discogs(songs, country, tmp_path / "discogs", "ISL")
+    }
+
+    assert {key: row["discogs_class"] for key, row in rows.items()} == {
+        "latin_to_arabic": "bridge",
+        "arabic_to_latin": "bridge",
+        "two_tracks": "no_track",
+        "same_script": "no_track",
+        "fold": "bridge",
+        "part": "bridge",
+        "short": "no_track",
+    }
+    assert rows["latin_to_arabic"]["discogs_title"] == "دالم كتابن ساراف"
+    assert rows["part"]["discogs_title"] == "กขคง"
+    assert rows["fold"]["match_method"] == "dump_discogs_bridge_title"
+    assert rows["fold"]["match_score"] == 90.0
+
+
+def test_skeleton_key_joins_a_title_in_two_scripts():
+    key = dump_match.skeleton_key
+    assert key("দালম কিতাবন") == ("BENGALI", key("Dalam Kitaban")[1])
+    assert key("ዳላም ኪታባን") == ("ETHIOPIC", key("Dalam Kitaban")[1])
+    assert key("දලම් කිතබන්") == ("SINHALA", key("Dalam Kitaban")[1])
+    # Too short, two scripts in one title, and a script that the key does not read.
+    assert key("Gamal") == key("Dalam دالم كتابن") == key("Далам Китабан") == ("", "")
+
+
+def test_a_roster_name_with_a_homonym_mark_is_that_discogs_artist(tmp_path):
+    dump, country = make_folders(tmp_path / "data")
+    write(
+        schemas.COUNTRY_ARTISTS,
+        tmp_path / "marked",
+        [artist("a1", "Anna Jons (2)"), artist("a2", "Bára (3)"), artist("a3", "Dísa (4)")],
+    )
+    write(schemas.COUNTRY_SONGS, tmp_path / "marked", [held("s1", "a1", "Anna Jons", "Old", "h9")])
+    write(schemas.COUNTRY_LINKS, tmp_path / "marked", [])
+    # 81 has no release in Iceland, and 21 is one of two artists with the key: the full
+    # name still names each of them. No Discogs artist has the full name of a3.
+    write_named_discogs(
+        tmp_path / "discogs", "(81, 'Anna Jons (2)'), (82, 'Anna Jons'), (21, 'Bára (3)')"
+    )
+
+    found = dump_match.discogs_ids(tmp_path / "marked", tmp_path / "discogs", "ISL")
+
+    assert found["by_name"] == {"a1": (81, "Anna Jons (2)"), "a2": (21, "Bára (3)")}
+    assert (found["by_mark"], found["none_found"]) == (2, 1)
+    assert dump_match.roster_key("Anna Jons (2)") == "anna jons"
+    # A dump credit without the mark is a credit of the roster artist.
+    rows = {
+        row["source_song_id"]: row
+        for row in dump_match.match_dump(dump, tmp_path / "marked")["songs"]
+    }
+    assert rows["d3"]["roster_artist_ids"] == ["a1"]
+
+
+def test_a_held_song_with_no_year_gets_the_year_of_its_discogs_track(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    dump, country = make_folders(data)
+    manifests.write_manifest(data, dump, "clean_dump", source="example", inputs=["raw/x/20260101/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            held("s1", "a1", "Anna Jons", "Old Song", "h1") | {"lyrics_text_hash": "stored"},
+            held("s2", "a1", "Anna Jons", "Sol sol", "h2"),
+            held("s3", "a1", "Anna Jons", "No Such Title", "h3"),
+            held("s4", "a2", "Bára", "Riverside", "h4"),
+            held("s5", "a1", "Anna Jons", "Riverside", "h5") | {"year": 2001},
+            # A title with no letter and a song with no title have no key: they are not looked up.
+            held("s6", "a1", "Anna Jons", "?", "h6"),
+            held("s7", "a1", "Anna Jons", None, "h7"),
+            # The song has no title. The dump of its source has the title "A New Song".
+            held("s8", "a1", "Anna Jons", None, "h8")
+            | {"source": "example", "source_song_id": "d3"},
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    out = result["path"]
+    assert (result["songs_attempted"], result["songs_dated"]) == (7, 3)
+    assert (result["songs"], result["songs_added"], result["links"]) == (8, 0, 3)
+    assert result["rejected"] == {"no_track": 1, "out_of_scope": 1, "no_title_key": 2}
+    songs = duckdb.sql(
+        f"SELECT song_id, year, year_source, route, coalesce(lyrics_text_hash, '') = 'stored' "
+        f"FROM '{(out / 'songs.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert songs[:3] == [
+        ("s1", 1990, "discogs", "old_layout", True),
+        ("s2", 1995, "discogs", "old_layout", False),
+        ("s3", None, None, "old_layout", False),
+    ]
+    # A song with a year stays as it was, and a song of an artist with no Discogs id too.
+    assert [row[:2] for row in songs[3:]] == [
+        ("s4", None),
+        ("s5", 2001),
+        ("s6", None),
+        ("s7", None),
+        ("s8", 1995),
+    ]
+    links = duckdb.sql(
+        f"SELECT song_id, discogs_release_id, match_method "
+        f"FROM '{(out / 'links.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert links == [
+        ("s1", "900", "held_discogs_exact_title"),
+        ("s2", "200", "held_discogs_exact_title"),
+        ("s8", "200", "held_discogs_exact_title"),
+    ]
+    title = duckdb.sql(
+        f"SELECT song_name FROM '{(out / 'songs.parquet').as_posix()}' WHERE song_id = 's8'"
+    ).fetchall()
+    assert title == [("A New Song",)]
+    manifests.read_manifest(out)
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert (record.route, record.source, record.rows_added) == ("held_title", "held_songs", 0)
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+
+    # The second run finds no song to date: it writes no folder and no record.
+    again = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+    assert (again["path"], again["songs_dated"]) == (None, 0)
+    assert len(run_records.read_run_records("ISL", countries)) == 1
+
+
+def test_a_held_song_with_no_track_gets_the_year_that_its_source_prints(tmp_path, monkeypatch):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    other = paths.clean_dump_dir(data, "other", "20260102")
+    write(
+        schemas.DUMP_SONGS,
+        other,
+        [
+            credit("o1", "Anna Jons", "No Track Song", "k1") | {"source": "other", "year": 1987},
+            credit("o2", "Anna Jons", "Old Song", "k2") | {"source": "other", "year": 2015},
+            credit("o3", "Anna Jons", "Undated Song", "k3") | {"source": "other"},
+        ],
+    )
+    write(schemas.DUMP_ARTIST_NAMES, other, [])
+    manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
+    # The source "third" prints a year too, but it prints the year of composition.
+    third = paths.clean_dump_dir(data, "third", "20260102")
+    row = credit("t1", "Anna Jons", "Third Song", "k4") | {"source": "third", "year": 1970}
+    write(schemas.DUMP_SONGS, third, [row])
+    write(schemas.DUMP_ARTIST_NAMES, third, [])
+    manifests.write_manifest(data, third, "clean_dump", source="third", inputs=["raw/z/20260101/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    from_other = {"source": "other"}
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            held("s1", "a1", "Anna Jons", "No Track Song", "h1")
+            | from_other
+            | {"source_song_id": "o1"},
+            # The Discogs track wins over the year that the source prints.
+            held("s2", "a1", "Anna Jons", "Old Song", "h2") | from_other | {"source_song_id": "o2"},
+            held("s3", "a1", "Anna Jons", "Undated Song", "h3")
+            | from_other
+            | {"source_song_id": "o3"},
+            held("s4", "a1", "Anna Jons", "Third Song", "h4")
+            | {"source": "third", "source_song_id": "t1"},
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    monkeypatch.setattr(dump_match, "COMPOSITION_YEAR_SOURCES", frozenset({"third"}))
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    assert (result["songs_dated"], result["songs_dated_by_source_year"]) == (2, 1)
+    assert (result["links"], result["rejected"]) == (1, {"no_track": 2})
+    songs = duckdb.sql(
+        f"SELECT song_id, year, year_source, year_basis "
+        f"FROM '{(result['path'] / 'songs.parquet').as_posix()}' ORDER BY 1"
+    ).fetchall()
+    assert songs == [
+        ("s1", 1987, "other", "source_printed_unverified"),
+        ("s2", 1990, "discogs", "discogs_earliest_release"),
+        ("s3", None, None, None),
+        ("s4", None, None, None),
+    ]
+    assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
+
+
+def test_a_held_song_with_no_title_gets_the_title_of_the_same_page(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    other = paths.clean_dump_dir(data, "other", "20260102")
+    page = "https://www.other.test/anna-jons/"
+    write(
+        schemas.DUMP_SONGS,
+        other,
+        [
+            credit("k1", "Anna Jons", "Old Song", "k1")
+            | {"source": "other", "song_url": page + "11/"},
+            # The page is of another artist: the old pipeline took it by a part of the name.
+            credit("k2", "Anna Jonsdottir", "Sol sol", "k2")
+            | {"source": "other", "song_url": page + "12/"},
+        ],
+    )
+    write(schemas.DUMP_ARTIST_NAMES, other, [])
+    manifests.write_manifest(data, other, "clean_dump", source="other", inputs=["raw/y/20260101/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            # The dump has other ids. The address differs in host, capitals and the last slash.
+            held(f"s{n}", "a1", "Anna Jons", None, f"h{n}")
+            | {
+                "source": "other",
+                "source_song_id": str(n),
+                "song_url": f"http://other.test/Anna-Jons/{n}",
+            }
+            for n in (11, 12)
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+
+    assert (result["songs_dated"], result["rejected"]) == (1, {"no_title_key": 1})
+    songs = duckdb.sql(
+        f"SELECT song_id, song_name, year FROM '{(result['path'] / 'songs.parquet').as_posix()}' "
+        "ORDER BY 1"
+    ).fetchall()
+    assert songs == [("s11", "Old Song", 1990), ("s12", None, None)]
+    assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs

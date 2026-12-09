@@ -5,7 +5,8 @@ the manifest (`docs/standards/data_layout.md`, "Analysis release"). It reads the
 newest complete songs folder and scores folder of each country and the newest
 country-year table. `eligible_songs.classify` decides which songs enter. A score
 joins a song on `song_id` and `lyrics_sha256`, so a score of other lyric text does
-not count. The manifest counts the songs read, the songs that enter, and the songs
+not count. A song whose score says that the text is not song lyrics does not enter
+(`not_song_lyrics`). The manifest counts the songs read, the songs that enter, and the songs
 left out for each reason.
 """
 
@@ -198,6 +199,7 @@ def build(
             connection, excluded_artists_file, artist_countries_file, data
         )
         | eligible_songs.load_text_copies(connection, data)
+        | eligible_songs.load_text_kinds(connection, data)
         | eligible_songs.load_held_countries(connection)
     )
     eligible_songs.classify(connection.table("songs"), exceptions, lists).create("classified")

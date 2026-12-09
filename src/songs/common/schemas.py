@@ -40,6 +40,7 @@ class Column:
     type: str
     required: bool
     meaning: str
+    added_later: bool = False
 
 
 @dataclass(frozen=True)
@@ -115,18 +116,24 @@ COUNTRY_ARTISTS = Table(
             True,
             "Project id of the artist. For an artist with a Discogs id it is "
             '`uuid5(NAMESPACE_URL, "https://www.discogs.com/artist/<id>")`, the same value as '
-            "in the old data. For an artist with no Discogs id it is `uuid5(NAMESPACE_URL, "
+            "in the old data. For an artist admitted through MusicBrainz alone, "
+            "use the MusicBrainz artist URL. "
+            "For other artists without a Discogs id it is `uuid5(NAMESPACE_URL, "
             '"https://research-songs.invalid/artist/<ISO3>/<artist_name>")`',
         ),
         Column("artist_name", "string", True, "Name as the roster has it"),
         Column("discogs_artist_id", "string", False, "Discogs id"),
+        Column(
+            "musicbrainz_artist_id", "string", False, "MusicBrainz artist MBID", added_later=True
+        ),
         Column(
             "country_tag",
             "string",
             False,
             "Why the artist belongs to the country, as recorded (the old `country_basis`, "
             'the "Nationality / country in our file" value of a review workbook, or '
-            "`discogs_home_releases` for an artist that a campaign added from Discogs)",
+            "`discogs_home_releases` for a Discogs admission or "
+            "`musicbrainz_artist_area` for a MusicBrainz admission)",
         ),
         Column("attempted", "boolean", True, "True when a collection run tried this artist"),
         Column("last_attempt_utc", "string", False, "Time of the last attempt"),
@@ -259,6 +266,13 @@ COUNTRY_LINKS = Table(
             "Position of the track in the release. Empty when the link has no catalog track",
         ),
         Column("discogs_title", "string", False, "Track title in the catalog"),
+        Column(
+            "musicbrainz_recording_id",
+            "string",
+            False,
+            "MusicBrainz recording MBID",
+            added_later=True,
+        ),
         Column("source", "string", True, "Same meaning as in `songs.parquet`"),
         Column("source_song_id", "string", False, "Id of the song at the source"),
         Column("source_title", "string", False, "Title at the source (the old `provider_title`)"),
@@ -311,7 +325,8 @@ SCORE_PROVENANCE = Table(
             "string",
             True,
             "Result of the scoring request: `complete`, or `reused` when `songs score prepare` "
-            "copied the score of a song with the same text and decade",
+            "copied the score of a song with the same text and decade, or `reused_copy` when "
+            "it copied the score of a text copy of the song with the same decade",
         ),
         Column("scored_utc", "string", False, "When the song was scored"),
     ),
@@ -477,7 +492,7 @@ KEEP, OTHER_COUNTRY = "keep", "other_country"
 ARTIST_COUNTRY = Table(
     file="artist_country.parquet",
     folder=ARTIST_COUNTRY_FOLDER,
-    rows="one row per roster artist with a Discogs id",
+    rows="one row per roster artist checked against a catalog",
     key=("country_iso3", "artist_id"),
     columns=(
         Column("country_iso3", "string", True, "Country of the roster"),
@@ -485,14 +500,21 @@ ARTIST_COUNTRY = Table(
         Column(
             "discogs_artist_id",
             "string",
-            True,
+            False,
             "Discogs id of the roster, or the id that `dump_match.discogs_ids` found by name",
+        ),
+        Column(
+            "musicbrainz_artist_id",
+            "string",
+            False,
+            "MBID of an artist checked by area",
+            added_later=True,
         ),
         Column(
             "stated_country",
             "string",
             True,
-            "Country that the start of the Discogs profile states for the artist, as a code. "
+            "Country code from the Discogs profile or the current MusicBrainz area. "
             "Empty text when it states none",
         ),
         Column(
@@ -514,13 +536,15 @@ ARTIST_COUNTRY = Table(
             "decision",
             "string",
             True,
-            f"`{OTHER_COUNTRY}` when the artist belongs to another country, or `{KEEP}`",
+            f"`{OTHER_COUNTRY}` for a foreign artist, `{KEEP}` for a kept artist, "
+            "or `unresolved` for a MusicBrainz entrant with no current country",
         ),
     ),
 )
 
 # The reasons of `text_copies.parquet`.
 SAME_TEXT, SAME_ARTIST_START = "same_text", "same_artist_start"
+SAME_ARTIST_LINES = "same_artist_lines"
 
 TEXT_COPIES = Table(
     file="text_copies.parquet",
@@ -540,8 +564,9 @@ TEXT_COPIES = Table(
             "string",
             True,
             "The song of the same country that represents the group: a song that no other "
-            "rule for eligible songs leaves out; then an older song before a song of the "
-            "route `dump_name`; of the older songs, the earliest year, with no year last; "
+            "rule for eligible songs leaves out; then a song with a Discogs link before a "
+            "song with none; then an older song before a song of the route `dump_name`; "
+            "of the older songs, the earliest year, with no year last; "
             "then the smallest `run_id` and the smallest `song_id`",
         ),
         Column(
@@ -549,7 +574,8 @@ TEXT_COPIES = Table(
             "string",
             True,
             f"`{SAME_TEXT}`: the same `text_key` as the kept song (`songs.common.lyric_hash`). "
-            f"`{SAME_ARTIST_START}`: the same artist and the same `start_key`",
+            f"`{SAME_ARTIST_START}`: the same artist and the same `start_key`. "
+            f"`{SAME_ARTIST_LINES}`: the same artist and most long lines of the text",
         ),
     ),
 )
@@ -649,6 +675,11 @@ def cast_to_schema(
     select = [
         f'CAST("{column.name}" AS {TYPES[column.type]}) AS "{column.name}"' for column in known
     ]
+    select += [
+        f'CAST(NULL AS {TYPES[column.type]}) AS "{column.name}"'
+        for column in table.columns
+        if column.added_later and column.name not in frame.columns
+    ]
     names = {column.name for column in known}
     select += [f'"{name}"' for name in frame.columns if name not in names]
     if isinstance(frame, pd.DataFrame):
@@ -698,14 +729,16 @@ def read_table(
 
     With `fill_absent`, an optional column that the file lacks is read as empty. An
     importer uses it to read a folder written before the column existed. An analysis
-    does not: for it, an absent column is an error.
+    requires all columns except those explicitly added after the first schema.
     """
     path = folder / table.file
     relation = (connection or duckdb).read_parquet(str(path))
     absent = [
         f'CAST(NULL AS {TYPES[column.type]}) AS "{column.name}"'
         for column in table.all_columns
-        if fill_absent and not column.required and column.name not in relation.columns
+        if (fill_absent or column.added_later)
+        and not column.required
+        and column.name not in relation.columns
     ]
     if absent:
         relation = relation.project(", ".join(["*", *absent]))

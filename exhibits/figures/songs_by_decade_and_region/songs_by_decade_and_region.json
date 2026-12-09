@@ -1,0 +1,116 @@
+{
+ "figure": "songs_by_decade_and_region",
+ "note": "Notes: Each bar is one decade: its eligible songs, by World Bank region. Source: analysis release 20261206; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides. Sample: 205 countries, 1900 to 2026, 4,872,640 songs, of which 7,695 entered by exception. Left out, no song with a year (1): ABW. Left out, no region (1): REU. 83,749 songs with no year are left out.",
+ "source": "analysis release 20261206; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides",
+ "sample": {
+  "countries": 205,
+  "first_year": 1900,
+  "last_year": 2026,
+  "songs": 4872640,
+  "by_exception": 7695,
+  "left_out": {
+   "no song with a year": [
+    "ABW"
+   ],
+   "no region": [
+    "REU"
+   ]
+  }
+ },
+ "values": {
+  "y": "Songs",
+  "bars": [
+   {
+    "decade": "Before 1950",
+    "East Asia & Pacific": 210,
+    "Europe & Central Asia": 6677,
+    "Latin America & Caribbean": 1065,
+    "Middle East & North Africa": 85,
+    "North America": 9099,
+    "South Asia": 626,
+    "Sub-Saharan Africa": 3
+   },
+   {
+    "decade": "1950s",
+    "East Asia & Pacific": 691,
+    "Europe & Central Asia": 11805,
+    "Latin America & Caribbean": 5373,
+    "Middle East & North Africa": 133,
+    "North America": 21117,
+    "South Asia": 4806,
+    "Sub-Saharan Africa": 22
+   },
+   {
+    "decade": "1960s",
+    "East Asia & Pacific": 4677,
+    "Europe & Central Asia": 44973,
+    "Latin America & Caribbean": 24032,
+    "Middle East & North Africa": 966,
+    "North America": 55645,
+    "South Asia": 5580,
+    "Sub-Saharan Africa": 240
+   },
+   {
+    "decade": "1970s",
+    "East Asia & Pacific": 17216,
+    "Europe & Central Asia": 93634,
+    "Latin America & Caribbean": 44424,
+    "Middle East & North Africa": 2490,
+    "North America": 65909,
+    "South Asia": 6629,
+    "Sub-Saharan Africa": 865
+   },
+   {
+    "decade": "1980s",
+    "East Asia & Pacific": 40169,
+    "Europe & Central Asia": 139507,
+    "Latin America & Caribbean": 55311,
+    "Middle East & North Africa": 4394,
+    "North America": 84824,
+    "South Asia": 6649,
+    "Sub-Saharan Africa": 1390
+   },
+   {
+    "decade": "1990s",
+    "East Asia & Pacific": 72515,
+    "Europe & Central Asia": 258776,
+    "Latin America & Caribbean": 91797,
+    "Middle East & North Africa": 10367,
+    "North America": 205691,
+    "South Asia": 9811,
+    "Sub-Saharan Africa": 3333
+   },
+   {
+    "decade": "2000s",
+    "East Asia & Pacific": 122440,
+    "Europe & Central Asia": 472736,
+    "Latin America & Caribbean": 142318,
+    "Middle East & North Africa": 18048,
+    "North America": 371823,
+    "South Asia": 8980,
+    "Sub-Saharan Africa": 7318
+   },
+   {
+    "decade": "2010s",
+    "East Asia & Pacific": 171109,
+    "Europe & Central Asia": 645414,
+    "Latin America & Caribbean": 127625,
+    "Middle East & North Africa": 18633,
+    "North America": 552817,
+    "South Asia": 8254,
+    "Sub-Saharan Africa": 21707
+   },
+   {
+    "decade": "2020s",
+    "East Asia & Pacific": 82730,
+    "Europe & Central Asia": 331082,
+    "Latin America & Caribbean": 48069,
+    "Middle East & North Africa": 5546,
+    "North America": 267079,
+    "South Asia": 5905,
+    "Sub-Saharan Africa": 29481
+   }
+  ],
+  "songs_with_no_year": 83749
+ }
+}

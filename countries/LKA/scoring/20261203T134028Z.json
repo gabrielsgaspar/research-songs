@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "b4309f89092a45c17394d5fb206117f2ae507ef3",
+  "collected": {
+    "answers": 174,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 625851,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 91424,
+    "reasoning_tokens": 54536,
+    "request_error": 0,
+    "requests": 174,
+    "songs_song_lyrics": 174
+  },
+  "collected_utc": "2026-12-03T21:53:02Z",
+  "decades": [],
+  "iso3": "LKA",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 363,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 0,
+    "requests": 174,
+    "reused": 0,
+    "reused_copy": 1,
+    "scored": 188,
+    "scores_folder": "lyrics/LKA/scores/20261130T133148Z/",
+    "songs": 736,
+    "songs_folder": "lyrics/LKA/songs/20261130T160700Z/",
+    "songs_to_score": 174
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 11.2747,
+  "run_id": "20261203T134028Z",
+  "run_requests": 11000,
+  "scores_folder": "lyrics/LKA/scores/20261203T215307Z/",
+  "usage_usd": 0.1174
+}

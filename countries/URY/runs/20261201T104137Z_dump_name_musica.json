@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 8,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/musica/20261120/",
+  "campaign_id": "20261201T103718Z",
+  "code_commit": "e5c8b6cb7f418e5e71c0c1246654474b3f95b75f",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-01T10:42:09Z",
+  "iso3": "URY",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 18 songs to add. 18 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 13 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 18,
+  "run_id": "20261201T104137Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 18,
+  "songs_attempted": 1036356,
+  "songs_rejected": {
+    "already_linked": 64,
+    "close": 1,
+    "held": 3856,
+    "held_loose_title": 75,
+    "held_text": 17,
+    "no_title_key": 27,
+    "no_track": 3031,
+    "not_roster": 1028353,
+    "out_of_scope": 2,
+    "same_title": 909,
+    "short_lyrics": 3
+  },
+  "source": "musica",
+  "started_utc": "2026-12-01T10:41:37Z",
+  "state": "complete"
+}

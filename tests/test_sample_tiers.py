@@ -93,3 +93,18 @@ def test_the_tracked_file_holds_the_old_lists():
     assert {"RUS", "SRB", "XKX"} <= set(flagged.index)
     assert years.between(1951, 1993).all()
     assert sample_tiers.required_decades("PSE", independence) == [1990, 2000, 2010]
+
+
+def test_split_sample_names_each_country_under_its_first_reason():
+    frame = pd.DataFrame(
+        {
+            "country_iso3": ["AAA", "AAA", "BBB", "CCC", "DDD"],
+            "songs": [5, 50, 5, 50, 50],
+            "gdp": [1.0, 1.0, None, None, 1.0],
+        }
+    )
+    kept, left_out = sample_tiers.split_sample(
+        frame, {"under 10 songs": frame["songs"] < 10, "no GDP": frame["gdp"].isna()}
+    )
+    assert kept["country_iso3"].tolist() == ["AAA", "DDD"]
+    assert left_out == {"under 10 songs": ["BBB"], "no GDP": ["CCC"]}

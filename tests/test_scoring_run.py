@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from test_release import artist_files, exceptions_file, frame, list_files, song, write_country
@@ -76,8 +77,8 @@ def data(tmp_path):
 
 
 def prepared(data: Path, tmp_path: Path, **options) -> dict:
-    options = {"max_requests": 10, "run_id": "20260201T000000Z"} | options
-    return scoring_run.prepare(data, ["tgo"], rule_files=rule_files(tmp_path), **options)
+    merged: dict[str, Any] = {"max_requests": 10, "run_id": "20260201T000000Z"} | options
+    return scoring_run.prepare(data, ["tgo"], rule_files=rule_files(tmp_path), **merged)
 
 
 def answer(kind: str = "song_lyrics", value: str = "40") -> dict:
@@ -145,6 +146,31 @@ def test_a_song_in_an_open_run_and_a_song_over_the_limit_wait(data, tmp_path):
         prepared(data, tmp_path, max_requests=0)
 
 
+def test_prepare_writes_more_runs_when_a_run_is_full(data, tmp_path, monkeypatch):
+    plan = prepared(data, tmp_path, max_requests=1, max_runs=2)
+    second = plan["more_runs"][0]
+    assert (plan["run_id"], second["run_id"]) == ("20260201T000000Z", "20260201T000001Z")
+    for found in (plan, second):
+        folder = scoring_run.run_dir(data, found["run_id"])
+        assert len(scoring_run._read_lines(folder / "requests.jsonl")) == found["requests"] == 1
+        assert scoring_run.read_plan(data, found["run_id"])["countries"] == found["countries"]
+    counts, later = plan["countries"]["TGO"], second["countries"]["TGO"]
+    assert counts["left_for_next_run"] == 4 - counts["songs_to_score"]
+    # The song that fits in no run waits, and the next prepare takes only that song.
+    rest = prepared(data, tmp_path, run_id="20260202T000000Z")
+    assert rest["countries"]["TGO"]["in_open_run"] == (
+        counts["songs_to_score"] + later["songs_to_score"]
+    )
+    assert rest["requests"] == 1 and rest["more_runs"] == []
+    with pytest.raises(ValueError, match="max_runs"):
+        prepared(data, tmp_path, max_runs=0)
+    # A run also closes before its batch file passes the size limit.
+    monkeypatch.setattr(scoring_run, "MAX_BATCH_BYTES", 1)
+    monkeypatch.setattr(scoring_run, "_reserved", lambda data: set())
+    by_size = prepared(data, tmp_path, max_runs=5, run_id="20260203T000000Z")
+    assert [found["requests"] for found in (by_size, *by_size["more_runs"])] == [1, 1, 1]
+
+
 def test_prepare_takes_only_the_songs_of_the_decades_asked(data, tmp_path):
     plan = prepared(data, tmp_path, decades=["1970s"])
     counts = plan["countries"]["TGO"]
@@ -153,6 +179,26 @@ def test_prepare_takes_only_the_songs_of_the_decades_asked(data, tmp_path):
     assert plan["decades"] == ["1970s"]
     with pytest.raises(ValueError, match="1980s"):
         prepared(data, tmp_path, decades=["1980"])
+
+
+def test_prepare_takes_only_the_years_asked_for_a_country(data, tmp_path):
+    plan = prepared(data, tmp_path, years={"TGO": {1975: None}})
+    counts = plan["countries"]["TGO"]
+    assert counts["requests"] == 1 and counts["songs_to_score"] == 1
+    assert counts["other_decade"] == 3
+    assert plan["years"] == {"TGO": [1975]}
+
+
+def test_a_country_that_years_does_not_name_keeps_all_its_years(data, tmp_path):
+    plan = prepared(data, tmp_path, years={"VNM": {1975: None}})
+    assert plan["countries"]["TGO"]["requests"] == 3
+
+
+def test_prepare_takes_at_most_the_songs_asked_for_a_year(data, tmp_path):
+    years = {"TGO": {1975: None, 1990: 1}}
+    plan = prepared(data, tmp_path, years=years)
+    counts = plan["countries"]["TGO"]
+    assert counts["songs_to_score"] == 2 and counts["other_decade"] == 2
 
 
 def test_submit_keeps_to_the_cost_limit_and_runs_one_time(data, tmp_path):
@@ -206,7 +252,9 @@ def test_collect_writes_the_new_scores_over_the_old_ones_and_counts_each_failure
     with pytest.raises(ValueError, match="collected"):
         scoring_run.collect(data, run, FakeBatches(lines=lines), countries)
     again = prepared(data, tmp_path, run_id="20260203T000000Z")
-    assert again["countries"]["TGO"]["scored"] == 4 and again["requests"] == 1
+    # s6 got `non_song`: the rule for eligible songs now leaves it out.
+    assert again["countries"]["TGO"]["eligible"] == plan["countries"]["TGO"]["eligible"] - 1
+    assert again["countries"]["TGO"]["scored"] == 3 and again["requests"] == 1
 
 
 @pytest.mark.parametrize(
@@ -352,3 +400,33 @@ def test_a_score_of_an_accepted_prompt_counts_as_scored_and_is_copied_with_its_h
     folder = paths.latest_country_scores_dir(data, "TGO")
     provenance = schemas.read_table(schemas.SCORE_PROVENANCE, folder).filter("song_id = 's7'")
     assert provenance.project("prompt_sha256, status").fetchall() == [(combined, "reused")]
+
+
+def test_prepare_gives_a_kept_song_the_score_of_its_text_copy_of_the_same_decade(tmp_path):
+    data = tmp_path / "data"
+    songs = [
+        song("s5", lyrics_sha256=SHA["d"]),
+        # s7 represents s5 in the table of copies.
+        song("s7", lyrics_sha256=SHA["e"]),
+        # s8 and s9 have no copy.
+        song("s8", lyrics_sha256=SHA["a"], year=1975),
+        song("s9", lyrics_sha256=SHA["b"]),
+    ]
+    write_country(data, "TGO", songs, None)
+    write_scores(data, [("s5", SHA["d"], PROMPT.sha256)])
+    copies = paths.clean_text_copies_dir(data, "20260103")
+    copies.mkdir(parents=True)
+    rows = [{"country_iso3": "TGO", "song_id": "s5", "kept_song_id": "s7", "reason": "same_text"}]
+    schemas.write_table(schemas.TEXT_COPIES, frame(schemas.TEXT_COPIES, rows), copies)
+    manifests.write_manifest(data, copies, "clean_text_copies", inputs=["z"])
+    plan = prepared(data, tmp_path)
+    counts = plan["countries"]["TGO"]
+    assert (counts["reused_copy"], counts["reused"], counts["requests"]) == (1, 0, 2)
+    folder = paths.latest_country_scores_dir(data, "TGO")
+    provenance = schemas.read_table(schemas.SCORE_PROVENANCE, folder)
+    assert provenance.order("song_id").project("song_id, lyrics_sha256, status").fetchall() == [
+        ("s5", SHA["d"], "complete"),
+        ("s7", SHA["e"], "reused_copy"),
+    ]
+    topics = schemas.read_table(schemas.SCORE_TOPICS, folder).filter("song_id = 's7'")
+    assert topics.project(f'"{TOPIC_IDS[0]}"').fetchall() == [(7,)]

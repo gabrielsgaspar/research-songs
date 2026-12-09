@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 85,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/pevcheskipodsetnik/20261121/",
+  "campaign_id": "20261201T105345Z",
+  "code_commit": "3dc931814c2493f1bf33000103a97838be0b81d8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-01T10:56:32Z",
+  "iso3": "BGR",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 180 songs to add. 121 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 107 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 8 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 180,
+  "run_id": "20261201T105605Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 180,
+  "songs_attempted": 132232,
+  "songs_rejected": {
+    "already_linked": 321,
+    "close": 3,
+    "held": 8453,
+    "held_loose_title": 835,
+    "held_text": 424,
+    "no_track": 4924,
+    "not_roster": 112469,
+    "out_of_scope": 1,
+    "same_title": 4587,
+    "short_lyrics": 23,
+    "track_taken": 12
+  },
+  "source": "pevcheskipodsetnik",
+  "started_utc": "2026-12-01T10:56:05Z",
+  "state": "complete"
+}

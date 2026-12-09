@@ -226,3 +226,19 @@ def test_an_importer_reads_an_absent_optional_column_as_empty(tmp_path):
     s.cast_to_schema(table, frame.drop(columns="lyrics")).write_parquet(str(tmp_path / table.file))
     with pytest.raises(ValueError, match="missing column lyrics"):
         s.read_table(table, tmp_path, fill_absent=True)
+
+
+@pytest.mark.parametrize(
+    ("table", "column"),
+    [
+        (s.COUNTRY_ARTISTS, "musicbrainz_artist_id"),
+        (s.COUNTRY_LINKS, "musicbrainz_recording_id"),
+        (s.ARTIST_COUNTRY, "musicbrainz_artist_id"),
+    ],
+)
+def test_older_catalog_tables_supply_a_typed_null_id(tmp_path, table, column):
+    s.cast_to_schema(table, sample(table)).project(f"* EXCLUDE ({column})").write_parquet(
+        str(tmp_path / table.file)
+    )
+    actual = s.read_table(table, tmp_path)
+    assert actual.project(f"typeof({column}), {column}").fetchall() == [("VARCHAR", None)] * 2

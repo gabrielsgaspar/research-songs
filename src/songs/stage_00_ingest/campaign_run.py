@@ -19,13 +19,20 @@ import duckdb
 
 from songs.common import campaigns, lyric_sources, manifests, paths, run_records, schemas
 from songs.stage_00_ingest import dump_match, old_layout, review_workbooks
+from songs.stage_10_clean import text_copies
 
 MIN_SONGS = 25
 NO_DUMP = "no dump"
 UNDER = "under the threshold"
 NOTHING = "nothing to add"
 # The routes whose run writes lyrics/<ISO3>/songs/<run id>/.
-SONGS_FOLDER_ROUTES = (old_layout.ROUTE, dump_match.ROUTE, review_workbooks.ROUTE)
+SONGS_FOLDER_ROUTES = (
+    old_layout.ROUTE,
+    dump_match.ROUTE,
+    dump_match.HELD_ROUTE,
+    review_workbooks.ROUTE,
+    text_copies.DROP_ROUTE,
+)
 # A songs folder whose run id is further ahead than this comes from a wrong clock.
 CLOCK_SECONDS = 5
 

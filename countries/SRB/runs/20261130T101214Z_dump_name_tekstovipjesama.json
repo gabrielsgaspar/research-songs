@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 2,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tekstovipjesama/20261120/",
+  "campaign_id": "20261130T093536Z",
+  "code_commit": "57d3d3488b4ba6337f33c171171881523664d417",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T10:15:28Z",
+  "iso3": "SRB",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 2 songs to add. 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 1 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 2,
+  "run_id": "20261130T101214Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 2,
+  "songs_attempted": 28138,
+  "songs_rejected": {
+    "already_linked": 105,
+    "close": 1,
+    "held": 71,
+    "held_loose_title": 660,
+    "held_text": 1,
+    "no_title_key": 1,
+    "no_track": 644,
+    "not_roster": 20639,
+    "same_title": 6013,
+    "short_lyrics": 1
+  },
+  "source": "tekstovipjesama",
+  "started_utc": "2026-11-30T10:12:14Z",
+  "state": "complete"
+}

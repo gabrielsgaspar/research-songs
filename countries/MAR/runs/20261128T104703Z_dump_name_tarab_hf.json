@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tarab_hf/20261119/",
+  "campaign_id": "20261128T102522Z",
+  "code_commit": "8f46f1e5e897bf8a39974acd14bc8e7b9c8de3de",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-28T10:48:49Z",
+  "iso3": "MAR",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 1 songs to add. 1 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261128T104703Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 34240,
+  "songs_rejected": {
+    "already_linked": 75,
+    "artist_other_country": 728,
+    "close": 1,
+    "held": 112,
+    "held_loose_title": 58,
+    "no_track": 1965,
+    "not_roster": 30386,
+    "same_title": 881,
+    "short_lyrics": 1,
+    "track_taken": 32
+  },
+  "source": "tarab_hf",
+  "started_utc": "2026-11-28T10:47:03Z",
+  "state": "complete"
+}

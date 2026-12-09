@@ -19,10 +19,11 @@ Out of scope for agents, always: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md
 ```bash
 uv sync --all-groups                     # install dependencies
 uv run ruff check . && uv run ruff format .
+uv run ty check                          # type check against ty-baseline.json
 uv run pytest                            # never touches the network, cloud storage or a model
 ```
 
-Run `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest` before you say a task is done.
+Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run ty check` and `uv run pytest` before you say a task is done. Fix a new ty error in the code. Do not add it to `ty-baseline.json`.
 
 ## Layout
 
@@ -87,6 +88,7 @@ This file holds the rules. The details live in the files below. Read the one tha
 - Before a run, read the plan: `uv run songs lyrics plan <ISO3>`. It shows the last run of each source and what the last campaign said to try next.
 - A campaign is an effort with a goal for one country. Open it before its first run (`uv run songs lyrics campaign open <ISO3> --goal "..."`) and close it after its last run with `--next-time`: what the next campaign must try.
 - One country and route runs in one place at a time.
+- Use Discogs first for each artist country, track link and song year. Use MusicBrainz only when Discogs gives no answer at that level. Keep the catalog IDs and the source of each answer. Check each new rule against ID-linked records. Give a verified Discogs link priority over a verified MusicBrainz link when selecting a text copy to keep. Check MusicBrainz roster artists for a conflicting country.
 
 ### Code
 

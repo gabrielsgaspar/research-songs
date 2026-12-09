@@ -1,0 +1,42 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d739350ce38565aa84ca461db93ea3938277a7be",
+  "collected": {
+    "answers": 354,
+    "bad_answer": 0,
+    "cached_input_tokens": 3896,
+    "http_error": 0,
+    "input_tokens": 1286546,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 180652,
+    "reasoning_tokens": 105605,
+    "request_error": 0,
+    "requests": 354,
+    "songs_non_song": 1,
+    "songs_song_lyrics": 353
+  },
+  "collected_utc": "2026-11-27T20:57:32Z",
+  "decades": [],
+  "iso3": "KAZ",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 1303,
+    "in_open_run": 33,
+    "left_for_next_run": 0,
+    "other_decade": 111,
+    "requests": 354,
+    "reused": 0,
+    "scored": 805,
+    "scores_folder": "lyrics/KAZ/scores/20261125T140010Z/",
+    "songs": 1523,
+    "songs_folder": "lyrics/KAZ/songs/20261126T045508Z/",
+    "songs_to_score": 354
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 10.0715,
+  "run_id": "20261127T164959Z",
+  "run_requests": 10000,
+  "scores_folder": "lyrics/KAZ/scores/20261127T205735Z/",
+  "usage_usd": 0.237
+}

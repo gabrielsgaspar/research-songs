@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 3,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/aghanilyrics/20261119/",
+  "campaign_id": "20261130T221927Z",
+  "code_commit": "7274e17c5fe6efd6daec3d4d93fe94f7eec31b03",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T22:44:05Z",
+  "iso3": "MAR",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 9 songs to add. 4 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 9 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 9,
+  "run_id": "20261130T224056Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 9,
+  "songs_attempted": 79699,
+  "songs_rejected": {
+    "already_linked": 159,
+    "artist_other_country": 928,
+    "close": 1,
+    "held": 196,
+    "held_loose_title": 67,
+    "held_text": 1,
+    "no_track": 2555,
+    "not_roster": 74688,
+    "same_title": 1085,
+    "short_lyrics": 1,
+    "track_taken": 9
+  },
+  "source": "aghanilyrics",
+  "started_utc": "2026-11-30T22:40:56Z",
+  "state": "complete"
+}

@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 147,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/karaoketexty/20261119/",
+  "campaign_id": "20261130T204839Z",
+  "code_commit": "c22a63849e99eebefc427f0c866924b18dd86362",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T20:51:24Z",
+  "iso3": "CZE",
+  "known_gaps": [
+    "close: 25 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 795 songs to add. 693 songs added with no Discogs track: MusicBrainz has their title under the artist that links to the Discogs artist of the roster (match method dump_musicbrainz_title, year_basis artist_title_match). 312 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 3 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 795,
+  "run_id": "20261130T204839Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 795,
+  "songs_attempted": 251986,
+  "songs_rejected": {
+    "already_linked": 456,
+    "artist_other_country": 3,
+    "close": 25,
+    "held": 31415,
+    "held_loose_title": 1042,
+    "held_text": 439,
+    "no_title_key": 9,
+    "no_track": 7443,
+    "not_roster": 202606,
+    "same_title": 7216,
+    "short_lyrics": 517,
+    "track_taken": 20
+  },
+  "source": "karaoketexty",
+  "started_utc": "2026-11-30T20:48:39Z",
+  "state": "complete"
+}

@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 8,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tekstovipjesama/20261120/",
+  "campaign_id": "20261130T011704Z",
+  "code_commit": "15a37c7ad8e1b119de6592ce3afb13f2899eccd8",
+  "deadline_utc": null,
+  "ended_utc": "2026-11-30T01:45:40Z",
+  "iso3": "HRV",
+  "known_gaps": [
+    "close: 2 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 13 songs to add. 8 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 1 artists joined the roster by the Discogs home rule (country tag discogs_home_releases).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 13,
+  "run_id": "20261130T014338Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 13,
+  "songs_attempted": 28138,
+  "songs_rejected": {
+    "already_linked": 142,
+    "close": 2,
+    "held": 592,
+    "held_loose_title": 445,
+    "held_text": 5,
+    "no_title_key": 1,
+    "no_track": 889,
+    "not_roster": 20261,
+    "same_title": 5781,
+    "short_lyrics": 7
+  },
+  "source": "tekstovipjesama",
+  "started_utc": "2026-11-30T01:43:38Z",
+  "state": "complete"
+}
