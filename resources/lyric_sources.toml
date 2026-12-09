@@ -755,6 +755,20 @@ notes = ""
 # --- Persian, Hebrew and Turkish -----------------------------------------------
 
 [[source]]
+id = "navahang"
+name = "Navahang"
+kind = "site_archive"
+scope = "countries"
+countries = ["IRN"]
+url = "https://www.navahang.com"
+stored_path = "clean/dumps/navahang/"
+routes = ["live", "archive"]
+access = "allowed"
+request_delay_seconds = 0.5
+checked = true
+notes = "The December 2026 archive includes sitemap song pages and linked song pages. The archive keeps Persian credits and the standard dump keeps confirmed Persian artist names as aliases."
+
+[[source]]
 id = "ganjoor"
 name = "Ganjoor"
 kind = "live_site"
