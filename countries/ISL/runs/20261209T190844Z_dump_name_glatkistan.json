@@ -1,0 +1,30 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 26,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/glatkistan/20261210/",
+  "campaign_id": "20261209T164603Z",
+  "code_commit": "0634c985d3cdde6abcb2f8a1865fffa36410dbca",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-09T19:11:07Z",
+  "iso3": "ISL",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Local scoring only. Do not upload this version. Import newly fetched catalog-targeted Glatkistan pages after the verified local pilot. Required catalog evidence for country and year. 7 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 150,
+  "run_id": "20261209T190844Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 150,
+  "songs_attempted": 172,
+  "songs_rejected": {
+    "held_text": 6,
+    "same_title": 16
+  },
+  "source": "glatkistan",
+  "started_utc": "2026-12-09T19:08:44Z",
+  "state": "complete"
+}
