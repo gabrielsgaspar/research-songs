@@ -28,7 +28,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [BHS](../../countries/BHS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 406 |
 | [BIH](../../countries/BIH/) | 38 | 2026-12-03 | drop_copies, dump_name, held_title, manual_review, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies | 13207 |
 | [BLR](../../countries/BLR/) | 20 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, geniusru, held_songs, lrclib, old_pipeline, text_copies, textpesenok | 3444 |
-| [BLZ](../../countries/BLZ/) | 2 | 2026-11-21 | old_layout | old_pipeline | 21 |
+| [BLZ](../../countries/BLZ/) | 3 | 2026-12-09 | dump_name, old_layout | lrclib, old_pipeline | 23 |
 | [BMU](../../countries/BMU/) | 2 | 2026-11-21 | old_layout | old_pipeline | 211 |
 | [BOL](../../countries/BOL/) | 22 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 2441 |
 | [BRA](../../countries/BRA/) | 22 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, old_pipeline, text_copies | 287600 |
