@@ -234,6 +234,8 @@ def record_run(
         raise
     finally:
         record.ended_utc = utc_now()
+        if source in lyric_sources.local_only_sources():
+            record.notes = f"{lyric_sources.LOCAL_ONLY_NOTE} {record.notes}".strip()
         write_run_record(record, countries)
         page = coverage_page or coverage_page_for(countries)
         if page is not None:

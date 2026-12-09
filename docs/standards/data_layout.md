@@ -106,6 +106,8 @@ These folders are not versions and do not go to the bucket: `cache/`, `tmp/`, `s
 
 ## Upload and download
 
+The lyric source registry can restrict a source to local scoring. Its raw, clean and derived versions carry this restriction in their manifest notes. The upload and publication commands keep those versions on disk.
+
 A complete version folder goes to the bucket under the same path, with the prefix `data/`. Three commands move and check one folder. Each of them takes the version folder relative to the data folder, for example `uv run songs data upload clean/countries/20261114/`. The bucket name comes from `SONGS_GCS_BUCKET`. The code is in `src/songs/common/storage.py`. It calls the `gcloud` program, as it is signed in.
 
 - `songs data upload <version folder>` copies a local folder to the bucket. The folder must have a valid manifest that lists each file in it, and each file must have the SHA-256 of the manifest. The bucket must have object versioning on. The command refuses a folder that has a manifest in the bucket, and an object of the folder that has other bytes. It writes nothing when one of these checks fails. It uploads the manifest last. A second run continues: it keeps each object that has the same size, MD5 and `sha256`. The command prints one line for each object: name, bytes, generation.

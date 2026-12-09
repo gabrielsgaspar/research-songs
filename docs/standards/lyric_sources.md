@@ -193,7 +193,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `lyricsmania` | [LyricsMania](https://www.lyricsmania.com) | Countries: ITA | live, roster_update, recover | blocked | - | yes | Suspended: the site banned the client after about 420 pages in 12 minutes. |
 | `angolotesti` | [Angolo Testi](https://www.angolotesti.it) | Countries: ITA | live, roster_update, recover | blocked | - | no | Blocked: the site banned the client after about 280 pages. The address is inferred. |
 | `bellsirishlyrics` | [Bells Irish Lyrics](https://www.bellsirishlyrics.com) | Countries: IRL | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `glatkistan` | [Glatkistan](https://glatkistan.com) | Countries: ISL | live, roster_update, recover | allowed, 2 s between requests | - | yes | Text from this source is for local scoring only. |
+| `glatkistan` | [Glatkistan](https://glatkistan.com) | Countries: ISL | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-09. The public about page and text index list no bulk access grant or prohibition. The project registry permits public requests at 2 s intervals. Text from this source is for local scoring only. Keep raw, clean, and country versions with this text on disk. |
 | `tekstowo` | [Tekstowo](https://www.tekstowo.pl) | Countries: POL | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `teksciory` | [Teksciory](https://teksciory.interia.pl) | Countries: POL | live, roster_update, recover | blocked | - | yes | Blocked: live runs returned one row. |
 | `supermusic` | [Supermusic](https://supermusic.cz) | Countries: CZE, SVK | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
@@ -209,13 +209,17 @@ A run record may name only a source on this page. To use a new source, add its e
 | `besedilo` | [Besedilo.si](https://besedilo.si) | Countries: SVN | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-09. The site policy at https://besedilo.si/o-meni says the credited authors retain their rights. The robots file at https://besedilo.si/robots.txt allows public song pages. |
 | `slolyrics` | [SloLyrics](https://slolyrics.com) | Countries: SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `pesmi` | [Pesmi.si](https://pesmi.si) | Countries: SVN | live, roster_update, recover | allowed, 1 s between requests | - | no | The address of the site is inferred. |
-| `dainutekstai` | [Dainu tekstai](https://www.dainutekstai.lt) | Countries: LTU | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `dainutekstai` | [Dainu tekstai](https://www.dainutekstai.lt) | Countries: LTU | live, roster_update, recover | allowed, 2 s between requests | - | yes | Human-started collection only. Offline review on 2026-12-09 found that blank HTTP 200 pages triggered retries. Keep the first collector run to at most 200 requests. |
 | `pisniua` | [Pisni.ua](https://pisni.ua) | Countries: UKR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `pesninet` | [Pesni.net](https://www.pesni.net) | Countries: UZB | live | allowed, 2 s between requests | - | yes | The Uzbekistan pilot uses selected public song pages. The robots file allows these paths. |
 | `tekstpesnionline` | [Tekst-pesni.online](https://naizust.com) | Languages: Russian | live, roster_update, recover | allowed, 1 s between requests | - | yes | Tekst-pesni.online redirects to Naizust.com. Collect selected public song pages on the current host. |
 | `ilyrics` | [iLyrics](https://ru.ilyrics.net) | Languages: Russian | live, roster_update, recover | allowed, 1 s between requests | - | yes | Earlier runs also used it for ARM and IRN. |
 | `armlyric` | [ArmLyric](https://armlyric.do.am) | Countries: ARM | live, roster_update, recover | allowed, 1 s between requests | - | yes | Allowed on 2026-10-19 for catalog and song pages only. Do not use the search of the site. Text from this source is for local scoring only. |
 | `gitar` | [Gitar.az](https://gitar.az) | Countries: AZE | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `songs_lt` | [Songs.lt](https://songs.lt) | Countries: LTU | live | unknown, 2 s between requests | - | yes | Checked 2026-12-09. Robots allows public paths. The site reserves lyric rights for the creators and performers. No public terms authorizing automated collection were found in the footer or sitemap. |
+| `besedilo_akordi` | [Besedilo-akordi](https://www.besedilo-akordi.si) | Countries: SVN | live | unknown, 2 s between requests | - | yes | Checked 2026-12-09. Robots allows public pages and excludes admin. No public collection terms were found on the site index. |
+| `lyric_si` | [Lyric.si](https://lyric.si) | Countries: SVN | live | unknown, 2 s between requests | - | yes | Checked 2026-12-09. Robots allows public pages. No public collection terms appeared on the site index or in the sitemap. |
+| `dziesmas_online` | [Dziesmas.online](https://dziesmas.online) | Countries: LVA | live | unknown, 2 s between requests | - | yes | Checked 2026-12-09. Robots excludes login and admin. The public site states an educational use purpose. No public collection terms were found in the index or sitemap. |
 
 ## Kind: internal
 
@@ -318,9 +322,9 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | LBY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | LCA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | LKA | `lankawebsites`, `lyricslk` |
-| LTU | `dainutekstai`, `dainuzodziai`, `geniusru`, `tekstpesni`, `textpesenok` |
+| LTU | `dainutekstai`, `dainuzodziai`, `geniusru`, `songs_lt`, `tekstpesni`, `textpesenok` |
 | LUX | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| LVA | `geniusru`, `tekstpesni`, `textpesenok` |
+| LVA | `dziesmas_online`, `geniusru`, `tekstpesni`, `textpesenok` |
 | MAC | `kugou`, `lyricsasia`, `mulanci`, `qqmusic` |
 | MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | MCO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
@@ -361,7 +365,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | STP | `letras` |
 | SUR | `songteksten` |
 | SVK | `karaoketexty`, `supermusic`, `zoznam_hudba` |
-| SVN | `besedilo`, `cuspajz`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| SVN | `besedilo`, `besedilo_akordi`, `cuspajz`, `lyric_si`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | SYR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | TCD | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | TGO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |

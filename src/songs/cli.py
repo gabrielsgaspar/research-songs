@@ -450,6 +450,9 @@ def lyrics_collect(
     song_limit: Annotated[
         int | None, typer.Option("--song-limit", help="Read at most this number of songs.")
     ] = None,
+    request_limit: Annotated[
+        int | None, typer.Option("--request-limit", help="Cap all Dainutekstai requests.")
+    ] = None,
     reason: Annotated[
         str | None,
         typer.Option(help="Why the site is collected again. Needed to repeat a complete run."),
@@ -488,9 +491,12 @@ def lyrics_collect(
                 delay=delay,
                 artist_limit=artist_limit,
                 song_limit=song_limit,
+                request_limit=request_limit,
                 reason=reason,
             )
         else:
+            if request_limit is not None:
+                raise ValueError("--request-limit is available for dainutekstai")
             result = site_crawl.collect(
                 data,
                 source,
@@ -985,7 +991,8 @@ def lyrics_publish(countries: CountriesArgument) -> None:
     for folder, name in result["missing_inputs"]:
         typer.echo(f"problem: {folder} names the input {name}; it is not in the bucket")
     for folder in result["skipped"]:
-        typer.echo(f"not uploaded: {folder}")
+        suffix = " (local scoring only)" if folder in result.get("local_only", ()) else ""
+        typer.echo(f"not uploaded: {folder}{suffix}")
     typer.echo(
         f"{len(result['uploaded'])} uploaded, {len(result['present'])} in the bucket already, "
         f"{len(result['skipped'])} not uploaded"

@@ -274,18 +274,18 @@ One round of `lrclib`, `genius` and the local dumps, with the rules of pull requ
 
 ## Collect a lyric site
 
-A site with no dump on this disk is collected first. One collector exists, for `dainutekstai` (LTU). Only a person starts it, because it sends requests to the site:
+A site with no dump on this disk is collected first. Only a person starts the `dainutekstai` (LTU) collector:
 
 ```bash
-uv run songs lyrics collect dainutekstai LTU
+uv run songs lyrics collect dainutekstai LTU --request-limit 200
 ```
 
 What the command does:
 
 - It reads `robots.txt` first. It sends no request that `robots.txt` disallows, and it counts each page that it skips.
 - It waits 2 seconds or more between requests. `--delay` gives a longer wait. The delay of the source file and the crawl delay of `robots.txt` apply when they are longer.
-- It sends a request again when the site gives no answer, a server error or an empty page. It waits 1 minute, then 5 minutes, then 15 minutes before each new try. It stops at HTTP 401, 403 or 429, and after 3 pages in a row that still fail.
-- `--artist-limit` and `--song-limit` make a short first run.
+- It retries a request when the site gives no answer or a server error. It waits 1 minute, then 5 minutes, then 15 minutes before the retries. A blank HTTP 200 page counts as `empty_page` and gets one request. It stops at HTTP 401, 403 or 429, a CAPTCHA, and after 3 pages in a row that still fail.
+- `--artist-limit` and `--song-limit` bound new work. `--request-limit` counts all requests, including robots, indexes and retries.
 - It writes `raw/dainutekstai/<YYYYMMDD>/` in the data folder: one lyric table and a manifest. It never writes over a folder, so a second run on the same day is refused.
 - It writes one run record with the route `live`: the delay, the limits, the pages requested, the songs written, and the songs left out by reason. `rows_added` is 0, because the command adds no song to the country.
 - A run that ends early keeps its songs. Its folder has a file `STOP`, so the dump is marked as incomplete.

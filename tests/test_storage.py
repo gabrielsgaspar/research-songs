@@ -100,6 +100,28 @@ def test_upload_creates_every_object_and_the_check_passes(data):
     assert storage.check_folder(bucket, BUCKET, FOLDER) == []
 
 
+def test_local_scoring_restriction_follows_the_manifest_and_prevents_upload(tmp_path):
+    bucket = FakeBucket()
+    first = paths.raw_dir(tmp_path, "glatkistan", "20261209")
+    first.mkdir(parents=True)
+    raw = manifests.write_manifest(tmp_path, first, "raw", source="glatkistan", origin=ORIGIN)
+    second = paths.raw_dir(tmp_path, "example", "20261209")
+    second.mkdir(parents=True)
+    derived = manifests.write_manifest(
+        tmp_path, second, "raw", source="example", origin=ORIGIN, inputs=[raw.path]
+    )
+    for version in (raw, derived):
+        assert version.local_only
+        assert "Local scoring only" in version.notes
+        with pytest.raises(StorageError, match="local scoring only"):
+            storage.upload_folder(bucket, BUCKET, tmp_path, version.path)
+    result = storage.publish(
+        bucket, BUCKET, tmp_path, ["raw/glatkistan/", "raw/example/"], write=True
+    )
+    assert result["local_only"] == [raw.path, derived.path]
+    assert bucket.writes == []
+
+
 def test_the_manifest_goes_last(data):
     bucket = FakeBucket()
     storage.upload_folder(bucket, BUCKET, data, FOLDER)

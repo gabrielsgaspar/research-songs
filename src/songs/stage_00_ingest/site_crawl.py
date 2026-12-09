@@ -47,6 +47,7 @@ SOURCES = (
     "afghansonglyrics",
     "besedilo",
     "gitimala",
+    "glatkistan",
     "hopamviet",
     "kapanlagi",
     "loibaihat",
@@ -238,6 +239,7 @@ class _Session:
                 status, headers, body = self.fetch(url)
             except UnicodeError:
                 return 400, {}, b""
+            self.requests += int(headers.get("X-Redirect-Requests", "0"))
             if headers.get("X-Timeout"):
                 return status, headers, body
             empty = status == 200 and not body.strip()
