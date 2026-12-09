@@ -132,7 +132,7 @@ def prepare_parser(data: Path) -> tuple[site_pages.ParseSong, list[str]]:
             SELECT t.release_id,t.track_index,t.title,g.title album FROM release_tracklist t
             SEMI JOIN relevant USING(release_id) JOIN releases g USING(release_id)
             WHERE coalesce(t.track_type,'track') NOT IN ('heading','index')
-            AND g.year BETWEEN 1990 AND 2019""")
+            AND try_cast(left(g.released,4) AS INTEGER) BETWEEN 1990 AND 2019""")
         con.execute("""CREATE TEMP TABLE explicit AS
             SELECT a.release_id,a.track_index,a.artist_id FROM release_track_artists a
             SEMI JOIN tracks USING(release_id,track_index)""")
@@ -151,6 +151,8 @@ def prepare_parser(data: Path) -> tuple[site_pages.ParseSong, list[str]]:
         key = name_key(album), name_key(title)
         if all(key):
             pairs[key].add(artist)
+            credit = name_key(f"{names[artist]} {album}")
+            pairs[credit, key[1]].add(artist)
     exact = {key: names[next(iter(ids))] for key, ids in pairs.items() if len(ids) == 1}
     inputs = [paths.data_relative(data, item) for item in (country, catalog, musicbrainz) if item]
     return partial(parse_song, album_artists=exact), inputs

@@ -1,5 +1,7 @@
 """Check the Glatkistan song reader with invented page content."""
 
+import duckdb
+
 from songs.stage_00_ingest import glatkistan
 
 URL = glatkistan.BASE + "/invented-song/"
@@ -39,3 +41,50 @@ def test_songwriter_is_not_used_as_the_performer():
 def test_explicit_translation_is_held():
     page = PAGE.replace("texti: Invented Writer", "texti: Invented Writer, þýðing")
     assert glatkistan.parse_song(page, URL) == (None, [], "translation")
+
+
+def test_album_credit_uses_the_dated_issue_and_track_artist(tmp_path, monkeypatch):
+    catalog = tmp_path / "catalog"
+    catalog.mkdir()
+    with duckdb.connect() as con:
+        invented = {
+            "release_artists": "SELECT 1 release_id, 900 artist_id",
+            "release_track_artists": "SELECT 1 release_id, 1 track_index, 42 artist_id",
+            "release_tracklist": (
+                "SELECT 1 release_id, 1 track_index, 'track' track_type, 'Invented Song' title"
+            ),
+            "releases": (
+                "SELECT 1 release_id, 'Invented Album' title, "
+                "'2008-06' released, NULL::INT AS \"year\""
+            ),
+        }
+        for table, query in invented.items():
+            con.sql(query).write_parquet(str(catalog / f"{table}.parquet"))
+    monkeypatch.setattr(glatkistan.paths, "latest_country_songs_dir", lambda *_: tmp_path / "songs")
+    monkeypatch.setattr(
+        glatkistan.paths,
+        "latest_clean_catalog_dir",
+        lambda _, source: catalog if source == "discogs" else None,
+    )
+    monkeypatch.setattr(
+        glatkistan.catalog_comparison,
+        "artist_origins",
+        lambda *_: {(42, None): "ISL", (900, None): "ISL"},
+    )
+    monkeypatch.setattr(
+        glatkistan.schemas,
+        "read_table",
+        lambda _, _folder, con: con.sql(
+            "SELECT * FROM (VALUES ('Invented Band', '42', NULL::VARCHAR), "
+            "('Other Artist', '900', NULL::VARCHAR)) "
+            "t(artist_name,discogs_artist_id,musicbrainz_artist_id)"
+        ),
+    )
+    parse, _ = glatkistan.prepare_parser(tmp_path)
+    page = PAGE.replace("<p>Flytjandi: Invented Band</p>", "").replace(
+        "Af plötunni Invented Album", "Af plötunni Invented Band – Invented Album"
+    )
+    row, credits, reason = parse(page, URL)
+    assert row is not None
+    assert credits == [(None, "Invented Band")]
+    assert reason == ""
