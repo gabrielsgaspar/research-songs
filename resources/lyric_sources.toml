@@ -201,10 +201,9 @@ languages = ["es"]
 url = "https://www.buenamusica.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = ""
+notes = "Checked 2026-12-09. The terms at https://www.buenamusica.com/terminos require prior written permission for systematic collection."
 
 [[source]]
 id = "todotango"
@@ -440,10 +439,9 @@ countries = ["CIV", "CMR", "COD", "ERI", "GHA", "KEN", "MLI", "NGA", "SEN", "TZA
 url = "https://afrikalyrics.com"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = "A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others."
+notes = "A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others. Checked 2026-12-09. https://afrikalyrics.com/robots.txt blocks AI crawlers."
 
 [[source]]
 id = "ethiozeima"
@@ -1817,10 +1815,9 @@ countries = ["CYP", "GRC"]
 url = "https://stixoi.info"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = "A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek."
+notes = "A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek. Checked 2026-12-09. The terms at https://stixoi.info/oroi prohibit bulk scraping, and https://stixoi.info/robots.txt blocks AI crawlers."
 
 [[source]]
 id = "tekstowo"

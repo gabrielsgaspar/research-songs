@@ -56,7 +56,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `paroles2chansons` | [Paroles2Chansons](https://paroles2chansons.lemonde.fr) | Languages: French | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive exists. |
 | `wikimizik` | [Wikimizik](https://wikimizik.com) | Countries: HTI | archive | unknown | - | yes | - |
 | `mentomusic` | [Mento Music](https://www.mentomusic.com) | Countries: JAM | archive | unknown | - | yes | - |
-| `afrikalyrics` | [AfrikaLyrics](https://afrikalyrics.com) | Countries: CIV, CMR, COD, ERI, GHA, KEN, MLI, NGA, SEN, TZA, UGA | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others. |
+| `afrikalyrics` | [AfrikaLyrics](https://afrikalyrics.com) | Countries: CIV, CMR, COD, ERI, GHA, KEN, MLI, NGA, SEN, TZA, UGA | archive, live, roster_update, recover | blocked | - | yes | A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others. Checked 2026-12-09. https://afrikalyrics.com/robots.txt blocks AI crawlers. |
 | `ethiozeima` | [EthioZeima](https://www.ethiozeima.com) | Countries: ETH | local_source | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-13 exists. Text is in Ethiopic script and in Latin letters. |
 | `oromolyrics` | [Oromo Lyrics](https://oromolyrics.wordpress.com) | Countries: ETH | archive | unknown | - | yes | - |
 | `tewle` | [Tewle](https://tewle.com) | Countries: ERI | local_source | unknown | - | yes | A site archive dated 2026-09-13 exists. Text is in Tigrinya. |
@@ -106,7 +106,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `guitarparty` | [Guitarparty](https://www.guitarparty.com) | Countries: ISL | archive | unknown | - | yes | - |
 | `musik_is` | [Musik.is](https://www.musik.is) | Countries: ISL | archive | unknown | - | yes | - |
 | `local_file` | Compiled file of Greek songs | Countries: GRC | local_source | not_applicable | - | yes | A file that a researcher gave to the project. Songs carry no page link. |
-| `stixoi` | [Stixoi](https://stixoi.info) | Countries: CYP, GRC | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek. |
+| `stixoi` | [Stixoi](https://stixoi.info) | Countries: CYP, GRC | archive, live, roster_update, recover | blocked | - | yes | A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek. Checked 2026-12-09. The terms at https://stixoi.info/oroi prohibit bulk scraping, and https://stixoi.info/robots.txt blocks AI crawlers. |
 | `karaoketexty` | [KaraokeTexty](https://www.karaoketexty.cz) | Countries: CZE, SVK | archive | unknown | - | yes | About 1.0 million songs. Up to 5 requests per second were approved for the archive run. |
 | `zoznam_hudba` | [Zoznam Hudba](https://hudba.zoznam.sk) | Countries: SVK | archive | unknown | - | yes | About 568,000 lyrics. Up to 5 requests per second were approved for the archive run. |
 | `sergiudo` | [Sergiudo](https://sergiudo.com) | Countries: MDA | archive | unknown | - | yes | - |
@@ -144,7 +144,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `songlyrics` | [SongLyrics](https://www.songlyrics.com) | All countries | live, roster_update, recover | blocked | - | yes | Blocked by a project decision. |
 | `azlyrics` | [AZLyrics](https://www.azlyrics.com) | All countries | live, roster_update, recover | blocked | - | yes | The site answers with an access-request page. |
 | `lyrhub` | [Lyrhub](https://lyrhub.com) | All countries | live, roster_update, recover | allowed, 1 s between requests | - | no | The countries that this site serves are not confirmed. |
-| `buenamusica` | [BuenaMusica](https://www.buenamusica.com) | Languages: Spanish | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `buenamusica` | [BuenaMusica](https://www.buenamusica.com) | Languages: Spanish | live, roster_update, recover | blocked | - | yes | Checked 2026-12-09. The terms at https://www.buenamusica.com/terminos require prior written permission for systematic collection. |
 | `catorze` | [Catorze](https://www.catorze.cat) | Countries: AND, ESP | live, roster_update, recover | allowed, 1 s between requests | - | yes | Songs in Catalan. |
 | `lacoccinelle` | [La Coccinelle](https://www.lacoccinelle.net) | Languages: French | live, roster_update, recover | blocked | - | yes | Blocked: live runs returned no rows. |
 | `solfegebohio` | [Solfege Bohio](https://solfegebohio.com) | Countries: HTI | live, roster_update, recover | allowed, 1 s between requests | - | no | The country is inferred. |
