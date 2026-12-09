@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261209T164603Z",
+  "code_commit": "6661ccc3b16ddd075b60564bfd59d8cf51881063",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-09T16:57:52Z",
+  "iso3": "ISL",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Local scoring only. Do not upload this version. Bounded pilot on distinct verified Icelandic artists with unheld dated catalog titles. Discovery and structural probes have separate live records. Selected 74 song URLs. Wrote raw/glatkistan/20261209/",
+  "request_delay_seconds": 2,
+  "requests_sent": 149,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261209T165134Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 74,
+  "songs_rejected": {
+    "no_lyrics": 1,
+    "no_song_credit": 4,
+    "no_verified_performer": 68,
+    "translation": 1
+  },
+  "source": "glatkistan",
+  "started_utc": "2026-12-09T16:51:34Z",
+  "state": "complete"
+}
