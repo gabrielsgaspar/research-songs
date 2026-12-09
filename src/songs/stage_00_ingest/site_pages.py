@@ -64,6 +64,7 @@ SITES = (
     "matinder",
     "mediastar",
     "musiburma",
+    "musica",
     "paroles2chansons",
     "parolesnet",
     "pesmarica",

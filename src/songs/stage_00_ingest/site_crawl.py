@@ -53,6 +53,7 @@ SOURCES = (
     "loibaihat",
     "lyricslk",
     "musiburma",
+    "musica",
     "paroles2chansons",
     "parolesnet",
     "pesninet",
