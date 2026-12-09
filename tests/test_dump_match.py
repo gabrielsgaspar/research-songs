@@ -663,6 +663,40 @@ def test_the_survey_gives_what_the_import_then_adds_and_writes_nothing(tmp_path)
     assert result["rejected"] == found["rejected"]
 
 
+@pytest.mark.parametrize(
+    ("other_year", "reason"), [(1995, "outside_requested_years"), (None, "no_catalog_year")]
+)
+def test_import_keeps_only_matches_with_a_catalog_year_in_the_requested_range(
+    tmp_path, other_year, reason
+):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    complete_folders(data)
+    catalog = tmp_path / "discogs"
+    write_discogs(catalog)
+    with duckdb.connect() as con:
+        con.sql(
+            "SELECT * FROM (VALUES (100, 50, '1999'), (200, NULL, ?::VARCHAR)) "
+            "AS r(release_id, master_id, released)",
+            params=[other_year],
+        ).write_parquet(str(catalog / "releases.parquet"))
+
+    result = import_dump(
+        data, "kasilyrics", "ISL", catalog, countries=countries, year_range=(1997, 1997)
+    )
+
+    songs = duckdb.read_parquet(str(result["path"] / "songs.parquet"))
+    assert songs.filter("route='dump_name'").project("source_song_id,year").fetchall() == [
+        ("d7", 1997)
+    ]
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert record.songs_rejected is not None
+    assert record.songs_rejected[reason] == 1
+    assert record.songs_accepted == 1
+    assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+    assert "1997-1997" in record.notes
+    assert "1997-1997" in manifests.read_manifest(result["path"]).notes
+
+
 def test_by_decade_sums_the_years_of_each_decade():
     assert by_decade({1969: 1, 1960: 2, 1970: 4}) == {1960: 3, 1970: 4}
     assert by_decade({}) == {}
