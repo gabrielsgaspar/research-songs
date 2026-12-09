@@ -740,6 +740,7 @@ def dumps_build(
         str | None,
         typer.Option(help="Build date as YYYYMMDD. The default is today, in UTC."),
     ] = None,
+    extend: Annotated[bool, typer.Option(help="Keep songs from the previous clean dump.")] = False,
     incomplete: Annotated[
         bool,
         typer.Option("--incomplete", help="Mark the crawl as incomplete in the manifest."),
@@ -762,6 +763,7 @@ def dumps_build(
             family=family,
             day=day,
             incomplete=incomplete,
+            extend=extend,
         )
     except DumpError as error:
         typer.echo(f"error: {error}", err=True)

@@ -1385,3 +1385,27 @@ def _lyric(song_id: str, **over) -> dict:
         "song_name": "Song",
         "lyrics": f"invented line {song_id}",
     } | over
+
+
+def test_extend_preserves_old_songs_and_imports_only_new_ids(tmp_path):
+    data = tmp_path / "data"
+    old = tmp_path / "old"
+    fresh = tmp_path / "fresh"
+    write_parquet(old / "example_lyrics.parquet", [_lyric("a"), _lyric("b")])
+    write_parquet(
+        fresh / "example_lyrics.parquet", [_lyric("b") | {"lyrics": "Changed"}, _lyric("c")]
+    )
+    dumps.build_dump("example", old, RAW, data, day=DAY)
+    result = dumps.build_dump(
+        "example", fresh, "raw/example/20261119/", data, day="20261120", extend=True
+    )
+    current = data / "clean/dumps/example/20261120"
+    rows = table(schemas.DUMP_SONGS, current, "source_song_id")
+    assert [(row["source_song_id"], row["lyrics"]) for row in rows] == [
+        (sid, _lyric(sid)["lyrics"]) for sid in ("a", "b", "c")
+    ]
+    assert result["dropped"]["previously_held"] == 1
+    assert manifests.read_manifest(current).inputs == [
+        "clean/dumps/example/20261118/",
+        "raw/example/20261119/",
+    ]
