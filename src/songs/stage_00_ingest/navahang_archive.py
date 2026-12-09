@@ -22,7 +22,7 @@ ORIGIN = {"url": "https://www.navahang.com", "retrieved_utc": None, "license": N
 
 
 def _verified(path: Path, entry: dict) -> None:
-    with path.open("rb") as stream:
+    with path.open(mode="rb") as stream:
         sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     if (path.stat().st_size, sha256) != (entry["bytes"], entry["sha256"]):
         raise ValueError(f"{path.name} differs from its manifest")
@@ -73,7 +73,7 @@ def _stage_pages(source: Path, day: str, staging: Path) -> int:
             body = gzip.decompress(compressed)
             if (len(body), hashlib.sha256(body).hexdigest()) != (size, sha256):
                 raise ValueError(f"Archived HTML differs from the audit for {url}")
-            with (pages / name).open("xb") as output:
+            with (pages / name).open(mode="xb") as output:
                 output.write(compressed)
             count += 1
         if extra:
