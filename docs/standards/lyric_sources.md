@@ -78,6 +78,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `arabiclyrics_net` | [ArabicLyrics.net](http://arabiclyrics.net) | Countries: EGY | archive | unknown | - | yes | - |
 | `aghanilyrics` | [Aghani Lyrics](https://aghanilyrics.com) | Countries: DZA, MAR, TUN | archive | unknown | - | yes | - |
 | `lyricstn` | [LyricsTN](https://lyricstn.tn) | Countries: TUN | archive | unknown | - | yes | - |
+| `navahang` | [Navahang](https://www.navahang.com) | Countries: IRN | live, archive | allowed, 0.5 s between requests | `clean/dumps/navahang/` | yes | The December 2026 archive includes sitemap song pages and linked song pages. The archive keeps Persian credits and the standard dump keeps confirmed Persian artist names as aliases. |
 | `mustext` | [Mustext](https://mustext.net) | Countries: AFG, IRN, TJK | archive | unknown | - | yes | - |
 | `ritmahang` | [Ritm Ahang](https://ritmahang.com) | Countries: IRN | archive | unknown | - | yes | - |
 | `zibamatn` | [Ziba Matn](https://zibamatn.ir) | Countries: IRN | archive | unknown | - | yes | - |
@@ -296,7 +297,7 @@ These sources serve every country: `review_workbook`, `old_pipeline`, `genius`, 
 | IDN | `kapanlagi`, `lirikid` |
 | IND | `bengalisonglyrics4u`, `bharatlyrics`, `giitaayan`, `gitimala`, `hindigeetmala`, `tagoreweb`, `tamilcorpus`, `wikisource` |
 | IRL | `bellsirishlyrics` |
-| IRN | `ganjoor`, `lyric_erfan`, `musicdel`, `mustext`, `ritmahang`, `satext`, `zibamatn` |
+| IRN | `ganjoor`, `lyric_erfan`, `musicdel`, `mustext`, `navahang`, `ritmahang`, `satext`, `zibamatn` |
 | IRQ | `aama`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ISL | `glatkistan`, `guitarparty`, `musik_is` |
 | ISR | `hebrew_lyrics_hf`, `hebrewsongs`, `hngn`, `joinmyjam`, `jyrics`, `shironet`, `tab4u`, `zemereshet` |

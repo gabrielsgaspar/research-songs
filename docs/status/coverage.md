@@ -100,7 +100,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IDN](../../countries/IDN/) | 4 | 2026-11-23 | dump_name, old_layout | genius, lrclib, old_pipeline | 24357 |
 | [IND](../../countries/IND/) | 8 | 2026-11-26 | dump_name, old_layout | genius, giitaayan, lrclib, old_pipeline | 49910 |
 | [IRL](../../countries/IRL/) | 4 | 2026-11-23 | dump_name, old_layout | genius, lrclib, old_pipeline | 25549 |
-| [IRN](../../countries/IRN/) | 8 | 2026-11-23 | dump_name, old_layout | genius, lrclib, musicdel, mustext, old_pipeline, ritmahang, zibamatn | 11703 |
+| [IRN](../../countries/IRN/) | 14 | 2026-12-09 | dump_name, live, old_layout | genius, lrclib, musicdel, mustext, navahang, old_pipeline, ritmahang, zibamatn | 11703 |
 | [IRQ](../../countries/IRQ/) | 2 | 2026-11-21 | old_layout | old_pipeline | 4687 |
 | [ISL](../../countries/ISL/) | 6 | 2026-11-25 | dump_name, old_layout | genius, lrclib, old_pipeline | 6149 |
 | [ISR](../../countries/ISR/) | 7 | 2026-11-23 | dump_name, old_layout | genius, hebrew_lyrics_hf, jyrics, lrclib, old_pipeline, zemereshet | 20267 |
