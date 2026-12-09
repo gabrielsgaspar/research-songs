@@ -48,6 +48,7 @@ from songs.stage_00_ingest.dumps import check_raw_input
 SITES = (
     "aama",
     "afghansonglyrics",
+    "besedilo",
     "cuspajz",
     "geolyrics",
     "georgianlyrics",

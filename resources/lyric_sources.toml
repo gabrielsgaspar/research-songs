@@ -2097,13 +2097,13 @@ name = "Besedilo.si"
 kind = "live_site"
 scope = "countries"
 countries = ["SVN"]
-url = "https://www.besedilo.si"
+url = "https://besedilo.si"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-09. The site policy at https://besedilo.si/o-meni says the credited authors retain their rights. The robots file at https://besedilo.si/robots.txt allows public song pages."
 
 [[source]]
 id = "slolyrics"

@@ -19,7 +19,6 @@ import http.client
 import json
 import os
 import re
-import shutil
 import socket
 import tarfile
 import threading
@@ -46,6 +45,7 @@ ROUTE = "live"
 SOURCES = (
     "aama",
     "afghansonglyrics",
+    "besedilo",
     "gitimala",
     "hopamviet",
     "kapanlagi",
@@ -736,12 +736,8 @@ def collect(
                 if path:
                     record.notes = f"{record.notes} Wrote {path}".strip()
                 if path and not stopped:
-                    for child in list(staging.iterdir()):
-                        if child.name == "RUNNING":
-                            continue
-                        if child.is_dir():
-                            shutil.rmtree(child, ignore_errors=True)
-                        else:
+                    for child in staging.rglob("*"):
+                        if child.is_file() and child != staging / "RUNNING":
                             child.unlink(missing_ok=True)
     finally:
         _unlock(staging)
