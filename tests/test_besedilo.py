@@ -6,15 +6,17 @@ import pytest
 from songs.stage_00_ingest import besedilo, dumps, site_crawl, site_pages
 
 SONG = besedilo.BASE + "/invented-band/invented-song"
-PAGE = """<h1>Invented &amp; New</h1>
-<div class="content">
+PAGE = """<div id="ns_single_post_song" class="prispevek">
+<h1>Invented &amp; New</h1>
+<div class="izvajalec">
 <p>Izvajalec: <a href="/avtorji/invented-band">Invented Band</a><br>
 Avtor besedila: Invented Writer<br>
 Avtor glasbe: Invented Composer</p>
-<p>I keep a paper moon in a wooden box.<br>
-It waits until the clocks have stopped.</p>
-<p>Vse pravice pripadajo avtorju besedila.</p>
-<p>Another page</p></div>
+<p>Open the sheet music.</p></div>
+<div class="content">
+<p>I keep a paper moon in a wooden box.<br>It waits until the clocks have stopped.</p>
+<div class="pravice">Vse pravice pripadajo avtorju besedila.</div>
+<p>Another page</p></div></div>
 """
 
 
@@ -65,8 +67,9 @@ def test_besedilo_leaves_out_listings_admin_and_pdf_urls(path):
     assert besedilo.song_id(besedilo.BASE + path) is None
 
 
-def test_besedilo_requires_the_lyric_boundaries():
-    assert besedilo.parse_song(PAGE.replace(besedilo._RIGHTS, ""), SONG) == (
+@pytest.mark.parametrize("marker", ['id="ns_single_post_song"', 'class="pravice"'])
+def test_besedilo_requires_the_lyric_boundaries(marker):
+    assert besedilo.parse_song(PAGE.replace(marker, ""), SONG) == (
         None,
         [],
         "no_lyric_block",
