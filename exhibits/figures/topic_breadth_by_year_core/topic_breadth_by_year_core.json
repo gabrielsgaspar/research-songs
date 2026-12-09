@@ -1,0 +1,1180 @@
+{
+ "figure": "topic_breadth_by_year_core",
+ "note": "Notes: Each line is the mean effective number of topics of a song, by year, in the Core sample. The effective number of topics of a song is the exponential of the entropy of its 38 topic scores as shares of their sum. Source: analysis release 20261206. Sample: 28 countries, 1950 to 2019, 2,989,984 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (1,774 country-years of 28 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The bands are 95% intervals of the mean, with the same moving average. 313 songs with no score above 0 have no effective number.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 28,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 2989984,
+  "by_exception": 445,
+  "left_out": {
+   "not in the Core sample (under 100 songs in a required decade)": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AUS",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BGR",
+    "BHR",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CHE",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DNK",
+    "DOM",
+    "DZA",
+    "ECU",
+    "EGY",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HKG",
+    "HND",
+    "HRV",
+    "HTI",
+    "HUN",
+    "IDN",
+    "IRL",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NAM",
+    "NER",
+    "NGA",
+    "NIC",
+    "NOR",
+    "NPL",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PHL",
+    "PNG",
+    "POL",
+    "PRI",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "ROU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SRB",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SVK",
+    "SVN",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TUR",
+    "TWN",
+    "TZA",
+    "UGA",
+    "UKR",
+    "URY",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "VNM",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZAF",
+    "ZMB"
+   ]
+  }
+ },
+ "values": {
+  "y": "Effective topics",
+  "lines": [
+   {
+    "year": 1950,
+    "value": 12.7486530152,
+    "low": 12.5953336694,
+    "high": 12.9019723609,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1951,
+    "value": 12.777649945,
+    "low": 12.6263408528,
+    "high": 12.9289590371,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1952,
+    "value": 12.7947242609,
+    "low": 12.6471888206,
+    "high": 12.9422597012,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1953,
+    "value": 12.8328504897,
+    "low": 12.6974942199,
+    "high": 12.9682067596,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1954,
+    "value": 12.7984691077,
+    "low": 12.6742025472,
+    "high": 12.9227356682,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1955,
+    "value": 12.7717472849,
+    "low": 12.6577244641,
+    "high": 12.8857701057,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1956,
+    "value": 12.6742815762,
+    "low": 12.5718983498,
+    "high": 12.7766648026,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1957,
+    "value": 12.6012469033,
+    "low": 12.5090892448,
+    "high": 12.6934045618,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1958,
+    "value": 12.505040569,
+    "low": 12.417474172,
+    "high": 12.592606966,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1959,
+    "value": 12.4743683002,
+    "low": 12.3913896123,
+    "high": 12.5573469881,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1960,
+    "value": 12.4775794445,
+    "low": 12.3980442329,
+    "high": 12.5571146561,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1961,
+    "value": 12.4958040013,
+    "low": 12.4198280798,
+    "high": 12.5717799228,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1962,
+    "value": 12.516548042,
+    "low": 12.4437118674,
+    "high": 12.5893842167,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1963,
+    "value": 12.595475686,
+    "low": 12.526013524,
+    "high": 12.664937848,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1964,
+    "value": 12.6836760348,
+    "low": 12.6175797985,
+    "high": 12.749772271,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1965,
+    "value": 12.8093008343,
+    "low": 12.7461404874,
+    "high": 12.8724611811,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1966,
+    "value": 12.998532773,
+    "low": 12.9377095837,
+    "high": 13.0593559622,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1967,
+    "value": 13.184924563,
+    "low": 13.125721364,
+    "high": 13.244127762,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1968,
+    "value": 13.3730227615,
+    "low": 13.314609039,
+    "high": 13.431436484,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1969,
+    "value": 13.5715753972,
+    "low": 13.5138158823,
+    "high": 13.6293349121,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1970,
+    "value": 13.7267859823,
+    "low": 13.6697531137,
+    "high": 13.7838188509,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1971,
+    "value": 13.8362028138,
+    "low": 13.7794814218,
+    "high": 13.8929242058,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1972,
+    "value": 13.9321578063,
+    "low": 13.8755430424,
+    "high": 13.9887725702,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1973,
+    "value": 13.9847078533,
+    "low": 13.9285231743,
+    "high": 14.0408925322,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1974,
+    "value": 13.9920779243,
+    "low": 13.9364857212,
+    "high": 14.0476701274,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1975,
+    "value": 13.9863722478,
+    "low": 13.9310681359,
+    "high": 14.0416763596,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1976,
+    "value": 13.9969628467,
+    "low": 13.9421082445,
+    "high": 14.051817449,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1977,
+    "value": 13.9954911821,
+    "low": 13.9413597047,
+    "high": 14.0496226594,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1978,
+    "value": 13.9704653716,
+    "low": 13.9169682292,
+    "high": 14.0239625141,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1979,
+    "value": 13.995131079,
+    "low": 13.9424378708,
+    "high": 14.0478242872,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1980,
+    "value": 14.0140588675,
+    "low": 13.9625197371,
+    "high": 14.065597998,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1981,
+    "value": 14.0246270471,
+    "low": 13.9737987874,
+    "high": 14.0754553068,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1982,
+    "value": 14.0451768279,
+    "low": 13.995137699,
+    "high": 14.0952159568,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1983,
+    "value": 14.0575930806,
+    "low": 14.008228113,
+    "high": 14.1069580482,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1984,
+    "value": 14.0740286583,
+    "low": 14.0254663553,
+    "high": 14.1225909613,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1985,
+    "value": 14.095662382,
+    "low": 14.0473903753,
+    "high": 14.1439343887,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1986,
+    "value": 14.114950816,
+    "low": 14.0674633307,
+    "high": 14.1624383013,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1987,
+    "value": 14.1225459476,
+    "low": 14.0759602456,
+    "high": 14.1691316495,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1988,
+    "value": 14.1453642521,
+    "low": 14.0993966912,
+    "high": 14.1913318129,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1989,
+    "value": 14.1756936805,
+    "low": 14.1306216144,
+    "high": 14.2207657467,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1990,
+    "value": 14.1980292849,
+    "low": 14.1542051814,
+    "high": 14.2418533885,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1991,
+    "value": 14.2183775945,
+    "low": 14.1760125821,
+    "high": 14.260742607,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1992,
+    "value": 14.2565688637,
+    "low": 14.2157142482,
+    "high": 14.2974234792,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1993,
+    "value": 14.3001603127,
+    "low": 14.2608962908,
+    "high": 14.3394243346,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1994,
+    "value": 14.3504486338,
+    "low": 14.312515872,
+    "high": 14.3883813957,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1995,
+    "value": 14.41360484,
+    "low": 14.376860726,
+    "high": 14.450348954,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1996,
+    "value": 14.4807094439,
+    "low": 14.4447612022,
+    "high": 14.5166576856,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1997,
+    "value": 14.534181719,
+    "low": 14.4990201608,
+    "high": 14.5693432772,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1998,
+    "value": 14.5752619265,
+    "low": 14.5407686148,
+    "high": 14.6097552382,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1999,
+    "value": 14.5984462578,
+    "low": 14.5647745792,
+    "high": 14.6321179363,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2000,
+    "value": 14.609742663,
+    "low": 14.577010872,
+    "high": 14.642474454,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2001,
+    "value": 14.637961636,
+    "low": 14.6063617792,
+    "high": 14.6695614928,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2002,
+    "value": 14.6719200024,
+    "low": 14.6412481524,
+    "high": 14.7025918524,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2003,
+    "value": 14.724826297,
+    "low": 14.6949924729,
+    "high": 14.7546601211,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2004,
+    "value": 14.7836739059,
+    "low": 14.7546690813,
+    "high": 14.8126787305,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2005,
+    "value": 14.8607502656,
+    "low": 14.8323009443,
+    "high": 14.889199587,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2006,
+    "value": 14.9179279102,
+    "low": 14.8896963647,
+    "high": 14.9461594556,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2007,
+    "value": 14.9745632237,
+    "low": 14.9465618074,
+    "high": 15.0025646401,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2008,
+    "value": 15.0227331385,
+    "low": 14.9949232558,
+    "high": 15.0505430213,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2009,
+    "value": 15.0806545234,
+    "low": 15.0529751093,
+    "high": 15.1083339376,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2010,
+    "value": 15.1517268063,
+    "low": 15.1242187439,
+    "high": 15.1792348688,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2011,
+    "value": 15.224120226,
+    "low": 15.1969507928,
+    "high": 15.2512896591,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2012,
+    "value": 15.2980361014,
+    "low": 15.2710880228,
+    "high": 15.32498418,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2013,
+    "value": 15.3665728357,
+    "low": 15.3400347156,
+    "high": 15.3931109558,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2014,
+    "value": 15.423356522,
+    "low": 15.3971015922,
+    "high": 15.4496114517,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2015,
+    "value": 15.4644928721,
+    "low": 15.4385183499,
+    "high": 15.4904673942,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2016,
+    "value": 15.5013570366,
+    "low": 15.4757181321,
+    "high": 15.5269959411,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2017,
+    "value": 15.5291843476,
+    "low": 15.5038848279,
+    "high": 15.5544838672,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2018,
+    "value": 15.5514059357,
+    "low": 15.5261693379,
+    "high": 15.5766425336,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 2019,
+    "value": 15.5629994309,
+    "low": 15.5379236204,
+    "high": 15.5880752413,
+    "line": "Song-weighted"
+   },
+   {
+    "year": 1950,
+    "value": 12.7808572078,
+    "low": 12.1496649703,
+    "high": 13.4120494452,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1951,
+    "value": 12.7822262077,
+    "low": 12.1652077687,
+    "high": 13.3992446467,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1952,
+    "value": 12.8308984286,
+    "low": 12.2113816274,
+    "high": 13.4504152298,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1953,
+    "value": 12.8362174084,
+    "low": 12.2640975126,
+    "high": 13.4083373042,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1954,
+    "value": 12.8851085541,
+    "low": 12.3544415192,
+    "high": 13.4157755889,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1955,
+    "value": 12.9834937919,
+    "low": 12.4736014527,
+    "high": 13.4933861311,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1956,
+    "value": 13.0060676284,
+    "low": 12.5238362329,
+    "high": 13.4882990239,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1957,
+    "value": 12.9820165809,
+    "low": 12.5546695431,
+    "high": 13.4093636186,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1958,
+    "value": 12.9636175942,
+    "low": 12.5438145356,
+    "high": 13.3834206528,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1959,
+    "value": 12.9525675339,
+    "low": 12.5454596169,
+    "high": 13.3596754509,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1960,
+    "value": 12.9357940935,
+    "low": 12.5495948527,
+    "high": 13.3219933344,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1961,
+    "value": 12.9000593566,
+    "low": 12.534019053,
+    "high": 13.2660996602,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1962,
+    "value": 12.9096811891,
+    "low": 12.5511326075,
+    "high": 13.2682297706,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1963,
+    "value": 12.9423155948,
+    "low": 12.5998620526,
+    "high": 13.284769137,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1964,
+    "value": 12.9726844767,
+    "low": 12.6450549483,
+    "high": 13.3003140051,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1965,
+    "value": 13.0251219588,
+    "low": 12.6907425238,
+    "high": 13.3595013938,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1966,
+    "value": 13.1578631509,
+    "low": 12.8338275317,
+    "high": 13.48189877,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1967,
+    "value": 13.2960985518,
+    "low": 12.96802549,
+    "high": 13.6241716137,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1968,
+    "value": 13.4525864847,
+    "low": 13.1283651105,
+    "high": 13.7768078589,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1969,
+    "value": 13.6163630464,
+    "low": 13.2969224092,
+    "high": 13.9358036835,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1970,
+    "value": 13.7283682136,
+    "low": 13.4260081475,
+    "high": 14.0307282798,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1971,
+    "value": 13.8257140341,
+    "low": 13.5176466848,
+    "high": 14.1337813833,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1972,
+    "value": 13.9234579008,
+    "low": 13.6202766466,
+    "high": 14.2266391549,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1973,
+    "value": 13.9630963713,
+    "low": 13.6614170437,
+    "high": 14.2647756989,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1974,
+    "value": 14.0130907193,
+    "low": 13.7087171825,
+    "high": 14.3174642561,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1975,
+    "value": 14.0367184719,
+    "low": 13.7171791874,
+    "high": 14.3562577565,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1976,
+    "value": 14.0650460967,
+    "low": 13.741173045,
+    "high": 14.3889191484,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1977,
+    "value": 14.071056616,
+    "low": 13.7360217185,
+    "high": 14.4060915134,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1978,
+    "value": 14.0542912648,
+    "low": 13.7180609543,
+    "high": 14.3905215753,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1979,
+    "value": 14.0465843385,
+    "low": 13.6949259191,
+    "high": 14.3982427579,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1980,
+    "value": 14.0515340752,
+    "low": 13.7002326656,
+    "high": 14.4028354848,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1981,
+    "value": 14.0806413345,
+    "low": 13.7295010014,
+    "high": 14.4317816676,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1982,
+    "value": 14.1013016039,
+    "low": 13.7523948168,
+    "high": 14.4502083909,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1983,
+    "value": 14.1048395501,
+    "low": 13.7466941865,
+    "high": 14.4629849136,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1984,
+    "value": 14.1097838274,
+    "low": 13.7677848077,
+    "high": 14.4517828471,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1985,
+    "value": 14.1204981823,
+    "low": 13.7804497038,
+    "high": 14.4605466607,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1986,
+    "value": 14.1000180371,
+    "low": 13.7657031728,
+    "high": 14.4343329014,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1987,
+    "value": 14.0694117055,
+    "low": 13.7448959353,
+    "high": 14.3939274756,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1988,
+    "value": 14.0871165077,
+    "low": 13.7665283536,
+    "high": 14.4077046618,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1989,
+    "value": 14.0875469695,
+    "low": 13.7639780607,
+    "high": 14.4111158782,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1990,
+    "value": 14.0808755494,
+    "low": 13.7615969101,
+    "high": 14.4001541887,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1991,
+    "value": 14.0731667719,
+    "low": 13.7478668261,
+    "high": 14.3984667178,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1992,
+    "value": 14.0657943157,
+    "low": 13.7381661543,
+    "high": 14.3934224771,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1993,
+    "value": 14.0744422884,
+    "low": 13.7470416549,
+    "high": 14.4018429218,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1994,
+    "value": 14.0804293429,
+    "low": 13.7484008703,
+    "high": 14.4124578154,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1995,
+    "value": 14.1233034151,
+    "low": 13.7883419917,
+    "high": 14.4582648386,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1996,
+    "value": 14.16624578,
+    "low": 13.8261735411,
+    "high": 14.5063180188,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1997,
+    "value": 14.215608982,
+    "low": 13.8730562235,
+    "high": 14.5581617404,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1998,
+    "value": 14.2503416678,
+    "low": 13.9117668353,
+    "high": 14.5889165004,
+    "line": "Equal per country"
+   },
+   {
+    "year": 1999,
+    "value": 14.2887480432,
+    "low": 13.955289629,
+    "high": 14.6222064575,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2000,
+    "value": 14.2718430795,
+    "low": 13.9396189229,
+    "high": 14.6040672362,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2001,
+    "value": 14.304453342,
+    "low": 13.9807565435,
+    "high": 14.6281501406,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2002,
+    "value": 14.320934793,
+    "low": 13.9941854718,
+    "high": 14.6476841142,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2003,
+    "value": 14.3511201074,
+    "low": 14.0224266149,
+    "high": 14.6798136,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2004,
+    "value": 14.3988984737,
+    "low": 14.0666498882,
+    "high": 14.7311470592,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2005,
+    "value": 14.4836427948,
+    "low": 14.1558584811,
+    "high": 14.8114271085,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2006,
+    "value": 14.5290753039,
+    "low": 14.1983995075,
+    "high": 14.8597511003,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2007,
+    "value": 14.5840747511,
+    "low": 14.2574178592,
+    "high": 14.9107316429,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2008,
+    "value": 14.6490135888,
+    "low": 14.3305782634,
+    "high": 14.9674489143,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2009,
+    "value": 14.7033865747,
+    "low": 14.390000816,
+    "high": 15.0167723334,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2010,
+    "value": 14.7722334186,
+    "low": 14.4535113714,
+    "high": 15.0909554658,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2011,
+    "value": 14.8213862505,
+    "low": 14.4978423827,
+    "high": 15.1449301184,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2012,
+    "value": 14.8894148348,
+    "low": 14.5684001541,
+    "high": 15.2104295155,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2013,
+    "value": 14.9286041588,
+    "low": 14.5923314781,
+    "high": 15.2648768394,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2014,
+    "value": 14.9885203441,
+    "low": 14.6527413058,
+    "high": 15.3242993824,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2015,
+    "value": 15.0135052914,
+    "low": 14.6782110777,
+    "high": 15.3487995051,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2016,
+    "value": 15.0558480745,
+    "low": 14.7259219496,
+    "high": 15.3857741994,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2017,
+    "value": 15.0777240051,
+    "low": 14.7410056098,
+    "high": 15.4144424004,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2018,
+    "value": 15.1029069254,
+    "low": 14.7729762916,
+    "high": 15.4328375593,
+    "line": "Equal per country"
+   },
+   {
+    "year": 2019,
+    "value": 15.1000488245,
+    "low": 14.7634430871,
+    "high": 15.4366545618,
+    "line": "Equal per country"
+   }
+  ],
+  "songs_with_no_score_above_zero": 313
+ }
+}

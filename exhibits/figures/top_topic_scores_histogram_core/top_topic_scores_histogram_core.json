@@ -1,0 +1,565 @@
+{
+ "figure": "top_topic_scores_histogram_core",
+ "note": "Notes: Each song has 38 topic scores from 0 to 100. The bars show the share of songs by the highest, the second highest and the third highest score of the song, in bins of 5 points, in the Core sample. Each bin has three bars. The last bin includes the score 100. Source: analysis release 20261206. Sample: 28 countries, 1950 to 2019, 2,989,984 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. The dashed lines are the means: highest score, 79.2; second highest score, 59.9; third highest score, 47.2. Each song has the same weight.",
+ "source": "analysis release 20261206",
+ "sample": {
+  "countries": 28,
+  "first_year": 1950,
+  "last_year": 2019,
+  "songs": 2989984,
+  "by_exception": 445,
+  "left_out": {
+   "not in the Core sample (under 100 songs in a required decade)": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AUS",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BGR",
+    "BHR",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CHE",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DNK",
+    "DOM",
+    "DZA",
+    "ECU",
+    "EGY",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUY",
+    "HKG",
+    "HND",
+    "HRV",
+    "HTI",
+    "HUN",
+    "IDN",
+    "IRL",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NAM",
+    "NER",
+    "NGA",
+    "NIC",
+    "NOR",
+    "NPL",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PHL",
+    "PNG",
+    "POL",
+    "PRI",
+    "PRK",
+    "PRY",
+    "PSE",
+    "QAT",
+    "REU",
+    "ROU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SRB",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SVK",
+    "SVN",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TUR",
+    "TWN",
+    "TZA",
+    "UGA",
+    "UKR",
+    "URY",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "VNM",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZAF",
+    "ZMB"
+   ]
+  }
+ },
+ "values": {
+  "x": "Topic score",
+  "y": "Share of songs",
+  "bars": [
+   {
+    "score": "Highest score",
+    "bin_low": 0,
+    "bin_high": 5,
+    "share": 0.0034475101
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 5,
+    "bin_high": 10,
+    "share": 0.0025531909
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 10,
+    "bin_high": 15,
+    "share": 0.0019608801
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 15,
+    "bin_high": 20,
+    "share": 0.0040257741
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 20,
+    "bin_high": 25,
+    "share": 0.0045966801
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 25,
+    "bin_high": 30,
+    "share": 0.0041338014
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 30,
+    "bin_high": 35,
+    "share": 0.0065508712
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 35,
+    "bin_high": 40,
+    "share": 0.0125535789
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 40,
+    "bin_high": 45,
+    "share": 0.0084495435
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 45,
+    "bin_high": 50,
+    "share": 0.0191566242
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 50,
+    "bin_high": 55,
+    "share": 0.0069037159
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 55,
+    "bin_high": 60,
+    "share": 0.0306426389
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 60,
+    "bin_high": 65,
+    "share": 0.0287887828
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 65,
+    "bin_high": 70,
+    "share": 0.051925027
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 70,
+    "bin_high": 75,
+    "share": 0.0660535307
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 75,
+    "bin_high": 80,
+    "share": 0.1556245786
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 80,
+    "bin_high": 85,
+    "share": 0.1373846817
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 85,
+    "bin_high": 90,
+    "share": 0.1726360409
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 90,
+    "bin_high": 95,
+    "share": 0.1737123008
+   },
+   {
+    "score": "Highest score",
+    "bin_low": 95,
+    "bin_high": 100,
+    "share": 0.1089002483
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 0,
+    "bin_high": 5,
+    "share": 0.0084415167
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 5,
+    "bin_high": 10,
+    "share": 0.0098054036
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 10,
+    "bin_high": 15,
+    "share": 0.011594042
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 15,
+    "bin_high": 20,
+    "share": 0.0237616656
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 20,
+    "bin_high": 25,
+    "share": 0.0262941206
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 25,
+    "bin_high": 30,
+    "share": 0.0234288879
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 30,
+    "bin_high": 35,
+    "share": 0.0324834514
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 35,
+    "bin_high": 40,
+    "share": 0.0548297248
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 40,
+    "bin_high": 45,
+    "share": 0.0364995264
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 45,
+    "bin_high": 50,
+    "share": 0.0720689475
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 50,
+    "bin_high": 55,
+    "share": 0.0256743849
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 55,
+    "bin_high": 60,
+    "share": 0.0899543275
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 60,
+    "bin_high": 65,
+    "share": 0.0779037614
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 65,
+    "bin_high": 70,
+    "share": 0.106296221
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 70,
+    "bin_high": 75,
+    "share": 0.1027644295
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 75,
+    "bin_high": 80,
+    "share": 0.1434516038
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 80,
+    "bin_high": 85,
+    "share": 0.0737141068
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 85,
+    "bin_high": 90,
+    "share": 0.0548625009
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 90,
+    "bin_high": 95,
+    "share": 0.0236737053
+   },
+   {
+    "score": "Second highest score",
+    "bin_low": 95,
+    "bin_high": 100,
+    "share": 0.0024976722
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 0,
+    "bin_high": 5,
+    "share": 0.0173321998
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 5,
+    "bin_high": 10,
+    "share": 0.0251111712
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 10,
+    "bin_high": 15,
+    "share": 0.030013873
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 15,
+    "bin_high": 20,
+    "share": 0.0538675123
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 20,
+    "bin_high": 25,
+    "share": 0.0554491261
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 25,
+    "bin_high": 30,
+    "share": 0.048607618
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 30,
+    "bin_high": 35,
+    "share": 0.0582571679
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 35,
+    "bin_high": 40,
+    "share": 0.0923620327
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 40,
+    "bin_high": 45,
+    "share": 0.0554203635
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 45,
+    "bin_high": 50,
+    "share": 0.0991302963
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 50,
+    "bin_high": 55,
+    "share": 0.034363729
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 55,
+    "bin_high": 60,
+    "share": 0.100726626
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 60,
+    "bin_high": 65,
+    "share": 0.074494713
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 65,
+    "bin_high": 70,
+    "share": 0.0850773783
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 70,
+    "bin_high": 75,
+    "share": 0.0655521902
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 75,
+    "bin_high": 80,
+    "share": 0.0650852981
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 80,
+    "bin_high": 85,
+    "share": 0.0238412647
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 85,
+    "bin_high": 90,
+    "share": 0.0127810048
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 90,
+    "bin_high": 95,
+    "share": 0.0024682406
+   },
+   {
+    "score": "Third highest score",
+    "bin_low": 95,
+    "bin_high": 100,
+    "share": 5.81943e-05
+   }
+  ],
+  "means": {
+   "Highest score": 79.1919966795809,
+   "Second highest score": 59.92455611802605,
+   "Third highest score": 47.152910517246916
+  }
+ }
+}

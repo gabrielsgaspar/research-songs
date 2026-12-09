@@ -30,7 +30,7 @@ import json
 import re
 import tarfile
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Iterator, Sequence
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -61,6 +61,8 @@ SITES = (
     "matinder",
     "mediastar",
     "musiburma",
+    "paroles2chansons",
+    "parolesnet",
     "pesmarica",
     "pesninet",
     "tekstpesnionline",
@@ -196,6 +198,146 @@ def page_links(html: str) -> list[tuple[str, str]]:
     parser.feed(html)
     parser.close()
     return parser.found
+
+
+VOID_TAGS = frozenset(
+    {
+        "area",
+        "base",
+        "basefont",
+        "bgsound",
+        "br",
+        "col",
+        "command",
+        "embed",
+        "frame",
+        "hr",
+        "image",
+        "img",
+        "input",
+        "isindex",
+        "keygen",
+        "link",
+        "menuitem",
+        "meta",
+        "nextid",
+        "param",
+        "source",
+        "spacer",
+        "track",
+        "wbr",
+    }
+)
+_HIDDEN_TEXT = frozenset({"script", "style", "template"})
+
+
+class Element:
+    """One element of a page: the tag, the attributes and the children in page order.
+
+    A child is an `Element` or a text. `page_tree` makes the elements. An attribute
+    without a value is ''. When an attribute is given twice, the last value counts.
+    """
+
+    __slots__ = ("attrs", "children", "parent", "tag")
+
+    def __init__(self, tag: str, attrs: dict[str, str], parent: Element | None) -> None:
+        self.tag = tag
+        self.attrs = attrs
+        self.parent = parent
+        self.children: list[Element | str] = []
+
+    def classes(self) -> list[str]:
+        """Return the class names of the element."""
+        return self.attrs.get("class", "").split()
+
+    def elements(self) -> Iterator[Element]:
+        """Return every element below this one, in page order."""
+        stack = [iter(self.children)]
+        while stack:
+            child = next(stack[-1], None)
+            if child is None:
+                stack.pop()
+            elif isinstance(child, Element):
+                yield child
+                stack.append(iter(child.children))
+
+    def find_all(self, tag: str | None = None, cls: str | None = None) -> list[Element]:
+        """Return the elements below this one that have the tag and the class name."""
+        return [
+            element
+            for element in self.elements()
+            if (tag is None or element.tag == tag) and (cls is None or cls in element.classes())
+        ]
+
+    def find(self, tag: str | None = None, cls: str | None = None) -> Element | None:
+        """Return the first element below this one that has the tag and the class name, or None."""
+        return next(iter(self.find_all(tag, cls)), None)
+
+    def text(self, leave_out: Callable[[Element], bool] | None = None) -> str:
+        """Return the visible text on one line: each text stripped, then joined with one space.
+
+        The text of script, style and template elements is not visible. `leave_out` names
+        other elements whose text does not count.
+        """
+        pieces: list[str] = []
+        stack = [iter(self.children)]
+        while stack:
+            child = next(stack[-1], None)
+            if child is None:
+                stack.pop()
+            elif isinstance(child, str):
+                if child.strip():
+                    pieces.append(child.strip())
+            elif child.tag not in _HIDDEN_TEXT and not (leave_out and leave_out(child)):
+                stack.append(iter(child.children))
+        return " ".join(" ".join(pieces).split())
+
+
+class _Tree(HTMLParser):
+    """Build the elements of a page.
+
+    An end tag closes the nearest open element with that tag and every element opened
+    after it. An end tag with no open element of its tag does nothing. Comments are left out.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.root = Element("", {}, None)
+        self._open = [self.root]
+
+    def _add(self, tag: str, attrs: list[tuple[str, str | None]]) -> Element:
+        element = Element(tag, {name: value or "" for name, value in attrs}, self._open[-1])
+        self._open[-1].children.append(element)
+        return element
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        element = self._add(tag, attrs)
+        if tag not in VOID_TAGS:
+            self._open.append(element)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._add(tag, attrs)
+
+    def handle_endtag(self, tag: str) -> None:
+        for depth in range(len(self._open) - 1, 0, -1):
+            if self._open[depth].tag == tag:
+                del self._open[depth:]
+                return
+
+    def handle_data(self, data: str) -> None:
+        children = self._open[-1].children
+        if children and isinstance(children[-1], str):
+            children[-1] += data
+        else:
+            children.append(data)
+
+
+def page_tree(html: str) -> Element:
+    """Return the root of the elements of a page. The root has no tag."""
+    parser = _Tree()
+    parser.feed(html)
+    parser.close()
+    return parser.root
 
 
 class _Plain(HTMLParser):

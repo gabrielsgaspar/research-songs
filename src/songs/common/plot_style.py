@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
+import math
 import shutil
 import subprocess
 import warnings
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -56,6 +58,39 @@ CATEGORICAL: tuple[str, ...] = (
     "#e87ba4",
     "#008300",
 )
+
+# One color per World Bank region (`region_name` of the country table), the same in every
+# figure. Every region has the same marker.
+REGION_COLORS: dict[str, str] = {
+    "East Asia & Pacific": "#1f77b4",
+    "Europe & Central Asia": "#ff7f0e",
+    "Latin America & Caribbean": "#2ca02c",
+    "Middle East & North Africa": "#d62728",
+    "North America": "#9467bd",
+    "South Asia": "#8c564b",
+    "Sub-Saharan Africa": "#e377c2",
+}
+REGION_MARKER = "o"
+
+# Distance from the x-axis to the top of the legend under it.
+LEGEND_OFFSET_POINTS = 36
+
+# The ISO3 code next to each point of a scatter with one point for each country.
+POINT_LABEL_FONT_SIZE = 6
+POINT_LABEL_COLOR = "#8c8c8c"
+
+# A note names the countries left out for a reason up to this number. Above it, the note
+# gives the count and the data file of the figure holds the names.
+LEFT_OUT_NAMES_LIMIT = 50
+
+# The first sentences of a note that a slide shows have this number of characters or fewer.
+SLIDE_NOTE_CHARACTERS = 330
+
+# The keys of the sample of a figure, and the keys of its data file.
+SAMPLE_KEYS = ("countries", "first_year", "last_year", "songs", "by_exception", "left_out")
+FIGURE_KEYS = ("figure", "note", "source", "sample", "values")
+
+LATEX_ESCAPES = str.maketrans({"&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#", "$": r"\$"})
 
 PAPER_MATPLOTLIB_RCPARAMS: dict[str, Any] = {
     "font.family": PAPER_FONT_FAMILY,
@@ -149,6 +184,156 @@ def thousands(value: float) -> str:
 def percent(value: float) -> str:
     """Format a fraction as a whole percent: 0%, 10%, 100%."""
     return f"{round(value * 100)}%"
+
+
+def figure_note(
+    *,
+    data: str,
+    source: str,
+    countries: int,
+    first_year: int,
+    last_year: int,
+    songs: int,
+    by_exception: int,
+    left_out: Mapping[str, Iterable[str]] | None = None,
+    more: Iterable[str] = (),
+) -> str:
+    """Return the note of a figure: the data, the source, the sample and the countries left out.
+
+    `data` and each item of `more` are full sentences. `left_out` maps a reason to the
+    ISO3 codes of the countries left out for it. The caller counts every number from
+    the data at run time.
+    """
+    parts = [
+        f"Notes: {data}",
+        f"Source: {source}.",
+        _sample_sentence(countries, first_year, last_year, songs, by_exception),
+    ]
+    reasons = {reason: sorted(codes) for reason, codes in (left_out or {}).items()}
+    for reason, codes in reasons.items():
+        if len(codes) > LEFT_OUT_NAMES_LIMIT:
+            parts.append(
+                f"Left out, {reason}: {thousands(len(codes))} countries; "
+                "the data file of the figure names them."
+            )
+        elif codes:
+            parts.append(f"Left out, {reason} ({thousands(len(codes))}): {', '.join(codes)}.")
+    if not any(reasons.values()):
+        parts.append("No country is left out.")
+    return " ".join([*parts, *more])
+
+
+def _sample_sentence(
+    countries: int, first_year: int, last_year: int, songs: int, by_exception: int
+) -> str:
+    return (
+        f"Sample: {thousands(countries)} countries, {first_year} to {last_year}, "
+        f"{thousands(songs)} songs, of which {thousands(by_exception)} entered by exception."
+    )
+
+
+def slide_note(record: Mapping[str, Any]) -> str:
+    """Return the short note of a figure for a slide, from the data file of the figure.
+
+    It has the first sentences of the note (what the figure shows, up to
+    `SLIDE_NOTE_CHARACTERS`), the sample, and the number of countries left out for
+    each reason. The full note names the countries.
+    """
+    shows = record["note"].split(" Source: ")[0].split(". ")
+    text = shows[0]
+    for sentence in shows[1:]:
+        if len(text) + len(sentence) + 2 > SLIDE_NOTE_CHARACTERS:
+            break
+        text += ". " + sentence
+    sample = record["sample"]
+    reasons = [
+        f"{reason} ({thousands(len(codes))})"
+        for reason, codes in sample["left_out"].items()
+        if codes
+    ]
+    left_out = f"Left out: {'; '.join(reasons)}." if reasons else "No country is left out."
+    numbers = {key: sample[key] for key in SAMPLE_KEYS if key != "left_out"}
+    return " ".join([text.rstrip(".") + ".", _sample_sentence(**numbers), left_out])
+
+
+def save_note(path: str | Path, note: str) -> Path:
+    """Write the note of the figure at `path` as LaTeX text, to the same name with `.tex`.
+
+    The note is not drawn in the PNG. The paper and the slides put it under the image.
+    """
+    target = Path(path).with_suffix(".tex")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(note.translate(LATEX_ESCAPES) + "\n", encoding="utf-8", newline="\n")
+    return target
+
+
+def legend_below(ax: Any, *, columns: int = 4) -> Any:
+    """Draw the legend of `ax` under its x-axis, centered and outside the plot area."""
+    from matplotlib.transforms import ScaledTranslation
+
+    shift = ScaledTranslation(0, -LEGEND_OFFSET_POINTS / 72, ax.figure.dpi_scale_trans)
+    return ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0),
+        bbox_transform=ax.transAxes + shift,
+        ncol=columns,
+    )
+
+
+def log_axes(ax: Any, *, x: bool = False, y: bool = False) -> None:
+    """Give the x-axis, the y-axis or both a log scale with a tick only at each number shown."""
+    from matplotlib.ticker import FuncFormatter, NullLocator
+
+    for axis, wanted, set_scale in ((ax.xaxis, x, ax.set_xscale), (ax.yaxis, y, ax.set_yscale)):
+        if wanted:
+            set_scale("log")
+            axis.set_minor_locator(NullLocator())
+            axis.set_major_formatter(FuncFormatter(lambda value, _: thousands(value)))
+
+
+def _plain(value: Any) -> Any:
+    """Return `value` in JSON types: a table as records, a numpy number as a number, NaN as null."""
+    if hasattr(value, "to_json"):
+        return json.loads(value.to_json(orient="records" if hasattr(value, "columns") else "index"))
+    if isinstance(value, Mapping):
+        return {str(key): _plain(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [_plain(item) for item in value]
+    if hasattr(value, "tolist"):
+        return _plain(value.tolist())
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def save_figure(
+    fig: Any,
+    folder: str | Path,
+    name: str,
+    *,
+    data: str,
+    source: str,
+    sample: Mapping[str, Any],
+    values: Mapping[str, Any],
+    more: Iterable[str] = (),
+) -> Path:
+    """Write the folder of one figure: `<name>.png`, `<name>.tex` (the note) and `<name>.json`.
+
+    `sample` has the keys of `SAMPLE_KEYS`, which are the arguments of `figure_note`.
+    `values` holds every number that the figure shows: the points, lines or bars, the
+    axis labels and the statistics. The data file has the keys of `FIGURE_KEYS`, so a
+    reader can quote a number of the figure and does not run the code again.
+    """
+    if set(sample) != set(SAMPLE_KEYS):
+        raise ValueError(f"the sample of a figure has the keys {SAMPLE_KEYS}; got {sorted(sample)}")
+    more = list(more)
+    note = figure_note(data=data, source=source, more=more, **sample)
+    path = save_png(fig, Path(folder) / name / f"{name}.png")
+    save_note(path, note)
+    record = dict(zip(FIGURE_KEYS, (name, note, source, sample, values), strict=True))
+    text = json.dumps(_plain(record), indent=1, allow_nan=False, ensure_ascii=False)
+    path.with_suffix(".json").write_text(text + "\n", encoding="utf-8", newline="\n")
+    return path.parent
 
 
 def save_png(fig: Any, path: str | Path) -> Path:
