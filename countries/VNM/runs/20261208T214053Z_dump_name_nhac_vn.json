@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 6,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/nhac_vn/20261119/",
+  "campaign_id": "20261126T231803Z",
+  "code_commit": "aca76946c8b0681cab388c245e6b0c48d4edb944",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:41:28Z",
+  "iso3": "VNM",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The current roster has 184 artist identity rows absent from the preceding import. The survey found 5 catalog-linked songs from 1990 to 2019, with 1 in thin years. Required catalog evidence for country and year. 9 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 2.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 10,
+  "run_id": "20261208T214053Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 10,
+  "songs_attempted": 2973,
+  "songs_rejected": {
+    "already_linked": 12,
+    "catalog_year_missing": 4,
+    "close": 1,
+    "held": 199,
+    "held_loose_title": 54,
+    "no_track": 943,
+    "not_roster": 1566,
+    "out_of_scope": 43,
+    "same_title": 134,
+    "short_lyrics": 2,
+    "unverified_artist_country": 5
+  },
+  "source": "nhac_vn",
+  "started_utc": "2026-12-08T21:40:53Z",
+  "state": "complete"
+}

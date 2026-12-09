@@ -1,0 +1,38 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/geniusru/20261120/",
+  "campaign_id": "20261208T215619Z",
+  "code_commit": "aca76946c8b0681cab388c245e6b0c48d4edb944",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:56:56Z",
+  "iso3": "LVA",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The current roster has 101 artist identity rows absent from the pre-task roster, which came after the preceding import. The survey found 1 catalog-linked songs from 1990 to 2019, with 0 in thin years. Required catalog evidence for country and year. 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261208T215620Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 192020,
+  "songs_rejected": {
+    "close": 1,
+    "held": 57,
+    "held_loose_title": 45,
+    "no_title_key": 36,
+    "no_track": 268,
+    "not_roster": 191606,
+    "same_title": 5,
+    "short_lyrics": 1
+  },
+  "source": "geniusru",
+  "started_utc": "2026-12-08T21:56:20Z",
+  "state": "complete"
+}

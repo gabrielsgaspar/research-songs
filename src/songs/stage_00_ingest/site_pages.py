@@ -48,10 +48,12 @@ from songs.stage_00_ingest.dumps import check_raw_input
 SITES = (
     "aama",
     "afghansonglyrics",
+    "besedilo",
     "cuspajz",
     "geolyrics",
     "georgianlyrics",
     "gitimala",
+    "glatkistan",
     "hopamchuan",
     "hopamviet",
     "kapanlagi",
@@ -69,6 +71,7 @@ SITES = (
     "textpesenok",
 )
 CREDIT_COLUMNS = ("provider_song_id", "credit_position", "provider_artist_id", "artist_name")
+ParseSong = Callable[[str, str], tuple[dict | None, list[tuple], str]]
 _CHARSET = re.compile(rb"""charset\s*=\s*["']?([A-Za-z0-9_-]+)""")
 
 
@@ -391,7 +394,9 @@ def _content_type(receipt: dict) -> str | None:
     return found or receipt.get("content_type")
 
 
-def read_pages(folder: Path, site: ModuleType) -> tuple[list[dict], list[tuple], Counter]:
+def read_pages(
+    folder: Path, site: ModuleType, parse_song: ParseSong | None = None
+) -> tuple[list[dict], list[tuple], Counter]:
     """Read every part of a packed folder. Return the rows, the credits and the counts."""
     parts = sorted(folder.glob("pages-*.tar.gz"))
     if not parts:
@@ -413,14 +418,19 @@ def read_pages(folder: Path, site: ModuleType) -> tuple[list[dict], list[tuple],
                     receipts[key] = json.loads(data.decode("utf-8"))
                     continue
                 counts["pages_in"] += 1
-                reason = _one_page(site, receipts.pop(key, None), data, rows, credits)
+                reason = _one_page(site, receipts.pop(key, None), data, rows, credits, parse_song)
                 counts[reason or "songs_out"] += 1
     counts["receipts_without_page"] = len(receipts)
     return list(rows.values()), credits, counts
 
 
 def _one_page(
-    site: ModuleType, receipt: dict | None, data: bytes, rows: dict[str, dict], credits: list
+    site: ModuleType,
+    receipt: dict | None,
+    data: bytes,
+    rows: dict[str, dict],
+    credits: list,
+    parse_song: ParseSong | None = None,
 ) -> str:
     """Add the song of one page to `rows` and `credits`. Return '' or the reason it gives none."""
     if receipt is None:
@@ -433,7 +443,7 @@ def _one_page(
     html = decode(data, _content_type(receipt))
     if html is None:
         return "bad_encoding"
-    row, artists, reason = site.parse_song(html, url)
+    row, artists, reason = (parse_song or site.parse_song)(html, url)
     if row is None:
         return reason
     if row["provider_song_id"] in rows:
@@ -466,7 +476,10 @@ def parse_folder(data: Path, source: str, raw_input: str, *, day: str | None = N
         raise FileExistsError(
             f"{paths.data_relative(data, folder)} exists; raw data is never written over"
         )
-    rows, credits, counts = read_pages(source_folder, site)
+    parser, catalog_inputs = (
+        site.prepare_parser(data) if hasattr(site, "prepare_parser") else (None, [])
+    )
+    rows, credits, counts = read_pages(source_folder, site, parser)
     if not rows:
         raise ParseError(f"{raw_input} gave no song")
     folder.mkdir(parents=True)
@@ -494,7 +507,7 @@ def parse_folder(data: Path, source: str, raw_input: str, *, day: str | None = N
         folder,
         "raw",
         source=source,
-        inputs=[paths.data_relative(data, source_folder)],
+        inputs=[paths.data_relative(data, source_folder), *catalog_inputs],
         origin={"url": site.BASE, "retrieved_utc": None, "license": None},
         counts=report,
         notes=f"Parsed from the saved pages of {paths.data_relative(data, source_folder)} "

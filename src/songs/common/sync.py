@@ -138,6 +138,8 @@ def report(data: Path, result: dict, *, write: bool) -> str:
         left[folder] = (
             f"the input `{missing[folder]}` is not on this disk and not in the bucket"
             if folder in missing
+            else "local scoring only"
+            if folder in result.get("local_only", ())
             else "an input is left out"
         )
     verb = "Uploaded" if write else "Would upload"

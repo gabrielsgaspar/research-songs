@@ -272,6 +272,10 @@ def lyrics_import_dump(
         ),
     ] = None,
     discogs_only: Annotated[bool, typer.Option(help="Use only the Discogs catalog.")] = False,
+    verified_catalog: Annotated[
+        bool,
+        typer.Option("--verified-catalog", help="Require catalog evidence for country and year."),
+    ] = False,
     repeat_reason: Annotated[
         str | None, typer.Option(help="Why this source needs another run.")
     ] = None,
@@ -307,6 +311,7 @@ def lyrics_import_dump(
             discogs_label=label,
             discogs_only=discogs_only,
             repeat_reason=repeat_reason,
+            verified_catalog=verified_catalog,
         )
     except FileNotFoundError as error:
         typer.echo(f"error: {error}", err=True)
@@ -334,6 +339,19 @@ def lyrics_date_held(
             help="Look up again each song that has a year of MusicBrainz by artist and title.",
         ),
     ] = False,
+    catalog_only: Annotated[
+        bool,
+        typer.Option(
+            "--catalog-only", help="Use only Discogs track and MusicBrainz recording IDs."
+        ),
+    ] = False,
+    linked_master_year: Annotated[
+        list[int] | None,
+        typer.Option(
+            "--linked-master-year",
+            help="Use only linked Discogs master dates in these years. Repeat for each year.",
+        ),
+    ] = None,
 ) -> None:
     """Give a year to the songs of a country that have no year.
 
@@ -354,9 +372,14 @@ def lyrics_date_held(
     code = _country(iso3)
     try:
         result = dump_match.date_held_songs(
-            data_root(), code, repeat_reason=reason, recheck=recheck
+            data_root(),
+            code,
+            repeat_reason=reason,
+            recheck=recheck,
+            catalog_only=catalog_only,
+            linked_master_years=set(linked_master_year or ()),
         )
-    except FileNotFoundError as error:
+    except (FileNotFoundError, ValueError) as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
     if result["path"] is None:
@@ -427,6 +450,9 @@ def lyrics_collect(
     song_limit: Annotated[
         int | None, typer.Option("--song-limit", help="Read at most this number of songs.")
     ] = None,
+    request_limit: Annotated[
+        int | None, typer.Option("--request-limit", help="Cap all Dainutekstai requests.")
+    ] = None,
     reason: Annotated[
         str | None,
         typer.Option(help="Why the site is collected again. Needed to repeat a complete run."),
@@ -465,9 +491,12 @@ def lyrics_collect(
                 delay=delay,
                 artist_limit=artist_limit,
                 song_limit=song_limit,
+                request_limit=request_limit,
                 reason=reason,
             )
         else:
+            if request_limit is not None:
+                raise ValueError("--request-limit is available for dainutekstai")
             result = site_crawl.collect(
                 data,
                 source,
@@ -962,7 +991,8 @@ def lyrics_publish(countries: CountriesArgument) -> None:
     for folder, name in result["missing_inputs"]:
         typer.echo(f"problem: {folder} names the input {name}; it is not in the bucket")
     for folder in result["skipped"]:
-        typer.echo(f"not uploaded: {folder}")
+        suffix = " (local scoring only)" if folder in result.get("local_only", ()) else ""
+        typer.echo(f"not uploaded: {folder}{suffix}")
     typer.echo(
         f"{len(result['uploaded'])} uploaded, {len(result['present'])} in the bucket already, "
         f"{len(result['skipped'])} not uploaded"

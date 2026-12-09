@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 32,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261208T202614Z",
+  "code_commit": "f94193c3c94dcde09440c4ce5ddf034a5d18d84c",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T20:27:43Z",
+  "iso3": "ISL",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The local survey found 12 artists who would enter the roster and 48 candidate songs in thin years. This run uses those newly identified artists. 20 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 84 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 12. 1 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 126,
+  "run_id": "20261208T202615Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 126,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 68,
+    "close": 3,
+    "held": 1695,
+    "held_loose_title": 51,
+    "held_text": 100,
+    "no_title_key": 705,
+    "no_track": 3895,
+    "not_roster": 5045219,
+    "out_of_scope": 139,
+    "same_title": 999,
+    "track_taken": 1
+  },
+  "source": "genius",
+  "started_utc": "2026-12-08T20:26:15Z",
+  "state": "complete"
+}

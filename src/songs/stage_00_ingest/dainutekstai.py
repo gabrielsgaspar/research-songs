@@ -8,7 +8,7 @@ The collector matches nothing: `songs lyrics import-dump` does that.
 
 The collector reads `robots.txt` first and sends no request that it disallows. It
 waits between requests and stops when the site refuses it. A request with no
-answer, a server error or an empty page is sent again after each wait of
+answer or a server error is sent again after each wait of
 `RETRY_WAITS`. A run continues the newest earlier folder when that folder has a
 stop file: the new folder holds the songs of the earlier folder, and the run reads
 only the songs that the earlier folder lacks.
@@ -31,6 +31,7 @@ import duckdb
 
 from songs.common import lyric_sources, manifests, paths, run_records
 from songs.stage_00_ingest.dump_match import name_key
+from songs.stage_00_ingest.site_crawl import request_url
 
 SOURCE = "dainutekstai"
 ROUTE = "live"
@@ -65,6 +66,12 @@ _SONG = re.compile(r"/(r\d+)/[^/]+\.html")
 SONG_LIST, BREADCRUMB, LYRICS = "sarasas", "breadcrumb", "dainostekstas"
 ZONES = (SONG_LIST, BREADCRUMB, LYRICS)
 _DASH = re.compile(r"\s+[-–—]\s+")
+_AI_AGENT = re.compile(
+    r"^\s*user-agent\s*:\s*(?:gptbot|chatgpt-user|oai-searchbot|claudebot|"
+    r"claude-web|anthropic-ai|perplexitybot|google-extended|ccbot|bytespider|"
+    r"cohere-ai|applebot-extended)\b",
+    re.I | re.M,
+)
 
 Fetch = Callable[[str], tuple[int, str]]
 
@@ -77,9 +84,13 @@ class _Stop(Exception):
     """The crawl ends now. The text is the cause."""
 
 
+class _RequestLimit(Exception):
+    """The run has used its request budget."""
+
+
 def http_fetch(url: str) -> tuple[int, str]:
     """Send one GET request. Return the HTTP status and the body. Status 0 means no answer."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             return response.status, response.read().decode("utf-8", errors="replace")
@@ -213,8 +224,15 @@ def parse_song(html: str, url: str) -> tuple[dict | None, str]:
 class _Session:
     """Send the requests of one run: robots first, a wait between requests, a stop on refusal."""
 
-    def __init__(self, fetch: Fetch, sleep: Callable[[float], None], delay: float) -> None:
+    def __init__(
+        self,
+        fetch: Fetch,
+        sleep: Callable[[float], None],
+        delay: float,
+        request_limit: int | None,
+    ) -> None:
         self.fetch, self.sleep, self.delay = fetch, sleep, delay
+        self.request_limit = request_limit
         self.requests = self.errors = self.errors_in_a_row = self.robots_disallowed = 0
         self.retries = 0
         self.robots = RobotFileParser()
@@ -222,29 +240,39 @@ class _Session:
     def _send(self, url: str) -> tuple[int, str]:
         """Send a request, and send it again after each wait while the site gives no page.
 
-        No answer, a server error and an empty page can pass with time. Any other
-        answer is final.
+        No answer and a server error can pass with time. Any HTTP 200 answer is final.
         """
         waits = iter(RETRY_WAITS)
         while True:
+            if self.request_limit is not None and self.requests >= self.request_limit:
+                raise _RequestLimit
             if self.requests:
                 self.sleep(self.delay)
             self.requests += 1
             status, body = self.fetch(url)
-            passing = status == 0 or status >= 500 or (status == 200 and not body.strip())
+            if status == 200 and any(
+                marker in body.lower()
+                for marker in ('id="challenge-form"', "g-recaptcha-response", "cf-chl-")
+            ):
+                raise _Stop("the site returned a CAPTCHA or access challenge")
+            passing = status == 0 or status >= 500
             wait = next(waits, None) if passing else None
             if wait is None:
                 return status, body
+            if self.request_limit is not None and self.requests >= self.request_limit:
+                raise _RequestLimit
             self.retries += 1
             self.sleep(wait)
 
     def read_robots(self) -> None:
         status, body = self._send(BASE + "/robots.txt")
-        if status == 200:
+        if status == 200 and body.strip():
+            if _AI_AGENT.search(body):
+                raise _Stop("robots.txt names an AI crawler")
             self.robots.parse(body.splitlines())
             self.delay = max(self.delay, float(self.robots.crawl_delay(USER_AGENT) or 0))
-        elif status in (401, 403):
-            self.robots.disallow_all = True
+        elif status in STOP_STATUSES:
+            raise _Stop(f"the site answered with HTTP {status} for robots.txt")
         elif 400 <= status < 500:
             self.robots.allow_all = True
         else:
@@ -258,7 +286,7 @@ class _Session:
         status, body = self._send(url)
         if status in STOP_STATUSES:
             raise _Stop(f"the site answered with HTTP {status}")
-        if status != 200 or not body.strip():
+        if status != 200:
             self.errors += 1
             self.errors_in_a_row += 1
             if self.errors_in_a_row >= MAX_ERRORS_IN_A_ROW:
@@ -267,7 +295,7 @@ class _Session:
                 )
             return "", "http_error"
         self.errors_in_a_row = 0
-        return body, ""
+        return (body, "") if body.strip() else ("", "empty_page")
 
 
 def _crawl(
@@ -292,15 +320,17 @@ def _crawl(
         limits["artist_limit"] = artist_limit
         urls = urls[:artist_limit]
     seen = {row["song_url"] for row in rows}
+    songs_attempted = 0
     for artist_url in urls:
         counts["artists"] += 1
         for url in song_urls(session.get(artist_url)[0]):
             if url in seen:
                 continue
-            if song_limit is not None and len(seen) >= song_limit:
+            if song_limit is not None and songs_attempted >= song_limit:
                 limits["song_limit"] = song_limit
                 return
             seen.add(url)
+            songs_attempted += 1
             try:
                 body, problem = session.get(url)
             except _Stop:
@@ -363,6 +393,7 @@ def collect(
     delay: float = MIN_DELAY_SECONDS,
     artist_limit: int | None = None,
     song_limit: int | None = None,
+    request_limit: int | None = None,
     reason: str | None = None,
     fetch: Fetch | None = None,
     sleep: Callable[[float], None] = time.sleep,
@@ -391,7 +422,9 @@ def collect(
             f"{paths.data_relative(data, folder)} exists; raw data is never written over"
         )
     delay = max(delay, MIN_DELAY_SECONDS, source.request_delay_seconds or 0)
-    session = _Session(fetch or http_fetch, sleep, delay)
+    if request_limit is not None and request_limit < 1:
+        raise CollectError("the request limit must be at least 1")
+    session = _Session(fetch or http_fetch, sleep, delay, request_limit)
     # shortcut: the rows stay in memory until the run ends, so a killed process loses them;
     # keep a queue in staging/ when a site has more than about 100,000 songs.
     earlier, rows = _earlier_rows(data)
@@ -415,6 +448,9 @@ def collect(
                 f"The run reached the {name.replace('_', ' ')} of {number}."
                 for name, number in limits.items()
             )
+        except _RequestLimit:
+            limits["request_limit"] = request_limit
+            stopped = f"The run reached the request limit of {request_limit}."
         except _Stop as stop:
             stopped = f"The run stopped: {stop}."
             limits["stopped"] = str(stop)

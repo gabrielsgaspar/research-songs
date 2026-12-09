@@ -6,7 +6,7 @@ import duckdb
 import pandas as pd
 
 from songs.common import manifests, paths, run_records, schemas
-from songs.stage_00_ingest import discogs_roster, dump_match
+from songs.stage_00_ingest import catalog_comparison, discogs_roster, dump_match
 from songs.stage_00_ingest.review_workbooks import artist_id
 
 RUN = "20260101T000000Z"
@@ -424,8 +424,6 @@ def test_the_names_of_a_dump_are_read_once(tmp_path):
 def area_catalog(data: Path, mb: Path) -> None:
     import gzip
 
-    from songs.stage_00_ingest import catalog_comparison
-
     mb.mkdir(parents=True, exist_ok=True)
     pairs = catalog_comparison.codes_file(data)
     pairs.parent.mkdir(parents=True, exist_ok=True)
@@ -485,3 +483,17 @@ def test_musicbrainz_admits_only_a_current_area_and_reuses_a_linked_roster_artis
     assert result.artist_ids["ISL0"] == "linked"
     assert result.variants["northern elm"] == "ISL0"
     assert result.artist_ids[result.variants["fallen light"]] == "local"
+
+
+def test_catalog_origins_require_consistent_ids_and_use_discogs_first(tmp_path):
+    dg, mb = tmp_path / "dg", tmp_path / "mb"
+    area_catalog(tmp_path, mb)
+    write_discogs(
+        dg,
+        [(11, "North Elm", None, "Pop"), (19, "North Wood", "Norwegian singer.", "Pop")],
+        {11: ["Iceland"], 19: ["Norway"] * 5},
+    )
+
+    assert catalog_comparison.artist_origins(
+        tmp_path, dg, mb, {(19, "linked"), (19, "other"), (11, "linked"), (None, "local")}
+    ) == {(19, "other"): "NOR", (11, "linked"): "ISL", (None, "local"): "ISL"}
