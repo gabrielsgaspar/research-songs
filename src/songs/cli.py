@@ -345,6 +345,13 @@ def lyrics_date_held(
             "--catalog-only", help="Use only Discogs track and MusicBrainz recording IDs."
         ),
     ] = False,
+    linked_master_year: Annotated[
+        list[int] | None,
+        typer.Option(
+            "--linked-master-year",
+            help="Use only linked Discogs master dates in these years. Repeat for each year.",
+        ),
+    ] = None,
 ) -> None:
     """Give a year to the songs of a country that have no year.
 
@@ -365,9 +372,14 @@ def lyrics_date_held(
     code = _country(iso3)
     try:
         result = dump_match.date_held_songs(
-            data_root(), code, repeat_reason=reason, recheck=recheck, catalog_only=catalog_only
+            data_root(),
+            code,
+            repeat_reason=reason,
+            recheck=recheck,
+            catalog_only=catalog_only,
+            linked_master_years=set(linked_master_year or ()),
         )
-    except FileNotFoundError as error:
+    except (FileNotFoundError, ValueError) as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
     if result["path"] is None:

@@ -1568,3 +1568,82 @@ def test_a_held_song_with_no_title_gets_the_title_of_the_same_page(tmp_path):
     ).fetchall()
     assert songs == [("s11", "Old Song", 1990), ("s12", None, None)]
     assert "clean/dumps/other/20260102/" in manifests.read_manifest(result["path"]).inputs
+
+
+def test_held_master_dates_require_a_credited_undated_track_and_selected_year(
+    tmp_path, monkeypatch
+):
+    from songs.stage_00_ingest import catalog_comparison
+
+    monkeypatch.setattr(catalog_comparison, "artist_origins", lambda *args: {(11, None): "ISL"})
+    discogs = tmp_path / "discogs"
+    write_discogs(discogs)
+    releases = discogs / "releases.parquet"
+    releases.unlink()
+    with duckdb.connect() as connection:
+        connection.execute(
+            """COPY (SELECT * FROM (VALUES (100, 50, NULL), (200, 50, '1995'),
+            (300, 50, NULL), (900, 50, '1990')) AS t(release_id, master_id, released)) TO ?""",
+            [str(releases)],
+        )
+    data = tmp_path / "data"
+    _, country = make_folders(data)
+    songs = [
+        held("s1", "a1", "Anna Jons", "Sol sol", "h1"),
+        held("s2", "a1", "Anna Jons", "Riverside", "h2"),
+        held("s3", "a1", "Anna Jons", "Other Artist Song", "h3"),
+        held("s4", "a1", "Anna Jons", "Encore", "h4") | {"year": 1998},
+    ]
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    write(schemas.COUNTRY_SONGS, country, songs)
+    (country / schemas.COUNTRY_ARTISTS.file).unlink()
+    write(
+        schemas.COUNTRY_ARTISTS,
+        country,
+        [artist("a1", "Anna Jons") | {"discogs_artist_id": "11"}],
+    )
+    (country / schemas.COUNTRY_LINKS.file).unlink()
+    write(
+        schemas.COUNTRY_LINKS,
+        country,
+        [
+            {
+                "country_iso3": "ISL",
+                "song_id": sid,
+                "artist_id": "a1",
+                "source": "example",
+                "source_song_id": sid,
+                "match_method": "invented",
+                "discogs_release_id": rel,
+                "discogs_track_index": idx,
+                "run_id": RUN,
+            }
+            for sid, rel, idx in (
+                ("s1", "100", "1"),
+                ("s2", "200", "2"),
+                ("s3", "300", "1"),
+                ("s4", "100", "4"),
+            )
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    options = {"countries": tmp_path / "countries"}
+    skipped = dump_match.date_held_songs(
+        data, "ISL", discogs, linked_master_years={1996}, **options
+    )
+    assert skipped["path"] is None
+    result = dump_match.date_held_songs(data, "ISL", discogs, linked_master_years={1997}, **options)
+    assert result["songs_dated"] == 1
+    assert result["rejected"] == {"no_master_date_in_selected_years": 2}
+    with duckdb.connect() as connection:
+        changed = schemas.read_table(schemas.COUNTRY_SONGS, result["path"], connection)
+        assert changed.project("song_id, year, year_source, year_basis").order(
+            "song_id"
+        ).fetchall() == [
+            ("s1", 1997, "discogs", "discogs_master_release"),
+            ("s2", None, None, None),
+            ("s3", None, None, None),
+            ("s4", 1998, None, None),
+        ]

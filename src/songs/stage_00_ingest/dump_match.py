@@ -99,7 +99,7 @@ import duckdb
 import pandas as pd
 
 from songs.common import lyric_hash, manifests, paths, run_records, schemas
-from songs.common.years import is_admissible_year
+from songs.common.years import MAX_SONG_YEAR, MIN_SONG_YEAR, is_admissible_year
 from songs.stage_00_ingest import discogs_roster, review_workbooks
 
 CLASSES = ("held", "same_title", "roster_new", "not_roster")
@@ -462,7 +462,6 @@ def dump_keys(dump: Path) -> Path:
             "ON d.source_artist_id = k.source_artist_id GROUP BY d.source_song_id) "
             f"TO {_quoted(work / 'songs.parquet')}"
         )
-    shutil.rmtree(work / "spill", ignore_errors=True)
     _keep(work, folder)
     return folder
 
@@ -2292,6 +2291,55 @@ def _page(url: object) -> str:
     return re.sub(r"^https?://[^/]+", "", url.lower()).rstrip("/") if isinstance(url, str) else ""
 
 
+def _linked_master_dates(
+    discogs: Path,
+    links: list[tuple],
+    artist_ids: dict[str, int],
+    years: set[int],
+) -> dict[str, dict]:
+    """Return a master date only for an exact, credited track on an undated release."""
+    rows = [
+        (s, int(r), int(t), artist_ids[s])
+        for s, r, t in links
+        if s in artist_ids and str(r).isdigit() and str(t).isdigit()
+    ]
+    if not rows:
+        return {}
+    with duckdb.connect(config={"memory_limit": "4GB", "threads": "2"}) as connection:
+        connection.register(
+            "links",
+            pd.DataFrame(rows, columns=["song_id", "release_id", "track_index", "artist_id"]),
+        )
+
+        def q(table: str) -> str:
+            return _quoted(discogs / f"{table}.parquet")
+
+        found = connection.execute(
+            f"""
+            SELECT l.song_id, l.artist_id, min(m.year) AS year
+            FROM links l
+            LEFT JOIN {q("releases")} r USING (release_id)
+            LEFT JOIN {q("masters")} m USING (master_id)
+            LEFT JOIN {q("release_tracklist")} t USING (release_id, track_index)
+            WHERE t.title IS NOT NULL AND (
+                EXISTS (SELECT 1 FROM {q("release_artists")} a
+                    WHERE a.release_id = l.release_id AND a.artist_id = l.artist_id)
+                OR EXISTS (SELECT 1 FROM {q("release_track_artists")} a
+                    WHERE a.release_id = l.release_id AND a.artist_id = l.artist_id
+                    AND a.track_index = l.track_index))
+            GROUP BY l.song_id, l.artist_id
+            HAVING count(*) FILTER (WHERE try_cast(left(r.released, 4) AS INTEGER)
+                BETWEEN ? AND ?) = 0 AND count(DISTINCT m.master_id) = 1
+                AND min(m.year) IN (SELECT unnest(?::INTEGER[]))
+            """,
+            [MIN_SONG_YEAR, MAX_SONG_YEAR, sorted(years)],
+        ).fetchall()
+    return {
+        s: {"year": y, "discogs_artist_id": str(a), "year_basis": "discogs_master_release"}
+        for s, a, y in found
+    }
+
+
 def date_held_songs(
     data: Path,
     iso3: str,
@@ -2301,6 +2349,7 @@ def date_held_songs(
     repeat_reason: str | None = None,
     recheck: bool = False,
     catalog_only: bool = False,
+    linked_master_years: set[int] | None = None,
 ) -> dict:
     """Give a year to the songs of a country that have no year.
 
@@ -2327,6 +2376,7 @@ def date_held_songs(
     up. When no song gets a year, the command writes no folder and no run record, and `path`
     is None. A second run with the same Discogs folder needs `repeat_reason`.
     With `catalog_only`, a year needs a Discogs track or a MusicBrainz recording.
+    With `linked_master_years`, check only existing Discogs track links in the given master years.
 
     MusicBrainz can have the title under another artist with the name of the roster
     artist (`year_lookup.musicbrainz_recordings`). Such a song gets no year, with the reason
@@ -2337,6 +2387,10 @@ def date_held_songs(
     from songs.stage_00_ingest import year_lookup
 
     paths.check_iso3(iso3)
+    if linked_master_years and (
+        recheck or any(not is_admissible_year(y) for y in linked_master_years)
+    ):
+        raise ValueError("give admissible master years without --recheck")
     earlier = paths.latest_country_songs_dir(data, iso3)
     if earlier is None:
         raise FileNotFoundError(f"no songs folder of {iso3}")
@@ -2371,7 +2425,11 @@ def date_held_songs(
         restored: dict[str, str] = {}
         source_years: dict[str, tuple[int, str]] = {}
         dumps: list[Path] = []
-        for source, group in waiting[waiting["source_song_id"].notna()].groupby("source"):
+        for source, group in (
+            ()
+            if linked_master_years
+            else waiting[waiting["source_song_id"].notna()].groupby("source")
+        ):
             dump = (
                 paths.latest_clean_dump_dir(data, source)
                 if paths.SOURCE.fullmatch(source)
@@ -2440,13 +2498,15 @@ def date_held_songs(
         )
         if name_key(title) and song_id not in linked
     ]
-    matches = match_discogs(candidates, earlier, discogs, iso3, held=True)
+    matches = (
+        [] if linked_master_years else match_discogs(candidates, earlier, discogs, iso3, held=True)
+    )
     chosen = {
         row["source_song_id"]: row
         for row in matches
         if row["discogs_class"] in ADDED and row.get("year")
     }
-    named = discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
+    named = {} if linked_master_years else discogs_ids(earlier.resolve(), discogs, iso3)["by_name"]
     ids = {}
     for song_id, artist_id in zip(waiting["song_id"], waiting["artist_id"], strict=True):
         known_id = roster[artist_id][0]
@@ -2454,7 +2514,26 @@ def date_held_songs(
             known_id = named.get(artist_id, (None,))[0]
         if known_id is not None:
             ids[song_id] = int(known_id)
-    if prior_tracks:
+    if linked_master_years:
+        from songs.stage_00_ingest import catalog_comparison
+
+        chosen = _linked_master_dates(discogs, prior_tracks, ids, linked_master_years)
+        identities = {
+            sid: (ids[sid], roster[aid][2])
+            for sid, aid in zip(waiting["song_id"], waiting["artist_id"], strict=True)
+            if sid in chosen
+        }
+        checked = catalog_comparison.artist_origins(
+            data,
+            discogs,
+            paths.latest_clean_catalog_dir(data, "musicbrainz"),
+            set(identities.values()),
+        )
+        other_country = {
+            sid for sid, identity in identities.items() if checked.get(identity) != iso3
+        }
+        chosen = {sid: row for sid, row in chosen.items() if sid not in other_country}
+    elif prior_tracks:
         available = _discogs_tracks(discogs, sorted({ids[s] for s in linked if s in ids}))
         dates = {
             (artist, str(rel), str(idx)): year
@@ -2478,8 +2557,12 @@ def date_held_songs(
         for s, a in zip(waiting["song_id"], waiting["artist_id"], strict=True)
         if roster[a][2]
     }
-    printed, read, other, recordings = year_lookup.fallback_years(
-        data, left, source_years, with_year, ids, mbids, catalog_only=catalog_only
+    printed, read, other, recordings = (
+        ({}, [], set(), {})
+        if linked_master_years
+        else year_lookup.fallback_years(
+            data, left, source_years, with_year, ids, mbids, catalog_only=catalog_only
+        )
     )
     dumps += [folder for folder in read if folder not in dumps]
     before = {
@@ -2509,6 +2592,11 @@ def date_held_songs(
         }
         | dict.fromkeys(other, "other_artist_of_name")
     )
+    if linked_master_years:
+        reasons = {
+            song_id: "no_master_date_in_selected_years" if song_id in linked else "no_discogs_link"
+            for song_id in waiting["song_id"]
+        } | dict.fromkeys(other_country, "unverified_artist_country")
     rejected = Counter(
         reason
         for song_id, reason in reasons.items()
@@ -2539,7 +2627,11 @@ def date_held_songs(
         )
         # (year, year source, year basis) of each row; a song that lost its year has none.
         new = [
-            (chosen[song_id]["year"], "discogs", "discogs_earliest_release")
+            (
+                chosen[song_id]["year"],
+                "discogs",
+                chosen[song_id].get("year_basis", "discogs_earliest_release"),
+            )
             if song_id in chosen
             else printed.get(song_id, (None, None, None))
             for song_id in dated["song_id"]
@@ -2655,6 +2747,11 @@ def date_held_songs(
             f"the year that their source prints (year_basis {SOURCE_YEAR_BASIS}). "
             f"{len(lost)} songs lost a MusicBrainz year: the lookup gives them none now. "
             "No song was added."
+            + (
+                f" Discogs master dates used only for {sorted(linked_master_years)}."
+                if linked_master_years
+                else ""
+            )
         )
     return {
         "path": out,
