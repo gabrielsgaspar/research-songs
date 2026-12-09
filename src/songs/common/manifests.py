@@ -297,6 +297,21 @@ def _describe(folder: Path, path: Path) -> dict:
     }
 
 
+def _local_only_input(data: Path, item: str) -> bool:
+    from songs.common.lyric_sources import LOCAL_ONLY_NOTE, local_only_sources
+
+    marker = data / item / paths.MANIFEST_NAME
+    if not _is_relative(item) or not marker.is_file():
+        return False
+    entry = json.loads(marker.read_text(encoding="utf-8"))
+    if not isinstance(entry, dict):
+        return False
+    source, notes = entry.get("source"), entry.get("notes")
+    return (isinstance(source, str) and source in local_only_sources()) or (
+        isinstance(notes, str) and notes.startswith(LOCAL_ONLY_NOTE)
+    )
+
+
 def write_manifest(
     data: Path,
     folder: Path,
@@ -327,11 +342,7 @@ def write_manifest(
     from songs.common.lyric_sources import LOCAL_ONLY_NOTE, local_only_sources
 
     inputs = list(inputs)
-    if source in local_only_sources() or any(
-        read_manifest(data / item).local_only
-        for item in inputs
-        if _is_relative(item) and (data / item / paths.MANIFEST_NAME).is_file()
-    ):
+    if source in local_only_sources() or any(_local_only_input(data, item) for item in inputs):
         notes = f"{LOCAL_ONLY_NOTE} {notes}".strip()
     manifest = Manifest(
         kind=kind,
