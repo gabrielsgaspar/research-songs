@@ -295,13 +295,13 @@ name = "Paroles2Chansons"
 kind = "site_archive"
 scope = "languages"
 languages = ["fr"]
-url = ""
+url = "https://paroles2chansons.lemonde.fr"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
-checked = false
-notes = "A site archive exists. The address of the site is not confirmed."
+checked = true
+notes = "A site archive exists."
 
 [[source]]
 id = "lacoccinelle"
@@ -753,6 +753,20 @@ notes = ""
 
 
 # --- Persian, Hebrew and Turkish -----------------------------------------------
+
+[[source]]
+id = "navahang"
+name = "Navahang"
+kind = "site_archive"
+scope = "countries"
+countries = ["IRN"]
+url = "https://www.navahang.com"
+stored_path = "clean/dumps/navahang/"
+routes = ["live", "archive"]
+access = "allowed"
+request_delay_seconds = 0.5
+checked = true
+notes = "The December 2026 archive includes sitemap song pages and linked song pages. The archive keeps Persian credits and the standard dump keeps confirmed Persian artist names as aliases."
 
 [[source]]
 id = "ganjoor"
