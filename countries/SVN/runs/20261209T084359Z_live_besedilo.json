@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261209T084307Z",
+  "code_commit": "80de1b171f05a7624cd217586584cc535edddaae",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-09T08:48:30Z",
+  "iso3": "SVN",
+  "known_gaps": [
+    "The run reached the song limit of 99."
+  ],
+  "limits_hit": {
+    "song_limit": 99
+  },
+  "notes": "First pilot selected missing tracks under verified Slovenian Discogs artist IDs. Selected 99 song URLs. Wrote raw/besedilo/20261209/",
+  "request_delay_seconds": 2,
+  "requests_sent": 100,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261209T084359Z",
+  "schema_version": 2,
+  "song_limit": 99,
+  "songs_accepted": 99,
+  "songs_attempted": 99,
+  "songs_rejected": {},
+  "source": "besedilo",
+  "started_utc": "2026-12-09T08:43:59Z",
+  "state": "complete"
+}
