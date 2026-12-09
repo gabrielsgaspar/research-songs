@@ -56,6 +56,7 @@ SITES = (
     "glatkistan",
     "hopamchuan",
     "hopamviet",
+    "jaimeroos",
     "kapanlagi",
     "kyrgyzaudio",
     "loibaihat",
