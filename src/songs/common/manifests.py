@@ -183,6 +183,13 @@ class Manifest:
     notes: str = ""
     schema_version: int = SCHEMA_VERSION
 
+    @property
+    def local_only(self) -> bool:
+        """Return whether this version contains text restricted to the local disk."""
+        from songs.common.lyric_sources import LOCAL_ONLY_NOTE, local_only_sources
+
+        return self.source in local_only_sources() or self.notes.startswith(LOCAL_ONLY_NOTE)
+
     def problems(self) -> list[str]:
         """Return one line for each rule that the manifest breaks. Empty means it is valid."""
         problems = []
@@ -290,6 +297,21 @@ def _describe(folder: Path, path: Path) -> dict:
     }
 
 
+def _local_only_input(data: Path, item: str) -> bool:
+    from songs.common.lyric_sources import LOCAL_ONLY_NOTE, local_only_sources
+
+    marker = data / item / paths.MANIFEST_NAME
+    if not _is_relative(item) or not marker.is_file():
+        return False
+    entry = json.loads(marker.read_text(encoding="utf-8"))
+    if not isinstance(entry, dict):
+        return False
+    source, notes = entry.get("source"), entry.get("notes")
+    return (isinstance(source, str) and source in local_only_sources()) or (
+        isinstance(notes, str) and notes.startswith(LOCAL_ONLY_NOTE)
+    )
+
+
 def write_manifest(
     data: Path,
     folder: Path,
@@ -317,6 +339,11 @@ def write_manifest(
         raise FileNotFoundError(f"{folder} is not a folder")
     if target.exists():
         raise FileExistsError(f"{target} exists; a version folder is never changed")
+    from songs.common.lyric_sources import LOCAL_ONLY_NOTE, local_only_sources
+
+    inputs = list(inputs)
+    if source in local_only_sources() or any(_local_only_input(data, item) for item in inputs):
+        notes = f"{LOCAL_ONLY_NOTE} {notes}".strip()
     manifest = Manifest(
         kind=kind,
         path=paths.data_relative(data, folder),
@@ -327,7 +354,7 @@ def write_manifest(
         country_iso3=country_iso3,
         source=source,
         run_id=run_id,
-        inputs=list(inputs),
+        inputs=inputs,
         origin=origin,
         counts=dict(counts or {}),
         notes=notes,

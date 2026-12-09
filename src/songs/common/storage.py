@@ -250,6 +250,8 @@ def upload_folder(
     folder = version_folder(folder)
     local = data / folder
     manifest = _local_manifest(data, folder)
+    if manifest.local_only:
+        raise StorageError(f"{folder} is for local scoring only")
     expected = {entry["path"]: entry for entry in manifest.files}
     found = _local_names(local) - {paths.MANIFEST_NAME}
     if found != set(expected):
@@ -504,8 +506,14 @@ def publish(
         if folder in held:
             sent[folder] = False
             return False
+        manifest = _local_manifest(data, folder)
+        if manifest.local_only:
+            result.setdefault("local_only", []).append(folder)
+            result["skipped"].append(folder)
+            sent[folder] = False
+            return False
         ready = True
-        for item in _local_manifest(data, folder).inputs:
+        for item in manifest.inputs:
             name = item.rstrip("/")
             if (data / name / paths.MANIFEST_NAME).is_file():
                 ready = send(name + "/") and ready

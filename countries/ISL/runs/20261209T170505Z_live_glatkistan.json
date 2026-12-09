@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261209T164603Z",
+  "code_commit": "1f7e51adc48b15cc1c1e6e53f7e902271431c9b8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-09T19:08:17Z",
+  "iso3": "ISL",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Local scoring only. Do not upload this version. The verified local pilot found new usable songs. This run checks the remaining catalog-targeted pages already discovered in the public text index. Selected 1465 song URLs. Wrote raw/glatkistan/20261211/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 2892,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261209T170505Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 1465,
+  "songs_rejected": {
+    "http_error": 16,
+    "no_lyrics": 3,
+    "no_song_credit": 110,
+    "no_verified_performer": 1336
+  },
+  "source": "glatkistan",
+  "started_utc": "2026-12-09T17:05:05Z",
+  "state": "complete"
+}

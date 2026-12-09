@@ -1,0 +1,42 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 90,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tkaraoke/20261119/",
+  "campaign_id": "20261126T231803Z",
+  "code_commit": "aca76946c8b0681cab388c245e6b0c48d4edb944",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-08T21:39:58Z",
+  "iso3": "VNM",
+  "known_gaps": [
+    "close: 31 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The current roster has 166 artist identity rows absent from the preceding import. The survey found 283 catalog-linked songs from 1990 to 2019, with 17 in thin years. Required catalog evidence for country and year. 141 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 101 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 7. New roster artists from the MusicBrainz area: 3. 96 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 338,
+  "run_id": "20261208T213914Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 338,
+  "songs_attempted": 62613,
+  "songs_rejected": {
+    "already_linked": 252,
+    "catalog_year_missing": 101,
+    "close": 31,
+    "held": 3815,
+    "held_loose_title": 134,
+    "held_text": 8,
+    "no_track": 16857,
+    "not_roster": 38804,
+    "out_of_scope": 179,
+    "same_title": 1997,
+    "track_taken": 28,
+    "unverified_artist_country": 69
+  },
+  "source": "tkaraoke",
+  "started_utc": "2026-12-08T21:39:14Z",
+  "state": "complete"
+}

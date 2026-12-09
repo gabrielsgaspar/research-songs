@@ -19,7 +19,6 @@ import http.client
 import json
 import os
 import re
-import shutil
 import socket
 import tarfile
 import threading
@@ -46,7 +45,9 @@ ROUTE = "live"
 SOURCES = (
     "aama",
     "afghansonglyrics",
+    "besedilo",
     "gitimala",
+    "glatkistan",
     "hopamviet",
     "kapanlagi",
     "loibaihat",
@@ -240,6 +241,7 @@ class _Session:
                 status, headers, body = self.fetch(url)
             except UnicodeError:
                 return 400, {}, b""
+            self.requests += int(headers.get("X-Redirect-Requests", "0"))
             if headers.get("X-Timeout"):
                 return status, headers, body
             empty = status == 200 and not body.strip()
@@ -738,12 +740,8 @@ def collect(
                 if path:
                     record.notes = f"{record.notes} Wrote {path}".strip()
                 if path and not stopped:
-                    for child in list(staging.iterdir()):
-                        if child.name == "RUNNING":
-                            continue
-                        if child.is_dir():
-                            shutil.rmtree(child, ignore_errors=True)
-                        else:
+                    for child in staging.rglob("*"):
+                        if child.is_file() and child != staging / "RUNNING":
                             child.unlink(missing_ok=True)
     finally:
         _unlock(staging)

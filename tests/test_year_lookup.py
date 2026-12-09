@@ -154,7 +154,8 @@ def test_itunes_stops_at_a_refusal_and_states_it(tmp_path):
     assert not (result["path"] / "NOR.jsonl.gz").exists()
 
 
-def test_a_held_song_takes_the_year_of_the_first_source_that_has_it(tmp_path):
+@pytest.mark.parametrize("catalog_only", [False, True])
+def test_a_held_song_takes_the_year_of_the_first_source_that_has_it(tmp_path, catalog_only):
     data, countries = tmp_path / "data", tmp_path / "countries"
     _, country = make_folders(data)
     other = paths.clean_dump_dir(data, "other", "20260102")
@@ -234,11 +235,16 @@ def test_a_held_song_takes_the_year_of_the_first_source_that_has_it(tmp_path):
     )
     write_discogs(tmp_path / "discogs")
 
-    result = dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", countries=countries)
+    result = dump_match.date_held_songs(
+        data, "ISL", tmp_path / "discogs", countries=countries, catalog_only=catalog_only
+    )
 
-    assert result["songs_dated"] == 5
-    assert result["songs_dated_by_title"] == {"musicbrainz": 2, "itunes": 1}
-    assert (result["songs_dated_by_source_year"], result["links"]) == (1, 3)
+    assert result["songs_dated"] == (3 if catalog_only else 5)
+    expected_sources = {"musicbrainz": 2}
+    if not catalog_only:
+        expected_sources["itunes"] = 1
+    assert result["songs_dated_by_title"] == expected_sources
+    assert (result["songs_dated_by_source_year"], result["links"]) == (int(not catalog_only), 3)
     songs = duckdb.sql(
         f"SELECT song_id, year, year_source, year_basis "
         f"FROM '{(result['path'] / 'songs.parquet').as_posix()}' WHERE song_id LIKE 's%' ORDER BY 1"
@@ -247,14 +253,17 @@ def test_a_held_song_takes_the_year_of_the_first_source_that_has_it(tmp_path):
         # MusicBrainz comes before the year that the source prints.
         ("s1", 1975, "musicbrainz", "artist_title_match"),
         # The year that the source prints comes before iTunes.
-        ("s2", 1992, "other", "source_printed_unverified"),
-        ("s3", 2001, "itunes", "artist_title_match"),
+        ("s2", None, None, None)
+        if catalog_only
+        else ("s2", 1992, "other", "source_printed_unverified"),
+        ("s3", None, None, None) if catalog_only else ("s3", 2001, "itunes", "artist_title_match"),
         # A song with a Discogs track that has no year keeps its link.
         ("s4", 1969, "musicbrainz", "artist_title_match"),
         ("s5", 1997, "discogs", "discogs_earliest_release"),
     ]
     inputs = manifests.read_manifest(result["path"]).inputs
-    assert {"clean/catalog/musicbrainz/20260103/", "raw/itunes/20260105/"} <= set(inputs)
+    assert "clean/catalog/musicbrainz/20260103/" in inputs
+    assert ("raw/itunes/20260105/" in inputs) is not catalog_only
 
 
 def test_a_recheck_takes_back_the_year_of_a_song_of_another_artist(tmp_path):

@@ -191,11 +191,15 @@ Use Discogs first for each of three decisions.
 
 Use `--discogs-only` for a dump import that must use Discogs alone. The roster check also reads the current area of MusicBrainz entrants. It reports unresolved areas separately. For text copies, the strongest verified link wins after the shared eligibility checks. A Discogs track ranks first, a verified MusicBrainz recording ranks second, and a source-only link ranks last. [Decision 0018](../docs/decisions/0018-discogs-first-musicbrainz-second.md)
 
+Use `--verified-catalog` for a dump import that needs a confirmed artist country and a catalog year on every new song.
+
 The estimate of 2026-11-30 (`songs.stage_00_ingest.dump_match.survey`, read only): BRA 9,905 songs from `letras`, TUR 2,255 from `lrclib` and 1,065 from `genius`, IDN 1,265 and 467, NGA 285 and 100. Most of them are from 2010 or later. Rule 4 left out 1 of 1,072 songs in a test with TUR and `genius`. The language of the text is an independent check: in TUR with `genius`, 92% of the 1,070 songs that the rule adds are in Turkish, against 51% of the 5,496 other songs with no track. In IDN with `genius`, 70% of the 469 songs are in Indonesian or Malay and 29% in English, against 3% and 73% of the 15,316 other songs.
 
 ### A year for songs that the country holds
 
 A song from the old pipeline can have no year, and a song with no year enters no panel. `uv run songs lyrics date-held <ISO3>` gives a year to such songs. It writes a new songs folder and one run record with the route `held_title`. It adds no song and removes no song.
+
+Use `--catalog-only` to take years from linked Discogs tracks and MusicBrainz recordings only.
 
 A song takes the year of the first source in this list that has it. The columns `year_source` and `year_basis` of the song state the source.
 
@@ -208,6 +212,8 @@ A song takes the year of the first source in this list that has it. The columns 
 | 5 | A song of the same artist and title in the kept iTunes answers: the earliest release date. Only for an artist that iTunes dates well | `itunes` | `artist_title_match` | See below |
 
 The agreement was measured on 2026-11-30 (sources 2, 3 and 5) and on 2026-11-29 (source 4), on the songs that have a Discogs year and a year of the source. A song with a Discogs link whose track has no year takes part in sources 2 to 5 and keeps its link. The sources `todotango` and `zemereshet` print the year of composition (`dump_match.COMPOSITION_YEAR_SOURCES`), so source 4 does not read them. Every analysis reads these years as it reads a Discogs year. An analysis that needs sure years can leave out the songs with the `year_basis` `source_printed_unverified` or `artist_title_match`.
+
+**Musicdel page publication date.** The saved page gives the date of publication on the site. On 2026-12-09, the test compared it with 514 catalog-linked song dates in Iran. Ten dates were within 1 year and 16 were within 2 years. This date is outside the release-year source order.
 
 A song from the old pipeline can also have no title, and a song with no title gets no year from sources 1, 2, 3 and 5. The command takes the title from the newest dump of the source of the song: the dump row with the same `source_song_id`. Some dumps keep other ids than the old pipeline did (`letras`, `fnanen`, `musica`, `parolesnet`). For them the dump row of the same page counts: the same path of `song_url` and the same name key of the artist. On 2026-11-30, 53,951 songs had no year and no title, and the page gave a title to 6,984 of them (`letras` 3,463, `fnanen` 3,073, `musica` 216, `parolesnet` 212). For 2,277 of 5,740 `letras` pages the artist of the page had another name key than the roster artist: such a song gets no title.
 
@@ -268,18 +274,18 @@ One round of `lrclib`, `genius` and the local dumps, with the rules of pull requ
 
 ## Collect a lyric site
 
-A site with no dump on this disk is collected first. One collector exists, for `dainutekstai` (LTU). Only a person starts it, because it sends requests to the site:
+A site with no dump on this disk is collected first. Only a person starts the `dainutekstai` (LTU) collector:
 
 ```bash
-uv run songs lyrics collect dainutekstai LTU
+uv run songs lyrics collect dainutekstai LTU --request-limit 200
 ```
 
 What the command does:
 
 - It reads `robots.txt` first. It sends no request that `robots.txt` disallows, and it counts each page that it skips.
 - It waits 2 seconds or more between requests. `--delay` gives a longer wait. The delay of the source file and the crawl delay of `robots.txt` apply when they are longer.
-- It sends a request again when the site gives no answer, a server error or an empty page. It waits 1 minute, then 5 minutes, then 15 minutes before each new try. It stops at HTTP 401, 403 or 429, and after 3 pages in a row that still fail.
-- `--artist-limit` and `--song-limit` make a short first run.
+- It retries a request when the site gives no answer or a server error. It waits 1 minute, then 5 minutes, then 15 minutes before the retries. A blank HTTP 200 page counts as `empty_page` and gets one request. It stops at HTTP 401, 403 or 429, a CAPTCHA, and after 3 pages in a row that still fail.
+- `--artist-limit` and `--song-limit` bound new work. `--request-limit` counts all requests, including robots, indexes and retries.
 - It writes `raw/dainutekstai/<YYYYMMDD>/` in the data folder: one lyric table and a manifest. It never writes over a folder, so a second run on the same day is refused.
 - It writes one run record with the route `live`: the delay, the limits, the pages requested, the songs written, and the songs left out by reason. `rows_added` is 0, because the command adds no song to the country.
 - A run that ends early keeps its songs. Its folder has a file `STOP`, so the dump is marked as incomplete.

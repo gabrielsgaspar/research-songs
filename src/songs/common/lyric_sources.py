@@ -14,6 +14,7 @@ import tomllib
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 from songs.common.paths import ISO3, SOURCE, resolve_project_root
 
@@ -36,7 +37,8 @@ ACCESS_MEANING = {
     "unknown": "Not confirmed. Confirm before a run sends requests",
 }
 REQUIRED = ("id", "name", "kind", "scope", "url", "stored_path", "routes", "access", "checked")
-OPTIONAL = ("languages", "countries", "request_delay_seconds", "notes")
+OPTIONAL = ("languages", "countries", "request_delay_seconds", "notes", "local_only")
+LOCAL_ONLY_NOTE = "Local scoring only. Do not upload this version."
 LANGUAGE = re.compile(r"[a-z]{2}")
 
 
@@ -57,6 +59,7 @@ class LyricSource:
     countries: tuple[str, ...] = ()
     request_delay_seconds: float | None = None
     notes: str = ""
+    local_only: bool = False
 
 
 def load_language_countries(root: Path | None = None) -> dict[str, tuple[str, tuple[str, ...]]]:
@@ -129,18 +132,13 @@ def load_lyric_sources(root: Path | None = None) -> list[LyricSource]:
             problems.append(f"{name}: stored_path is a path under the data folder")
         if not str(block["name"]).strip():
             problems.append(f"{name}: name must not be empty")
-        sources.append(
-            LyricSource(
-                **{
-                    **block,
-                    **{
-                        key: tuple(block[key])
-                        for key in ("routes", "languages", "countries")
-                        if key in block
-                    },
-                }
-            )
-        )
+        if not isinstance(block.get("local_only", False), bool):
+            problems.append(f"{name}: local_only must be true or false")
+        values: dict[str, Any] = dict(block)
+        for key in ("routes", "languages", "countries"):
+            if key in block:
+                values[key] = tuple(block[key])
+        sources.append(LyricSource(**values))
     ids = [source.id for source in sources]
     problems += [
         f"{name}: id appears twice" for name in sorted({i for i in ids if ids.count(i) > 1})
@@ -154,6 +152,12 @@ def load_lyric_sources(root: Path | None = None) -> list[LyricSource]:
 def source_ids(root: Path | None = None) -> frozenset[str]:
     """Return the ids that a run record may name."""
     return frozenset(source.id for source in load_lyric_sources(root))
+
+
+@cache
+def local_only_sources() -> frozenset[str]:
+    """Return the IDs of sources whose text stays on the local disk."""
+    return frozenset(source.id for source in load_lyric_sources() if source.local_only)
 
 
 def countries_of(

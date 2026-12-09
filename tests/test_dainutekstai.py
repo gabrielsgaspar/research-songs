@@ -224,9 +224,9 @@ def test_no_robots_answer_stops_the_run_before_any_page(run, tmp_path):
     assert result["state"] == "partial"
 
 
-def test_an_empty_page_is_asked_again_and_a_missing_page_is_not(run, tmp_path):
-    answers = {song_url("r1"): [(200, " "), (0, ""), (200, song_page("r1"))]}
-    pages = fake_site(**{song_url("r3"): (404, "")})
+def test_empty_and_missing_pages_do_not_retry_but_a_timeout_does(tmp_path):
+    answers = {song_url("r3"): [(0, ""), (404, "")]}
+    pages = fake_site(**{song_url("r1"): (200, " ")})
     asked = []
 
     def fetch(url):
@@ -237,16 +237,56 @@ def test_an_empty_page_is_asked_again_and_a_missing_page_is_not(run, tmp_path):
         tmp_path / "data", "LTU", fetch=fetch, sleep=lambda _: None, countries=tmp_path / "c"
     )
 
-    assert (asked.count(song_url("r1")), asked.count(song_url("r3"))) == (3, 1)
-    assert (result["retries"], result["state"]) == (2, "complete")
-    assert result["songs_left_out"]["http_error"] == 1
+    assert (asked.count(song_url("r1")), asked.count(song_url("r3"))) == (1, 2)
+    assert (result["retries"], result["state"]) == (1, "complete")
+    assert result["songs_left_out"] == {"empty_page": 1, "http_error": 1, "no_lyrics": 1}
+
+
+def test_blank_200_pages_do_not_stop_later_songs(run):
+    pages = fake_site(**{song_url(key): (200, " ") for key in ("r1", "r2")})
+    result, asked, waits = run(pages)
+    assert song_url("r3") in asked
+    assert result["songs_written"] == 1
+    assert result["songs_left_out"] == {"empty_page": 2}
+    assert result["retries"] == 0
+    assert max(waits) == site.MIN_DELAY_SECONDS
+
+
+@pytest.mark.parametrize("status,body", [(200, ""), (429, "")])
+def test_unreadable_or_rate_limited_robots_stops_before_discovery(run, status, body):
+    result, asked, _ = run(fake_site(**{f"{BASE}/robots.txt": (status, body)}))
+    assert asked == [f"{BASE}/robots.txt"]
+    assert result["state"] == "partial"
+
+
+def test_request_limit_includes_robots_and_index_requests(run, tmp_path):
+    result, asked, _ = run(request_limit=5)
+    assert len(asked) == result["requests_sent"] == 5
+    assert result["songs_written"] == 1
+    assert record_of(tmp_path).limits_hit == {"request_limit": 5}
+
+
+def test_a_named_ai_crawler_prevents_discovery(run):
+    body = "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n"
+    result, asked, _ = run(fake_site(**{f"{BASE}/robots.txt": (200, body)}))
+    assert asked == [f"{BASE}/robots.txt"]
+    assert result["state"] == "partial"
+
+
+def test_a_captcha_stops_before_any_later_song(run):
+    result, asked, _ = run(
+        fake_site(**{song_url("r1"): (200, '<form id="challenge-form"></form>')})
+    )
+    assert asked[-1] == song_url("r1")
+    assert result["state"] == "partial"
+    assert result["retries"] == 0
 
 
 def test_a_run_continues_the_folder_of_a_run_that_stopped(run, tmp_path, monkeypatch):
     ids = iter(f"2026010{day}T000000Z" for day in (1, 2, 3))
     monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
     first, _, _ = run(fake_site(**{song_url("r3"): (403, "")}), day="20260101")
-    result, asked, _ = run(day="20260102")
+    result, asked, _ = run(day="20260102", song_limit=2)
 
     # The songs of the earlier folder are not asked again, and the new folder holds them.
     read = [url for url in asked if "/r" in url and "robots" not in url]

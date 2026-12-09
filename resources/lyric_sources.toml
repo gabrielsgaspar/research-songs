@@ -201,10 +201,9 @@ languages = ["es"]
 url = "https://www.buenamusica.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = ""
+notes = "Checked 2026-12-09. The terms at https://www.buenamusica.com/terminos require prior written permission for systematic collection."
 
 [[source]]
 id = "todotango"
@@ -440,10 +439,9 @@ countries = ["CIV", "CMR", "COD", "ERI", "GHA", "KEN", "MLI", "NGA", "SEN", "TZA
 url = "https://afrikalyrics.com"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = "A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others."
+notes = "A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others. Checked 2026-12-09. https://afrikalyrics.com/robots.txt blocks AI crawlers."
 
 [[source]]
 id = "ethiozeima"
@@ -1764,7 +1762,8 @@ routes = ["live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 2.0
 checked = true
-notes = "Text from this source is for local scoring only."
+local_only = true
+notes = "Checked 2026-12-09. The public about page and text index list no bulk access grant or prohibition. The project registry permits public requests at 2 s intervals. Text from this source is for local scoring only. Keep raw, clean, and country versions with this text on disk."
 
 [[source]]
 id = "guitarparty"
@@ -1817,10 +1816,9 @@ countries = ["CYP", "GRC"]
 url = "https://stixoi.info"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
-access = "allowed"
-request_delay_seconds = 1.0
+access = "blocked"
 checked = true
-notes = "A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek."
+notes = "A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek. Checked 2026-12-09. The terms at https://stixoi.info/oroi prohibit bulk scraping, and https://stixoi.info/robots.txt blocks AI crawlers."
 
 [[source]]
 id = "tekstowo"
@@ -2111,13 +2109,13 @@ name = "Besedilo.si"
 kind = "live_site"
 scope = "countries"
 countries = ["SVN"]
-url = "https://www.besedilo.si"
+url = "https://besedilo.si"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-09. The site policy at https://besedilo.si/o-meni says the credited authors retain their rights. The robots file at https://besedilo.si/robots.txt allows public song pages."
 
 [[source]]
 id = "slolyrics"
@@ -2157,9 +2155,9 @@ url = "https://www.dainutekstai.lt"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Human-started collection only. Offline review on 2026-12-09 found that blank HTTP 200 pages triggered retries. Keep the first collector run to at most 200 requests."
 
 [[source]]
 id = "dainuzodziai"
@@ -2430,3 +2428,59 @@ routes = ["archive"]
 access = "unknown"
 checked = false
 notes = "A site archive dated 2026-09-13 exists. The address of the site is not confirmed."
+
+[[source]]
+id = "songs_lt"
+name = "Songs.lt"
+kind = "live_site"
+scope = "countries"
+countries = ["LTU"]
+url = "https://songs.lt"
+stored_path = ""
+routes = ["live"]
+access = "unknown"
+request_delay_seconds = 2.0
+checked = true
+notes = "Checked 2026-12-09. Robots allows public paths. The site reserves lyric rights for the creators and performers. No public terms authorizing automated collection were found in the footer or sitemap."
+
+[[source]]
+id = "besedilo_akordi"
+name = "Besedilo-akordi"
+kind = "live_site"
+scope = "countries"
+countries = ["SVN"]
+url = "https://www.besedilo-akordi.si"
+stored_path = ""
+routes = ["live"]
+access = "unknown"
+request_delay_seconds = 2.0
+checked = true
+notes = "Checked 2026-12-09. Robots allows public pages and excludes admin. No public collection terms were found on the site index."
+
+[[source]]
+id = "lyric_si"
+name = "Lyric.si"
+kind = "live_site"
+scope = "countries"
+countries = ["SVN"]
+url = "https://lyric.si"
+stored_path = ""
+routes = ["live"]
+access = "unknown"
+request_delay_seconds = 2.0
+checked = true
+notes = "Checked 2026-12-09. Robots allows public pages. No public collection terms appeared on the site index or in the sitemap."
+
+[[source]]
+id = "dziesmas_online"
+name = "Dziesmas.online"
+kind = "live_site"
+scope = "countries"
+countries = ["LVA"]
+url = "https://dziesmas.online"
+stored_path = ""
+routes = ["live"]
+access = "unknown"
+request_delay_seconds = 2.0
+checked = true
+notes = "Checked 2026-12-09. Robots excludes login and admin. The public site states an educational use purpose. No public collection terms were found in the index or sitemap."
