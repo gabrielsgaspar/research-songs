@@ -295,13 +295,13 @@ name = "Paroles2Chansons"
 kind = "site_archive"
 scope = "languages"
 languages = ["fr"]
-url = ""
+url = "https://paroles2chansons.lemonde.fr"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
-checked = false
-notes = "A site archive exists. The address of the site is not confirmed."
+checked = true
+notes = "A site archive exists."
 
 [[source]]
 id = "lacoccinelle"
