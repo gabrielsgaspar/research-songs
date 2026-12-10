@@ -49,6 +49,7 @@ class _Original(HTMLParser):
         self.line: list[str] = []
         self.lines: list[str] = []
         self.translated = False
+        self.unmarked_text = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "div":
@@ -75,6 +76,8 @@ class _Original(HTMLParser):
                 self.line.append(data)
             elif self.tag == "em" and data.strip():
                 self.translated = True
+            elif data.strip():
+                self.unmarked_text = True
 
     def handle_endtag(self, tag: str) -> None:
         if tag == self.tag:
@@ -107,6 +110,11 @@ def parse_song(markup: str, url: str) -> tuple[dict | None, list[tuple[str, str]
         return None, [], "no_artist"
     original = _Original()
     original.feed(markup)
-    if not original.translated:
+    monolingual = (
+        bool(re.match(r"<h1\b[^>]*>\s*Paroles de la chanson\s*«", heading[0], re.I))
+        and not original.unmarked_text
+        and sum(bool(line) for line in original.lines) >= 2
+    )
+    if not (original.translated or monolingual):
         return None, [], "unverified_original"
     return song_row(sys.modules[__name__], url, _text(heading[1]), credits, original.lines)
