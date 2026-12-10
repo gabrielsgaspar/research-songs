@@ -26,7 +26,7 @@ TITLE_KINDS = ()
 _PATH = re.compile(r"/lyric/(\d+)/(\d+)/([^/]+)/([^/]+)\.html")
 _ARTIST = re.compile(r"/artist/lyrics/(\d+)/([^/]+)\.html")
 _BODY = re.compile(
-    r"<article\b[^>]*>\s*<h1\b[^>]*>(.*?)</h1>\s*<div>(.*?)</div>\s*"
+    r"<article\b[^>]*>\s*<h1\b[^>]*>(.*?)</h1>\s*(?:<p class=\x22uk-article-meta\x22>.*?</p>\s*)?<div>(.*?)</div>\s*"
     r'<div\b[^>]*class="uk-card\b',
     re.S | re.I,
 )
@@ -36,6 +36,12 @@ _LINK = re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', re.I | re.S)
 
 def ARTIST_URL(artist: str) -> str:
     return f"{BASE}/artist/lyrics/{artist}.html"
+
+
+def crawl_section(url: str) -> str:
+    path = site_path(BASE, url) or ""
+    song = _PATH.fullmatch(path)
+    return f"artist/{song[1]}" if song else path
 
 
 def song_id(url: str) -> str | None:

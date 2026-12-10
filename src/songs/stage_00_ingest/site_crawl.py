@@ -622,7 +622,11 @@ def collect(
                     url = queue.popleft()
                     if url in seen:
                         continue
-                    section = next((part for part in urlsplit(url).path.split("/") if part), "")
+                    section = (
+                        site.crawl_section(url)
+                        if hasattr(site, "crawl_section")
+                        else next((part for part in urlsplit(url).path.split("/") if part), "")
+                    )
                     if section in skip_prefixes:
                         counts["section_timeout"] += 1
                         seen.add(url)
