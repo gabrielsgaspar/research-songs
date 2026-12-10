@@ -26,7 +26,8 @@ TITLE_KINDS = ()
 _PATH = re.compile(r"/lyric/(\d+)/(\d+)/([^/]+)/([^/]+)\.html")
 _ARTIST = re.compile(r"/artist/lyrics/(\d+)/([^/]+)\.html")
 _BODY = re.compile(
-    r"<article\b[^>]*>\s*<h1\b[^>]*>(.*?)</h1>\s*(?:<p class=\x22uk-article-meta\x22>.*?</p>\s*)?<div>(.*?)</div>\s*"
+    r"<article\b[^>]*>\s*<h1\b[^>]*>(.*?)</h1>\s*"
+    r'(?:<p class="uk-article-meta">.*?</p>\s*)?<div>(.*?)</div>\s*'
     r'<div\b[^>]*class="uk-card\b',
     re.S | re.I,
 )
