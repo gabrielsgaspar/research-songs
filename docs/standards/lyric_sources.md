@@ -238,7 +238,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | --- | --- |
 | AFG | `afghanlyric`, `afghansonglyrics`, `mustext` |
 | AGO | `letras` |
-| AND | `catorze` |
+| AND | `catorze`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | ARE | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ARG | `buenamusica`, `letras`, `musica`, `todotango` |
 | ARM | `armlyric`, `geniusru`, `tekstpesni`, `textpesenok` |
@@ -254,6 +254,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | BHR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | BHS | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | BIH | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| BLM | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | BLR | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
 | BOL | `buenamusica`, `letras`, `musica` |
 | BRA | `letras` |
@@ -276,9 +277,9 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | CZE | `karaoketexty`, `supermusic` |
 | DEU | `deutscheslied`, `lieder_net`, `songtexte` |
 | DJI | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| DMA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
+| DMA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
 | DOM | `buenamusica`, `letras`, `mangulina`, `musica` |
-| DZA | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| DZA | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | ECU | `buenamusica`, `letras`, `musica` |
 | EGY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ERI | `afrikalyrics`, `tewle` |
@@ -291,11 +292,13 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | GEO | `geniusru`, `geolyrics`, `georgianlyrics`, `tekstpesni`, `textpesenok` |
 | GHA | `afrikalyrics` |
 | GIN | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| GLP | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | GNB | `letras` |
-| GNQ | `buenamusica`, `letras`, `musica` |
+| GNQ | `buenamusica`, `lacoccinelle`, `letras`, `musica`, `paroles2chansons`, `parolesnet` |
 | GRC | `local_file`, `stixoi` |
 | GRD | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | GTM | `buenamusica`, `letras`, `musica` |
+| GUF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | GUY | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | HKG | `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mulanci`, `qqmusic` |
 | HND | `buenamusica`, `letras`, `musica` |
@@ -319,15 +322,16 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | KNA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | KOR | `bugs`, `genie`, `kpoplyrics`, `lyricscokr` |
 | KWT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| LBN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| LBN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | LBY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| LCA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
+| LCA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
 | LKA | `lankawebsites`, `lyricslk` |
 | LTU | `dainutekstai`, `dainuzodziai`, `geniusru`, `songs_lt`, `tekstpesni`, `textpesenok` |
 | LUX | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | LVA | `dziesmas_online`, `geniusru`, `tekstpesni`, `textpesenok` |
 | MAC | `kugou`, `lyricsasia`, `mulanci`, `qqmusic` |
-| MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| MAF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | MCO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | MDA | `geniusru`, `sergiudo`, `tekstpesni`, `textpesenok` |
 | MDG | `lacoccinelle`, `paroles2chansons`, `parolesnet`, `tononkira` |
@@ -337,8 +341,12 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | MMR | `musiburma` |
 | MNE | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | MOZ | `letras` |
-| MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
+| MTQ | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| MUS | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | MYS | `kapanlagi`, `nlb_sg` |
+| MYT | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| NCL | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | NER | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | NGA | `afrikalyrics`, `ninejalyrics`, `tooxclusive` |
 | NIC | `buenamusica`, `letras`, `musica` |
@@ -353,7 +361,9 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | PRT | `letras` |
 | PRY | `buenamusica`, `letras`, `musica` |
 | PSE | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| PYF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | QAT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| REU | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | ROU | `versurius` |
 | RUS | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
 | RWA | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
@@ -362,11 +372,13 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | SEN | `afrikalyrics`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | SGP | `nlb_sg` |
 | SLV | `buenamusica`, `letras`, `musica` |
+| SPM | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | SRB | `cuspajz`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | STP | `letras` |
 | SUR | `songteksten` |
 | SVK | `karaoketexty`, `supermusic`, `zoznam_hudba` |
 | SVN | `besedilo`, `besedilo_akordi`, `cuspajz`, `lyric_si`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| SYC | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | SYR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | TCD | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | TGO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
@@ -375,7 +387,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | TKM | `geniusru`, `tekstpesni`, `textpesenok`, `uzmatn`, `uztext` |
 | TLS | `letras` |
 | TTO | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
-| TUN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `lyricstn`, `songnu`, `tarab_hf` |
+| TUN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `lyricstn`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | TUR | `alternatifim`, `repertukul`, `sarkisozum`, `turkish_folk_kaggle` |
 | TWN | `kugeci`, `kugou`, `lyricsasia`, `mulanci`, `pmdb_taipei`, `qqmusic` |
 | TZA | `afrikalyrics`, `bongolyrics` |
@@ -387,6 +399,8 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | VCT | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | VEN | `buenamusica`, `letras`, `musica` |
 | VNM | `amnhacmiennam`, `hopamchuan`, `hopamviet`, `loibaihat`, `lyricsvn`, `lyricvn`, `nhac_vn`, `nhaccuatui`, `tkaraoke` |
+| VUT | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| WLF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | YEM | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ZAF | `kasilyrics` |
 | ZMB | `zedlyric` |
@@ -400,7 +414,7 @@ A working table: the countries where a source in that language is worth a run. I
 | ar | Arabic | ARE, BHR, DZA, EGY, IRQ, JOR, KWT, LBN, LBY, MAR, MRT, OMN, PSE, QAT, SAU, SDN, SYR, TUN, YEM |
 | de | German | AUT, CHE, DEU |
 | es | Spanish | ARG, BOL, CHL, COL, CRI, CUB, DOM, ECU, ESP, GNQ, GTM, HND, MEX, NIC, PAN, PER, PRI, PRY, SLV, URY, VEN |
-| fr | French | BDI, BEL, BEN, BFA, CAF, CAN, CHE, CIV, CMR, COD, COG, COM, DJI, FRA, GAB, GIN, HTI, LUX, MCO, MDG, MLI, NER, RWA, SEN, TCD, TGO |
+| fr | French | AND, BDI, BEL, BEN, BFA, BLM, CAF, CAN, CHE, CIV, CMR, COD, COG, COM, DJI, DMA, DZA, FRA, GAB, GIN, GLP, GNQ, GUF, HTI, LBN, LCA, LUX, MAF, MAR, MCO, MDG, MLI, MRT, MTQ, MUS, MYT, NCL, NER, PYF, REU, RWA, SEN, SPM, SYC, TCD, TGO, TUN, VUT, WLF |
 | nl | Dutch | BEL, NLD, SUR |
 | pt | Portuguese | AGO, BRA, CPV, GNB, MOZ, PRT, STP, TLS |
 | ru | Russian | BLR, KAZ, KGZ, RUS |
