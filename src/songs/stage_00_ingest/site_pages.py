@@ -67,6 +67,7 @@ SITES = (
     "parolesnet",
     "pesmarica",
     "pesninet",
+    "solfegebohio",
     "tekstpesnionline",
     "textpesenok",
 )
