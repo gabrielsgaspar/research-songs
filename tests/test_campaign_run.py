@@ -266,6 +266,17 @@ def test_the_report_totals_equal_the_manifests_and_the_decades_sum_to_them(folde
         report(data, "ISL", "20200101T000000Z", countries=countries)
 
 
+def test_report_keeps_the_country_snapshot_after_a_raw_crawl(folders):
+    data, countries = folders
+    campaigns.open_campaign("ISL", "Collect saved pages.", songs_before=2, countries=countries)
+    with run_records.record_run("ISL", "live", "musica", countries=countries) as record:
+        record.rows_added = 0
+        record.songs_accepted = 1
+    text = report(data, "ISL", countries=countries)
+    assert f"- Songs after: 2 songs (`lyrics/ISL/songs/{RUN}/`)" in text
+    assert cells(text, "musica")[1:6] == ["live", "complete", "not recorded", "1", "0"]
+
+
 def test_the_wait_ends_when_the_second_of_the_run_id_is_over(monkeypatch):
     ids = iter(["20260101T000000Z", "20260101T000000Z", "20260101T000001Z"])
     naps = []
