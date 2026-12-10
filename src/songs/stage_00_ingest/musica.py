@@ -4,7 +4,7 @@ import re
 import sys
 from urllib.parse import urljoin
 
-from songs.stage_00_ingest.site_pages import Element, page_tree, song_row
+from songs.stage_00_ingest.site_pages import Element, page_tree, song_row, verse_text
 
 SOURCE = "musica"
 BASE = "https://www.musica.com"
@@ -35,14 +35,6 @@ def is_artist_page(url: str) -> bool:
     return bool(re.fullmatch(re.escape(BASE) + r"/letras\.asp\?letras=\d+(?:&orden=alf)?", url))
 
 
-def _verse(node: Element) -> str:
-    return "".join(
-        child if isinstance(child, str) else "\n" if child.tag == "br" else _verse(child)
-        for child in node.children
-        if isinstance(child, str) or child.tag not in {"script", "style"}
-    )
-
-
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]], str]:
     tree = page_tree(html)
     heading = tree.find("h1")
@@ -69,5 +61,5 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]],
     paragraphs = [e for e in block.children if isinstance(e, Element) and e.tag == "p"]
     if paragraphs and paragraphs[0].find("strong") and paragraphs[0].text() == title:
         paragraphs.pop(0)
-    lines = "\n\n".join(_verse(p) for p in paragraphs).splitlines()
+    lines = "\n\n".join(verse_text(p) for p in paragraphs).splitlines()
     return song_row(sys.modules[__name__], url, title, [(match[1], artist)], lines)

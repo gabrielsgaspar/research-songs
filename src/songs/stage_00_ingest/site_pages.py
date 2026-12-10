@@ -59,6 +59,7 @@ SITES = (
     "jaimeroos",
     "kapanlagi",
     "kyrgyzaudio",
+    "letras",
     "loibaihat",
     "lyricslk",
     "matinder",
@@ -296,6 +297,15 @@ class Element:
             elif child.tag not in _HIDDEN_TEXT and not (leave_out and leave_out(child)):
                 stack.append(iter(child.children))
         return " ".join(" ".join(pieces).split())
+
+
+def verse_text(node: Element) -> str:
+    """Return the inline text with one newline for each line break."""
+    return "".join(
+        child if isinstance(child, str) else "\n" if child.tag == "br" else verse_text(child)
+        for child in node.children
+        if isinstance(child, str) or child.tag not in {"script", "style"}
+    )
 
 
 class _Tree(HTMLParser):
