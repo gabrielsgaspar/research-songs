@@ -29,6 +29,18 @@ def make(**changes) -> RunRecord:
     return RunRecord(**{**values, **changes})
 
 
+def test_failed_review_of_existing_fields_does_not_add_hand_collected_songs():
+    review = make(
+        route="manual_review",
+        source="genius",
+        state="failed",
+        bulk_file="raw/reviewed_corrections/20260131/corrections.jsonl",
+    )
+    assert review.rows_added is None and review.corrects_existing_songs
+    review.rows_added = 1
+    assert not review.corrects_existing_songs
+
+
 def test_a_record_round_trips_and_is_write_once(tmp_path):
     record = make(request_delay_seconds=0.25, artist_limit=100, rows_added=42, known_gaps=["x"])
     path = run_records.write_run_record(record, tmp_path)
