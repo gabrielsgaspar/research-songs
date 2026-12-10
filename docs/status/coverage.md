@@ -95,7 +95,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [HKG](../../countries/HKG/) | 16 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, kugeci, lrclib, old_pipeline, text_copies | 35872 |
 | [HND](../../countries/HND/) | 12 | 2026-12-01 | drop_copies, dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 388 |
 | [HRV](../../countries/HRV/) | 38 | 2026-12-03 | drop_copies, dump_name, held_title, manual_review, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, review_workbook, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies | 28108 |
-| [HTI](../../countries/HTI/) | 17 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lacoccinelle, lrclib, old_pipeline, text_copies, wikimizik | 2174 |
+| [HTI](../../countries/HTI/) | 18 | 2026-12-10 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lacoccinelle, lrclib, old_pipeline, text_copies, wikimizik | 2191 |
 | [HUN](../../countries/HUN/) | 15 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 27657 |
 | [IDN](../../countries/IDN/) | 17 | 2026-12-04 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, kapanlagi, lrclib, old_pipeline, text_copies | 26989 |
 | [IND](../../countries/IND/) | 19 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, giitaayan, gitimala, held_songs, lrclib, old_pipeline, text_copies | 58858 |
