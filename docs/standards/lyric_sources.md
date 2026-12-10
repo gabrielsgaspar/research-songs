@@ -77,7 +77,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `altkia` | [Altkia](https://altkia.com) | Languages: Arabic | archive | unknown | - | yes | - |
 | `arabiclyrics_net` | [ArabicLyrics.net](http://arabiclyrics.net) | Countries: EGY, LBN, SYR | archive | unknown | - | yes | Titles and names are in Latin letters. On 2026-11-27 a survey gave 26 songs for LBN and 8 for SYR. |
 | `aghanilyrics` | [Aghani Lyrics](https://aghanilyrics.com) | Languages: Arabic | archive | unknown | - | yes | The dump holds songs of artists of the whole Arab world, not only of the Maghreb. On 2026-11-27 a survey gave 484 songs for 13 countries outside DZA, MAR and TUN; most are in LBN (164) and EGY (149). |
-| `lyricstn` | [LyricsTN](https://lyricstn.tn) | Countries: TUN | archive | unknown | - | yes | - |
+| `lyricstn` | [LyricsTN](https://lyricstn.tn) | Countries: TUN | archive | blocked | - | yes | The site terms restrict copying and redistribution. Use the existing archive. See https://www.lyricstn.tn/p/terms-and-conditions.html. |
 | `navahang` | [Navahang](https://www.navahang.com) | Countries: IRN | live, archive | allowed, 0.5 s between requests | `clean/dumps/navahang/` | yes | The December 2026 archive includes sitemap song pages and linked song pages. The archive keeps Persian credits and the standard dump keeps confirmed Persian artist names as aliases. |
 | `mustext` | [Mustext](https://mustext.net) | Countries: AFG, IRN, TJK | archive | unknown | - | yes | On 2026-11-27 the site gave no answer. |
 | `ritmahang` | [Ritm Ahang](https://ritmahang.com) | Countries: IRN | archive | unknown | - | yes | - |
