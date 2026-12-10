@@ -170,7 +170,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [PRI](../../countries/PRI/) | 28 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 35468 |
 | [PRK](../../countries/PRK/) | 5 | 2026-12-05 | dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline | 58 |
 | [PRT](../../countries/PRT/) | 22 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, old_pipeline, text_copies | 36110 |
-| [PRY](../../countries/PRY/) | 13 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 720 |
+| [PRY](../../countries/PRY/) | 20 | 2026-12-10 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 790 |
 | [PSE](../../countries/PSE/) | 4 | 2026-11-30 | drop_copies, dump_name, old_layout | lrclib, old_pipeline, text_copies | 1319 |
 | [QAT](../../countries/QAT/) | 6 | 2026-11-30 | drop_copies, dump_name, held_title, old_layout | aghanilyrics, held_songs, lrclib, old_pipeline, text_copies | 521 |
 | [REU](../../countries/REU/) | 6 | 2026-11-28 | dump_name, old_layout | genius, lrclib, old_pipeline | 65 |
