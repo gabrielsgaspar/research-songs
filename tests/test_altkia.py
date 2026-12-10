@@ -14,3 +14,14 @@ def test_archive_reader_uses_the_lyric_section_only():
     assert row["lyrics"] == "Invented line one\nInvented line two"
     assert not altkia.song_id(altkia.BASE + "/lyrics/page/2/")
     assert not altkia.song_id("https://example.org/lyrics-fixture/")
+
+
+def test_old_article_ends_lyrics_at_the_credit_heading():
+    markup = (
+        "<title>كلمات اغنية Sample لـ Sample artist</title>"
+        "<h2>كلمات Sample</h2><p>An invented line</p>"
+        "<h3>Information</h3><p>Producer details</p></article>"
+    )
+    row, credits, reason = altkia.parse_song(markup, altkia.BASE + "/lyrics-sample/")
+    assert row and not reason and credits == [(None, "Sample artist")]
+    assert row["lyrics"] == "An invented line"
