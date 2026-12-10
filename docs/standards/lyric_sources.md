@@ -129,7 +129,6 @@ A run record may name only a source on this page. To use a new source, add its e
 | `mediastar` | [MediaStar](https://mediastar.kz) | Countries: KAZ | archive | unknown | - | yes | A database of Kazakh songs. A site archive dated 2026-11-16 exists (raw/mediastar/20261116/, 3974 pages). The page reader wrote the clean dump clean/dumps/mediastar/20261125/ (2087 songs). The site gives 75 songs the performer "Жасанды интеллект" (artificial intelligence). |
 | `uztext` | Uztext | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
 | `uzmatn` | Uzmatn | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
-| `appleofmyeye` | [AppleOfMyEye](https://www.appleofmyeye.com.tw) | All countries | archive, dump_name | unknown | `clean/dumps/appleofmyeye/20261120/` | yes | The clean archive contains performer credits and song URLs for artists from multiple countries. |
 | `lyricsmy` | [Lyrics.my](https://www.lyrics.my) | All countries | archive, dump_name | unknown | `clean/dumps/lyricsmy/20261124/` | yes | The clean archive contains performer credits and song URLs for artists from multiple countries. |
 
 ## Kind: manual
@@ -234,7 +233,7 @@ A run record may name only a source on this page. To use a new source, add its e
 
 ## Sources by country
 
-These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`, `appleofmyeye`, `lyricsmy`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
+These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`, `lyricsmy`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
 
 | Country | Sources |
 | --- | --- |

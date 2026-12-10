@@ -2486,18 +2486,6 @@ checked = true
 notes = "Checked 2026-12-09. Robots excludes login and admin. The public site states an educational use purpose. No public collection terms were found in the index or sitemap."
 
 [[source]]
-id = "appleofmyeye"
-name = "AppleOfMyEye"
-kind = "site_archive"
-scope = "global"
-url = "https://www.appleofmyeye.com.tw"
-stored_path = "clean/dumps/appleofmyeye/20261120/"
-routes = ["archive", "dump_name"]
-access = "unknown"
-checked = true
-notes = "The clean archive contains performer credits and song URLs for artists from multiple countries."
-
-[[source]]
 id = "lyricsmy"
 name = "Lyrics.my"
 kind = "site_archive"
