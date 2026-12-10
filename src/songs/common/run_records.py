@@ -99,10 +99,10 @@ class RunRecord:
 
     @property
     def corrects_existing_songs(self) -> bool:
-        """Identify a review manifest applied to existing rows with no new songs."""
+        """Identify a correction of existing songs, including a failed attempt."""
         return (
             self.route == "manual_review"
-            and self.rows_added == 0
+            and (self.rows_added == 0 or (self.state == "failed" and self.rows_added is None))
             and (self.bulk_file or "").startswith("raw/reviewed_corrections/")
         )
 
