@@ -22,7 +22,8 @@ def test_metadata_and_artist_sections():
     html = (
         f'<a href="{site.BASE}/artist/lyrics/3/sample.html">Sample</a>'
         '<article><h1>Sample - Song</h1><p class="uk-article-meta">Editor</p>'
-        '<div>Invented line</div><div class="uk-card">Publisher</div></article>'
+        '<div>Invented line</div><p class="uk-article-meta">Credit: <a>Editor</a></p>'
+        '<div class="uk-card">Publisher</div></article>'
     )
     row, _, _ = site.parse_song(html, url)
     assert row and row["lyrics"] == "Invented line"
