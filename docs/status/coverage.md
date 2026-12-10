@@ -207,7 +207,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [TLS](../../countries/TLS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 2 |
 | [TON](../../countries/TON/) | 4 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 17 |
 | [TTO](../../countries/TTO/) | 10 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 2128 |
-| [TUN](../../countries/TUN/) | 9 | 2026-11-30 | drop_copies, dump_name, old_layout | aama, aghanilyrics, genius, lrclib, old_pipeline, tarab_hf, text_copies | 1654 |
+| [TUN](../../countries/TUN/) | 20 | 2026-12-10 | drop_copies, dump_name, manual_review, old_layout | aama, aghanilyrics, fnanen, genius, lacoccinelle, lrclib, lyricstn, old_pipeline, paroles2chansons, parolesnet, review_workbook, tarab_hf, text_copies | 1812 |
 | [TUR](../../countries/TUR/) | 26 | 2026-12-04 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, repertukul, sarkisozum, text_copies | 53589 |
 | [TWN](../../countries/TWN/) | 17 | 2026-12-03 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, kugeci, lrclib, old_pipeline, text_copies | 65631 |
 | [TZA](../../countries/TZA/) | 8 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 3576 |
