@@ -61,6 +61,7 @@ SITES = (
     "kyrgyzaudio",
     "lacoccinelle",
     "loibaihat",
+    "lyricsaz",
     "lyricslk",
     "matinder",
     "mediastar",

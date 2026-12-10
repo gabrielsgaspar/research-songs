@@ -348,12 +348,12 @@ notes = "The country is inferred."
 [[source]]
 id = "lyricsaz"
 name = "Lyrics.az"
-kind = "live_site"
+kind = "site_archive"
 scope = "countries"
 countries = ["ATG", "BHS", "BRB", "CIV", "CMR", "COD", "DMA", "GRD", "GUY", "JAM", "KNA", "LCA", "TTO", "VCT"]
 url = "https://lyrics.az"
-stored_path = ""
-routes = ["live", "roster_update", "recover"]
+stored_path = "clean/dumps/lyricsaz/"
+routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 0.75
 checked = false
