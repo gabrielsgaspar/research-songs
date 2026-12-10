@@ -183,7 +183,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [SGP](../../countries/SGP/) | 14 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 2710 |
 | [SHN](../../countries/SHN/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [SLE](../../countries/SLE/) | 2 | 2026-11-21 | old_layout | old_pipeline | 78 |
-| [SLV](../../countries/SLV/) | 12 | 2026-11-30 | drop_copies, dump_name, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 579 |
+| [SLV](../../countries/SLV/) | 16 | 2026-12-10 | drop_copies, dump_name, live, old_layout | genius, letras, lrclib, musica, old_pipeline, text_copies | 597 |
 | [SMR](../../countries/SMR/) | 2 | 2026-11-21 | old_layout | old_pipeline | 90 |
 | [SOM](../../countries/SOM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 41 |
 | [SRB](../../countries/SRB/) | 42 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies | 49970 |
