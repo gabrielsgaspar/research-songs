@@ -59,6 +59,7 @@ SITES = (
     "hopamviet",
     "kapanlagi",
     "kyrgyzaudio",
+    "lacoccinelle",
     "loibaihat",
     "lyricslk",
     "matinder",
