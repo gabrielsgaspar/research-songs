@@ -69,6 +69,7 @@ SITES = (
     "pesmarica",
     "pesninet",
     "solfegebohio",
+    "songteksten",
     "tekstpesnionline",
     "textpesenok",
 )

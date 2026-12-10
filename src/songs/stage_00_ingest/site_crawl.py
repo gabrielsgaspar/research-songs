@@ -57,6 +57,7 @@ SOURCES = (
     "parolesnet",
     "pesninet",
     "solfegebohio",
+    "songteksten",
     "tekstpesnionline",
 )
 PAGE_CAP = 5_000
