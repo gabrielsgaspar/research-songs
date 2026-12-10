@@ -1,0 +1,34 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T000545Z",
+  "code_commit": "f2c4754958779dea07fc52ba632d93e16f4ef570",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T02:28:31Z",
+  "iso3": "PRI",
+  "known_gaps": [
+    "1 pages timed out and 0 later pages in those sections were skipped"
+  ],
+  "limits_hit": {},
+  "notes": "Additional artist listings from normalized catalog names or MusicBrainz IDs have song pages missing from both the clean dump and the earlier list. Retry any previously timed-out page. Reuse staged receipts if packing was interrupted. Selected 86 song URLs. Wrote raw/musica/20261225/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 79,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T020233Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 5,
+  "songs_attempted": 74,
+  "songs_rejected": {
+    "http_error": 2,
+    "no_artist": 7,
+    "timeout": 1,
+    "translation": 60
+  },
+  "source": "musica",
+  "started_utc": "2026-12-10T02:02:33Z",
+  "state": "complete"
+}
