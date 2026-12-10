@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/jaimeroos/20261209/",
+  "campaign_id": "20261209T234200Z",
+  "code_commit": "2f3d272243e35192ae5ad74a4abfecefd2040d25",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-09T23:45:33Z",
+  "iso3": "URY",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Required catalog evidence for country and year. 60 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 60,
+  "run_id": "20261209T234202Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 60,
+  "songs_attempted": 146,
+  "songs_rejected": {
+    "already_linked": 1,
+    "held_loose_title": 6,
+    "held_text": 10,
+    "same_title": 69
+  },
+  "source": "jaimeroos",
+  "started_utc": "2026-12-09T23:42:02Z",
+  "state": "complete"
+}
