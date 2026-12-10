@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/kugeci/20261127/",
+  "campaign_id": "20261210T082043Z",
+  "code_commit": "bf9490ab1dca8083c213a604aea2ff6234a24abe",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T09:39:12Z",
+  "iso3": "SEN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Survey of 20261127 against 20261210T093631Z found 1 previously missing recordings with verified artist, track and year. Required catalog evidence for country and year. 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261210T093821Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 257618,
+  "songs_rejected": {
+    "no_artist_key": 2,
+    "no_title_key": 64,
+    "no_track": 4,
+    "not_roster": 257514,
+    "out_of_scope": 33
+  },
+  "source": "kugeci",
+  "started_utc": "2026-12-10T09:38:21Z",
+  "state": "complete"
+}
