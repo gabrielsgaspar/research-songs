@@ -182,15 +182,15 @@ notes = "A site archive exists. The site also holds songs in other languages; th
 id = "musica"
 name = "Musica.com"
 kind = "site_archive"
-scope = "languages"
-languages = ["es"]
+scope = "countries"
+countries = ["AND", "ARG", "BDI", "BEL", "BEN", "BFA", "BOL", "CAN", "CHE", "CHL", "CIV", "CMR", "COD", "COG", "COL", "COM", "CRI", "CUB", "DOM", "DZA", "ECU", "ESP", "FRA", "GIN", "GLP", "GNQ", "GTM", "GUF", "HND", "HTI", "LBN", "LCA", "LUX", "MAR", "MCO", "MDG", "MEX", "MLI", "MTQ", "MUS", "NCL", "NIC", "PAN", "PER", "PRI", "PRY", "PYF", "REU", "RWA", "SEN", "SLV", "SPM", "SYC", "TGO", "TUN", "URY", "VEN"]
 url = "https://www.musica.com"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
 checked = true
-notes = "A site archive dated 2026-10-18 exists."
+notes = "The archive serves Spanish-speaking countries. Artist and title matches in the December 2026 archive and the two catalogs also confirm coverage outside that group."
 
 [[source]]
 id = "buenamusica"
@@ -350,7 +350,7 @@ id = "lyricsaz"
 name = "Lyrics.az"
 kind = "live_site"
 scope = "countries"
-countries = ["ATG", "BHS", "BRB", "DMA", "GRD", "GUY", "JAM", "KNA", "LCA", "TTO", "VCT"]
+countries = ["ATG", "BHS", "BRB", "CIV", "CMR", "COD", "DMA", "GRD", "GUY", "JAM", "KNA", "LCA", "TTO", "VCT"]
 url = "https://lyrics.az"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
