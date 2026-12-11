@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 52,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/paroles2chansons/20261210/",
+  "campaign_id": "20261210T090211Z",
+  "code_commit": "bf9490ab1dca8083c213a604aea2ff6234a24abe",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T09:34:33Z",
+  "iso3": "BEL",
+  "known_gaps": [
+    "close: 5 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "Survey of 20261210 against 20261210T093136Z found 334 previously missing recordings with verified artist, track and year. Required catalog evidence for country and year. 210 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 45 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 1. New roster artists from the MusicBrainz area: 15. 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 334,
+  "run_id": "20261210T093334Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 334,
+  "songs_attempted": 360709,
+  "songs_rejected": {
+    "already_linked": 79,
+    "catalog_year_missing": 1,
+    "close": 5,
+    "held": 1474,
+    "held_loose_title": 191,
+    "held_text": 88,
+    "no_title_key": 15,
+    "no_track": 4540,
+    "not_roster": 351967,
+    "same_title": 1984,
+    "short_lyrics": 12,
+    "track_taken": 5,
+    "unverified_artist_country": 14
+  },
+  "source": "paroles2chansons",
+  "started_utc": "2026-12-10T09:33:34Z",
+  "state": "complete"
+}

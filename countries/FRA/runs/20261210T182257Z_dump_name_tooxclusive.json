@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/tooxclusive/20261121/",
+  "campaign_id": "20261210T091558Z",
+  "code_commit": "dd6b49c3768ca971721eb0dcafee88f042bedbf4",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T18:24:07Z",
+  "iso3": "FRA",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Survey of 20261121 against 20261210T182026Z found 1 previously missing recordings with verified artist, track and year. Required catalog evidence for country and year. 1 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261210T182257Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 2839,
+  "songs_rejected": {
+    "artist_other_country": 2,
+    "no_track": 74,
+    "not_roster": 2750,
+    "same_title": 12
+  },
+  "source": "tooxclusive",
+  "started_utc": "2026-12-10T18:22:57Z",
+  "state": "complete"
+}

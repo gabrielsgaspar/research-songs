@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T084757Z",
+  "code_commit": "8962a1cd6e3dcfbbb581ecc8aff88f58403a5881",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T08:51:28Z",
+  "iso3": "HTI",
+  "known_gaps": [
+    "2 pages timed out and 31 later pages in those sections were skipped"
+  ],
+  "limits_hit": {},
+  "notes": "The public song index lists original Haitian lyric pages. No GCS clean dump of this source existed at survey start. Selected 50 song URLs. Wrote raw/solfegebohio/20261210/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 20,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T084757Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 17,
+  "songs_attempted": 17,
+  "songs_rejected": {
+    "section_timeout": 31,
+    "timeout": 2
+  },
+  "source": "solfegebohio",
+  "started_utc": "2026-12-10T08:47:57Z",
+  "state": "complete"
+}
