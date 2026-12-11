@@ -57,15 +57,18 @@ SITES = (
     "glatkistan",
     "hopamchuan",
     "hopamviet",
+    "jaimeroos",
     "kapanlagi",
     "kyrgyzaudio",
     "lacoccinelle",
+    "letras",
     "loibaihat",
     "lyricsaz",
     "lyricslk",
     "matinder",
     "mediastar",
     "musiburma",
+    "musica",
     "paroles2chansons",
     "parolesnet",
     "pesmarica",
@@ -301,6 +304,15 @@ class Element:
         return " ".join(" ".join(pieces).split())
 
 
+def verse_text(node: Element) -> str:
+    """Return the inline text with one newline for each line break."""
+    return "".join(
+        child if isinstance(child, str) else "\n" if child.tag == "br" else verse_text(child)
+        for child in node.children
+        if isinstance(child, str) or child.tag not in {"script", "style"}
+    )
+
+
 class _Tree(HTMLParser):
     """Build the elements of a page.
 
@@ -400,32 +412,38 @@ def _content_type(receipt: dict) -> str | None:
 
 
 def read_pages(
-    folder: Path, site: ModuleType, parse_song: ParseSong | None = None
+    folders: Sequence[Path], site: ModuleType, parse_song: ParseSong | None = None
 ) -> tuple[list[dict], list[tuple], Counter]:
-    """Read every part of a packed folder. Return the rows, the credits and the counts."""
-    parts = sorted(folder.glob("pages-*.tar.gz"))
-    if not parts:
-        raise ParseError(f"{folder.name} has no pages-*.tar.gz parts")
-    receipts: dict[str, dict] = {}
+    """Read the packed folders in order and keep the first page for each song."""
     rows: dict[str, dict] = {}
     credits: list[tuple] = []
     counts: Counter = Counter()
-    for part in parts:
-        with tarfile.open(part, mode="r|gz", encoding="utf-8") as tar:
-            for member in tar:
-                kind, key = _member_kind(member.name)
-                if not member.isfile() or not kind:
-                    continue
-                data = tar.extractfile(member).read()
-                if member.name.endswith(".gz"):
-                    data = gzip.decompress(data)
-                if kind == "receipts":
-                    receipts[key] = json.loads(data.decode("utf-8"))
-                    continue
-                counts["pages_in"] += 1
-                reason = _one_page(site, receipts.pop(key, None), data, rows, credits, parse_song)
-                counts[reason or "songs_out"] += 1
-    counts["receipts_without_page"] = len(receipts)
+    for folder in folders:
+        parts = sorted(folder.glob("pages-*.tar.gz"))
+        if not parts:
+            raise ParseError(f"{folder.name} has no pages-*.tar.gz parts")
+        receipts: dict[str, dict] = {}
+        for part in parts:
+            with tarfile.open(part, mode="r|gz", encoding="utf-8") as tar:
+                for member in tar:
+                    kind, key = _member_kind(member.name)
+                    if not member.isfile() or not kind:
+                        continue
+                    stream = tar.extractfile(member)
+                    if stream is None:
+                        raise ParseError(f"cannot read {member.name} in {part.name}")
+                    data = stream.read()
+                    if member.name.endswith(".gz"):
+                        data = gzip.decompress(data)
+                    if kind == "receipts":
+                        receipts[key] = json.loads(data.decode("utf-8"))
+                        continue
+                    counts["pages_in"] += 1
+                    reason = _one_page(
+                        site, receipts.pop(key, None), data, rows, credits, parse_song
+                    )
+                    counts[reason or "songs_out"] += 1
+        counts["receipts_without_page"] += len(receipts)
     return list(rows.values()), credits, counts
 
 
@@ -465,17 +483,19 @@ def _one_page(
     return ""
 
 
-def parse_folder(data: Path, source: str, raw_input: str, *, day: str | None = None) -> dict:
+def parse_folder(
+    data: Path, source: str, raw_input: str, *, day: str | None = None, also: Sequence[str] = ()
+) -> dict:
     """Parse a packed folder and write the new raw folder of the same source. Return the counts.
 
     `raw_input` is `raw/<source>/<YYYYMMDD>/`, relative to the data folder. The new
     folder has the date of today in UTC, or `day`.
     """
     site = site_module(source)
-    raw_input = check_raw_input(raw_input)
-    source_folder = data / raw_input
-    if not raw_input.startswith(f"raw/{source}/") or not source_folder.is_dir():
-        raise ParseError(f"no folder raw/{source}/<YYYYMMDD>/ at {raw_input}")
+    inputs = list(dict.fromkeys(check_raw_input(item) for item in (raw_input, *also)))
+    for item in inputs:
+        if not item.startswith(f"raw/{source}/") or not (data / item).is_dir():
+            raise ParseError(f"no folder raw/{source}/<YYYYMMDD>/ at {item}")
     folder = paths.raw_dir(data, source, day or datetime.now(UTC).strftime("%Y%m%d"))
     if folder.exists():
         raise FileExistsError(
@@ -484,7 +504,7 @@ def parse_folder(data: Path, source: str, raw_input: str, *, day: str | None = N
     parser, catalog_inputs = (
         site.prepare_parser(data) if hasattr(site, "prepare_parser") else (None, [])
     )
-    rows, credits, counts = read_pages(source_folder, site, parser)
+    rows, credits, counts = read_pages([data / item for item in inputs], site, parser)
     if not rows:
         raise ParseError(f"{raw_input} gave no song")
     folder.mkdir(parents=True)
@@ -512,10 +532,9 @@ def parse_folder(data: Path, source: str, raw_input: str, *, day: str | None = N
         folder,
         "raw",
         source=source,
-        inputs=[paths.data_relative(data, source_folder), *catalog_inputs],
+        inputs=[*inputs, *catalog_inputs],
         origin={"url": site.BASE, "retrieved_utc": None, "license": None},
         counts=report,
-        notes=f"Parsed from the saved pages of {paths.data_relative(data, source_folder)} "
-        f"at {run_records.utc_now()}.",
+        notes=f"Parsed from the saved pages of {', '.join(inputs)} at {run_records.utc_now()}.",
     )
     return {"path": paths.data_relative(data, folder), **report}

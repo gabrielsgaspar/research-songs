@@ -357,6 +357,7 @@ def build_dump(
     family: str | None = None,
     day: str | None = None,
     incomplete: bool = False,
+    extend: bool = False,
 ) -> dict:
     """Read one old dump and write the uniform folder. Return the row counts.
 
@@ -376,6 +377,10 @@ def build_dump(
     if (out / paths.MANIFEST_NAME).exists() or (out / schemas.DUMP_SONGS.file).exists():
         raise DumpError(f"{paths.data_relative(data, out)} already exists")
 
+    previous = paths.latest_clean_dump_dir(data, source) if extend else None
+    if extend and (previous is None or previous.name >= day):
+        raise DumpError("extending a dump requires a complete earlier version")
+
     lyric = _lyric_file(folder, source)
     incomplete = incomplete or _crawl_is_incomplete(folder)
     with tempfile.TemporaryDirectory(prefix="songs-dump-") as temp:
@@ -384,7 +389,16 @@ def build_dump(
         connection.execute("SET temp_directory = ?", [temp])
         try:
             result = _build(
-                connection, source, folder, lyric, data, out, raw_input, family, incomplete
+                connection,
+                source,
+                folder,
+                lyric,
+                data,
+                out,
+                raw_input,
+                family,
+                incomplete,
+                previous,
             )
         finally:
             connection.close()
@@ -418,7 +432,7 @@ def _skipped(source: str, reason: str, **extra: object) -> dict:
 
 
 def _build(
-    connection, source, folder, lyric, data, out, raw_input, family_name, incomplete
+    connection, source, folder, lyric, data, out, raw_input, family_name, incomplete, previous
 ) -> dict:
     columns = set(_columns(connection, lyric))
     found = detect_family(columns)
@@ -485,12 +499,31 @@ def _build(
             not_lyrics_kinds=not_lyrics_kinds,
             credits_not_performer=credits_skipped,
         )
+    songs = connection.table("songs_out")
+    artists = connection.table("artists_out")
+    inputs = [raw_input]
+    if previous is not None:
+        old_songs = schemas.read_table(schemas.DUMP_SONGS, previous, connection)
+        old_artists = schemas.read_table(schemas.DUMP_ARTIST_NAMES, previous, connection)
+        new_songs = songs.join(old_songs.project("source_song_id"), "source_song_id", how="anti")
+        new_count = new_songs.aggregate("count(distinct source_song_id)").fetchall()[0][0]
+        prior_count = old_songs.aggregate("count(distinct source_song_id)").fetchall()[0][0]
+        overlap = kept_songs - new_count
+        if overlap:
+            dropped["previously_held"] = overlap
+        songs = old_songs.union(new_songs)
+        artists = old_artists.union(
+            artists.join(old_artists, list(schemas.DUMP_ARTIST_NAMES.key), how="anti")
+        )
+        rows_in += prior_count
+        kept_songs = prior_count + new_count
+        rows_out = songs.aggregate("count(*)").fetchall()[0][0]
+        artists_out = artists.aggregate("count(*)").fetchall()[0][0]
+        inputs.insert(0, paths.data_relative(data, previous))
     out.mkdir(parents=True, exist_ok=True)
     try:
-        schemas.write_table(schemas.DUMP_SONGS, connection.sql("SELECT * FROM songs_out"), out)
-        schemas.write_table(
-            schemas.DUMP_ARTIST_NAMES, connection.sql("SELECT * FROM artists_out"), out
-        )
+        schemas.write_table(schemas.DUMP_SONGS, songs, out)
+        schemas.write_table(schemas.DUMP_ARTIST_NAMES, artists, out)
     except ValueError as error:
         raise DumpError(str(error)) from error
     notes = [f"Format family: {family.name}."]
@@ -503,7 +536,7 @@ def _build(
         "rows_dropped": rows_in - kept_songs,
         "artists_out": artists_out,
     }
-    for reason in DROP_REASONS:
+    for reason in (*DROP_REASONS, "previously_held"):
         if dropped.get(reason):
             counts[f"dropped_{reason}"] = dropped[reason]
     for kind, count in not_lyrics_kinds.items():
@@ -515,7 +548,7 @@ def _build(
         out,
         "clean_dump",
         source=source,
-        inputs=[raw_input],
+        inputs=inputs,
         counts=counts,
         notes=" ".join(notes),
     )

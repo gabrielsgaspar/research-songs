@@ -236,8 +236,8 @@ def report(
     """Return the report of one campaign as Markdown. The default is the last campaign.
 
     "Before" is the newest complete songs folder that is older than the campaign,
-    and "after" is the folder of the last complete run of the campaign. A campaign
-    with no complete run has the same folder for both. `years` adds one line for
+    and "after" is the folder of its last complete run that wrote country songs.
+    A campaign that collected only raw pages has the same folder for both. `years` adds one line for
     that range of years, both ends included. The report holds counts only: no lyric
     text, no artist name and no path outside the data folder.
     """
@@ -263,7 +263,7 @@ def report(
     if not earlier:
         raise FileNotFoundError(f"no songs folder of {iso3} is older than the campaign")
     before = earlier[-1]
-    complete = [record for record in runs if record.state == "complete"]
+    complete = [r for r in runs if r.state == "complete" and r.route in SONGS_FOLDER_ROUTES]
     after = paths.country_songs_dir(data, iso3, complete[-1].run_id) if complete else before
     if not (after / paths.MANIFEST_NAME).is_file():
         raise FileNotFoundError(f"{paths.data_relative(data, after)} is not on this disk")

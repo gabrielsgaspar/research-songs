@@ -6,12 +6,14 @@ name and every lyric line is invented. No test reads real data or the network.
 
 import gzip
 import json
+import shutil
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote
 
 import pytest
 
+from songs.common import manifests
 from songs.common import tar_parts as t
 from songs.stage_00_ingest import (
     dumps,
@@ -217,3 +219,19 @@ def test_a_folder_of_gzipped_responses_in_day_folders_parses(tmp_path):
         "geolyrics", data / result["path"], result["path"], data, day="20261126"
     )
     assert built["songs_out"] == 1
+
+    second = folder.with_name("20261117")
+    shutil.copytree(folder, second)
+    combined = site_pages.parse_folder(
+        data,
+        "geolyrics",
+        "raw/geolyrics/20261116/",
+        day="20261127",
+        also=["raw/geolyrics/20261117/"],
+    )
+    assert combined["pages_in"] == 6
+    assert (
+        combined["songs_out"] == combined["credits_out"] == combined["left_out_duplicate_url"] == 1
+    )
+    manifest = manifests.read_manifest(data / combined["path"])
+    assert list(manifest.inputs) == ["raw/geolyrics/20261116/", "raw/geolyrics/20261117/"]
