@@ -1,15 +1,19 @@
 {
  "figure": "songs_and_population",
- "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its population in 2010 (persons). Both axes have a log scale. The line is a least-squares fit of log songs on log population. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261206; United Nations, World Population Prospects (2024, medium variant). Sample: 202 countries, 1900 to 2026, 4,954,869 songs, of which 7,899 entered by exception. Left out, no region (1): REU. Left out, no population in 2010 (4): CSK, DDR, SUN, YUG. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
- "source": "analysis release 20261206; United Nations, World Population Prospects (2024, medium variant)",
+ "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its population in 2010 (persons). Both axes have a log scale. The line is a least-squares fit of log songs on log population. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261212; United Nations, World Population Prospects (2024, medium variant). Sample: 203 countries, 1900 to 2026, 4,922,245 songs, of which 7,907 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. Left out, no population in 2010 (4): CSK, DDR, SUN, YUG. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
+ "source": "analysis release 20261212; United Nations, World Population Prospects (2024, medium variant)",
  "sample": {
-  "countries": 202,
+  "countries": 203,
   "first_year": 1900,
   "last_year": 2026,
-  "songs": 4954869,
-  "by_exception": 7899,
+  "songs": 4922245,
+  "by_exception": 7907,
   "left_out": {
    "no region": [
+    "GUF",
+    "MAF",
+    "MYT",
+    "PYF",
     "REU"
    ],
    "no population in 2010": [
@@ -42,7 +46,7 @@
     "country_iso3": "AGO",
     "region_name": "Sub-Saharan Africa",
     "population_total": 23294825.0,
-    "songs": 1315
+    "songs": 1314
    },
    {
     "country_iso3": "AIA",
@@ -60,7 +64,7 @@
     "country_iso3": "AND",
     "region_name": "Europe & Central Asia",
     "population_total": 80706.0,
-    "songs": 76
+    "songs": 84
    },
    {
     "country_iso3": "ARE",
@@ -72,13 +76,13 @@
     "country_iso3": "ARG",
     "region_name": "Latin America & Caribbean",
     "population_total": 41288694.0,
-    "songs": 72592
+    "songs": 74931
    },
    {
     "country_iso3": "ARM",
     "region_name": "Europe & Central Asia",
     "population_total": 2931078.0,
-    "songs": 417
+    "songs": 406
    },
    {
     "country_iso3": "ATG",
@@ -90,61 +94,61 @@
     "country_iso3": "AUS",
     "region_name": "East Asia & Pacific",
     "population_total": 22141580.0,
-    "songs": 87850
+    "songs": 87062
    },
    {
     "country_iso3": "AUT",
     "region_name": "Europe & Central Asia",
     "population_total": 8365092.000000001,
-    "songs": 22936
+    "songs": 22569
    },
    {
     "country_iso3": "AZE",
     "region_name": "Europe & Central Asia",
     "population_total": 9146850.0,
-    "songs": 1351
+    "songs": 1223
    },
    {
     "country_iso3": "BDI",
     "region_name": "Sub-Saharan Africa",
     "population_total": 9376444.0,
-    "songs": 369
+    "songs": 371
    },
    {
     "country_iso3": "BEL",
     "region_name": "Europe & Central Asia",
     "population_total": 10936626.0,
-    "songs": 32887
+    "songs": 37181
    },
    {
     "country_iso3": "BEN",
     "region_name": "Sub-Saharan Africa",
     "population_total": 9797484.0,
-    "songs": 601
+    "songs": 614
    },
    {
     "country_iso3": "BFA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 16176498.0,
-    "songs": 74
+    "songs": 79
    },
    {
     "country_iso3": "BGD",
     "region_name": "South Asia",
     "population_total": 152201982.0,
-    "songs": 574
+    "songs": 566
    },
    {
     "country_iso3": "BGR",
     "region_name": "Europe & Central Asia",
     "population_total": 7437598.0,
-    "songs": 19298
+    "songs": 18921
    },
    {
     "country_iso3": "BHR",
     "region_name": "Middle East & North Africa",
     "population_total": 1213244.0,
-    "songs": 673
+    "songs": 671
    },
    {
     "country_iso3": "BHS",
@@ -156,19 +160,19 @@
     "country_iso3": "BIH",
     "region_name": "Europe & Central Asia",
     "population_total": 3811472.0,
-    "songs": 11796
+    "songs": 11750
    },
    {
     "country_iso3": "BLR",
     "region_name": "Europe & Central Asia",
     "population_total": 9490752.0,
-    "songs": 2871
+    "songs": 2786
    },
    {
     "country_iso3": "BLZ",
     "region_name": "Latin America & Caribbean",
     "population_total": 320245.0,
-    "songs": 9
+    "songs": 11
    },
    {
     "country_iso3": "BMU",
@@ -180,19 +184,19 @@
     "country_iso3": "BOL",
     "region_name": "Latin America & Caribbean",
     "population_total": 10182345.0,
-    "songs": 1916
+    "songs": 1877
    },
    {
     "country_iso3": "BRA",
     "region_name": "Latin America & Caribbean",
     "population_total": 193701930.0,
-    "songs": 238419
+    "songs": 232361
    },
    {
     "country_iso3": "BRB",
     "region_name": "Latin America & Caribbean",
     "population_total": 275243.0,
-    "songs": 674
+    "songs": 670
    },
    {
     "country_iso3": "BTN",
@@ -216,79 +220,79 @@
     "country_iso3": "CAN",
     "region_name": "North America",
     "population_total": 34196899.0,
-    "songs": 138526
+    "songs": 149397
    },
    {
     "country_iso3": "CHE",
     "region_name": "Europe & Central Asia",
     "population_total": 7825754.0,
-    "songs": 18593
+    "songs": 19492
    },
    {
     "country_iso3": "CHL",
     "region_name": "Latin America & Caribbean",
     "population_total": 17181464.0,
-    "songs": 21598
+    "songs": 21407
    },
    {
     "country_iso3": "CHN",
     "region_name": "East Asia & Pacific",
     "population_total": 1351561514.0,
-    "songs": 26081
+    "songs": 28128
    },
    {
     "country_iso3": "CIV",
     "region_name": "Sub-Saharan Africa",
     "population_total": 22488065.0,
-    "songs": 2521
+    "songs": 2536
    },
    {
     "country_iso3": "CMR",
     "region_name": "Sub-Saharan Africa",
     "population_total": 19668066.0,
-    "songs": 1621
+    "songs": 1623
    },
    {
     "country_iso3": "COD",
     "region_name": "Sub-Saharan Africa",
     "population_total": 68563038.0,
-    "songs": 3643
+    "songs": 3581
    },
    {
     "country_iso3": "COG",
     "region_name": "Sub-Saharan Africa",
     "population_total": 4462290.0,
-    "songs": 355
+    "songs": 356
    },
    {
     "country_iso3": "COL",
     "region_name": "Latin America & Caribbean",
     "population_total": 44777319.0,
-    "songs": 28578
+    "songs": 27748
    },
    {
     "country_iso3": "COM",
     "region_name": "Sub-Saharan Africa",
     "population_total": 654836.0,
-    "songs": 67
+    "songs": 75
    },
    {
     "country_iso3": "CPV",
     "region_name": "Sub-Saharan Africa",
     "population_total": 509784.0,
-    "songs": 879
+    "songs": 877
    },
    {
     "country_iso3": "CRI",
     "region_name": "Latin America & Caribbean",
     "population_total": 4555962.0,
-    "songs": 1104
+    "songs": 1184
    },
    {
     "country_iso3": "CUB",
     "region_name": "Latin America & Caribbean",
     "population_total": 11297409.0,
-    "songs": 10017
+    "songs": 9685
    },
    {
     "country_iso3": "CUW",
@@ -306,55 +310,55 @@
     "country_iso3": "CYP",
     "region_name": "Europe & Central Asia",
     "population_total": 1127816.0,
-    "songs": 902
+    "songs": 612
    },
    {
     "country_iso3": "CZE",
     "region_name": "Europe & Central Asia",
     "population_total": 10464036.0,
-    "songs": 45637
+    "songs": 45044
    },
    {
     "country_iso3": "DEU",
     "region_name": "Europe & Central Asia",
     "population_total": 80830924.0,
-    "songs": 228316
+    "songs": 226125
    },
    {
     "country_iso3": "DMA",
     "region_name": "Latin America & Caribbean",
     "population_total": 68859.0,
-    "songs": 45
+    "songs": 49
    },
    {
     "country_iso3": "DNK",
     "region_name": "Europe & Central Asia",
     "population_total": 5547862.0,
-    "songs": 30630
+    "songs": 30038
    },
    {
     "country_iso3": "DOM",
     "region_name": "Latin America & Caribbean",
     "population_total": 9820175.0,
-    "songs": 6825
+    "songs": 7036
    },
    {
     "country_iso3": "DZA",
     "region_name": "Middle East & North Africa",
     "population_total": 36188236.0,
-    "songs": 2828
+    "songs": 2916
    },
    {
     "country_iso3": "ECU",
     "region_name": "Latin America & Caribbean",
     "population_total": 15076695.0,
-    "songs": 3852
+    "songs": 3765
    },
    {
     "country_iso3": "EGY",
     "region_name": "Middle East & North Africa",
     "population_total": 89196072.0,
-    "songs": 13716
+    "songs": 13402
    },
    {
     "country_iso3": "ERI",
@@ -372,25 +376,25 @@
     "country_iso3": "ESP",
     "region_name": "Europe & Central Asia",
     "population_total": 46840472.0,
-    "songs": 136687
+    "songs": 134824
    },
    {
     "country_iso3": "EST",
     "region_name": "Europe & Central Asia",
     "population_total": 1331448.0,
-    "songs": 2543
+    "songs": 2510
    },
    {
     "country_iso3": "ETH",
     "region_name": "Sub-Saharan Africa",
     "population_total": 90538514.0,
-    "songs": 894
+    "songs": 772
    },
    {
     "country_iso3": "FIN",
     "region_name": "Europe & Central Asia",
     "population_total": 5363350.0,
-    "songs": 53226
+    "songs": 52922
    },
    {
     "country_iso3": "FJI",
@@ -402,31 +406,31 @@
     "country_iso3": "FRA",
     "region_name": "Europe & Central Asia",
     "population_total": 63417363.0,
-    "songs": 179889
+    "songs": 198421
    },
    {
     "country_iso3": "FRO",
     "region_name": "Europe & Central Asia",
     "population_total": 48170.0,
-    "songs": 454
+    "songs": 431
    },
    {
     "country_iso3": "GAB",
     "region_name": "Sub-Saharan Africa",
     "population_total": 1719879.0,
-    "songs": 248
+    "songs": 269
    },
    {
     "country_iso3": "GBR",
     "region_name": "Europe & Central Asia",
     "population_total": 63006483.0,
-    "songs": 391524
+    "songs": 386905
    },
    {
     "country_iso3": "GEO",
     "region_name": "Europe & Central Asia",
     "population_total": 3895924.0,
-    "songs": 367
+    "songs": 307
    },
    {
     "country_iso3": "GGY",
@@ -438,7 +442,7 @@
     "country_iso3": "GHA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 25474995.0,
-    "songs": 3983
+    "songs": 3972
    },
    {
     "country_iso3": "GIB",
@@ -450,13 +454,13 @@
     "country_iso3": "GIN",
     "region_name": "Sub-Saharan Africa",
     "population_total": 10396086.0,
-    "songs": 128
+    "songs": 141
    },
    {
     "country_iso3": "GLP",
     "region_name": "Latin America & Caribbean",
     "population_total": 408812.0,
-    "songs": 214
+    "songs": 228
    },
    {
     "country_iso3": "GMB",
@@ -474,13 +478,13 @@
     "country_iso3": "GNQ",
     "region_name": "Sub-Saharan Africa",
     "population_total": 1189085.0,
-    "songs": 3
+    "songs": 7
    },
    {
     "country_iso3": "GRC",
     "region_name": "Europe & Central Asia",
     "population_total": 11124670.0,
-    "songs": 114259
+    "songs": 112903
    },
    {
     "country_iso3": "GRD",
@@ -498,7 +502,7 @@
     "country_iso3": "GTM",
     "region_name": "Latin America & Caribbean",
     "population_total": 14500112.0,
-    "songs": 1272
+    "songs": 1303
    },
    {
     "country_iso3": "GUY",
@@ -510,85 +514,85 @@
     "country_iso3": "HKG",
     "region_name": "East Asia & Pacific",
     "population_total": 7101617.0,
-    "songs": 31330
+    "songs": 31202
    },
    {
     "country_iso3": "HND",
     "region_name": "Latin America & Caribbean",
     "population_total": 8365878.000000001,
-    "songs": 234
+    "songs": 263
    },
    {
     "country_iso3": "HRV",
     "region_name": "Europe & Central Asia",
     "population_total": 4301145.0,
-    "songs": 24499
+    "songs": 24133
    },
    {
     "country_iso3": "HTI",
     "region_name": "Latin America & Caribbean",
     "population_total": 9803294.0,
-    "songs": 1651
+    "songs": 1677
    },
    {
     "country_iso3": "HUN",
     "region_name": "Europe & Central Asia",
     "population_total": 9979128.0,
-    "songs": 15448
+    "songs": 15142
    },
    {
     "country_iso3": "IDN",
     "region_name": "East Asia & Pacific",
     "population_total": 246305322.0,
-    "songs": 23092
+    "songs": 24294
    },
    {
     "country_iso3": "IND",
     "region_name": "South Asia",
     "population_total": 1243481564.0,
-    "songs": 56937
+    "songs": 58667
    },
    {
     "country_iso3": "IRL",
     "region_name": "Europe & Central Asia",
     "population_total": 4559080.0,
-    "songs": 21264
+    "songs": 21081
    },
    {
     "country_iso3": "IRN",
     "region_name": "Middle East & North Africa",
     "population_total": 77420842.0,
-    "songs": 11283
+    "songs": 11467
    },
    {
     "country_iso3": "IRQ",
     "region_name": "Middle East & North Africa",
     "population_total": 31045366.0,
-    "songs": 3372
+    "songs": 3346
    },
    {
     "country_iso3": "ISL",
     "region_name": "Europe & Central Asia",
     "population_total": 318158.0,
-    "songs": 5022
+    "songs": 5192
    },
    {
     "country_iso3": "ISR",
     "region_name": "Middle East & North Africa",
     "population_total": 7336735.0,
-    "songs": 27954
+    "songs": 20822
    },
    {
     "country_iso3": "ITA",
     "region_name": "Europe & Central Asia",
     "population_total": 60164213.0,
-    "songs": 147143
+    "songs": 145948
    },
    {
     "country_iso3": "JAM",
     "region_name": "Latin America & Caribbean",
     "population_total": 2748568.0,
-    "songs": 30818
+    "songs": 30385
    },
    {
     "country_iso3": "JEY",
@@ -600,19 +604,19 @@
     "country_iso3": "JOR",
     "region_name": "Middle East & North Africa",
     "population_total": 7297044.0,
-    "songs": 730
+    "songs": 688
    },
    {
     "country_iso3": "JPN",
     "region_name": "East Asia & Pacific",
     "population_total": 128185275.0,
-    "songs": 186454
+    "songs": 177874
    },
    {
     "country_iso3": "KAZ",
     "region_name": "Europe & Central Asia",
     "population_total": 16836810.0,
-    "songs": 1519
+    "songs": 1565
    },
    {
     "country_iso3": "KEN",
@@ -624,13 +628,13 @@
     "country_iso3": "KGZ",
     "region_name": "Europe & Central Asia",
     "population_total": 5491760.0,
-    "songs": 197
+    "songs": 191
    },
    {
     "country_iso3": "KHM",
     "region_name": "East Asia & Pacific",
     "population_total": 14500726.0,
-    "songs": 115
+    "songs": 100
    },
    {
     "country_iso3": "KNA",
@@ -642,19 +646,19 @@
     "country_iso3": "KOR",
     "region_name": "East Asia & Pacific",
     "population_total": 48769332.0,
-    "songs": 56402
+    "songs": 56675
    },
    {
     "country_iso3": "KWT",
     "region_name": "Middle East & North Africa",
     "population_total": 2943372.0,
-    "songs": 2037
+    "songs": 2004
    },
    {
     "country_iso3": "LBN",
     "region_name": "Middle East & North Africa",
     "population_total": 5041288.0,
-    "songs": 10169
+    "songs": 9951
    },
    {
     "country_iso3": "LBR",
@@ -666,25 +670,25 @@
     "country_iso3": "LBY",
     "region_name": "Middle East & North Africa",
     "population_total": 6497839.0,
-    "songs": 177
+    "songs": 165
    },
    {
     "country_iso3": "LCA",
     "region_name": "Latin America & Caribbean",
     "population_total": 170906.0,
-    "songs": 13
+    "songs": 16
    },
    {
     "country_iso3": "LIE",
     "region_name": "Europe & Central Asia",
     "population_total": 35998.0,
-    "songs": 117
+    "songs": 116
    },
    {
     "country_iso3": "LKA",
     "region_name": "South Asia",
     "population_total": 20879089.0,
-    "songs": 430
+    "songs": 328
    },
    {
     "country_iso3": "LSO",
@@ -696,19 +700,19 @@
     "country_iso3": "LTU",
     "region_name": "Europe & Central Asia",
     "population_total": 3097720.0,
-    "songs": 5493
+    "songs": 5785
    },
    {
     "country_iso3": "LUX",
     "region_name": "Europe & Central Asia",
     "population_total": 507410.0,
-    "songs": 562
+    "songs": 635
    },
    {
     "country_iso3": "LVA",
     "region_name": "Europe & Central Asia",
     "population_total": 2097831.0,
-    "songs": 5046
+    "songs": 5358
    },
    {
     "country_iso3": "MAC",
@@ -720,13 +724,13 @@
     "country_iso3": "MAR",
     "region_name": "Middle East & North Africa",
     "population_total": 32467016.0,
-    "songs": 4216
+    "songs": 4155
    },
    {
     "country_iso3": "MCO",
     "region_name": "Europe & Central Asia",
     "population_total": 33164.0,
-    "songs": 70
+    "songs": 73
    },
    {
     "country_iso3": "MDA",
@@ -750,19 +754,19 @@
     "country_iso3": "MEX",
     "region_name": "Latin America & Caribbean",
     "population_total": 113623895.0,
-    "songs": 80547
+    "songs": 78542
    },
    {
     "country_iso3": "MKD",
     "region_name": "Europe & Central Asia",
     "population_total": 2051505.0,
-    "songs": 1985
+    "songs": 1861
    },
    {
     "country_iso3": "MLI",
     "region_name": "Sub-Saharan Africa",
     "population_total": 15945198.0,
-    "songs": 898
+    "songs": 910
    },
    {
     "country_iso3": "MLT",
@@ -774,43 +778,43 @@
     "country_iso3": "MMR",
     "region_name": "East Asia & Pacific",
     "population_total": 49024382.0,
-    "songs": 96
+    "songs": 90
    },
    {
     "country_iso3": "MNE",
     "region_name": "Europe & Central Asia",
     "population_total": 632088.0,
-    "songs": 1069
+    "songs": 1064
    },
    {
     "country_iso3": "MNG",
     "region_name": "East Asia & Pacific",
     "population_total": 2701732.0,
-    "songs": 74
+    "songs": 62
    },
    {
     "country_iso3": "MOZ",
     "region_name": "Sub-Saharan Africa",
     "population_total": 22999235.0,
-    "songs": 163
+    "songs": 162
    },
    {
     "country_iso3": "MRT",
     "region_name": "Sub-Saharan Africa",
     "population_total": 3390964.0,
-    "songs": 14
+    "songs": 37
    },
    {
     "country_iso3": "MTQ",
     "region_name": "Latin America & Caribbean",
     "population_total": 397384.0,
-    "songs": 82
+    "songs": 111
    },
    {
     "country_iso3": "MUS",
     "region_name": "Sub-Saharan Africa",
     "population_total": 1282709.0,
-    "songs": 66
+    "songs": 99
    },
    {
     "country_iso3": "MWI",
@@ -822,13 +826,19 @@
     "country_iso3": "MYS",
     "region_name": "East Asia & Pacific",
     "population_total": 28655776.0,
-    "songs": 8757
+    "songs": 8624
    },
    {
     "country_iso3": "NAM",
     "region_name": "Sub-Saharan Africa",
     "population_total": 2109810.0,
     "songs": 113
+   },
+   {
+    "country_iso3": "NCL",
+    "region_name": "East Asia & Pacific",
+    "population_total": 261582.0,
+    "songs": 1
    },
    {
     "country_iso3": "NER",
@@ -840,37 +850,37 @@
     "country_iso3": "NGA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 166642886.0,
-    "songs": 14268
+    "songs": 14225
    },
    {
     "country_iso3": "NIC",
     "region_name": "Latin America & Caribbean",
     "population_total": 5737450.0,
-    "songs": 521
+    "songs": 523
    },
    {
     "country_iso3": "NLD",
     "region_name": "Europe & Central Asia",
     "population_total": 16771235.0,
-    "songs": 72516
+    "songs": 71870
    },
    {
     "country_iso3": "NOR",
     "region_name": "Europe & Central Asia",
     "population_total": 4889162.0,
-    "songs": 38781
+    "songs": 38225
    },
    {
     "country_iso3": "NPL",
     "region_name": "South Asia",
     "population_total": 27341952.0,
-    "songs": 173
+    "songs": 153
    },
    {
     "country_iso3": "NZL",
     "region_name": "East Asia & Pacific",
     "population_total": 4347770.0,
-    "songs": 11942
+    "songs": 11772
    },
    {
     "country_iso3": "OMN",
@@ -882,19 +892,19 @@
     "country_iso3": "PAK",
     "region_name": "Middle East & North Africa",
     "population_total": 199239047.0,
-    "songs": 2811
+    "songs": 2571
    },
    {
     "country_iso3": "PAN",
     "region_name": "Latin America & Caribbean",
     "population_total": 3628535.0,
-    "songs": 2225
+    "songs": 2237
    },
    {
     "country_iso3": "PER",
     "region_name": "Latin America & Caribbean",
     "population_total": 29086019.0,
-    "songs": 12155
+    "songs": 11732
    },
    {
     "country_iso3": "PHL",
@@ -912,13 +922,13 @@
     "country_iso3": "POL",
     "region_name": "Europe & Central Asia",
     "population_total": 38095351.0,
-    "songs": 61170
+    "songs": 60118
    },
    {
     "country_iso3": "PRI",
     "region_name": "Latin America & Caribbean",
     "population_total": 3714836.0,
-    "songs": 16454
+    "songs": 16403
    },
    {
     "country_iso3": "PRK",
@@ -930,13 +940,13 @@
     "country_iso3": "PRT",
     "region_name": "Europe & Central Asia",
     "population_total": 10578660.0,
-    "songs": 28264
+    "songs": 27836
    },
    {
     "country_iso3": "PRY",
     "region_name": "Latin America & Caribbean",
     "population_total": 5737972.0,
-    "songs": 543
+    "songs": 611
    },
    {
     "country_iso3": "PSE",
@@ -948,49 +958,49 @@
     "country_iso3": "QAT",
     "region_name": "Middle East & North Africa",
     "population_total": 1709229.0,
-    "songs": 455
+    "songs": 454
    },
    {
     "country_iso3": "ROU",
     "region_name": "Europe & Central Asia",
     "population_total": 20432574.0,
-    "songs": 17431
+    "songs": 17374
    },
    {
     "country_iso3": "RUS",
     "region_name": "Europe & Central Asia",
     "population_total": 143934466.0,
-    "songs": 71253
+    "songs": 68870
    },
    {
     "country_iso3": "RWA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 10317554.0,
-    "songs": 1985
+    "songs": 1998
    },
    {
     "country_iso3": "SAU",
     "region_name": "Middle East & North Africa",
     "population_total": 25157128.0,
-    "songs": 4761
+    "songs": 4605
    },
    {
     "country_iso3": "SDN",
     "region_name": "Sub-Saharan Africa",
     "population_total": 35414400.0,
-    "songs": 1230
+    "songs": 1213
    },
    {
     "country_iso3": "SEN",
     "region_name": "Sub-Saharan Africa",
     "population_total": 12635412.0,
-    "songs": 1225
+    "songs": 1210
    },
    {
     "country_iso3": "SGP",
     "region_name": "East Asia & Pacific",
     "population_total": 5077014.0,
-    "songs": 2393
+    "songs": 2387
    },
    {
     "country_iso3": "SLE",
@@ -1002,7 +1012,7 @@
     "country_iso3": "SLV",
     "region_name": "Latin America & Caribbean",
     "population_total": 6068250.0,
-    "songs": 436
+    "songs": 447
    },
    {
     "country_iso3": "SMR",
@@ -1020,7 +1030,7 @@
     "country_iso3": "SRB",
     "region_name": "Europe & Central Asia",
     "population_total": 7395864.0,
-    "songs": 40600
+    "songs": 39746
    },
    {
     "country_iso3": "SSD",
@@ -1044,19 +1054,19 @@
     "country_iso3": "SVK",
     "region_name": "Europe & Central Asia",
     "population_total": 5391851.0,
-    "songs": 12202
+    "songs": 11842
    },
    {
     "country_iso3": "SVN",
     "region_name": "Europe & Central Asia",
     "population_total": 2044612.0,
-    "songs": 6890
+    "songs": 7150
    },
    {
     "country_iso3": "SWE",
     "region_name": "Europe & Central Asia",
     "population_total": 9378232.0,
-    "songs": 98299
+    "songs": 97643
    },
    {
     "country_iso3": "SWZ",
@@ -1080,19 +1090,19 @@
     "country_iso3": "TCD",
     "region_name": "Sub-Saharan Africa",
     "population_total": 12312575.0,
-    "songs": 24
+    "songs": 25
    },
    {
     "country_iso3": "TGO",
     "region_name": "Sub-Saharan Africa",
     "population_total": 6732590.0,
-    "songs": 458
+    "songs": 460
    },
    {
     "country_iso3": "THA",
     "region_name": "East Asia & Pacific",
     "population_total": 68579447.0,
-    "songs": 8708
+    "songs": 8361
    },
    {
     "country_iso3": "TJK",
@@ -1122,61 +1132,61 @@
     "country_iso3": "TTO",
     "region_name": "Latin America & Caribbean",
     "population_total": 1386654.0,
-    "songs": 1797
+    "songs": 1781
    },
    {
     "country_iso3": "TUN",
     "region_name": "Middle East & North Africa",
     "population_total": 10765980.0,
-    "songs": 1056
+    "songs": 1237
    },
    {
     "country_iso3": "TUR",
     "region_name": "Europe & Central Asia",
     "population_total": 73346769.0,
-    "songs": 34511
+    "songs": 34361
    },
    {
     "country_iso3": "TWN",
     "region_name": "East Asia & Pacific",
     "population_total": 23224049.0,
-    "songs": 59094
+    "songs": 58740
    },
    {
     "country_iso3": "TZA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 44758488.0,
-    "songs": 3499
+    "songs": 3497
    },
    {
     "country_iso3": "UGA",
     "region_name": "Sub-Saharan Africa",
     "population_total": 32390802.0,
-    "songs": 951
+    "songs": 950
    },
    {
     "country_iso3": "UKR",
     "region_name": "Europe & Central Asia",
     "population_total": 46456003.0,
-    "songs": 19933
+    "songs": 19264
    },
    {
     "country_iso3": "URY",
     "region_name": "Latin America & Caribbean",
     "population_total": 3318580.0,
-    "songs": 6607
+    "songs": 6814
    },
    {
     "country_iso3": "USA",
     "region_name": "North America",
     "population_total": 311062790.0,
-    "songs": 1497093
+    "songs": 1471471
    },
    {
     "country_iso3": "UZB",
     "region_name": "Europe & Central Asia",
     "population_total": 28385506.0,
-    "songs": 197
+    "songs": 177
    },
    {
     "country_iso3": "VCT",
@@ -1188,7 +1198,7 @@
     "country_iso3": "VEN",
     "region_name": "Latin America & Caribbean",
     "population_total": 28813101.0,
-    "songs": 10970
+    "songs": 10722
    },
    {
     "country_iso3": "VGB",
@@ -1206,44 +1216,44 @@
     "country_iso3": "VNM",
     "region_name": "East Asia & Pacific",
     "population_total": 87455152.0,
-    "songs": 7558
+    "songs": 8898
    },
    {
     "country_iso3": "XKX",
     "region_name": "Europe & Central Asia",
     "population_total": 1788743.0,
-    "songs": 482
+    "songs": 480
    },
    {
     "country_iso3": "YEM",
     "region_name": "Middle East & North Africa",
     "population_total": 26754387.0,
-    "songs": 690
+    "songs": 681
    },
    {
     "country_iso3": "ZAF",
     "region_name": "Sub-Saharan Africa",
     "population_total": 52344051.0,
-    "songs": 16133
+    "songs": 15976
    },
    {
     "country_iso3": "ZMB",
     "region_name": "Sub-Saharan Africa",
     "population_total": 13965594.0,
-    "songs": 344
+    "songs": 340
    },
    {
     "country_iso3": "ZWE",
     "region_name": "Sub-Saharan Africa",
     "population_total": 13356548.0,
-    "songs": 1581
+    "songs": 1564
    }
   ],
   "fit": {
-   "intercept": -7.158296981292102,
-   "slope": 0.9061880507411708,
-   "standard_error": 0.06337653434754799,
-   "r_squared": 0.4303484264984885
+   "intercept": -7.258682718180552,
+   "slope": 0.9119912993063948,
+   "standard_error": 0.06391607743687476,
+   "r_squared": 0.4347109180939034
   }
  }
 }

@@ -1,18 +1,22 @@
 {
  "figure": "artists_by_decade_and_region",
- "note": "Notes: Each bar is one decade: its artists with an eligible song; an artist counts one time for each country and decade, by World Bank region. Source: analysis release 20261206; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides. Sample: 205 countries, 1900 to 2026, 4,872,640 songs, of which 7,695 entered by exception. Left out, no song with a year (1): ABW. Left out, no region (1): REU. 83,749 songs with no year are left out.",
- "source": "analysis release 20261206; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides",
+ "note": "Notes: Each bar is one decade: its artists with an eligible song; an artist counts one time for each country and decade, by World Bank region. Source: analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides. Sample: 206 countries, 1900 to 2026, 4,841,621 songs, of which 7,703 entered by exception. Left out, no song with a year (1): ABW. Left out, no region (5): GUF, MAF, MYT, PYF, REU. 82,080 songs with no year are left out.",
+ "source": "analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides",
  "sample": {
-  "countries": 205,
+  "countries": 206,
   "first_year": 1900,
   "last_year": 2026,
-  "songs": 4872640,
-  "by_exception": 7695,
+  "songs": 4841621,
+  "by_exception": 7703,
   "left_out": {
    "no song with a year": [
     "ABW"
    ],
    "no region": [
+    "GUF",
+    "MAF",
+    "MYT",
+    "PYF",
     "REU"
    ]
   }
@@ -23,94 +27,94 @@
    {
     "decade": "Before 1950",
     "East Asia & Pacific": 48,
-    "Europe & Central Asia": 1397,
-    "Latin America & Caribbean": 137,
-    "Middle East & North Africa": 13,
-    "North America": 1054,
+    "Europe & Central Asia": 1378,
+    "Latin America & Caribbean": 134,
+    "Middle East & North Africa": 12,
+    "North America": 990,
     "South Asia": 25,
     "Sub-Saharan Africa": 2
    },
    {
     "decade": "1950s",
-    "East Asia & Pacific": 118,
-    "Europe & Central Asia": 1822,
-    "Latin America & Caribbean": 477,
-    "Middle East & North Africa": 45,
-    "North America": 2101,
-    "South Asia": 28,
+    "East Asia & Pacific": 115,
+    "Europe & Central Asia": 1792,
+    "Latin America & Caribbean": 454,
+    "Middle East & North Africa": 44,
+    "North America": 2014,
+    "South Asia": 27,
     "Sub-Saharan Africa": 13
    },
    {
     "decade": "1960s",
-    "East Asia & Pacific": 616,
-    "Europe & Central Asia": 4758,
-    "Latin America & Caribbean": 1611,
-    "Middle East & North Africa": 159,
-    "North America": 4030,
-    "South Asia": 102,
-    "Sub-Saharan Africa": 64
+    "East Asia & Pacific": 605,
+    "Europe & Central Asia": 4689,
+    "Latin America & Caribbean": 1568,
+    "Middle East & North Africa": 132,
+    "North America": 3857,
+    "South Asia": 98,
+    "Sub-Saharan Africa": 62
    },
    {
     "decade": "1970s",
-    "East Asia & Pacific": 1461,
-    "Europe & Central Asia": 7985,
-    "Latin America & Caribbean": 2995,
-    "Middle East & North Africa": 384,
-    "North America": 4646,
-    "South Asia": 205,
-    "Sub-Saharan Africa": 232
+    "East Asia & Pacific": 1428,
+    "Europe & Central Asia": 7893,
+    "Latin America & Caribbean": 2925,
+    "Middle East & North Africa": 304,
+    "North America": 4506,
+    "South Asia": 194,
+    "Sub-Saharan Africa": 220
    },
    {
     "decade": "1980s",
-    "East Asia & Pacific": 2807,
-    "Europe & Central Asia": 11616,
-    "Latin America & Caribbean": 3948,
-    "Middle East & North Africa": 512,
-    "North America": 6814,
-    "South Asia": 248,
-    "Sub-Saharan Africa": 369
+    "East Asia & Pacific": 2766,
+    "Europe & Central Asia": 11508,
+    "Latin America & Caribbean": 3872,
+    "Middle East & North Africa": 423,
+    "North America": 6664,
+    "South Asia": 238,
+    "Sub-Saharan Africa": 355
    },
    {
     "decade": "1990s",
-    "East Asia & Pacific": 4913,
-    "Europe & Central Asia": 21729,
-    "Latin America & Caribbean": 6110,
-    "Middle East & North Africa": 999,
-    "North America": 14614,
-    "South Asia": 361,
-    "Sub-Saharan Africa": 580
+    "East Asia & Pacific": 4861,
+    "Europe & Central Asia": 21563,
+    "Latin America & Caribbean": 5990,
+    "Middle East & North Africa": 860,
+    "North America": 14370,
+    "South Asia": 358,
+    "Sub-Saharan Africa": 572
    },
    {
     "decade": "2000s",
-    "East Asia & Pacific": 8466,
-    "Europe & Central Asia": 39503,
-    "Latin America & Caribbean": 9025,
-    "Middle East & North Africa": 1663,
-    "North America": 23770,
-    "South Asia": 513,
-    "Sub-Saharan Africa": 1114
+    "East Asia & Pacific": 8439,
+    "Europe & Central Asia": 39521,
+    "Latin America & Caribbean": 8984,
+    "Middle East & North Africa": 1452,
+    "North America": 23663,
+    "South Asia": 547,
+    "Sub-Saharan Africa": 1107
    },
    {
     "decade": "2010s",
-    "East Asia & Pacific": 12226,
-    "Europe & Central Asia": 53565,
-    "Latin America & Caribbean": 9148,
-    "Middle East & North Africa": 1864,
-    "North America": 31654,
-    "South Asia": 672,
+    "East Asia & Pacific": 12655,
+    "Europe & Central Asia": 53937,
+    "Latin America & Caribbean": 9397,
+    "Middle East & North Africa": 1804,
+    "North America": 31896,
+    "South Asia": 1069,
     "Sub-Saharan Africa": 3398
    },
    {
     "decade": "2020s",
-    "East Asia & Pacific": 7766,
-    "Europe & Central Asia": 33013,
-    "Latin America & Caribbean": 4500,
-    "Middle East & North Africa": 794,
-    "North America": 19229,
-    "South Asia": 501,
-    "Sub-Saharan Africa": 5108
+    "East Asia & Pacific": 8510,
+    "Europe & Central Asia": 33581,
+    "Latin America & Caribbean": 4789,
+    "Middle East & North Africa": 836,
+    "North America": 19569,
+    "South Asia": 917,
+    "Sub-Saharan Africa": 5119
    }
   ],
-  "songs_with_no_year": 83749
+  "songs_with_no_year": 82080
  }
 }
