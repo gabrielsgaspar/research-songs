@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from songs.common import paths
+from songs.common import plot_style as ps
 from songs.stage_50_analysis import count_figures
 
 
@@ -60,9 +61,19 @@ def test_log_fit_finds_the_slope_and_a_robust_error():
     assert count_figures.log_fit(x, pd.Series([1.0, 30.0, 80.0, 1200.0]))["standard_error"] > 0
 
 
-def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
-    population, gdp, songs, artists = count_figures.build(release(tmp_path), tmp_path / "out")
-    for report in (population, gdp, songs, artists):
+def test_build_writes_seven_figures_and_reports_the_rows(tmp_path):
+    reports = count_figures.build(release(tmp_path), tmp_path / "out")
+    population, gdp, by_artists, songs, _, shares, largest = reports
+    assert [report["figure"] for report in reports] == [
+        "songs_and_population",
+        "songs_and_gdp_per_capita",
+        "songs_and_artists",
+        "songs_by_decade_and_region",
+        "artists_by_decade_and_region",
+        "songs_by_region_shares_and_totals",
+        "songs_of_largest_countries",
+    ]
+    for report in reports:
         folder = tmp_path / "out" / report["figure"]
         assert (folder / f"{report['figure']}.png").read_bytes()[:4] == b"\x89PNG"
         note = (folder / f"{report['figure']}.tex").read_text(encoding="utf-8")
@@ -91,6 +102,42 @@ def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
     assert songs["songs_with_no_year"] == 2
     assert songs["left_out"]["no song with a year"] == ["EEE"]
     assert population["left_out"]["no population in 2010"] == ["EEE"]
+
+
+def test_the_figures_of_the_paper_hold_artists_shares_and_the_largest_countries(tmp_path):
+    reports = count_figures.build(release(tmp_path), tmp_path / "out")
+    by_artists, shares, largest = reports[2], reports[5], reports[6]
+
+    def values(name):
+        path = tmp_path / "out" / name / f"{name}.json"
+        return json.loads(path.read_text(encoding="utf-8"))["values"]
+
+    assert by_artists["left_out"] == {"no region": ["ZZZ"]}
+    points = {point["country_iso3"]: point for point in values("songs_and_artists")["points"]}
+    assert {code: point["artists"] for code, point in points.items()} == {
+        "AAA": 2,
+        "BBB": 2,
+        "CCC": 2,
+        "DDD": 2,
+        "EEE": 1,
+    }
+    assert points["AAA"]["songs"] == 11
+    assert "x_year" not in values("songs_and_artists")
+
+    assert shares["songs"] == 1160 and shares["songs_with_no_year"] == 2
+    share = {row["decade"]: row for row in values("songs_by_region_shares_and_totals")["shares"]}
+    totals = {row["decade"]: row for row in values("songs_by_region_shares_and_totals")["bars"]}
+    assert totals["1980s"]["North America"] == 100
+    assert share["1980s"]["North America"] == 1
+    assert share["2010s"]["Sub-Saharan Africa"] == 1
+    assert all(sum(row[region] for region in ps.REGION_COLORS) == 1 for row in share.values())
+
+    bars = values("songs_of_largest_countries")["bars"]
+    assert [bar["country_iso3"] for bar in bars] == ["CCC", "BBB", "DDD", "AAA", "EEE"]
+    assert bars[0]["share"] == pytest.approx(1000 / 1162)
+    assert largest["songs"] == 1162
+    note = tmp_path / "out" / "songs_of_largest_countries" / "songs_of_largest_countries.tex"
+    assert "The 5 countries have 100\\% of the songs." in note.read_text(encoding="utf-8")
 
 
 def test_years_before_the_first_decade_form_one_group(tmp_path):

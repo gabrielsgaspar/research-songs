@@ -1,0 +1,176 @@
+{
+ "figure": "songs_of_largest_countries",
+ "note": "Notes: Each bar is one of the 25 countries with the most eligible songs, of all years and with no year. The number at the end of a bar is the share of the country in the songs of all countries. The color shows the World Bank region. Source: analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides. Sample: 207 countries, 1900 to 2026, 4,923,692 songs, of which 7,907 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. The 25 countries have 85% of the songs.",
+ "source": "analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides",
+ "sample": {
+  "countries": 207,
+  "first_year": 1900,
+  "last_year": 2026,
+  "songs": 4923692,
+  "by_exception": 7907,
+  "left_out": {
+   "no region": [
+    "GUF",
+    "MAF",
+    "MYT",
+    "PYF",
+    "REU"
+   ]
+  }
+ },
+ "values": {
+  "x": "Songs",
+  "bars": [
+   {
+    "country_iso3": "USA",
+    "region_name": "North America",
+    "songs": 1471471,
+    "share": 0.2988552087
+   },
+   {
+    "country_iso3": "GBR",
+    "region_name": "Europe & Central Asia",
+    "songs": 386905,
+    "share": 0.0785802605
+   },
+   {
+    "country_iso3": "BRA",
+    "region_name": "Latin America & Caribbean",
+    "songs": 232361,
+    "share": 0.047192432
+   },
+   {
+    "country_iso3": "DEU",
+    "region_name": "Europe & Central Asia",
+    "songs": 226125,
+    "share": 0.0459259028
+   },
+   {
+    "country_iso3": "FRA",
+    "region_name": "Europe & Central Asia",
+    "songs": 198421,
+    "share": 0.0402992307
+   },
+   {
+    "country_iso3": "JPN",
+    "region_name": "East Asia & Pacific",
+    "songs": 177874,
+    "share": 0.0361261427
+   },
+   {
+    "country_iso3": "CAN",
+    "region_name": "North America",
+    "songs": 149397,
+    "share": 0.0303424747
+   },
+   {
+    "country_iso3": "ITA",
+    "region_name": "Europe & Central Asia",
+    "songs": 145948,
+    "share": 0.0296419841
+   },
+   {
+    "country_iso3": "ESP",
+    "region_name": "Europe & Central Asia",
+    "songs": 134824,
+    "share": 0.0273827039
+   },
+   {
+    "country_iso3": "GRC",
+    "region_name": "Europe & Central Asia",
+    "songs": 112903,
+    "share": 0.022930557
+   },
+   {
+    "country_iso3": "SWE",
+    "region_name": "Europe & Central Asia",
+    "songs": 97643,
+    "share": 0.0198312567
+   },
+   {
+    "country_iso3": "AUS",
+    "region_name": "East Asia & Pacific",
+    "songs": 87062,
+    "share": 0.0176822596
+   },
+   {
+    "country_iso3": "MEX",
+    "region_name": "Latin America & Caribbean",
+    "songs": 78542,
+    "share": 0.0159518508
+   },
+   {
+    "country_iso3": "ARG",
+    "region_name": "Latin America & Caribbean",
+    "songs": 74931,
+    "share": 0.015218458
+   },
+   {
+    "country_iso3": "NLD",
+    "region_name": "Europe & Central Asia",
+    "songs": 71870,
+    "share": 0.0145967701
+   },
+   {
+    "country_iso3": "RUS",
+    "region_name": "Europe & Central Asia",
+    "songs": 68870,
+    "share": 0.0139874712
+   },
+   {
+    "country_iso3": "POL",
+    "region_name": "Europe & Central Asia",
+    "songs": 60118,
+    "share": 0.0122099433
+   },
+   {
+    "country_iso3": "TWN",
+    "region_name": "East Asia & Pacific",
+    "songs": 58740,
+    "share": 0.011930072
+   },
+   {
+    "country_iso3": "IND",
+    "region_name": "South Asia",
+    "songs": 58667,
+    "share": 0.0119152457
+   },
+   {
+    "country_iso3": "KOR",
+    "region_name": "East Asia & Pacific",
+    "songs": 56675,
+    "share": 0.0115106713
+   },
+   {
+    "country_iso3": "FIN",
+    "region_name": "Europe & Central Asia",
+    "songs": 52922,
+    "share": 0.0107484384
+   },
+   {
+    "country_iso3": "CZE",
+    "region_name": "Europe & Central Asia",
+    "songs": 45044,
+    "share": 0.0091484195
+   },
+   {
+    "country_iso3": "SRB",
+    "region_name": "Europe & Central Asia",
+    "songs": 39746,
+    "share": 0.0080723977
+   },
+   {
+    "country_iso3": "NOR",
+    "region_name": "Europe & Central Asia",
+    "songs": 38225,
+    "share": 0.0077634832
+   },
+   {
+    "country_iso3": "BEL",
+    "region_name": "Europe & Central Asia",
+    "songs": 37181,
+    "share": 0.0075514472
+   }
+  ]
+ }
+}

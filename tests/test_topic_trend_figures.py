@@ -97,11 +97,11 @@ def test_a_yearly_mean_and_its_interval_match_the_songs(tmp_path):
 def test_build_writes_every_figure_with_one_sample_per_name(tmp_path, monkeypatch):
     monkeypatch.setattr(figure_data, "EXTENDED_MIN_SCORED_SONGS", 400)
     monkeypatch.setattr(ps, "DPI", 40)
-    data, _ = release(tmp_path)
+    data, songs = release(tmp_path)
     reports = {
         report["figure"]: report for report in topic_trend_figures.build(data, tmp_path / "out")
     }
-    assert len(reports) == 68
+    assert len(reports) == 69
     for name, report in reports.items():
         figure = tmp_path / "out" / name / name
         assert figure.with_suffix(".png").read_bytes()[:4] == b"\x89PNG"
@@ -146,6 +146,25 @@ def test_build_writes_every_figure_with_one_sample_per_name(tmp_path, monkeypatc
         "Europe & Central Asia",
         "Latin America & Caribbean",
     ]
+    distance = reports["topic_scores_distance_to_usa"]
+    assert distance["countries_out"] == 4
+    assert distance["songs"] == CORE_SONGS - THIN[2]
+    folder = tmp_path / "out" / "topic_scores_distance_to_usa"
+    lines = pd.DataFrame(
+        json.loads((folder / f"{folder.name}.json").read_text(encoding="utf-8"))["values"]["lines"]
+    )
+    assert lines["decade"].tolist() == [1950, 1980, 2010] * 2
+    assert set(lines["countries"]) == {3}
+    core = songs[songs["country_iso3"].isin(["USA", "GBR", "FRA", "BRA"]) & (songs["year"] < 1960)]
+    years = core.groupby(["country_iso3", "year"])[list(TOPIC_IDS)].mean()
+    decade = years.groupby("country_iso3").mean()
+    others = decade.drop(index="USA")
+    gap = (others - decade.loc["USA"]).abs().mean(axis=1)
+    correlation = others.T.corrwith(decade.loc["USA"])
+    first = lines[lines["decade"] == 1950].set_index("line")
+    assert first.loc["Mean absolute gap to the USA", "value"] == pytest.approx(gap.mean())
+    assert first.loc["Mean absolute gap to the USA", "low"] == pytest.approx(gap.quantile(0.25))
+    assert first.loc["Correlation with the USA", "value"] == pytest.approx(correlation.mean())
     points = tmp_path / "out" / "topic_scores_early_and_late_core_family_d"
     values = json.loads((points / f"{points.name}.json").read_text(encoding="utf-8"))["values"]
     assert len(values["points"]) == len(TOPIC_IDS)
