@@ -3,7 +3,8 @@
 `build` reads the newest analysis release and writes every figure: the breadth of topics
 by year and across songs, the highest scores of a song, the topic scores of the late
 years against the early years, the trend of each topic of a family, the turnover heat
-maps, the shares of songs of each family, love and selfhood, and spirituality by region.
+maps, the shares of songs of each family, love and selfhood, spirituality by region, and
+the distance of the topic scores of each country to the USA by decade.
 The tables, the measures and the samples are in `topic_score_figures`. Each figure returns
 its rows: the countries in, the countries out, the countries left out for each reason,
 and the songs.
@@ -36,6 +37,7 @@ from songs.stage_50_analysis.topic_score_figures import (
     SMOOTH_YEARS,
     SONG,
     SPIRITUALITY,
+    USA,
     Run,
     breadth_distribution,
     cell_table,
@@ -53,6 +55,8 @@ TURNOVER_LIMIT = 2
 TURNOVER_COLORS = "RdBu"
 BAND_ALPHA = 0.18
 WEIGHT_LABELS = {SONG: "Song-weighted", COUNTRY: "Equal per country"}
+# Measure of the distance of a country to the USA: the label of its axis.
+DISTANCES = {"correlation": "Correlation with the USA", "gap": "Mean absolute gap to the USA"}
 
 
 def _topic(topic: str) -> str:
@@ -64,11 +68,13 @@ def _year_axis(ax, step: int = 10) -> None:
     ax.set_xticks(range(FIRST_YEAR, LAST_YEAR + 1, step))
 
 
-def _band_line(ax, table: pd.DataFrame, color: str, label: str | None = None) -> None:
+def _band_line(
+    ax, table: pd.DataFrame, color: str, label: str | None = None, x: str = "year"
+) -> None:
     ax.fill_between(
-        table["year"], table["low"], table["high"], color=color, alpha=BAND_ALPHA, linewidth=0
+        table[x], table["low"], table["high"], color=color, alpha=BAND_ALPHA, linewidth=0
     )
-    ax.plot(table["year"], table["value"], color=color, label=label)
+    ax.plot(table[x], table["value"], color=color, label=label)
 
 
 def _key_under(fig: Figure, grid, entries: dict[str, str], columns: int = 4) -> None:
@@ -434,6 +440,53 @@ def spirituality_by_region(run: Run, sample: str = "Total with a region") -> dic
     )
 
 
+def distance_to_usa(run: Run) -> dict:
+    """Draw, by decade, how far the topic scores of the Core countries are from the USA."""
+    kept, left_out = run.sample("Core", min_songs=True)
+    topics = topic_ids.TOPIC_IDS
+    means = pd.DataFrame({topic: kept[f"{topic}_sum"] / kept[f"{topic}_n"] for topic in topics})
+    decade = (kept["year"] // 10 * 10).rename("decade")
+    means = means.groupby([decade, kept["country_iso3"]]).mean()
+    others = means.drop(index=USA, level="country_iso3")
+    usa = means.xs(USA, level="country_iso3").reindex(others.index, level="decade")
+    distance = pd.DataFrame(
+        {"correlation": others.corrwith(usa, axis=1), "gap": (others - usa).abs().mean(axis=1)}
+    ).groupby(level="decade")
+    lines = {
+        label: pd.DataFrame(
+            {
+                "value": distance[measure].mean(),
+                "low": distance[measure].quantile(0.25),
+                "high": distance[measure].quantile(0.75),
+                "countries": distance[measure].count(),
+            }
+        ).reset_index()
+        for measure, label in DISTANCES.items()
+    }
+    fig = Figure(figsize=ps.SIZE_WIDE, layout="constrained")
+    for ax, (label, table) in zip(fig.subplots(1, 2), lines.items(), strict=True):
+        _band_line(ax, table, ps.PAPER_TEXT_COLOR, x="decade")
+        ax.set_xticks(table["decade"], [f"{value}s" for value in table["decade"]])
+        ax.set_ylabel(label)
+    return run.save(
+        fig,
+        "topic_scores_distance_to_usa",
+        kept,
+        left_out,
+        data="Each point is one decade, in the Core sample without the USA. For each country "
+        f"and decade, the {len(topics)} mean topic scores (0 to 100) are the mean of the "
+        f"yearly means of the country. Left: the Pearson correlation, across the {len(topics)} "
+        "topics, of the scores of a country with the scores of the USA in the same decade, as "
+        f"the mean over the countries. Right: the mean absolute difference between the "
+        f"{len(topics)} scores of a country and of the USA, in score points, as the mean over "
+        "the countries. The band is the range from the 25th to the 75th percentile of the "
+        "countries.",
+        values={"left_y": DISTANCES["correlation"], "right_y": DISTANCES["gap"]}
+        | {"lines": _long(lines)},
+        more=[f"A country-year has {fd.MIN_SONGS_COUNTRY_YEAR} or more scored songs."],
+    )
+
+
 def build(data: Path, folder: Path) -> list[dict]:
     """Write every figure to `folder` from the newest release; return their row counts."""
     release = fd.latest_release(data)
@@ -510,4 +563,5 @@ def build(data: Path, folder: Path) -> list[dict]:
             f"Selfhood is the topics {selfhood}.",
         ),
         spirituality_by_region(run),
+        distance_to_usa(run),
     ]
