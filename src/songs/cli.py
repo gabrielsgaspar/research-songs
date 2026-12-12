@@ -1264,6 +1264,7 @@ def lyrics_credit_check(
     typer.echo(f"countries: {counts['countries']}, campaign songs: {counts['campaign_songs']}")
     typer.echo(f"left out, not in the newest dump: {counts['not_in_dump']}")
     typer.echo(f"credited: {counts['credited']}, by a split name: {counts['credited_by_split']}")
+    typer.echo(f"credited by another name of the artist: {counts['credited_by_variant']}")
     typer.echo(f"uncredited (rows out): {counts['uncredited']}")
     for reason in uncredited_songs.REASONS:
         typer.echo(f"  {reason}: {counts[reason]}")
