@@ -120,10 +120,7 @@ def test_build_writes_every_figure_with_one_sample_per_name(tmp_path, monkeypatc
     by_year = [name for name in core if "early_and_late" not in name]
     assert {reports[name]["songs"] for name in by_year} == {CORE_SONGS}
     assert reports["topic_breadth_by_year_core"]["songs_by_exception"] == len(YEARS)
-    assert (
-        reports["topic_turnover_family_a_core_equal_country_weight"]["songs"]
-        == CORE_SONGS - THIN[2]
-    )
+    assert reports["topic_turnover_family_a_core_country_means"]["songs"] == CORE_SONGS - THIN[2]
     assert countries["topic_scores_early_and_late_usa"] == 1
     assert countries["topic_scores_early_and_late_core_without_usa"] == 3
     assert countries["topic_scores_early_and_late_core_high_income_without_usa"] == 2
