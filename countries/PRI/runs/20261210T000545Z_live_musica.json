@@ -1,0 +1,34 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T000545Z",
+  "code_commit": "56a9711bfe2ee043337a998c62ee067e1bedf3d8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T01:43:46Z",
+  "iso3": "PRI",
+  "known_gaps": [
+    "1 pages timed out and 0 later pages in those sections were skipped"
+  ],
+  "limits_hit": {},
+  "notes": "Country roster artist listings contain source IDs absent from the clean dump. Retry any previously timed-out page. Reuse staged receipts if packing was interrupted. Selected 638 song URLs. Wrote raw/musica/20261219/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 647,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T000545Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 65,
+  "songs_attempted": 636,
+  "songs_rejected": {
+    "http_error": 6,
+    "no_artist": 63,
+    "timeout": 1,
+    "translation": 502
+  },
+  "source": "musica",
+  "started_utc": "2026-12-10T00:05:45Z",
+  "state": "complete"
+}

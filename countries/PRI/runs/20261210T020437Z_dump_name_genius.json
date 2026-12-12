@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 52,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261210T000545Z",
+  "code_commit": "f2c4754958779dea07fc52ba632d93e16f4ef570",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T02:06:42Z",
+  "iso3": "PRI",
+  "known_gaps": [
+    "close: 2 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The survey estimates 132 songs to add. 66 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 42 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 8. 2 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 132,
+  "run_id": "20261210T020437Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 132,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 592,
+    "close": 2,
+    "held": 1639,
+    "held_loose_title": 1923,
+    "held_text": 92,
+    "no_title_key": 705,
+    "no_track": 5734,
+    "not_roster": 5036655,
+    "out_of_scope": 119,
+    "same_title": 5405,
+    "track_taken": 3
+  },
+  "source": "genius",
+  "started_utc": "2026-12-10T02:04:37Z",
+  "state": "complete"
+}

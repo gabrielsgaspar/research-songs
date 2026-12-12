@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 7,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/musica/20261210/",
+  "campaign_id": "20261210T025706Z",
+  "code_commit": "f27f0d9f761c5718623f919fbddc65c64fded9e6",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T03:02:26Z",
+  "iso3": "URY",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The expanded archive has 8 catalog matches missing from 20261210T025707Z. Required catalog evidence for country and year. 2 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 5 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 1 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 8,
+  "run_id": "20261210T030110Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 8,
+  "songs_attempted": 1036430,
+  "songs_rejected": {
+    "already_linked": 67,
+    "catalog_year_missing": 2,
+    "close": 1,
+    "held": 3892,
+    "held_loose_title": 205,
+    "held_text": 14,
+    "no_title_key": 27,
+    "no_track": 3153,
+    "not_roster": 1028129,
+    "out_of_scope": 2,
+    "same_title": 926,
+    "short_lyrics": 3,
+    "unverified_artist_country": 1
+  },
+  "source": "musica",
+  "started_utc": "2026-12-10T03:01:10Z",
+  "state": "complete"
+}
