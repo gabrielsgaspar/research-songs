@@ -273,7 +273,7 @@ def turnover(
         "topic_turnover"
         + (f"_family_{family.lower()}" if family else "")
         + f"_{slug(sample)}"
-        + ("_equal_country_weight" if weighting == COUNTRY else "")
+        + ("_country_means" if weighting == COUNTRY else "")
         + (f"_family_{outline.lower()}_outlined" if outline else ""),
         kept,
         left_out,

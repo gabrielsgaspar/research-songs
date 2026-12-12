@@ -31,6 +31,15 @@ def test_each_figure_folder_holds_the_image_the_note_and_the_data():
         assert record["values"]
 
 
+def test_each_presentation_figure_fits_the_path_limit_of_overleaf():
+    # Overleaf refused a push with 162-character paths ("invalid project") and holds 148.
+    for row in exhibits.load_exhibits(ROOT):
+        if row["document"] == exhibits.PRESENTATION:
+            name = Path(row["file"]).name
+            path = f"00_resources/figures/{name}/{name}{exhibits.SLIDE_NOTE_SUFFIX}"
+            assert len(path) <= 150, path
+
+
 def test_copy_takes_the_presentation_folders_and_touches_no_other_file(tmp_path):
     for name in ("a", "b"):
         (tmp_path / "exhibits" / "figures" / name).mkdir(parents=True)
