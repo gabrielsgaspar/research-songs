@@ -1,5 +1,7 @@
 """The shared site collector, with a fake fetch and invented pages."""
 
+from datetime import UTC, datetime, timedelta
+
 import duckdb
 
 from songs.common import run_records
@@ -176,3 +178,13 @@ def test_selected_song_pages_do_not_follow_other_links(tmp_path):
     )
     assert asked == [HOME + "robots.txt", SONG_A]
     assert result["songs_written"] == 1
+
+
+def test_continuation_finds_a_free_version_after_thirty_country_runs(tmp_path):
+    today = datetime.now(UTC).date()
+    root = tmp_path / "raw" / "hopamviet"
+    for offset in range(30):
+        (root / (today + timedelta(days=offset)).strftime("%Y%m%d")).mkdir(parents=True)
+    target = site_crawl._destination(tmp_path, "hopamviet", None, move_forward=True)
+    assert target == root / (today + timedelta(days=30)).strftime("%Y%m%d")
+    assert not target.exists()

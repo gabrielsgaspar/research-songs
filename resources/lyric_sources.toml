@@ -182,15 +182,15 @@ notes = "A site archive exists. The site also holds songs in other languages; th
 id = "musica"
 name = "Musica.com"
 kind = "site_archive"
-scope = "languages"
-languages = ["es"]
+scope = "countries"
+countries = ["AND", "ARG", "BDI", "BEL", "BEN", "BFA", "BOL", "CAN", "CHE", "CHL", "CIV", "CMR", "COD", "COG", "COL", "COM", "CRI", "CUB", "DOM", "DZA", "ECU", "ESP", "FRA", "GIN", "GLP", "GNQ", "GTM", "GUF", "HND", "HTI", "LBN", "LCA", "LUX", "MAR", "MCO", "MDG", "MEX", "MLI", "MTQ", "MUS", "NCL", "NIC", "PAN", "PER", "PRI", "PRY", "PYF", "REU", "RWA", "SEN", "SLV", "SPM", "SYC", "TGO", "TUN", "URY", "VEN"]
 url = "https://www.musica.com"
 stored_path = ""
 routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 1.0
 checked = true
-notes = "A site archive dated 2026-10-18 exists."
+notes = "The archive serves Spanish-speaking countries. Artist and title matches in the December 2026 archive and the two catalogs also confirm coverage outside that group."
 
 [[source]]
 id = "buenamusica"
@@ -348,12 +348,12 @@ notes = "The country is inferred."
 [[source]]
 id = "lyricsaz"
 name = "Lyrics.az"
-kind = "live_site"
+kind = "site_archive"
 scope = "countries"
-countries = ["ATG", "BHS", "BRB", "DMA", "GRD", "GUY", "JAM", "KNA", "LCA", "TTO", "VCT"]
+countries = ["ATG", "BHS", "BRB", "CIV", "CMR", "COD", "DMA", "GRD", "GUY", "JAM", "KNA", "LCA", "TTO", "VCT"]
 url = "https://lyrics.az"
-stored_path = ""
-routes = ["live", "roster_update", "recover"]
+stored_path = "clean/dumps/lyricsaz/"
+routes = ["archive", "live", "roster_update", "recover"]
 access = "allowed"
 request_delay_seconds = 0.75
 checked = false
@@ -745,9 +745,9 @@ countries = ["TUN"]
 url = "https://lyricstn.tn"
 stored_path = ""
 routes = ["archive"]
-access = "unknown"
+access = "blocked"
 checked = true
-notes = ""
+notes = "The site terms restrict copying and redistribution. Use the existing archive. See https://www.lyricstn.tn/p/terms-and-conditions.html."
 
 
 # --- Persian, Hebrew and Turkish -----------------------------------------------
@@ -2484,3 +2484,15 @@ access = "unknown"
 request_delay_seconds = 2.0
 checked = true
 notes = "Checked 2026-12-09. Robots excludes login and admin. The public site states an educational use purpose. No public collection terms were found in the index or sitemap."
+
+[[source]]
+id = "lyricsmy"
+name = "Lyrics.my"
+kind = "site_archive"
+scope = "global"
+url = "https://www.lyrics.my"
+stored_path = "clean/dumps/lyricsmy/20261124/"
+routes = ["archive", "dump_name"]
+access = "unknown"
+checked = true
+notes = "The clean archive contains performer credits and song URLs for artists from multiple countries."

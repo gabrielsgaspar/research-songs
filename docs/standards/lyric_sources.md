@@ -47,7 +47,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | Id | Name | Serves | Routes | Access | Stored copy | Checked | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `letras` | [Letras](https://www.letras.com) | Languages: Portuguese, Spanish | archive, live, roster_update, recover | allowed, 0.5 s between requests | - | no | A site archive exists. The site also holds songs in other languages; the language list is not confirmed. Up to 5 requests per second were approved for the archive run. |
-| `musica` | [Musica.com](https://www.musica.com) | Languages: Spanish | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-10-18 exists. |
+| `musica` | [Musica.com](https://www.musica.com) | Countries: AND, ARG, BDI, BEL, BEN, BFA, BOL, CAN, CHE, CHL, CIV, CMR, COD, COG, COL, COM, CRI, CUB, DOM, DZA, ECU, ESP, FRA, GIN, GLP, GNQ, GTM, GUF, HND, HTI, LBN, LCA, LUX, MAR, MCO, MDG, MEX, MLI, MTQ, MUS, NCL, NIC, PAN, PER, PRI, PRY, PYF, REU, RWA, SEN, SLV, SPM, SYC, TGO, TUN, URY, VEN | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | The archive serves Spanish-speaking countries. Artist and title matches in the December 2026 archive and the two catalogs also confirm coverage outside that group. |
 | `todotango` | [Todo Tango](https://www.todotango.com) | Countries: ARG, URY | archive | unknown | - | yes | - |
 | `hmpu_uy` | [Historia de la musica popular uruguaya](https://www.historiadelamusicapopularuruguaya.com) | Countries: URY | archive | unknown | - | yes | - |
 | `jaimeroos` | [Jaime Roos](https://jaimeroos.uy) | Countries: URY | archive | unknown | - | yes | - |
@@ -55,6 +55,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `parolesnet` | [Paroles.net](https://www.paroles.net) | Languages: French | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive exists. |
 | `paroles2chansons` | [Paroles2Chansons](https://paroles2chansons.lemonde.fr) | Languages: French | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive exists. |
 | `wikimizik` | [Wikimizik](https://wikimizik.com) | Countries: HTI | archive | unknown | - | yes | - |
+| `lyricsaz` | [Lyrics.az](https://lyrics.az) | Countries: ATG, BHS, BRB, CIV, CMR, COD, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | archive, live, roster_update, recover | allowed, 0.75 s between requests | `clean/dumps/lyricsaz/` | no | The list of Caribbean countries is not confirmed. Earlier runs also used it for CIV, CMR and COD. |
 | `mentomusic` | [Mento Music](https://www.mentomusic.com) | Countries: JAM | archive | unknown | - | yes | - |
 | `afrikalyrics` | [AfrikaLyrics](https://afrikalyrics.com) | Countries: CIV, CMR, COD, ERI, GHA, KEN, MLI, NGA, SEN, TZA, UGA | archive, live, roster_update, recover | blocked | - | yes | A site archive dated 2026-10-19 exists. The site has a page for each of 52 African countries. The earlier pipeline already took most of its songs for GHA, KEN, MLI, SEN, TZA and UGA: on 2026-11-27 a survey gave 20 songs for GHA and 0 to 2 for the others. Checked 2026-12-09. https://afrikalyrics.com/robots.txt blocks AI crawlers. |
 | `ethiozeima` | [EthioZeima](https://www.ethiozeima.com) | Countries: ETH | local_source | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-13 exists. Text is in Ethiopic script and in Latin letters. |
@@ -77,7 +78,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `altkia` | [Altkia](https://altkia.com) | Languages: Arabic | archive | unknown | - | yes | - |
 | `arabiclyrics_net` | [ArabicLyrics.net](http://arabiclyrics.net) | Countries: EGY, LBN, SYR | archive | unknown | - | yes | Titles and names are in Latin letters. On 2026-11-27 a survey gave 26 songs for LBN and 8 for SYR. |
 | `aghanilyrics` | [Aghani Lyrics](https://aghanilyrics.com) | Languages: Arabic | archive | unknown | - | yes | The dump holds songs of artists of the whole Arab world, not only of the Maghreb. On 2026-11-27 a survey gave 484 songs for 13 countries outside DZA, MAR and TUN; most are in LBN (164) and EGY (149). |
-| `lyricstn` | [LyricsTN](https://lyricstn.tn) | Countries: TUN | archive | unknown | - | yes | - |
+| `lyricstn` | [LyricsTN](https://lyricstn.tn) | Countries: TUN | archive | blocked | - | yes | The site terms restrict copying and redistribution. Use the existing archive. See https://www.lyricstn.tn/p/terms-and-conditions.html. |
 | `navahang` | [Navahang](https://www.navahang.com) | Countries: IRN | live, archive | allowed, 0.5 s between requests | `clean/dumps/navahang/` | yes | The December 2026 archive includes sitemap song pages and linked song pages. The archive keeps Persian credits and the standard dump keeps confirmed Persian artist names as aliases. |
 | `mustext` | [Mustext](https://mustext.net) | Countries: AFG, IRN, TJK | archive | unknown | - | yes | On 2026-11-27 the site gave no answer. |
 | `ritmahang` | [Ritm Ahang](https://ritmahang.com) | Countries: IRN | archive | unknown | - | yes | - |
@@ -129,6 +130,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `mediastar` | [MediaStar](https://mediastar.kz) | Countries: KAZ | archive | unknown | - | yes | A database of Kazakh songs. A site archive dated 2026-11-16 exists (raw/mediastar/20261116/, 3974 pages). The page reader wrote the clean dump clean/dumps/mediastar/20261125/ (2087 songs). The site gives 75 songs the performer "Жасанды интеллект" (artificial intelligence). |
 | `uztext` | Uztext | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
 | `uzmatn` | Uzmatn | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
+| `lyricsmy` | [Lyrics.my](https://www.lyrics.my) | All countries | archive, dump_name | unknown | `clean/dumps/lyricsmy/20261124/` | yes | The clean archive contains performer credits and song URLs for artists from multiple countries. |
 
 ## Kind: manual
 
@@ -148,7 +150,6 @@ A run record may name only a source on this page. To use a new source, add its e
 | `catorze` | [Catorze](https://www.catorze.cat) | Countries: AND, ESP | live, roster_update, recover | allowed, 1 s between requests | - | yes | Songs in Catalan. |
 | `lacoccinelle` | [La Coccinelle](https://www.lacoccinelle.net) | Languages: French | live, roster_update, recover | blocked | - | yes | Blocked: live runs returned no rows. |
 | `solfegebohio` | [Solfege Bohio](https://solfegebohio.com) | Countries: HTI | live, roster_update, recover | allowed, 1 s between requests | - | no | The country is inferred. |
-| `lyricsaz` | [Lyrics.az](https://lyrics.az) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. Earlier runs also used it for CIV, CMR and COD. |
 | `jahlyrics` | [Jah Lyrics](https://jah-lyrics.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
 | `reggaetranslate` | [Reggae Translate](https://reggaetranslate.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
 | `socarecords` | [Soca Records](https://socarecords.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
@@ -232,43 +233,44 @@ A run record may name only a source on this page. To use a new source, add its e
 
 ## Sources by country
 
-These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
+These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`, `lyricsmy`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
 
 | Country | Sources |
 | --- | --- |
 | AFG | `afghanlyric`, `afghansonglyrics`, `mustext` |
 | AGO | `letras` |
-| AND | `catorze` |
+| AND | `catorze`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | ARE | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ARG | `buenamusica`, `letras`, `musica`, `todotango` |
 | ARM | `armlyric`, `geniusru`, `tekstpesni`, `textpesenok` |
 | ATG | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | AUT | `songtexte`, `volksmusikdatenbank` |
 | AZE | `akkordlar`, `geniusru`, `gitar`, `tekstpesni`, `textpesenok` |
-| BDI | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| BEL | `lacoccinelle`, `paroles2chansons`, `parolesnet`, `songteksten` |
-| BEN | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| BFA | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| BDI | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| BEL | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `songteksten` |
+| BEN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| BFA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | BGD | `bengalisonglyrics4u`, `gitimala`, `tagoreweb` |
 | BGR | `akordite`, `bgtekstove`, `pevcheskipodsetnik`, `repertukul`, `textove`, `textovenapesni` |
 | BHR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | BHS | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | BIH | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| BLM | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | BLR | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
 | BOL | `buenamusica`, `letras`, `musica` |
 | BRA | `letras` |
 | BRB | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | CAF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| CAN | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| CHE | `lacoccinelle`, `paroles2chansons`, `parolesnet`, `songtexte` |
+| CAN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| CHE | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `songtexte` |
 | CHL | `buenamusica`, `letras`, `musica` |
 | CHN | `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mulanci`, `qqmusic` |
-| CIV | `afrikalyrics`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| CMR | `afrikalyrics`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| COD | `afrikalyrics`, `lacoccinelle`, `lingala_cd`, `ndombolo`, `paroles2chansons`, `parolesnet` |
-| COG | `lacoccinelle`, `lingala_cd`, `ndombolo`, `paroles2chansons`, `parolesnet` |
+| CIV | `afrikalyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet` |
+| CMR | `afrikalyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet` |
+| COD | `afrikalyrics`, `lacoccinelle`, `lingala_cd`, `lyricsaz`, `musica`, `ndombolo`, `paroles2chansons`, `parolesnet` |
+| COG | `lacoccinelle`, `lingala_cd`, `musica`, `ndombolo`, `paroles2chansons`, `parolesnet` |
 | COL | `buenamusica`, `letras`, `musica` |
-| COM | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| COM | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | CPV | `letras` |
 | CRI | `buenamusica`, `letras`, `musica` |
 | CUB | `buenamusica`, `letras`, `musica` |
@@ -276,31 +278,33 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | CZE | `karaoketexty`, `supermusic` |
 | DEU | `deutscheslied`, `lieder_net`, `songtexte` |
 | DJI | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| DMA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
+| DMA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
 | DOM | `buenamusica`, `letras`, `mangulina`, `musica` |
-| DZA | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| DZA | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | ECU | `buenamusica`, `letras`, `musica` |
 | EGY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ERI | `afrikalyrics`, `tewle` |
 | ESP | `buenamusica`, `catorze`, `letras`, `musica` |
 | EST | `geniusru`, `tekstpesni`, `textpesenok` |
 | ETH | `ethiozeima`, `oromolyrics` |
-| FRA | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| FRA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GAB | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | GBR | `cuspajz`, `pesmarica` |
 | GEO | `geniusru`, `geolyrics`, `georgianlyrics`, `tekstpesni`, `textpesenok` |
 | GHA | `afrikalyrics` |
-| GIN | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| GIN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| GLP | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GNB | `letras` |
-| GNQ | `buenamusica`, `letras`, `musica` |
+| GNQ | `buenamusica`, `lacoccinelle`, `letras`, `musica`, `paroles2chansons`, `parolesnet` |
 | GRC | `local_file`, `stixoi` |
 | GRD | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | GTM | `buenamusica`, `letras`, `musica` |
+| GUF | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GUY | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | HKG | `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mulanci`, `qqmusic` |
 | HND | `buenamusica`, `letras`, `musica` |
 | HRV | `cuspajz`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
-| HTI | `lacoccinelle`, `paroles2chansons`, `parolesnet`, `solfegebohio`, `wikimizik` |
+| HTI | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `solfegebohio`, `wikimizik` |
 | HUN | `dalszoveg`, `zeneszoveg` |
 | IDN | `kapanlagi`, `lirikid` |
 | IND | `bengalisonglyrics4u`, `bharatlyrics`, `giitaayan`, `gitimala`, `hindigeetmala`, `tagoreweb`, `tamilcorpus`, `wikisource` |
@@ -319,26 +323,31 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | KNA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | KOR | `bugs`, `genie`, `kpoplyrics`, `lyricscokr` |
 | KWT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| LBN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| LBN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | LBY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| LCA | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
+| LCA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
 | LKA | `lankawebsites`, `lyricslk` |
 | LTU | `dainutekstai`, `dainuzodziai`, `geniusru`, `songs_lt`, `tekstpesni`, `textpesenok` |
-| LUX | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| LUX | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | LVA | `dziesmas_online`, `geniusru`, `tekstpesni`, `textpesenok` |
 | MAC | `kugou`, `lyricsasia`, `mulanci`, `qqmusic` |
-| MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| MCO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| MAF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
+| MCO | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | MDA | `geniusru`, `sergiudo`, `tekstpesni`, `textpesenok` |
-| MDG | `lacoccinelle`, `paroles2chansons`, `parolesnet`, `tononkira` |
+| MDG | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `tononkira` |
 | MEX | `buenamusica`, `letras`, `musica` |
 | MKD | `cuspajz`, `pesmarica`, `pevcheskipodsetnik`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama`, `textovenapesni` |
-| MLI | `afrikalyrics`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| MLI | `afrikalyrics`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | MMR | `musiburma` |
 | MNE | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | MOZ | `letras` |
-| MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
+| MTQ | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| MUS | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | MYS | `kapanlagi`, `nlb_sg` |
+| MYT | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| NCL | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | NER | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | NGA | `afrikalyrics`, `ninejalyrics`, `tooxclusive` |
 | NIC | `buenamusica`, `letras`, `musica` |
@@ -353,29 +362,33 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | PRT | `letras` |
 | PRY | `buenamusica`, `letras`, `musica` |
 | PSE | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| PYF | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | QAT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
+| REU | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | ROU | `versurius` |
 | RUS | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
-| RWA | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| RWA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SAU | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | SDN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| SEN | `afrikalyrics`, `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| SEN | `afrikalyrics`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SGP | `nlb_sg` |
 | SLV | `buenamusica`, `letras`, `musica` |
+| SPM | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SRB | `cuspajz`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | STP | `letras` |
 | SUR | `songteksten` |
 | SVK | `karaoketexty`, `supermusic`, `zoznam_hudba` |
 | SVN | `besedilo`, `besedilo_akordi`, `cuspajz`, `lyric_si`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| SYC | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SYR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | TCD | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| TGO | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| TGO | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | THA | `deungdutjai`, `siamzone` |
 | TJK | `geniusru`, `mustext`, `tekstpesni`, `textpesenok`, `uzmatn`, `uztext` |
 | TKM | `geniusru`, `tekstpesni`, `textpesenok`, `uzmatn`, `uztext` |
 | TLS | `letras` |
 | TTO | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
-| TUN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `lyricstn`, `songnu`, `tarab_hf` |
+| TUN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `lyricstn`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | TUR | `alternatifim`, `repertukul`, `sarkisozum`, `turkish_folk_kaggle` |
 | TWN | `kugeci`, `kugou`, `lyricsasia`, `mulanci`, `pmdb_taipei`, `qqmusic` |
 | TZA | `afrikalyrics`, `bongolyrics` |
@@ -387,6 +400,8 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | VCT | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | VEN | `buenamusica`, `letras`, `musica` |
 | VNM | `amnhacmiennam`, `hopamchuan`, `hopamviet`, `loibaihat`, `lyricsvn`, `lyricvn`, `nhac_vn`, `nhaccuatui`, `tkaraoke` |
+| VUT | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
+| WLF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | YEM | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ZAF | `kasilyrics` |
 | ZMB | `zedlyric` |
@@ -400,7 +415,7 @@ A working table: the countries where a source in that language is worth a run. I
 | ar | Arabic | ARE, BHR, DZA, EGY, IRQ, JOR, KWT, LBN, LBY, MAR, MRT, OMN, PSE, QAT, SAU, SDN, SYR, TUN, YEM |
 | de | German | AUT, CHE, DEU |
 | es | Spanish | ARG, BOL, CHL, COL, CRI, CUB, DOM, ECU, ESP, GNQ, GTM, HND, MEX, NIC, PAN, PER, PRI, PRY, SLV, URY, VEN |
-| fr | French | BDI, BEL, BEN, BFA, CAF, CAN, CHE, CIV, CMR, COD, COG, COM, DJI, FRA, GAB, GIN, HTI, LUX, MCO, MDG, MLI, NER, RWA, SEN, TCD, TGO |
+| fr | French | AND, BDI, BEL, BEN, BFA, BLM, CAF, CAN, CHE, CIV, CMR, COD, COG, COM, DJI, DMA, DZA, FRA, GAB, GIN, GLP, GNQ, GUF, HTI, LBN, LCA, LUX, MAF, MAR, MCO, MDG, MLI, MRT, MTQ, MUS, MYT, NCL, NER, PYF, REU, RWA, SEN, SPM, SYC, TCD, TGO, TUN, VUT, WLF |
 | nl | Dutch | BEL, NLD, SUR |
 | pt | Portuguese | AGO, BRA, CPV, GNB, MOZ, PRT, STP, TLS |
 | ru | Russian | BLR, KAZ, KGZ, RUS |

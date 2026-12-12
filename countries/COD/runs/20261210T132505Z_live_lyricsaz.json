@@ -1,0 +1,29 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T123618Z",
+  "code_commit": "d804161079f48c537c8962da64ec9f6b438f6dac",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T13:25:15Z",
+  "iso3": "COD",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "The source sitemap and country catalog share these track titles. Save the original pages for text validation. Selected 1 song URLs. Wrote raw/lyricsaz/20261211/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 2,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T132505Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 1,
+  "songs_rejected": {
+    "source_text_needs_review": 1
+  },
+  "source": "lyricsaz",
+  "started_utc": "2026-12-10T13:25:05Z",
+  "state": "complete"
+}

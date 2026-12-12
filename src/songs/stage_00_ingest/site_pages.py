@@ -48,6 +48,7 @@ from songs.stage_00_ingest.dumps import check_raw_input
 SITES = (
     "aama",
     "afghansonglyrics",
+    "altkia",
     "besedilo",
     "cuspajz",
     "geolyrics",
@@ -59,8 +60,10 @@ SITES = (
     "jaimeroos",
     "kapanlagi",
     "kyrgyzaudio",
+    "lacoccinelle",
     "letras",
     "loibaihat",
+    "lyricsaz",
     "lyricslk",
     "matinder",
     "mediastar",
@@ -70,6 +73,8 @@ SITES = (
     "parolesnet",
     "pesmarica",
     "pesninet",
+    "solfegebohio",
+    "songteksten",
     "tekstpesnionline",
     "textpesenok",
 )

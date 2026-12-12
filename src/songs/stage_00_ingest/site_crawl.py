@@ -57,6 +57,8 @@ SOURCES = (
     "paroles2chansons",
     "parolesnet",
     "pesninet",
+    "solfegebohio",
+    "songteksten",
     "tekstpesnionline",
 )
 PAGE_CAP = 5_000
@@ -461,11 +463,10 @@ def _destination(data: Path, source: str, day: str | None, *, move_forward: bool
         raise FileExistsError(
             f"{paths.data_relative(data, folder)} exists; raw data is never written over"
         )
-    for offset in range(1, 30):
-        candidate = paths.raw_dir(data, source, today + timedelta(days=offset))
-        if not candidate.exists():
-            return candidate
-    raise FileExistsError(f"raw/{source}/ has no free day in the next 30 days")
+    while folder.exists():
+        today += timedelta(days=1)
+        folder = paths.raw_dir(data, source, today)
+    return folder
 
 
 def _pack(data: Path, staging: Path, folder: Path, site, stopped: str, counts: dict) -> str | None:
@@ -621,7 +622,11 @@ def collect(
                     url = queue.popleft()
                     if url in seen:
                         continue
-                    section = next((part for part in urlsplit(url).path.split("/") if part), "")
+                    section = (
+                        site.crawl_section(url)
+                        if hasattr(site, "crawl_section")
+                        else next((part for part in urlsplit(url).path.split("/") if part), "")
+                    )
                     if section in skip_prefixes:
                         counts["section_timeout"] += 1
                         seen.add(url)

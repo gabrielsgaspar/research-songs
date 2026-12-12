@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 1,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/altkia/20261210/",
+  "campaign_id": "20261210T105045Z",
+  "code_commit": "3b031be9723756c8207822a8d526d46c54094612",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T10:51:43Z",
+  "iso3": "TUN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Survey of 20261210 against 20261210T095837Z found 1 previously missing recordings with verified artist, track and year. Required catalog evidence for country and year. 1 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 1,
+  "run_id": "20261210T105045Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 3136,
+  "songs_rejected": {
+    "held": 6,
+    "held_loose_title": 4,
+    "no_track": 34,
+    "not_roster": 3088,
+    "same_title": 3
+  },
+  "source": "altkia",
+  "started_utc": "2026-12-10T10:50:45Z",
+  "state": "complete"
+}

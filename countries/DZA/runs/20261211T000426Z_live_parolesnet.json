@@ -1,0 +1,29 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261211T000406Z",
+  "code_commit": "dd6b49c3768ca971721eb0dcafee88f042bedbf4",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-11T00:04:46Z",
+  "iso3": "DZA",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "9 catalog artist and title matches on the current website were absent from the clean dump and recovered archive pages. Selected 9 song URLs. Wrote raw/parolesnet/20261221/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 10,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261211T000426Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 9,
+  "songs_rejected": {
+    "lyric_text_empty": 9
+  },
+  "source": "parolesnet",
+  "started_utc": "2026-12-11T00:04:26Z",
+  "state": "complete"
+}

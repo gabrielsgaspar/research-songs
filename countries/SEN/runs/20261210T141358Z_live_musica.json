@@ -1,0 +1,30 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T141356Z",
+  "code_commit": "63d656c66a344142791947175c10d84a5e8d843b",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T14:14:13Z",
+  "iso3": "SEN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "Artist listings showed new song URLs after subtraction of the clean archive. The earlier Lebanon request stopped before a song page when DNS failed. Selected 5 song URLs. Wrote raw/musica/20270108/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 6,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T141358Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 1,
+  "songs_attempted": 5,
+  "songs_rejected": {
+    "no_artist": 1,
+    "translation": 3
+  },
+  "source": "musica",
+  "started_utc": "2026-12-10T14:13:58Z",
+  "state": "complete"
+}

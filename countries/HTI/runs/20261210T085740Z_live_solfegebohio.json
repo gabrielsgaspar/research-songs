@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261210T084757Z",
+  "code_commit": "0e8ff8cb53672d51422b77bb4390da1ab91f7304",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-10T09:01:57Z",
+  "iso3": "HTI",
+  "known_gaps": [
+    "1 pages timed out and 0 later pages in those sections were skipped"
+  ],
+  "limits_hit": {},
+  "notes": "The first pass explicitly recorded two timeouts and skipped 31 pages. Retry the 33 original pages still absent from the resulting clean dump with a longer request timeout. Selected 33 song URLs. Wrote raw/solfegebohio/20261212/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 34,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261210T085740Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 32,
+  "songs_attempted": 32,
+  "songs_rejected": {
+    "timeout": 1
+  },
+  "source": "solfegebohio",
+  "started_utc": "2026-12-10T08:57:40Z",
+  "state": "complete"
+}
