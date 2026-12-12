@@ -1,12 +1,12 @@
 {
  "figure": "love_and_selfhood_year_effects_usa",
- "note": "Notes: Each line is the year effect of one measure. A measure is the mean of the scores (0 to 100) of its topics over the scored songs of a country-year. With one country there is no model: the effect of a year is the mean of the year minus the mean of 1965, and there is no interval. The unit is one standard deviation of the country-year means of 1960 to 1969. The figure uses 70 country-years with 25 scored songs or more. Source: analysis release 20261206. Sample: 1 countries, 1950 to 2019, 895,583 songs, of which 0 entered by exception. Left out, no country-year with 25 scored songs or more: 77 countries; the data file of the figure names them. Left out, not the USA: 128 countries; the data file of the figure names them.",
- "source": "analysis release 20261206",
+ "note": "Notes: Each line is the year effect of one measure. A measure is the mean of the scores (0 to 100) of its topics over the scored songs of a country-year. With one country there is no model: the effect of a year is the mean of the year minus the mean of 1965, and there is no interval. The unit is one standard deviation of the country-year means of 1960 to 1969. The figure uses 70 country-years with 25 scored songs or more. Source: analysis release 20261212. Sample: 1 countries, 1950 to 2019, 885,023 songs, of which 0 entered by exception. Left out, no country-year with 25 scored songs or more: 79 countries; the data file of the figure names them. Left out, not the USA: 126 countries; the data file of the figure names them.",
+ "source": "analysis release 20261212",
  "sample": {
   "countries": 1,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 895583,
+  "songs": 885023,
   "by_exception": 0,
   "left_out": {
    "no country-year with 25 scored songs or more": [
@@ -42,6 +42,7 @@
     "GUY",
     "HND",
     "JEY",
+    "JOR",
     "KGZ",
     "KHM",
     "KNA",
@@ -49,6 +50,7 @@
     "LBY",
     "LCA",
     "LIE",
+    "LKA",
     "LSO",
     "MCO",
     "MDV",
@@ -153,14 +155,12 @@
     "ISR",
     "ITA",
     "JAM",
-    "JOR",
     "JPN",
     "KAZ",
     "KEN",
     "KOR",
     "KWT",
     "LBN",
-    "LKA",
     "LTU",
     "LUX",
     "LVA",
@@ -238,69 +238,69 @@
      "T05",
      "T06"
     ],
-    "base_sd": 0.9257811756220294,
+    "base_sd": 0.9436182583799435,
     "n": 70,
     "clusters": 1,
     "effects": [
      {
       "year": 1950,
-      "estimate": -3.7692682129
+      "estimate": -3.8351031143
      },
      {
       "year": 1951,
-      "estimate": -1.2499533885
+      "estimate": -1.2360116255
      },
      {
       "year": 1952,
-      "estimate": -0.4879838095
+      "estimate": -0.4413492662
      },
      {
       "year": 1953,
-      "estimate": -1.5828635487
+      "estimate": -1.5198872633
      },
      {
       "year": 1954,
-      "estimate": -1.1136644088
+      "estimate": -1.1505901996
      },
      {
       "year": 1955,
-      "estimate": -0.9318269693
+      "estimate": -0.8302697659
      },
      {
       "year": 1956,
-      "estimate": -0.6084094728
+      "estimate": -0.5602626056
      },
      {
       "year": 1957,
-      "estimate": 0.5940319136
+      "estimate": 0.5620916592
      },
      {
       "year": 1958,
-      "estimate": -0.038543897
+      "estimate": -0.0393411045
      },
      {
       "year": 1959,
-      "estimate": -1.716745114
+      "estimate": -1.6953954215
      },
      {
       "year": 1960,
-      "estimate": -1.387499126
+      "estimate": -1.2657579469
      },
      {
       "year": 1961,
-      "estimate": 0.1093443254
+      "estimate": 0.1380261716
      },
      {
       "year": 1962,
-      "estimate": -0.2031031005
+      "estimate": -0.1655975862
      },
      {
       "year": 1963,
-      "estimate": -0.3819748403
+      "estimate": -0.2830642858
      },
      {
       "year": 1964,
-      "estimate": -0.4733713769
+      "estimate": -0.5173298813
      },
      {
       "year": 1965,
@@ -308,219 +308,219 @@
      },
      {
       "year": 1966,
-      "estimate": 0.1445887484
+      "estimate": 0.0903721453
      },
      {
       "year": 1967,
-      "estimate": -0.831148701
+      "estimate": -0.851893799
      },
      {
       "year": 1968,
-      "estimate": -2.4764941594
+      "estimate": -2.5080293171
      },
      {
       "year": 1969,
-      "estimate": -2.4871239238
+      "estimate": -2.4743364163
      },
      {
       "year": 1970,
-      "estimate": -3.5885277935
+      "estimate": -3.5904437064
      },
      {
       "year": 1971,
-      "estimate": -4.8602206003
+      "estimate": -4.8266030638
      },
      {
       "year": 1972,
-      "estimate": -3.8722392583
+      "estimate": -3.825800304
      },
      {
       "year": 1973,
-      "estimate": -3.6259379359
+      "estimate": -3.5129517833
      },
      {
       "year": 1974,
-      "estimate": -3.6967047505
+      "estimate": -3.7344033438
      },
      {
       "year": 1975,
-      "estimate": -3.589658633
+      "estimate": -3.4935494341
      },
      {
       "year": 1976,
-      "estimate": -3.5169643318
+      "estimate": -3.4327895365
      },
      {
       "year": 1977,
-      "estimate": -3.1119613326
+      "estimate": -3.041867724
      },
      {
       "year": 1978,
-      "estimate": -3.0811438933
+      "estimate": -3.0094758203
      },
      {
       "year": 1979,
-      "estimate": -3.129005815
+      "estimate": -3.0410159823
      },
      {
       "year": 1980,
-      "estimate": -3.201215891
+      "estimate": -3.108748675
      },
      {
       "year": 1981,
-      "estimate": -3.7366708505
+      "estimate": -3.7652756516
      },
      {
       "year": 1982,
-      "estimate": -4.2305515936
+      "estimate": -4.1169085102
      },
      {
       "year": 1983,
-      "estimate": -5.2039729262
+      "estimate": -5.0924427562
      },
      {
       "year": 1984,
-      "estimate": -5.2436110131
+      "estimate": -5.1648265761
      },
      {
       "year": 1985,
-      "estimate": -4.9250650088
+      "estimate": -4.9124211261
      },
      {
       "year": 1986,
-      "estimate": -5.7228269908
+      "estimate": -5.6822581446
      },
      {
       "year": 1987,
-      "estimate": -6.1308093425
+      "estimate": -6.0571804702
      },
      {
       "year": 1988,
-      "estimate": -6.3730696185
+      "estimate": -6.3063176316
      },
      {
       "year": 1989,
-      "estimate": -6.491462527
+      "estimate": -6.4091573816
      },
      {
       "year": 1990,
-      "estimate": -6.4942336325
+      "estimate": -6.446067854
      },
      {
       "year": 1991,
-      "estimate": -6.698879356
+      "estimate": -6.6568910453
      },
      {
       "year": 1992,
-      "estimate": -7.6234204621
+      "estimate": -7.558900165
      },
      {
       "year": 1993,
-      "estimate": -8.0528412755
+      "estimate": -8.0490669775
      },
      {
       "year": 1994,
-      "estimate": -8.279396208
+      "estimate": -8.2079386549
      },
      {
       "year": 1995,
-      "estimate": -8.3706582123
+      "estimate": -8.2911684549
      },
      {
       "year": 1996,
-      "estimate": -8.3107641936
+      "estimate": -8.2565692627
      },
      {
       "year": 1997,
-      "estimate": -8.1140437288
+      "estimate": -8.0775475247
      },
      {
       "year": 1998,
-      "estimate": -7.8469605435
+      "estimate": -7.8207758532
      },
      {
       "year": 1999,
-      "estimate": -7.8293732323
+      "estimate": -7.7979783879
      },
      {
       "year": 2000,
-      "estimate": -7.7209383057
+      "estimate": -7.6928870045
      },
      {
       "year": 2001,
-      "estimate": -7.4544310106
+      "estimate": -7.4228567157
      },
      {
       "year": 2002,
-      "estimate": -7.6614604974
+      "estimate": -7.6321928003
      },
      {
       "year": 2003,
-      "estimate": -7.8070371044
+      "estimate": -7.7621289778
      },
      {
       "year": 2004,
-      "estimate": -7.9116380065
+      "estimate": -7.8735969938
      },
      {
       "year": 2005,
-      "estimate": -7.9925464115
+      "estimate": -7.9460209441
      },
      {
       "year": 2006,
-      "estimate": -7.7824069231
+      "estimate": -7.7496735991
      },
      {
       "year": 2007,
-      "estimate": -7.8261323915
+      "estimate": -7.7854447472
      },
      {
       "year": 2008,
-      "estimate": -7.4323376272
+      "estimate": -7.393108961
      },
      {
       "year": 2009,
-      "estimate": -7.5421618435
+      "estimate": -7.5053250498
      },
      {
       "year": 2010,
-      "estimate": -7.0898712187
+      "estimate": -7.0812854457
      },
      {
       "year": 2011,
-      "estimate": -7.1886193829
+      "estimate": -7.1681996317
      },
      {
       "year": 2012,
-      "estimate": -7.1149248856
+      "estimate": -7.0915039994
      },
      {
       "year": 2013,
-      "estimate": -6.7713273243
+      "estimate": -6.7589993035
      },
      {
       "year": 2014,
-      "estimate": -6.5256521487
+      "estimate": -6.5115305746
      },
      {
       "year": 2015,
-      "estimate": -6.0276368784
+      "estimate": -6.0276131691
      },
      {
       "year": 2016,
-      "estimate": -5.9790713218
+      "estimate": -5.9689565409
      },
      {
       "year": 2017,
-      "estimate": -6.1215212658
+      "estimate": -6.1233823551
      },
      {
       "year": 2018,
-      "estimate": -5.87743057
+      "estimate": -5.8814857756
      },
      {
       "year": 2019,
-      "estimate": -5.5558778699
+      "estimate": -5.5727189153
      }
     ]
    },
@@ -531,69 +531,69 @@
      "T17",
      "T18"
     ],
-    "base_sd": 1.214947740473317,
+    "base_sd": 1.2178686692394645,
     "n": 70,
     "clusters": 1,
     "effects": [
      {
       "year": 1950,
-      "estimate": -1.26885898
+      "estimate": -1.3650606272
      },
      {
       "year": 1951,
-      "estimate": -1.5184890504
+      "estimate": -1.5185671609
      },
      {
       "year": 1952,
-      "estimate": -1.1153408274
+      "estimate": -1.1134952863
      },
      {
       "year": 1953,
-      "estimate": -1.1264744723
+      "estimate": -1.1097329335
      },
      {
       "year": 1954,
-      "estimate": -1.1728267124
+      "estimate": -1.177609205
      },
      {
       "year": 1955,
-      "estimate": -0.9658919098
+      "estimate": -0.9805973138
      },
      {
       "year": 1956,
-      "estimate": -1.4517252205
+      "estimate": -1.4559319875
      },
      {
       "year": 1957,
-      "estimate": -1.7493772143
+      "estimate": -1.7372471355
      },
      {
       "year": 1958,
-      "estimate": -1.7290874911
+      "estimate": -1.7100304352
      },
      {
       "year": 1959,
-      "estimate": -1.2902006458
+      "estimate": -1.258623437
      },
      {
       "year": 1960,
-      "estimate": -1.3604763414
+      "estimate": -1.3923062149
      },
      {
       "year": 1961,
-      "estimate": -1.2899012963
+      "estimate": -1.2619051528
      },
      {
       "year": 1962,
-      "estimate": -1.1653083347
+      "estimate": -1.1648675037
      },
      {
       "year": 1963,
-      "estimate": -0.6415459152
+      "estimate": -0.6596044944
      },
      {
       "year": 1964,
-      "estimate": -0.3892909162
+      "estimate": -0.3764076871
      },
      {
       "year": 1965,
@@ -601,219 +601,219 @@
      },
      {
       "year": 1966,
-      "estimate": 0.3112956955
+      "estimate": 0.3150628777
      },
      {
       "year": 1967,
-      "estimate": 0.6925504518
+      "estimate": 0.6831437913
      },
      {
       "year": 1968,
-      "estimate": 1.0885099621
+      "estimate": 1.1194375649
      },
      {
       "year": 1969,
-      "estimate": 1.4085036406
+      "estimate": 1.378738537
      },
      {
       "year": 1970,
-      "estimate": 1.7351531281
+      "estimate": 1.7621650896
      },
      {
       "year": 1971,
-      "estimate": 1.2615237995
+      "estimate": 1.2949956939
      },
      {
       "year": 1972,
-      "estimate": 1.8128418448
+      "estimate": 1.785302438
      },
      {
       "year": 1973,
-      "estimate": 2.1288601478
+      "estimate": 2.1425360156
      },
      {
       "year": 1974,
-      "estimate": 1.6824170172
+      "estimate": 1.7190423001
      },
      {
       "year": 1975,
-      "estimate": 1.8821373218
+      "estimate": 1.901405885
      },
      {
       "year": 1976,
-      "estimate": 2.0169732409
+      "estimate": 2.0054121979
      },
      {
       "year": 1977,
-      "estimate": 2.0455055974
+      "estimate": 2.0396763011
      },
      {
       "year": 1978,
-      "estimate": 2.0106474726
+      "estimate": 1.9884219003
      },
      {
       "year": 1979,
-      "estimate": 2.0260680898
+      "estimate": 2.0488629603
      },
      {
       "year": 1980,
-      "estimate": 2.1691646897
+      "estimate": 2.1454977125
      },
      {
       "year": 1981,
-      "estimate": 2.2673633575
+      "estimate": 2.2673512044
      },
      {
       "year": 1982,
-      "estimate": 2.4760802543
+      "estimate": 2.4739440657
      },
      {
       "year": 1983,
-      "estimate": 2.8014011439
+      "estimate": 2.8097352388
      },
      {
       "year": 1984,
-      "estimate": 2.9798040843
+      "estimate": 2.9817083736
      },
      {
       "year": 1985,
-      "estimate": 2.998718351
+      "estimate": 2.9910856906
      },
      {
       "year": 1986,
-      "estimate": 3.1961725085
+      "estimate": 3.2239680854
      },
      {
       "year": 1987,
-      "estimate": 3.4665689135
+      "estimate": 3.4316146221
      },
      {
       "year": 1988,
-      "estimate": 3.8940742917
+      "estimate": 3.8559931933
      },
      {
       "year": 1989,
-      "estimate": 3.9234305119
+      "estimate": 3.9471793287
      },
      {
       "year": 1990,
-      "estimate": 4.0723968947
+      "estimate": 4.0340672286
      },
      {
       "year": 1991,
-      "estimate": 4.4159323774
+      "estimate": 4.3839136518
      },
      {
       "year": 1992,
-      "estimate": 4.3951271904
+      "estimate": 4.3862427908
      },
      {
       "year": 1993,
-      "estimate": 4.321965719
+      "estimate": 4.3165641815
      },
      {
       "year": 1994,
-      "estimate": 4.538505847
+      "estimate": 4.5265883116
      },
      {
       "year": 1995,
-      "estimate": 4.598450086
+      "estimate": 4.5613032744
      },
      {
       "year": 1996,
-      "estimate": 5.4150871055
+      "estimate": 5.3821591431
      },
      {
       "year": 1997,
-      "estimate": 5.7642779421
+      "estimate": 5.7388057818
      },
      {
       "year": 1998,
-      "estimate": 6.6039319119
+      "estimate": 6.5734808695
      },
      {
       "year": 1999,
-      "estimate": 6.6210251271
+      "estimate": 6.5874364702
      },
      {
       "year": 2000,
-      "estimate": 6.9160647742
+      "estimate": 6.8797135172
      },
      {
       "year": 2001,
-      "estimate": 6.8883213461
+      "estimate": 6.8563159828
      },
      {
       "year": 2002,
-      "estimate": 6.5987834146
+      "estimate": 6.5690408492
      },
      {
       "year": 2003,
-      "estimate": 6.9153278684
+      "estimate": 6.8941023808
      },
      {
       "year": 2004,
-      "estimate": 7.2480139318
+      "estimate": 7.218593722
      },
      {
       "year": 2005,
-      "estimate": 7.1314535747
+      "estimate": 7.112507874
      },
      {
       "year": 2006,
-      "estimate": 7.3563806825
+      "estimate": 7.3368408476
      },
      {
       "year": 2007,
-      "estimate": 7.4385522563
+      "estimate": 7.4254385313
      },
      {
       "year": 2008,
-      "estimate": 7.510446257
+      "estimate": 7.5035222144
      },
      {
       "year": 2009,
-      "estimate": 7.8223080955
+      "estimate": 7.8101224369
      },
      {
       "year": 2010,
-      "estimate": 8.3106115436
+      "estimate": 8.2886474134
      },
      {
       "year": 2011,
-      "estimate": 9.4985384724
+      "estimate": 9.4791963057
      },
      {
       "year": 2012,
-      "estimate": 9.9167448592
+      "estimate": 9.8964650354
      },
      {
       "year": 2013,
-      "estimate": 10.016300074
+      "estimate": 9.990047048
      },
      {
       "year": 2014,
-      "estimate": 10.4571799092
+      "estimate": 10.436068013
      },
      {
       "year": 2015,
-      "estimate": 10.1541680612
+      "estimate": 10.1273564238
      },
      {
       "year": 2016,
-      "estimate": 10.998878596
+      "estimate": 10.9686273004
      },
      {
       "year": 2017,
-      "estimate": 11.0873017758
+      "estimate": 11.061688565
      },
      {
       "year": 2018,
-      "estimate": 11.2213667278
+      "estimate": 11.2015558753
      },
      {
       "year": 2019,
-      "estimate": 11.3570401401
+      "estimate": 11.3204167683
      }
     ]
    }
