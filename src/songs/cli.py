@@ -745,6 +745,7 @@ def dumps_build(
         str | None,
         typer.Option(help="Build date as YYYYMMDD. The default is today, in UTC."),
     ] = None,
+    extend: Annotated[bool, typer.Option(help="Keep songs from the previous clean dump.")] = False,
     incomplete: Annotated[
         bool,
         typer.Option("--incomplete", help="Mark the crawl as incomplete in the manifest."),
@@ -767,6 +768,7 @@ def dumps_build(
             family=family,
             day=day,
             incomplete=incomplete,
+            extend=extend,
         )
     except DumpError as error:
         typer.echo(f"error: {error}", err=True)
@@ -800,6 +802,9 @@ def dumps_parse(
             "--day", help="Date of the new folder, YYYYMMDD. The default is today in UTC."
         ),
     ] = None,
+    also: Annotated[
+        list[str] | None, typer.Option("--also", help="Read another packed folder of this source.")
+    ] = None,
 ) -> None:
     """Read the saved pages of a site into a lyric table in a new raw/<source>/<YYYYMMDD>/.
 
@@ -810,7 +815,7 @@ def dumps_parse(
 
     data = data_root()
     try:
-        result = site_pages.parse_folder(data, source, raw_input, day=day)
+        result = site_pages.parse_folder(data, source, raw_input, day=day, also=also or ())
     except (FileExistsError, ValueError) as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
