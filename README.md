@@ -104,6 +104,18 @@ The tests need no data and no credentials. To work with real data, copy `.env.ex
 
 To make a change, read [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+### Work on another computer
+
+All data is in the bucket, so a new computer needs no copy of an old disk. Git holds the code and the run records. The bucket holds the data.
+
+1. Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) and sign in with `gcloud auth login`. The data commands call `gcloud`.
+2. Clone the repository and run `uv sync --all-groups`, as above.
+3. Put your `.env` at the root of the checkout. Git does not hold it, because it names the bucket and the keys. Set `SONGS_DATA_ROOT` in it to an empty folder on the new disk.
+4. Download the data that the work needs. Each command checks every file against the manifest of its folder:
+   - `uv run songs data pull <ISO3> ...` downloads, for each country, the newest songs and scores folders and the dump of each lyric source, then the Discogs catalog (17 GB). Add `--no-catalog` to leave the catalog out.
+   - `uv run songs data download <version folder>` downloads one folder, for example `analysis/20261206/`, `clean/countries/20261114/` or `raw/hopamviet/20261127/`.
+5. Run `uv run songs data sync` before you leave a computer. It lists the complete local folders that the bucket lacks. `uv run songs data sync --write` uploads them. The sync does not read `raw/`: upload a raw folder with `uv run songs data upload raw/<source>/<date>/`.
+
 ## License
 
 MIT for code. Song lyrics belong to their owners and are not part of this repository. Other data keep the licenses of their sources.
