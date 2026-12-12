@@ -223,7 +223,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [VEN](../../countries/VEN/) | 26 | 2026-12-04 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, musica, old_pipeline, text_copies | 14442 |
 | [VGB](../../countries/VGB/) | 2 | 2026-11-21 | old_layout | old_pipeline | 2 |
 | [VIR](../../countries/VIR/) | 4 | 2026-12-01 | dump_name, old_layout | genius, lrclib, old_pipeline | 22 |
-| [VNM](../../countries/VNM/) | 21 | 2026-12-08 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, hopamviet, loibaihat, lrclib, nhac_vn, nhaccuatui, old_pipeline, text_copies, tkaraoke | 9289 |
+| [VNM](../../countries/VNM/) | 23 | 2026-12-08 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, hopamviet, loibaihat, lrclib, nhac_vn, nhaccuatui, old_pipeline, text_copies, tkaraoke | 9289 |
 | [VUT](../../countries/VUT/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [WSM](../../countries/WSM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [XKX](../../countries/XKX/) | 10 | 2026-12-01 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 541 |
