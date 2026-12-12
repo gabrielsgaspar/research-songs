@@ -72,6 +72,49 @@ Each topic family has one color and one marker. A figure that shows topic famili
 | F | `#008300` | `P` | Home, place, nature and everyday life |
 | G | `#7a4fa3` | `X` | Pleasure, escape and excess |
 
+Each topic has one shade of its family color (`TOPIC_COLORS`). A figure that shows single topics uses these shades, so a topic looks the same in every figure and its family is visible from the hue. `topic_shades` makes them: the shades are evenly spaced from 40% black to 55% white mixed into the family color (`SHADE_MIX_RANGE`), darkest first in the display order of the family. The table is the result.
+
+| Family | Topic | Label | Color |
+| --- | --- | --- | --- |
+| A | T01 | Romantic love & devotion | `#194880` |
+| A | T02 | Romantic longing & separation | `#215fa9` |
+| A | T03 | Heartbreak & separation | `#2976d2` |
+| A | T04 | Unrequited & hidden love | `#4e8fdd` |
+| A | T05 | Desire & casual relationships | `#77a9e5` |
+| A | T06 | Betrayal, conflict & dysfunction | `#9fc2ed` |
+| B | T07 | Nostalgia & memory | `#8d3e1f` |
+| B | T08 | Loneliness & isolation | `#b24f27` |
+| B | T09 | Personal struggle & emotional pain | `#d75f30` |
+| B | T10 | Existential reflection & uncertainty | `#ec7343` |
+| B | T11 | Death & mortality | `#f08b63` |
+| B | T12 | Grief & mourning | `#f3a384` |
+| B | T13 | Religious faith & spirituality | `#f6bba4` |
+| C | T14 | Resilience & hope | `#106949` |
+| C | T15 | Personal identity & self-discovery | `#14855d` |
+| C | T16 | Personal freedom & empowerment | `#19a070` |
+| C | T17 | Ambition, dreams & aspiration | `#2cb584` |
+| C | T18 | Self-confidence & bravado | `#50c299` |
+| C | T19 | Artistic expression & creativity | `#74ceae` |
+| C | T20 | Rebellion & defiance | `#98dbc3` |
+| D | T21 | Social injustice & inequality | `#8e6100` |
+| D | T22 | Political dissent & resistance | `#bb7f00` |
+| D | T23 | Social criticism & corruption | `#e89e00` |
+| D | T24 | War, violence & conflict | `#f0b12b` |
+| D | T25 | Poverty & hardship | `#f3c35c` |
+| D | T26 | Urban street life & crime | `#f7d58c` |
+| E | T28 | Family bonds | `#8b4a62` |
+| E | T29 | Friendship & companionship | `#d57196` |
+| E | T30 | Community, peace & solidarity | `#ed9ab9` |
+| E | T31 | Cultural & national identity | `#f5c4d6` |
+| F | T32 | Migration, exile & homesickness | `#004f00` |
+| F | T33 | Nature & landscape | `#007800` |
+| F | T34 | Everyday life & simple living | `#3ca03c` |
+| F | T35 | Environmental concern | `#8cc78c` |
+| G | T36 | Partying & celebration | `#492f62` |
+| G | T37 | Escapism & fantasy | `#704895` |
+| G | T38 | Substance use & addiction | `#9978b8` |
+| G | T27 | Wealth, status & fame | `#c3b0d6` |
+
 Each World Bank region has one color (`REGION_COLORS`). Every figure that shows regions uses these colors, so a region looks the same in every figure. Regions differ by color only: every region has the same marker, a circle `o` (`REGION_MARKER`). The key is the value of `region_name` in the country table. A country with no region is left out, and the note names it.
 
 | Region | Color |

@@ -12,6 +12,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from songs.stage_30_topics.topic_ids import FAMILY_TOPIC_IDS
+
 PAPER_FONT_FAMILY = "Latin Modern Roman"
 FALLBACK_FONT_FAMILY = "STIXGeneral"
 PAPER_TEXT_COLOR = "black"
@@ -50,6 +52,38 @@ FAMILY_MARKERS: dict[str, str] = {
     "F": "P",
     "G": "X",
 }
+# A topic shade mixes its family color with black (negative) or white (positive).
+SHADE_MIX_RANGE = (-0.40, 0.55)
+
+
+def topic_shades(color: str, n: int) -> tuple[str, ...]:
+    """Return n shades of `color`, dark to light, evenly spaced over SHADE_MIX_RANGE.
+
+    A step below zero mixes that share of black into the color; a step above zero
+    mixes that share of white. One shade is the color itself.
+    """
+    if n == 1:
+        return (color,)
+    channels = [int(color[i : i + 2], 16) for i in (1, 3, 5)]
+    darkest, lightest = SHADE_MIX_RANGE
+    shades = []
+    for step in range(n):
+        mix = darkest + (lightest - darkest) * step / (n - 1)
+        target = 255 if mix > 0 else 0
+        rgb = [round(value + (target - value) * abs(mix)) for value in channels]
+        shades.append("#" + "".join(f"{value:02x}" for value in rgb))
+    return tuple(shades)
+
+
+# One shade of the family color per topic, darkest first in display order.
+TOPIC_COLORS: dict[str, str] = {
+    topic_id: shade
+    for family, topic_ids in FAMILY_TOPIC_IDS.items()
+    for topic_id, shade in zip(
+        topic_ids, topic_shades(FAMILY_COLORS[family], len(topic_ids)), strict=True
+    )
+}
+
 CATEGORICAL: tuple[str, ...] = (
     "#2a78d6",
     "#eb6834",

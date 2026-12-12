@@ -64,6 +64,23 @@ def test_every_family_has_a_color_and_a_marker():
     assert len(set(ps.FAMILY_MARKERS.values())) == len(families)
 
 
+def test_every_topic_has_a_distinct_shade_of_its_family_color():
+    assert set(ps.TOPIC_COLORS) == set(topic_ids.TOPIC_IDS)
+    assert len(set(ps.TOPIC_COLORS.values())) == len(topic_ids.TOPIC_IDS)
+    for family, ids in topic_ids.FAMILY_TOPIC_IDS.items():
+        shades = [ps.TOPIC_COLORS[topic_id] for topic_id in ids]
+        assert shades == list(ps.topic_shades(ps.FAMILY_COLORS[family], len(ids)))
+        brightness = [sum(int(s[i : i + 2], 16) for i in (1, 3, 5)) for s in shades]
+        assert brightness == sorted(brightness)
+
+
+def test_topic_shades_keep_the_family_color_at_the_ends_of_the_mix():
+    assert ps.topic_shades("#2a78d6", 1) == ("#2a78d6",)
+    dark, light = ps.topic_shades("#808080", 2)
+    assert dark == "#4d4d4d"
+    assert light == "#c6c6c6"
+
+
 def test_rcparams_apply():
     ps.apply_paper_matplotlib(plt, overrides={"font.size": 12})
     assert plt.rcParams["font.size"] == 12
@@ -81,6 +98,8 @@ def test_figures_page_matches_module():
         assert f"`{name}`" in page
     for color in (*ps.FAMILY_COLORS.values(), *ps.CATEGORICAL):
         assert color in page
+    for topic_id, color in ps.TOPIC_COLORS.items():
+        assert f"| {topic_id} | {topic_ids.TOPIC_LABELS[topic_id]} | `{color}` |" in page
     for marker in ps.FAMILY_MARKERS.values():
         assert f"`{marker}`" in page
     assert str(ps.DPI) in page
