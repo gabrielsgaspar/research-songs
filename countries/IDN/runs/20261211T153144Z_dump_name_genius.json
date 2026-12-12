@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 122,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261211T152717Z",
+  "code_commit": "021b26cbb37ce142564e71b8d8c52e9e0336842b",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-11T15:33:38Z",
+  "iso3": "IDN",
+  "known_gaps": [
+    "close: 2 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "MusicBrainz is the second catalog since decision 0018 (2026-12-04); the last run of this source was older Required catalog evidence for country and year. 230 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 8 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 53. 4 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 286,
+  "run_id": "20261211T153144Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 286,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 99,
+    "catalog_year_missing": 4,
+    "close": 2,
+    "held": 4108,
+    "held_loose_title": 243,
+    "held_text": 35,
+    "no_title_key": 705,
+    "no_track": 16159,
+    "not_roster": 5029560,
+    "out_of_scope": 51,
+    "same_title": 1744,
+    "short_lyrics": 1,
+    "unverified_artist_country": 4
+  },
+  "source": "genius",
+  "started_utc": "2026-12-11T15:31:44Z",
+  "state": "complete"
+}

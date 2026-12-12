@@ -1,0 +1,10 @@
+{
+  "campaign_id": "20261211T160740Z",
+  "closed_utc": "2026-12-11T16:33:59Z",
+  "iso3": "CHN",
+  "next_time": "The run added 2,489 songs (lrclib 1,282, kugeci 1,134, lidicity 42, genius 31); 1,175 are from 1990 to 2019. Every added song passed the check against its catalog record (artist credit, title key, year, artist area): 0 failures. The held dumps are used under decision 0018. Most rows that stay out are songs of roster artists with no catalog track (no_track) and titles held by another text (same_title, held_loose_title). 1,463 lrclib rows and 343 kugeci rows stayed out because the artist country is not confirmed. Next: confirm those roster artists, then run the two sources again.",
+  "outcome": "complete",
+  "reason": "",
+  "schema_version": 1,
+  "songs_after": 34124
+}
