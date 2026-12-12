@@ -2333,10 +2333,11 @@ scope = "countries"
 countries = ["AZE"]
 url = "https://akkordlar.az"
 stored_path = ""
-routes = ["archive"]
-access = "unknown"
+routes = ["archive", "live"]
+access = "allowed"
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "The site was rebuilt in November 2026 with about 6,300 lyric pages. Its robots.txt refuses named AI crawlers, such as GPTBot and ClaudeBot, and allows every other crawler. The collector sends its own name. The terms allow personal, non-commercial use."
 
 [[source]]
 id = "georgianlyrics"

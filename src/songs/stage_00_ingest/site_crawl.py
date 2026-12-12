@@ -45,6 +45,7 @@ ROUTE = "live"
 SOURCES = (
     "aama",
     "afghansonglyrics",
+    "akkordlar",
     "besedilo",
     "gitimala",
     "glatkistan",
