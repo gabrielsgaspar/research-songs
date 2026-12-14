@@ -352,6 +352,20 @@ raw_path = ""
 checked = false
 notes = "The raw file was not found on the workstation when this entry was written."
 
+# --- Maps -----------------------------------------------------------------------
+
+[[source]]
+id = "country_shapes_natural_earth"
+concept = "Country shapes"
+status = "canonical"
+columns = []
+source = "Natural Earth, Admin 0 - Countries, scale 1:110m"
+version = "5.1.2"
+url = "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson"
+raw_path = "raw/country_shapes_natural_earth/20261212/"
+checked = true
+notes = "The outlines of 177 countries and territories, as GeoJSON, in the public domain. Only the map figures read it, through `world_shapes` in songs.stage_50_analysis.count_figures. The country code is the property ISO_A3_EH. Kosovo has no code in the file and gets XKX. Northern Cyprus and Somaliland have no ISO3 code and keep the code of the file (CYN, SOL). A country that is too small for this scale, and a state that no longer exists, has no shape."
+
 # --- Music catalogs -------------------------------------------------------------
 
 [[source]]

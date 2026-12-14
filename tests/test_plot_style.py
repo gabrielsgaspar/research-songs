@@ -113,6 +113,8 @@ def test_figures_page_matches_module():
         assert f"`{key}`" in page
     assert f"more than {ps.LEFT_OUT_NAMES_LIMIT} countries" in page
     assert f"`{ps.POINT_LABEL_COLOR}` (`POINT_LABEL_COLOR`)" in page
+    assert ", ".join(f"`{color}`" for color in ps.MAP_SCALE) in page
+    assert f"`{ps.MAP_MISSING}` (`MAP_MISSING`)" in page
     assert f"{ps.POINT_LABEL_FONT_SIZE} pt (`POINT_LABEL_FONT_SIZE`)" in page
 
 

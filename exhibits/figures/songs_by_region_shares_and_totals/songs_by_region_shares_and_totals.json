@@ -1,0 +1,212 @@
+{
+ "figure": "songs_by_region_shares_and_totals",
+ "note": "Notes: Each bar is one decade. Left: the share of each World Bank region in its eligible songs. Right: its eligible songs, by region. Source: analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides. Sample: 206 countries, 1900 to 2026, 4,841,621 songs, of which 7,703 entered by exception. Left out, no song with a year (1): ABW. Left out, no region (5): GUF, MAF, MYT, PYF, REU. 82,080 songs with no year are left out.",
+ "source": "analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides",
+ "sample": {
+  "countries": 206,
+  "first_year": 1900,
+  "last_year": 2026,
+  "songs": 4841621,
+  "by_exception": 7703,
+  "left_out": {
+   "no song with a year": [
+    "ABW"
+   ],
+   "no region": [
+    "GUF",
+    "MAF",
+    "MYT",
+    "PYF",
+    "REU"
+   ]
+  }
+ },
+ "values": {
+  "y": "Songs",
+  "bars": [
+   {
+    "decade": "Before 1950",
+    "East Asia & Pacific": 224,
+    "Europe & Central Asia": 6807,
+    "Latin America & Caribbean": 1056,
+    "Middle East & North Africa": 84,
+    "North America": 8608,
+    "South Asia": 619,
+    "Sub-Saharan Africa": 3
+   },
+   {
+    "decade": "1950s",
+    "East Asia & Pacific": 676,
+    "Europe & Central Asia": 12031,
+    "Latin America & Caribbean": 5188,
+    "Middle East & North Africa": 119,
+    "North America": 20423,
+    "South Asia": 4805,
+    "Sub-Saharan Africa": 21
+   },
+   {
+    "decade": "1960s",
+    "East Asia & Pacific": 4589,
+    "Europe & Central Asia": 45086,
+    "Latin America & Caribbean": 23363,
+    "Middle East & North Africa": 748,
+    "North America": 54132,
+    "South Asia": 5547,
+    "Sub-Saharan Africa": 234
+   },
+   {
+    "decade": "1970s",
+    "East Asia & Pacific": 16770,
+    "Europe & Central Asia": 93559,
+    "Latin America & Caribbean": 43169,
+    "Middle East & North Africa": 1938,
+    "North America": 64363,
+    "South Asia": 6542,
+    "Sub-Saharan Africa": 840
+   },
+   {
+    "decade": "1980s",
+    "East Asia & Pacific": 39132,
+    "Europe & Central Asia": 138766,
+    "Latin America & Caribbean": 53625,
+    "Middle East & North Africa": 3519,
+    "North America": 83031,
+    "South Asia": 6504,
+    "Sub-Saharan Africa": 1370
+   },
+   {
+    "decade": "1990s",
+    "East Asia & Pacific": 71619,
+    "Europe & Central Asia": 258898,
+    "Latin America & Caribbean": 89403,
+    "Middle East & North Africa": 8673,
+    "North America": 202632,
+    "South Asia": 9612,
+    "Sub-Saharan Africa": 3281
+   },
+   {
+    "decade": "2000s",
+    "East Asia & Pacific": 120766,
+    "Europe & Central Asia": 473257,
+    "Latin America & Caribbean": 139629,
+    "Middle East & North Africa": 15128,
+    "North America": 368797,
+    "South Asia": 8811,
+    "Sub-Saharan Africa": 7205
+   },
+   {
+    "decade": "2010s",
+    "East Asia & Pacific": 168773,
+    "Europe & Central Asia": 643473,
+    "Latin America & Caribbean": 127988,
+    "Middle East & North Africa": 17390,
+    "North America": 549779,
+    "South Asia": 9166,
+    "Sub-Saharan Africa": 21660
+   },
+   {
+    "decade": "2020s",
+    "East Asia & Pacific": 84119,
+    "Europe & Central Asia": 334737,
+    "Latin America & Caribbean": 49363,
+    "Middle East & North Africa": 5616,
+    "North America": 267578,
+    "South Asia": 7295,
+    "Sub-Saharan Africa": 29482
+   }
+  ],
+  "shares": [
+   {
+    "decade": "Before 1950",
+    "East Asia & Pacific": 0.0128728234,
+    "Europe & Central Asia": 0.3911844147,
+    "Latin America & Caribbean": 0.0606861675,
+    "Middle East & North Africa": 0.0048273088,
+    "North America": 0.4946842136,
+    "South Asia": 0.0355726682,
+    "Sub-Saharan Africa": 0.0001724039
+   },
+   {
+    "decade": "1950s",
+    "East Asia & Pacific": 0.0156253612,
+    "Europe & Central Asia": 0.2780898227,
+    "Latin America & Caribbean": 0.1199177126,
+    "Middle East & North Africa": 0.0027506183,
+    "North America": 0.4720661998,
+    "South Asia": 0.1110648822,
+    "Sub-Saharan Africa": 0.0004854032
+   },
+   {
+    "decade": "1960s",
+    "East Asia & Pacific": 0.0343233682,
+    "Europe & Central Asia": 0.3372201737,
+    "Latin America & Caribbean": 0.1747432666,
+    "Middle East & North Africa": 0.0055946567,
+    "North America": 0.4048796176,
+    "South Asia": 0.0414887172,
+    "Sub-Saharan Africa": 0.0017502001
+   },
+   {
+    "decade": "1970s",
+    "East Asia & Pacific": 0.0738177929,
+    "Europe & Central Asia": 0.4118258129,
+    "Latin America & Caribbean": 0.1900202922,
+    "Middle East & North Africa": 0.008530643,
+    "North America": 0.2833115445,
+    "South Asia": 0.0287964222,
+    "Sub-Saharan Africa": 0.0036974923
+   },
+   {
+    "decade": "1980s",
+    "East Asia & Pacific": 0.1200563282,
+    "Europe & Central Asia": 0.4257317908,
+    "Latin America & Caribbean": 0.1645206122,
+    "Middle East & North Africa": 0.0107962337,
+    "North America": 0.2547377334,
+    "South Asia": 0.0199541643,
+    "Sub-Saharan Africa": 0.0042031373
+   },
+   {
+    "decade": "1990s",
+    "East Asia & Pacific": 0.1111892541,
+    "Europe & Central Asia": 0.4019418802,
+    "Latin America & Caribbean": 0.138799102,
+    "Middle East & North Africa": 0.0134649241,
+    "North America": 0.3145883208,
+    "South Asia": 0.0149227315,
+    "Sub-Saharan Africa": 0.0050937872
+   },
+   {
+    "decade": "2000s",
+    "East Asia & Pacific": 0.1065338265,
+    "Europe & Central Asia": 0.4174840529,
+    "Latin America & Caribbean": 0.1231738375,
+    "Middle East & North Africa": 0.0133451777,
+    "North America": 0.3253345778,
+    "South Asia": 0.0077726309,
+    "Sub-Saharan Africa": 0.0063558967
+   },
+   {
+    "decade": "2010s",
+    "East Asia & Pacific": 0.109719034,
+    "Europe & Central Asia": 0.4183206792,
+    "Latin America & Caribbean": 0.0832047764,
+    "Middle East & North Africa": 0.0113052088,
+    "North America": 0.3574103726,
+    "South Asia": 0.0059588007,
+    "Sub-Saharan Africa": 0.0140811284
+   },
+   {
+    "decade": "2020s",
+    "East Asia & Pacific": 0.1080957093,
+    "Europe & Central Asia": 0.4301481643,
+    "Latin America & Caribbean": 0.0634330947,
+    "Middle East & North Africa": 0.0072167466,
+    "North America": 0.3438466184,
+    "South Asia": 0.0093743173,
+    "Sub-Saharan Africa": 0.0378853493
+   }
+  ],
+  "songs_with_no_year": 82080
+ }
+}

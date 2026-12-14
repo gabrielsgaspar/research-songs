@@ -129,6 +129,8 @@ Each World Bank region has one color (`REGION_COLORS`). Every figure that shows 
 
 For a plot that is about neither families nor regions, use `CATEGORICAL` in order. It holds six colors: `#2a78d6`, `#eb6834`, `#1baf7a`, `#eda100`, `#e87ba4`, `#008300`. Do not use more than six series in one panel.
 
+A map of a count colors each country on a log scale. The colors run from the smallest to the largest count (`MAP_SCALE`): `#c7e9f1`, `#7fcdbb`, `#41b6c4`, `#2c7fb8`, `#08306b`. A country with no count is gray `#d9d9d9` (`MAP_MISSING`). The borders are white. The country shapes come from the source of the concept `Country shapes` in `resources/data_sources.toml`.
+
 ## Markers
 
 Seven colors are hard to tell apart. So the marker is a second code for the family. Always draw the family marker with the family color. Label important points directly on the plot.

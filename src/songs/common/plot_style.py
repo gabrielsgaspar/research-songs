@@ -106,6 +106,11 @@ REGION_COLORS: dict[str, str] = {
 }
 REGION_MARKER = "o"
 
+# A map of a count: the colors from the smallest to the largest count, on a log scale, and
+# the color of a country with no count.
+MAP_SCALE = ("#c7e9f1", "#7fcdbb", "#41b6c4", "#2c7fb8", "#08306b")
+MAP_MISSING = "#d9d9d9"
+
 # Distance from the x-axis to the top of the legend under it.
 LEGEND_OFFSET_POINTS = 36
 
