@@ -9,7 +9,7 @@ import pytest
 
 from songs.common import paths
 from songs.common import plot_style as ps
-from songs.stage_30_topics.topic_ids import TOPIC_IDS
+from songs.stage_30_topics.topic_ids import TOPIC_DISPLAY_IDS, TOPIC_IDS
 from songs.stage_50_analysis import figure_data
 from songs.stage_50_analysis import topic_correlation_figures as figures
 
@@ -67,12 +67,6 @@ def release(tmp_path):
         connection.execute(f"COPY frame TO '{(folder / name).as_posix()}.parquet' (FORMAT parquet)")
     (folder / paths.MANIFEST_NAME).write_text("{}", encoding="utf-8")
     return tmp_path
-
-
-def test_cluster_order_joins_the_nearest_items_first():
-    points = np.array([0.0, 10.0, 1.0, 11.0, 4.0])
-    distance = np.abs(points[:, None] - points[None, :])
-    assert figures.cluster_order(distance) == [1, 3, 4, 0, 2]
 
 
 def test_percent_change_is_relative_to_the_size_of_the_early_value():
@@ -158,6 +152,14 @@ def test_build_writes_the_figures_and_reports_the_rows(tmp_path, monkeypatch):
     path = tmp_path / "out" / "topic_correlation_extended" / "topic_correlation_extended.json"
     values = json.loads(path.read_text(encoding="utf-8"))["values"]
     assert sorted(values["topic_ids"]) == sorted(TOPIC_IDS)
+    for name in reports:
+        if name.startswith("topic_correlation"):
+            path = tmp_path / "out" / name / f"{name}.json"
+            shown = json.loads(path.read_text(encoding="utf-8"))["values"]
+            parts = [v for v in shown.values() if isinstance(v, dict)]
+            matrices = [shown] if "topic_ids" in shown else parts
+            assert matrices, name
+            assert all(m["topic_ids"] == list(TOPIC_DISPLAY_IDS) for m in matrices), name
     assert [row[n] for n, row in enumerate(values["rows"])] == [1] * 38
     path = tmp_path / "out" / "selfhood_correlation_change_by_topic"
     bars = json.loads((path / f"{path.name}.json").read_text(encoding="utf-8"))["values"]["bars"]

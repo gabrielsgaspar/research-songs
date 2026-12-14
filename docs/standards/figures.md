@@ -141,6 +141,10 @@ A scatter with one point for each country draws every point as a circle in the c
 
 An axis label is short: the name of the variable, and no more. Write `Log` in front when the axis is in logs: `Log GDP per capita`, `Log population`, `Log songs`. The year, the unit and the source of the variable go in the note.
 
+Do not tilt the text of an axis. An axis label and its tick labels are level, and the label of the y-axis reads from the bottom to the top. The one exception is the row of topic ids under a matrix of topics, which reads from the bottom to the top because 38 ids do not fit side by side.
+
+A figure that shows all the topics, such as a matrix of correlations, shows them in the display order (`TOPIC_DISPLAY_IDS`). Do not sort them in another way.
+
 ## Notes
 
 Every figure has a note. The note is not part of the PNG: LaTeX writes it under the image. `save_figure` makes the text with `figure_note` and writes it, with LaTeX escapes, to the `.tex` file of the figure. The paper and the slides read that file with `\input` under `\includegraphics`. Do not draw a note, a title or a source line in a figure, and do not write a note by hand.
