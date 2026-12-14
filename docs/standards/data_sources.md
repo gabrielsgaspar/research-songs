@@ -34,6 +34,7 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Currency crises | Culiuc and Park, Large Depreciations, IMF Working Paper 25/221 | November 2025 |
 | World region | World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides | country list retrieved 2026-06-27 (296 records) |
 | Independence year | Old songs pipeline, lyrics_country_outputs.py: POST_1950_INDEPENDENCE_YEARS and FORMER_USSR_OR_YUGOSLAVIA_COUNTRIES, typed by hand | old repository, commit d1cb5449 of 2026-11-14 |
+| Country shapes | Natural Earth, Admin 0 - Countries, scale 1:110m | 5.1.2 |
 | Artist and release catalog | Discogs monthly data dumps | 2026-06-01 |
 | Artist aliases and rosters | MusicBrainz JSON data dumps | 2026-06-24 |
 
@@ -314,6 +315,17 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Link: <https://data.worldbank.org/indicator/AG.LND.TOTL.K2>
 - Checked: no
 - Notes: The raw file was not found on the workstation when this entry was written.
+
+## Country shapes
+
+### `country_shapes_natural_earth` (canonical)
+
+- Source: Natural Earth, Admin 0 - Countries, scale 1:110m
+- Version: 5.1.2
+- Link: <https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson>
+- Raw files: `raw/country_shapes_natural_earth/20261212/`
+- Checked: yes
+- Notes: The outlines of 177 countries and territories, as GeoJSON, in the public domain. Only the map figures read it, through `world_shapes` in songs.stage_50_analysis.count_figures. The country code is the property ISO_A3_EH. Kosovo has no code in the file and gets XKX. Northern Cyprus and Somaliland have no ISO3 code and keep the code of the file (CYN, SOL). A country that is too small for this scale, and a state that no longer exists, has no shape.
 
 ## Artist and release catalog
 

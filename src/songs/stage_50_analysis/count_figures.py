@@ -1,20 +1,27 @@
 """Figures that count songs and artists. They use no model of the topic scores.
 
-`build` reads the newest analysis release and writes seven figures: the songs of each
+`build` reads the newest analysis release and writes eight figures: the songs of each
 country against its population, its GDP per capita and its artists, the songs and the
 artists of each decade by region, the songs of each decade by region with the share of
-each region, and the songs of the largest countries. The release holds only eligible
-songs, so this module leaves out no song by a rule of its own. Each figure returns its rows: the
-countries in, the countries out, and the countries left out for each reason.
+each region, the songs of the largest countries, and a map of the songs of each country.
+The release holds only eligible songs, so this module leaves out no song by a rule of
+its own. Each figure returns its rows: the countries in, the countries out, and the
+countries left out for each reason.
 """
 
+import json
 from pathlib import Path
 
 import duckdb
 import matplotlib
 import numpy as np
 import pandas as pd
+from matplotlib.cm import ScalarMappable
+from matplotlib.collections import PatchCollection
+from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.figure import Figure
+from matplotlib.patches import PathPatch
+from matplotlib.path import Path as Outline
 from matplotlib.ticker import FuncFormatter
 
 from songs.common import paths
@@ -39,6 +46,11 @@ SCATTERS = {
 BARS = {"songs": "songs_by_decade_and_region", "artists": "artists_by_decade_and_region"}
 SHARES = "songs_by_region_shares_and_totals"
 LARGEST = "songs_of_largest_countries"
+MAP = "songs_map"
+SHAPES = "Country shapes"
+NO_SHAPE = "no shape on the map"
+# Code of the shape file for a country with no ISO3 code in it: the code of the project.
+SHAPE_CODES = {"KOS": "XKX"}
 
 
 def country_table(connection: duckdb.DuckDBPyConnection, release: Path) -> pd.DataFrame:
@@ -112,6 +124,30 @@ def log_fit(x: pd.Series, y: pd.Series) -> dict[str, float]:
         "standard_error": float(np.sqrt(variance[1, 1])),
         "r_squared": float(1 - (residual**2).sum() / total),
     }
+
+
+def world_shapes(data: Path) -> list[tuple[str, Outline]]:
+    """Return the code and the outline of each part of each country of the shape file.
+
+    The file is the newest download of the source of `SHAPES`. A part is one polygon,
+    with its holes. Longitude is x and latitude is y.
+    """
+    source = canonical(SHAPES)
+    folder = paths.latest_raw_dir(data, source.id)
+    if folder is None:
+        raise FileNotFoundError(f"no complete raw/{source.id}/<YYYYMMDD>/ folder")
+    (file,) = folder.glob("*.geojson")
+    shapes = []
+    for feature in json.loads(file.read_text(encoding="utf-8"))["features"]:
+        code = feature["properties"]["ISO_A3_EH"]
+        if code == "-99":
+            code = feature["properties"]["ADM0_A3"]
+        geometry = feature["geometry"]
+        polygons = geometry["coordinates"]
+        for rings in polygons if geometry["type"] == "MultiPolygon" else [polygons]:
+            outline = Outline.make_compound_path(*(Outline(ring) for ring in rings))
+            shapes.append((SHAPE_CODES.get(code, code), outline))
+    return shapes
 
 
 def _sample(frame: pd.DataFrame, kept: pd.DataFrame, left_out: dict) -> dict:
@@ -229,7 +265,7 @@ def decade_bars(
     ]
     name = SHARES if shares else BARS[column]
     share = table.div(table.sum(axis=1), axis=0)
-    panels = {f"Share of {column}": (share, ps.percent)} if shares else {}
+    panels = {f"% of the {column} of the decade": (share, ps.percent)} if shares else {}
     panels[column.capitalize()] = (table, ps.thousands)
     fig = Figure(figsize=ps.SIZE_WIDE if shares else ps.SIZE_STANDARD, layout="constrained")
     axes = fig.subplots(1, len(panels), squeeze=False)[0]
@@ -308,6 +344,55 @@ def largest_countries(countries: pd.DataFrame, folder: Path, release: str) -> di
     return _report(LARGEST, countries, sample)
 
 
+def songs_map(
+    countries: pd.DataFrame, shapes: list[tuple[str, Outline]], folder: Path, release: str
+) -> dict:
+    """Draw a map of the world with the songs of each country as a color, on a log scale."""
+    on_map = {code for code, _ in shapes}
+    kept, left_out = split_sample(countries, {NO_SHAPE: ~countries["country_iso3"].isin(on_map)})
+    sample = _sample(countries, kept, left_out)
+    songs = kept.set_index("country_iso3")["songs"]
+    norm = LogNorm(1, songs.max())
+    colors = LinearSegmentedColormap.from_list(MAP, ps.MAP_SCALE)
+
+    fig = Figure(figsize=ps.SIZE_WIDE, layout="constrained")
+    ax = fig.subplots()
+    ax.add_collection(
+        PatchCollection(
+            [PathPatch(outline) for _, outline in shapes],
+            facecolor=[
+                colors(norm(songs[code])) if code in songs.index else ps.MAP_MISSING
+                for code, _ in shapes
+            ],
+            edgecolor="white",
+            linewidth=0.25,
+        )
+    )
+    ax.set_xlim(-180, 180)
+    ax.set_ylim(-60, 86)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    bar = fig.colorbar(
+        ScalarMappable(norm=norm, cmap=colors), ax=ax, shrink=0.7, pad=0.01, label="Log songs"
+    )
+    ps.log_axes(bar.ax, y=True)
+    bar.outline.set_visible(False)
+    source = canonical(SHAPES)
+    ps.save_figure(
+        fig,
+        folder,
+        MAP,
+        data="The map shows the eligible songs of each country, of all years and with no year, "
+        "on a log scale. A gray country has no eligible song.",
+        source=f"analysis release {release}; country shapes from {source.source} "
+        f"({source.version})",
+        sample=sample,
+        values={"color": "Log songs", "countries": kept[["country_iso3", "songs"]]},
+        more=["The map leaves out Antarctica."],
+    )
+    return _report(MAP, countries, sample)
+
+
 def build(data: Path, folder: Path) -> list[dict]:
     """Write the figures to `folder` from the newest release; return their row counts."""
     release = paths.latest_analysis_dir(data)
@@ -322,4 +407,5 @@ def build(data: Path, folder: Path) -> list[dict]:
         *(decade_bars(decades, column, folder, release.name) for column in BARS),
         decade_bars(decades, "songs", folder, release.name, shares=True),
         largest_countries(countries, folder, release.name),
+        songs_map(countries, world_shapes(data), folder, release.name),
     ]

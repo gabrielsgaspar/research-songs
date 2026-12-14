@@ -3,6 +3,7 @@
 import json
 
 import duckdb
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -49,7 +50,40 @@ def release(tmp_path):
         connection.register("frame", frame)
         connection.execute(f"COPY frame TO '{(folder / name).as_posix()}.parquet' (FORMAT parquet)")
     (folder / paths.MANIFEST_NAME).write_text("{}", encoding="utf-8")
+    shapes(tmp_path)
     return tmp_path
+
+
+def square(x, y, size=10):
+    return [[x, y], [x + size, y], [x + size, y + size], [x, y + size], [x, y]]
+
+
+def shapes(data):
+    """Write invented country shapes: AAA with a hole, BBB in two parts, Kosovo, and QQQ.
+
+    A hole runs in the other direction than the outer ring, as in the real file.
+    """
+    features = [
+        ("AAA", "AAA", "Polygon", [square(0, 0), square(2, 2, 2)[::-1]]),
+        ("BBB", "BBB", "MultiPolygon", [[square(20, 0)], [square(40, 0)]]),
+        ("-99", "KOS", "Polygon", [square(60, 0)]),
+        ("QQQ", "QQQ", "Polygon", [square(80, 0)]),
+    ]
+    record = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"ISO_A3_EH": code, "ADM0_A3": other},
+                "geometry": {"type": kind, "coordinates": coordinates},
+            }
+            for code, other, kind, coordinates in features
+        ],
+    }
+    folder = paths.raw_dir(data, "country_shapes_natural_earth", "20260101")
+    folder.mkdir(parents=True)
+    (folder / "invented.geojson").write_text(json.dumps(record), encoding="utf-8")
+    (folder / paths.MANIFEST_NAME).write_text("{}", encoding="utf-8")
 
 
 def test_log_fit_finds_the_slope_and_a_robust_error():
@@ -61,8 +95,8 @@ def test_log_fit_finds_the_slope_and_a_robust_error():
     assert count_figures.log_fit(x, pd.Series([1.0, 30.0, 80.0, 1200.0]))["standard_error"] > 0
 
 
-def test_build_writes_seven_figures_and_reports_the_rows(tmp_path):
-    reports = count_figures.build(release(tmp_path), tmp_path / "out")
+def test_build_writes_eight_figures_and_reports_the_rows(tmp_path):
+    reports = count_figures.build(release(tmp_path), tmp_path / "out")[:7]
     population, gdp, by_artists, songs, _, shares, largest = reports
     assert [report["figure"] for report in reports] == [
         "songs_and_population",
@@ -138,6 +172,33 @@ def test_the_figures_of_the_paper_hold_artists_shares_and_the_largest_countries(
     assert largest["songs"] == 1162
     note = tmp_path / "out" / "songs_of_largest_countries" / "songs_of_largest_countries.tex"
     assert "The 5 countries have 100\\% of the songs." in note.read_text(encoding="utf-8")
+
+
+def test_the_map_reads_the_shapes_and_names_the_countries_with_no_shape(tmp_path):
+    data = release(tmp_path)
+    outlines = count_figures.world_shapes(data)
+    assert [code for code, _ in outlines] == ["AAA", "BBB", "BBB", "XKX", "QQQ"]
+    with_hole, part = outlines[0][1], outlines[1][1]
+    codes, vertices = np.asarray(with_hole.codes), np.asarray(with_hole.vertices)
+    assert np.count_nonzero(codes == with_hole.MOVETO) == 2
+    assert vertices[5:].tolist() == square(2, 2, 2)[::-1]
+    assert part.contains_point((25, 5)) and not part.contains_point((45, 5))
+
+    report = count_figures.build(data, tmp_path / "out")[7]
+    assert report["figure"] == "songs_map"
+    assert report["left_out"] == {"no shape on the map": ["CCC", "DDD", "EEE", "ZZZ"]}
+    assert report["countries_out"] == 2 and report["songs"] == 111
+    folder = tmp_path / "out" / "songs_map"
+    assert (folder / "songs_map.png").read_bytes()[:4] == b"\x89PNG"
+    record = json.loads((folder / "songs_map.json").read_text(encoding="utf-8"))
+    assert record["values"]["countries"] == [
+        {"country_iso3": "AAA", "songs": 11},
+        {"country_iso3": "BBB", "songs": 100},
+    ]
+    assert "Natural Earth" in record["source"]
+
+    with pytest.raises(FileNotFoundError, match="country_shapes_natural_earth"):
+        count_figures.world_shapes(tmp_path / "empty")
 
 
 def test_years_before_the_first_decade_form_one_group(tmp_path):

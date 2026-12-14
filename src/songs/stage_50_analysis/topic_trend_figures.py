@@ -465,7 +465,7 @@ def distance_to_usa(run: Run) -> dict:
     }
     fig = Figure(figsize=ps.SIZE_WIDE, layout="constrained")
     for ax, (label, table) in zip(fig.subplots(1, 2), lines.items(), strict=True):
-        _band_line(ax, table, ps.PAPER_TEXT_COLOR, x="decade")
+        _band_line(ax, table, ps.CATEGORICAL[0], x="decade")
         ax.set_xticks(table["decade"], [f"{value}s" for value in table["decade"]])
         ax.set_ylabel(label)
     return run.save(
