@@ -202,8 +202,11 @@ tests = [
     "tests/test_code_rules.py::test_the_code_follows_the_rule",
     "tests/test_plot_style.py::test_save_png",
     "tests/test_plot_style.py::test_figures_page_matches_module",
+    "tests/test_plot_style.py::test_save_figure_writes_the_png_the_note_and_the_data",
+    "tests/test_plot_style.py::test_only_save_figure_calls_save_png",
+    "tests/test_plot_style.py::test_each_figure_group_calls_apply_paper_matplotlib",
 ]
-part = "no code saves a figure another way; that a figure calls `apply_paper_matplotlib` is not checked"
+part = "no code saves a figure another way, and each group of `songs figures draw` calls `apply_paper_matplotlib`; a figure module outside `songs.cli.FIGURE_GROUPS` is not checked for `apply_paper_matplotlib`"
 
 [[check]]
 rule = "Topic ids, topic labels and families"

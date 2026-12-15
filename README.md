@@ -58,7 +58,8 @@ flowchart LR
 | Country-year panel | Working: `songs panel countries` builds `clean/countries/<YYYYMMDD>/` from current files. The song counts, artist counts and analysis tier come from the eligible songs. Populism, banking crises, `in_wvs`, `in_evs` and the Discogs columns have no input yet, so they are empty and the build reports them absent |
 | Topic scoring | Working: `songs score prepare`, `songs score submit` (a person only) and `songs score collect` score new songs through the Batch API. `songs score status` shows the state of the scores, and `songs score agreement` compares two prompts at no cost. `songs lyrics import-scores` imports the scores of the old pipeline |
 | Figure and topic standards | Working: [figures](docs/standards/figures.md), [topics](docs/standards/topics.md) |
-| Analysis release | Working: `songs analysis release` writes `analysis/<YYYYMMDD>/` from the eligible songs. No estimation code and no figure for the paper yet |
+| Analysis release | Working: `songs analysis release` writes `analysis/<YYYYMMDD>/` from the eligible songs |
+| Figures | Working: `songs figures draw <group>` writes the figures of a group to `exhibits/figures/` from the newest analysis release. `songs figures to-presentation` copies the presentation figures to the Overleaf project. [`exhibits/exhibits.csv`](exhibits/exhibits.csv) lists each figure, its command and its document. The regression figures use `songs.stage_50_analysis.regressions`. No table for the paper yet |
 | Agent workflows on GitHub (planner, builder, reviewer) | Workflow files are in `.github/workflows/`. A person starts each stage with a label |
 
 ## Layout

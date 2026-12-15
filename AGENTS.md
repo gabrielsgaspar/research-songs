@@ -120,7 +120,7 @@ This file holds the rules. The details live in the files below. Read the one tha
 ### Figures and tables
 
 - Every figure and table for the paper or the presentation is written by code to `exhibits/figures/` or `exhibits/tables/`. The rules are in `exhibits/README.md`. Scratch results go to `outputs/`.
-- Figures are PNG at 300 dpi. A figure calls `apply_paper_matplotlib` and saves with `save_png`, both in `songs.common.plot_style`. The rules are in `docs/standards/figures.md`.
+- Figures are PNG at 300 dpi. A figure calls `apply_paper_matplotlib` and saves with `save_figure`, both in `songs.common.plot_style`. `save_figure` writes the PNG, the note and the data file of the figure. The rules are in `docs/standards/figures.md`.
 - Topic ids, topic labels and families come only from `songs.stage_30_topics.topic_ids`. Never type a copy. `docs/standards/topics.md` is generated from it.
 - Numbers in the paper and the presentation come from generated files, never typed by hand.
 
