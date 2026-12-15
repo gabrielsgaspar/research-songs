@@ -136,6 +136,7 @@ tests = [
     "tests/test_dump_match.py::test_import_keeps_only_matches_with_a_catalog_year_in_the_requested_range",
     "tests/test_review_workbooks.py::test_the_command_writes_the_country_tables_a_manifest_and_one_run_record",
     "tests/test_year_lookup.py::test_import_dump_adds_a_song_that_musicbrainz_has_under_the_roster_artist",
+    "tests/test_confirmed_credit.py::test_the_import_writes_the_year_basis_and_the_link_of_a_confirmed_credit",
     "tests/test_old_layout.py::test_the_command_maps_each_column_and_writes_a_manifest_and_one_run_record",
 ]
 part = "the workbook, old layout and dump importers record songs attempted, accepted and rejected by reason; other importers and the analyses are not checked"

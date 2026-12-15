@@ -29,6 +29,7 @@ ROUTES = (
     "dump_name",
     "held_title",
     "drop_copies",
+    "drop_confirmed",
     "local_source",
     "manual_review",
     "old_layout",

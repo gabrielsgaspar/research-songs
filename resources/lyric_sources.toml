@@ -74,6 +74,18 @@ checked = true
 notes = "A new songs folder without the text copies of a song that has a Discogs link. It adds no song."
 
 [[source]]
+id = "confirmed_credit_songs"
+name = "Songs of a confirmed dump credit"
+kind = "internal"
+scope = "global"
+url = ""
+stored_path = ""
+routes = ["drop_confirmed"]
+access = "not_applicable"
+checked = true
+notes = "A new songs folder without the confirmed-credit songs that the changed rule refuses (a version or an unreleased take). It adds no song."
+
+[[source]]
 id = "old_pipeline"
 name = "State of a country in the earlier pipeline"
 kind = "internal"
@@ -229,7 +241,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "Saved copy raw/hmpu_uy/20261007 read on 2026-12-15, no request sent: 95 pages (artist pages, document pages, sitemaps). The artist pages list albums with a year and a label, and press documents. No page has song titles or lyric text, so no page reader and no clean dump exist."
 
 [[source]]
 id = "jaimeroos"
@@ -255,7 +267,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "Saved copy raw/mangulina/20261007 read on 2026-12-15, no request sent: 27,952 pages, 22,151 song page copies (22,145 distinct songs, 437 artists). Each song page is a record of the catalog: title, performer, album, release year, ISRC. 19,700 songs print a year. No page has lyric text, so no clean dump exists. Use it only as a year catalog."
 
 [[source]]
 id = "catorze"
@@ -640,10 +652,10 @@ languages = ["ar"]
 url = "https://lyrics-arabic.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
+access = "blocked"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "Blocked 2026-12-15: /sitemap.xml answered HTTP 403 with a Cloudflare \"Attention Required\" page, and the project stops at a 403 and does not work around bot detection. robots.txt allows all paths except /search and /share-widget; no terms page was found."
 
 [[source]]
 id = "tarab_hf"
@@ -843,7 +855,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "A Persian blog of song lyrics. A site archive dated 2026-10-07 exists (raw/satext/20261007/, 228 pages). On 2026-12-15 the page reader wrote raw/satext/20261215/ and the clean dump clean/dumps/satext/20261215/ (141 songs). The reader reads the saved copy; it sends no request. A post names the performer only in a tag; 45 posts have no such tag and are left out. The pages print no year and no album. The dump adds no song with a year to IRN."
 
 [[source]]
 id = "lyric_erfan"
@@ -977,7 +989,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = "On hold: no rows were published."
+notes = "A Hebrew chord site. A site archive dated 2026-10-07 exists (raw/joinmyjam/20261007/, 9735 pages, 9716 song JSON answers of /api/songs/<uuid>, 2 HTTP 429 answers). On 2026-12-15 the page reader wrote raw/joinmyjam/20261215/ and the clean dump clean/dumps/joinmyjam/20261215/ (9664 songs, 2148 artists; left out: 48 empty texts, 17 not songs, 3 duplicates, 2 errors, 1 with no artist). The dump comes from the saved copy of 2026-10-07; no new request was sent. The JSON prints release_year (9443 of 9664 songs), the album and the language (he). Year check: of 676 songs that ISR already holds with a year, 67% have the same year, 75% are within 1 year and 17% differ by 6 years or more, nearly always later than the first release (an album or re-release year). A sample of 30: 17 right, 4 doubtful, 9 wrong. Treat the year as source printed and unverified. robots.txt of the site allows all agents."
 
 [[source]]
 id = "hebrew_lyrics_hf"
@@ -1528,7 +1540,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "Saved copy raw/amnhacmiennam/20261007 read on 2026-12-15, no request sent: 1,667 post pages and 26 feed pages. Of 1,876 post copies, 1,857 have less than 300 characters of text: scanned sheet music as images, titled 'Song (composer)'. The other 19 are index lists of titles. No performer, no year, no lyric text, so no clean dump exists."
 
 [[source]]
 id = "hopamviet"
@@ -1611,7 +1623,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "A chord site of Philippine songs. A site archive dated 2026-10-07 exists (raw/opmtunes/20261007/, 2353 pages). On 2026-12-15 the page reader wrote raw/opmtunes/20261215/ and the clean dump clean/dumps/opmtunes/20261215/ (2310 songs, 647 artists). The reader reads the saved copy; it sends no request. The pages print the performer and the title, and no year and no album. The reader drops chords and section labels from the chord sheet."
 
 [[source]]
 id = "nlb_sg"
@@ -1776,7 +1788,7 @@ stored_path = ""
 routes = ["archive"]
 access = "unknown"
 checked = true
-notes = ""
+notes = "A chord site with Icelandic songs. A site archive dated 2026-10-07 exists (raw/guitarparty/20261007/, 5822 pages: 2862 API answers and the HTML song pages of the same songs). On 2026-12-15 the page reader wrote raw/guitarparty/20261215/ and the clean dump clean/dumps/guitarparty/20261215/ (2794 songs, 1060 artists). The reader reads the saved copy; it sends no request. It uses the API answers only. The performer is the credit of type cover; 66 songs have none and are left out. The pages print no year and no album."
 
 [[source]]
 id = "musik_is"
@@ -1856,10 +1868,10 @@ countries = ["CZE", "SVK"]
 url = "https://supermusic.cz"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
+access = "blocked"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "Blocked 2026-12-15: song and artist pages answer with a JavaScript challenge page (about 540 bytes, a proof-of-work script and a browser check) instead of the lyrics. A plain client cannot read a page without solving the challenge, and the project does not work around bot detection. robots.txt allows generic bots and gives named AI bots a 10 s Crawl-delay; it disallows /akord.php?akord=. The www.supermusic.sk host redirects to www.supermusic.cz."
 
 [[source]]
 id = "karaoketexty"
@@ -1896,10 +1908,10 @@ countries = ["HUN"]
 url = "https://www.dalszoveg.hu"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
+access = "blocked"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15. robots.txt allows the song and artist pages. The terms page (s/jogi_informaciok.html) holds the e-commerce law only and does not forbid collection. But the song pages carry no lyric text: 0 of 28 random song pages had any, and the template slot for the text is empty. Most song pages print no album or year. Not worth a crawl. Do not send requests."
 
 [[source]]
 id = "zeneszoveg"
@@ -1910,10 +1922,10 @@ countries = ["HUN"]
 url = "https://www.zeneszoveg.hu"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
+access = "blocked"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15. robots.txt says: prior written permission required, mass data collection and AI use forbidden, Content-Signal ai-train=no and ai-input=no, and a honeypot with fail2ban. The terms (ASZF 8.2) reserve text and data mining. The same operator runs songbook.hu with the same policy. Do not send requests."
 
 [[source]]
 id = "versurius"
@@ -1925,9 +1937,9 @@ url = "https://www.versuri.us"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15. robots.txt allows all paths and names a sitemap. The terms page (/tos) allows viewing for personal use, teaching and scientific research, and forbids copying or republishing without written consent; it does not mention automated access. Song pages print the credit, the title and the lyrics, with no album and no year. Artist pages (/versuri/<letter>/<artist>) list 50 songs and have /page/<n>. Crawl aimed at roster artists with a Discogs id (seed list in the staging folder)."
 
 [[source]]
 id = "sergiudo"
@@ -1951,10 +1963,10 @@ countries = ["BGR"]
 url = "https://textove.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
-access = "allowed"
+access = "blocked"
 request_delay_seconds = 1.0
 checked = true
-notes = ""
+notes = "Blocked 2026-12-15. robots.txt allows all paths, but the site belongs to Media Land (the footer links to medialand.bg/terms). Those terms, in force since 2026-10-08, tell the user to use the sites only through their official interfaces and not to use automated means, scraping or bots. Never send a request to the site."
 
 [[source]]
 id = "akordite"
@@ -1966,9 +1978,9 @@ url = "https://akordite.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 10.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15. robots.txt allows song pages and asks for a crawl delay of 10 seconds. The site shows no terms page. About 1,980 songs, listed on one page by the index; each song page prints the title, the performer and a chord sheet (chords are removed), with no album and no year. Crawl aimed at the songs of roster artists with a Discogs id (seed list in the staging folder)."
 
 [[source]]
 id = "textovenapesni"
@@ -2127,9 +2139,9 @@ url = "https://slolyrics.com"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15: the site has no robots.txt (the address answers with the home page). The terms page (pogoji-uporabe.html) says the lyrics belong to their authors and are for non-commercial use only; it does not forbid automated reading. Plain HTML. Artists are listed under /izvajalci/<letter>/ (about 5,450 artists, many foreign), an artist page /<artist>/ lists its songs, a song page is /<artist>/<song>/. Users post the text; a song page prints no release year, and a first text line such as Artist - Album (year) is dropped, not read as a year. The crawl follows the artist pages of the roster artists only (seeds.txt in the staging folder, matched by name key)."
 
 [[source]]
 id = "pesmi"
@@ -2182,9 +2194,9 @@ url = "https://pisni.ua"
 stored_path = ""
 routes = ["live", "roster_update", "recover"]
 access = "allowed"
-request_delay_seconds = 1.0
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "Checked 2026-12-15: robots.txt disallows only cart, checkout, login and profile paths. The site has no terms page (only a privacy policy and a cookie policy). Plain HTML. Artists are listed under /authors/<letter> (about 680 artists), each artist is /<slug> and lists its songs, each song is /<slug>. A song page prints the performers and the lyric text (section marks in brackets are dropped). It prints no album and no release year."
 
 [[source]]
 id = "pisni_org_ua"
@@ -2404,6 +2416,19 @@ checked = true
 notes = "A database of Kazakh songs. A site archive dated 2026-11-16 exists (raw/mediastar/20261116/, 3974 pages). The page reader wrote the clean dump clean/dumps/mediastar/20261125/ (2087 songs). The site gives 75 songs the performer \"Жасанды интеллект\" (artificial intelligence)."
 
 [[source]]
+id = "mojimlyrics"
+name = "Mojim Lyrics"
+kind = "site_archive"
+scope = "countries"
+countries = ["CHN", "HKG", "TWN", "MYS", "SGP", "MAC"]
+url = "https://mojimlyrics.com"
+stored_path = ""
+routes = ["archive"]
+access = "unknown"
+checked = true
+notes = "A Chinese-language lyric site. A site archive dated 2026-11-16 exists (raw/mojimlyrics/20261116/, 1061509 song pages in 111 parts; crawled 2026-10-29 to 2026-11-16). The archive holds song pages only, no artist or album pages. The page reader keeps the plain lines of the JSON-LD text and drops the LRC copy that follows them, the credit lines and the site promotion line. The release year comes from the line 'release date' of the page when it has one. The artist name is one string, in the script that the page prints. We only read the copy; we send no request to the site."
+
+[[source]]
 id = "uztext"
 name = "Uztext"
 kind = "site_archive"
@@ -2496,3 +2521,53 @@ routes = ["archive", "dump_name"]
 access = "unknown"
 checked = true
 notes = "The clean archive contains performer credits and song URLs for artists from multiple countries."
+
+[[source]]
+id = "appleofmyeye"
+name = "Apple of my eye"
+kind = "site_archive"
+scope = "countries"
+countries = ["CHN", "HKG", "TWN"]
+url = ""
+stored_path = ""
+routes = ["archive"]
+access = "unknown"
+checked = true
+notes = "A Traditional Chinese lyric site (page title: Gecidaquan, 歌詞大全網; paths /geci/<id>.htm and /geshou/<id>.htm). The site address is not in the raw folder, which has no receipts. A site archive dated 2026-10-26 exists (raw/appleofmyeye/20261026/, 380405 lyric pages, 87015 artist pages, 329 index pages). It was read into the clean dump clean/dumps/appleofmyeye/20261120/ (280778 songs, 55910 artists, family kugeci). A lyric page prints the title, the performer and the length of the song, and no year and no album. The dump has no year, no album and no song URL. The lyric text starts with header lines (title, credits), and some songs carry the title and the performer of another song. Songs are mostly Mandarin from Taiwan, Hong Kong and China, with Japanese, Korean and Western artists. On 2026-12-15 the dump was matched to TWN and HKG. The copy is read; no request is sent."
+
+[[source]]
+id = "eurovision_lyrics_hf"
+name = "Eurovision lyrics 1956-2023"
+kind = "bulk_dump"
+scope = "countries"
+countries = ["ALB", "AND", "ARM", "AUS", "AZE", "BIH", "BGR", "BLR", "HRV", "CYP", "CZE", "EST", "GEO", "HUN", "ISL", "ISR", "LVA", "LTU", "LUX", "MLT", "MDA", "MCO", "MNE", "MKD", "POL", "ROU", "SMR", "SRB", "SVK", "SVN", "TUR", "UKR"]
+url = "https://huggingface.co/datasets/tsterbak/eurovision-lyrics-1956-2023"
+stored_path = ""
+routes = ["dump_name"]
+access = "not_applicable"
+checked = true
+notes = "Fetched 2026-12-15. One JSON file with 1,721 rows, one for each contest entry of 1956 to 2023: country, artist, title, language, contest number, year, host, lyrics in the original language and an English translation. The dataset page has no license and no dataset card (license field empty), so the license is unknown. The lyrics are under copyright. The year is the year of the contest, not a release date; most entries were released in that year, some earlier. The dump keeps the original-language text only. Built 2026-12-15: clean/dumps/eurovision_lyrics_hf/20261216/, 1,721 songs, all with a year."
+
+[[source]]
+id = "nicolas_bzrd_songs"
+name = "English French songs lyrics, translation and original"
+kind = "bulk_dump"
+scope = "global"
+url = "https://huggingface.co/datasets/Nicolas-BZRD/English_French_Songs_Lyrics_Translation_Original"
+stored_path = ""
+routes = ["dump_name"]
+access = "not_applicable"
+checked = true
+notes = "Fetched 2026-12-15. One Parquet file with 99,289 rows: artist, album, year, title, original text, French translation, language (38 languages). The dataset card says license: unknown and does not name the origin of the text. The lyrics are under copyright. The dump keeps the original text only. Built 2026-12-15: clean/dumps/nicolas_bzrd_songs/20261216/, 80,811 songs (18,478 rows have no original text), 79,531 with a year; the year is the year of the album, which can be a later compilation. About 82% of the artist and title pairs are in the held genius and lrclib dumps."
+
+[[source]]
+id = "wasabi"
+name = "WASABI song corpus"
+kind = "bulk_dump"
+scope = "global"
+url = "https://zenodo.org/records/4312640"
+stored_path = ""
+routes = ["dump_name"]
+access = "not_applicable"
+checked = true
+notes = "Fetched 2026-12-15 from Zenodo (record 4312640 redirects to 5603369, version 2.0, file wasabi-2-0.tar, 2.7 GB). The Zenodo record gives the license CC BY-NC 4.0 (open access). The GitHub readme of the project (github.com/micbuffa/WasabiDataset) says CC BY-NC-SA 4.0 and also says that the project cannot redistribute the lyrics because they are copyrighted, yet the JSON file song.json holds lyric text for most songs (taken from LyricsWikia). The license forbids commercial use. Mostly English. Not downloaded: the 2.7 GB file came at about 200 KB/s. A sample of 6,651 artist and title pairs of the first songs (artists A...) showed 67.6% already held in the genius and lrclib dumps. The reader exists (songs dumps parse wasabi)."

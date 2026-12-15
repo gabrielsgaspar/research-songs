@@ -47,6 +47,7 @@ from songs.stage_00_ingest.dumps import check_raw_input
 # The sources that have a page reader: a module of the same name in this package.
 SITES = (
     "aama",
+    "akordite",
     "afghansonglyrics",
     "altkia",
     "besedilo",
@@ -55,9 +56,11 @@ SITES = (
     "georgianlyrics",
     "gitimala",
     "glatkistan",
+    "guitarparty",
     "hopamchuan",
     "hopamviet",
     "jaimeroos",
+    "joinmyjam",
     "kapanlagi",
     "kyrgyzaudio",
     "lacoccinelle",
@@ -67,16 +70,22 @@ SITES = (
     "lyricslk",
     "matinder",
     "mediastar",
+    "mojimlyrics",
     "musiburma",
     "musica",
+    "opmtunes",
     "paroles2chansons",
     "parolesnet",
     "pesmarica",
     "pesninet",
+    "pisniua",
+    "satext",
+    "slolyrics",
     "solfegebohio",
     "songteksten",
     "tekstpesnionline",
     "textpesenok",
+    "versurius",
 )
 CREDIT_COLUMNS = ("provider_song_id", "credit_position", "provider_artist_id", "artist_name")
 ParseSong = Callable[[str, str], tuple[dict | None, list[tuple], str]]
@@ -397,6 +406,10 @@ def _member_kind(name: str) -> tuple[str, str]:
     for kind in ("receipts", "responses"):
         if kind in parts[-3:-1]:
             return kind, parts[-1].split(".", 1)[0]
+    if parts[-4:-2] == ["raw", "song"]:  # mojimlyrics: <id>.html, then its receipt <id>.json
+        extension = parts[-1].rsplit(".", 1)[-1]
+        if extension in ("html", "json"):
+            return ("responses" if extension == "html" else "receipts"), parts[-1].split(".", 1)[0]
     return "", ""
 
 
@@ -423,6 +436,7 @@ def read_pages(
         if not parts:
             raise ParseError(f"{folder.name} has no pages-*.tar.gz parts")
         receipts: dict[str, dict] = {}
+        waiting: dict[str, bytes] = {}
         for part in parts:
             with tarfile.open(part, mode="r|gz", encoding="utf-8") as tar:
                 for member in tar:
@@ -437,13 +451,22 @@ def read_pages(
                         data = gzip.decompress(data)
                     if kind == "receipts":
                         receipts[key] = json.loads(data.decode("utf-8"))
+                        if key in waiting:
+                            reason = _one_page(
+                                site, receipts.pop(key), waiting.pop(key), rows, credits, parse_song
+                            )
+                            counts[reason or "songs_out"] += 1
                         continue
                     counts["pages_in"] += 1
+                    if getattr(site, "RECEIPT_AFTER_PAGE", False) and key not in receipts:
+                        waiting[key] = data
+                        continue
                     reason = _one_page(
                         site, receipts.pop(key, None), data, rows, credits, parse_song
                     )
                     counts[reason or "songs_out"] += 1
         counts["receipts_without_page"] += len(receipts)
+        counts["no_receipt"] += len(waiting)
     return list(rows.values()), credits, counts
 
 

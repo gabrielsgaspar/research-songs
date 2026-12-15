@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 6,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/lrclib/20261120/",
+  "campaign_id": "20261215T033159Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T03:37:46Z",
+  "iso3": "LVA",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The catalog rules changed on 2026-12-04 (MusicBrainz as second catalog) and on 2026-12-15 (songs of a confirmed dump credit) 6 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 3 songs added with no catalog track: their dump credit is confirmed as the roster artist (match method dump_confirmed_credit). 49 such songs had no year (confirmed_credit_no_year). New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 1.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 9,
+  "run_id": "20261215T033310Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 9,
+  "songs_attempted": 29206785,
+  "songs_rejected": {
+    "already_linked": 139,
+    "close": 1,
+    "confirmed_credit_no_year": 49,
+    "held": 4076,
+    "held_loose_title": 352,
+    "held_text": 77,
+    "no_artist_key": 1121,
+    "no_title_key": 843,
+    "no_track": 16174,
+    "not_roster": 29182021,
+    "same_title": 1858,
+    "short_lyrics": 19,
+    "track_taken": 46
+  },
+  "source": "lrclib",
+  "started_utc": "2026-12-15T03:33:10Z",
+  "state": "complete"
+}

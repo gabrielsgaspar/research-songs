@@ -41,6 +41,9 @@ A run record may name only a source on this page. To use a new source, add its e
 | `kugeci` | [KuGeci](https://www.kugeci.com) | Countries: CHN, HKG, TWN | dump_name | not_applicable | - | yes | A clean copy dated 2026-10-12 exists, with about 258,000 song rows. No pages were downloaded. |
 | `nlb_sg` | [National Library Board, Singapore](https://data.gov.sg) | Countries: MYS, SGP | dump_name | not_applicable | - | yes | - |
 | `geniusru` | [Russian Genius dataset](https://huggingface.co/datasets/sevenreasons/genius-lyrics-russian) | Countries: ARM, AZE, BLR, EST, GEO, KAZ, KGZ, LTU, LVA, MDA, RUS, TJK, TKM, UKR, UZB | dump_name | not_applicable | - | yes | A copy dated 2026-09-24 exists. On hold: rows carry no song link. |
+| `eurovision_lyrics_hf` | [Eurovision lyrics 1956-2023](https://huggingface.co/datasets/tsterbak/eurovision-lyrics-1956-2023) | Countries: ALB, AND, ARM, AUS, AZE, BIH, BGR, BLR, HRV, CYP, CZE, EST, GEO, HUN, ISL, ISR, LVA, LTU, LUX, MLT, MDA, MCO, MNE, MKD, POL, ROU, SMR, SRB, SVK, SVN, TUR, UKR | dump_name | not_applicable | - | yes | Fetched 2026-12-15. One JSON file with 1,721 rows, one for each contest entry of 1956 to 2023: country, artist, title, language, contest number, year, host, lyrics in the original language and an English translation. The dataset page has no license and no dataset card (license field empty), so the license is unknown. The lyrics are under copyright. The year is the year of the contest, not a release date; most entries were released in that year, some earlier. The dump keeps the original-language text only. Built 2026-12-15: clean/dumps/eurovision_lyrics_hf/20261216/, 1,721 songs, all with a year. |
+| `nicolas_bzrd_songs` | [English French songs lyrics, translation and original](https://huggingface.co/datasets/Nicolas-BZRD/English_French_Songs_Lyrics_Translation_Original) | All countries | dump_name | not_applicable | - | yes | Fetched 2026-12-15. One Parquet file with 99,289 rows: artist, album, year, title, original text, French translation, language (38 languages). The dataset card says license: unknown and does not name the origin of the text. The lyrics are under copyright. The dump keeps the original text only. Built 2026-12-15: clean/dumps/nicolas_bzrd_songs/20261216/, 80,811 songs (18,478 rows have no original text), 79,531 with a year; the year is the year of the album, which can be a later compilation. About 82% of the artist and title pairs are in the held genius and lrclib dumps. |
+| `wasabi` | [WASABI song corpus](https://zenodo.org/records/4312640) | All countries | dump_name | not_applicable | - | yes | Fetched 2026-12-15 from Zenodo (record 4312640 redirects to 5603369, version 2.0, file wasabi-2-0.tar, 2.7 GB). The Zenodo record gives the license CC BY-NC 4.0 (open access). The GitHub readme of the project (github.com/micbuffa/WasabiDataset) says CC BY-NC-SA 4.0 and also says that the project cannot redistribute the lyrics because they are copyrighted, yet the JSON file song.json holds lyric text for most songs (taken from LyricsWikia). The license forbids commercial use. Mostly English. Not downloaded: the 2.7 GB file came at about 200 KB/s. A sample of 6,651 artist and title pairs of the first songs (artists A...) showed 67.6% already held in the genius and lrclib dumps. The reader exists (songs dumps parse wasabi). |
 
 ## Kind: site_archive
 
@@ -49,9 +52,9 @@ A run record may name only a source on this page. To use a new source, add its e
 | `letras` | [Letras](https://www.letras.com) | Languages: Portuguese, Spanish | archive, live, roster_update, recover | allowed, 0.5 s between requests | - | no | A site archive exists. The site also holds songs in other languages; the language list is not confirmed. Up to 5 requests per second were approved for the archive run. |
 | `musica` | [Musica.com](https://www.musica.com) | Countries: AND, ARG, BDI, BEL, BEN, BFA, BOL, CAN, CHE, CHL, CIV, CMR, COD, COG, COL, COM, CRI, CUB, DOM, DZA, ECU, ESP, FRA, GIN, GLP, GNQ, GTM, GUF, HND, HTI, LBN, LCA, LUX, MAR, MCO, MDG, MEX, MLI, MTQ, MUS, NCL, NIC, PAN, PER, PRI, PRY, PYF, REU, RWA, SEN, SLV, SPM, SYC, TGO, TUN, URY, VEN | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | The archive serves Spanish-speaking countries. Artist and title matches in the December 2026 archive and the two catalogs also confirm coverage outside that group. |
 | `todotango` | [Todo Tango](https://www.todotango.com) | Countries: ARG, URY | archive | unknown | - | yes | - |
-| `hmpu_uy` | [Historia de la musica popular uruguaya](https://www.historiadelamusicapopularuruguaya.com) | Countries: URY | archive | unknown | - | yes | - |
+| `hmpu_uy` | [Historia de la musica popular uruguaya](https://www.historiadelamusicapopularuruguaya.com) | Countries: URY | archive | unknown | - | yes | Saved copy raw/hmpu_uy/20261007 read on 2026-12-15, no request sent: 95 pages (artist pages, document pages, sitemaps). The artist pages list albums with a year and a label, and press documents. No page has song titles or lyric text, so no page reader and no clean dump exist. |
 | `jaimeroos` | [Jaime Roos](https://jaimeroos.uy) | Countries: URY | archive | unknown | - | yes | - |
-| `mangulina` | [Mangulina](https://mangulina.do) | Countries: DOM | archive | unknown | - | yes | - |
+| `mangulina` | [Mangulina](https://mangulina.do) | Countries: DOM | archive | unknown | - | yes | Saved copy raw/mangulina/20261007 read on 2026-12-15, no request sent: 27,952 pages, 22,151 song page copies (22,145 distinct songs, 437 artists). Each song page is a record of the catalog: title, performer, album, release year, ISRC. 19,700 songs print a year. No page has lyric text, so no clean dump exists. Use it only as a year catalog. |
 | `parolesnet` | [Paroles.net](https://www.paroles.net) | Languages: French | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive exists. |
 | `paroles2chansons` | [Paroles2Chansons](https://paroles2chansons.lemonde.fr) | Languages: French | archive, live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive exists. |
 | `wikimizik` | [Wikimizik](https://wikimizik.com) | Countries: HTI | archive | unknown | - | yes | - |
@@ -84,13 +87,13 @@ A run record may name only a source on this page. To use a new source, add its e
 | `ritmahang` | [Ritm Ahang](https://ritmahang.com) | Countries: IRN | archive | unknown | - | yes | - |
 | `zibamatn` | [Ziba Matn](https://zibamatn.ir) | Countries: IRN | archive | unknown | - | yes | - |
 | `musicdel` | [MusicDel](https://musicdel.ir) | Countries: IRN | archive | unknown | - | yes | - |
-| `satext` | [Satext](https://satext.rozblog.com) | Countries: IRN | archive | unknown | - | yes | - |
+| `satext` | [Satext](https://satext.rozblog.com) | Countries: IRN | archive | unknown | - | yes | A Persian blog of song lyrics. A site archive dated 2026-10-07 exists (raw/satext/20261007/, 228 pages). On 2026-12-15 the page reader wrote raw/satext/20261215/ and the clean dump clean/dumps/satext/20261215/ (141 songs). The reader reads the saved copy; it sends no request. A post names the performer only in a tag; 45 posts have no such tag and are left out. The pages print no year and no album. The dump adds no song with a year to IRN. |
 | `lyric_erfan` | [Lyric Erfan](https://lyric-erfan.blogfa.com) | Countries: IRN | archive | unknown | - | yes | - |
 | `zemereshet` | [Zemereshet](https://www.zemereshet.co.il) | Countries: ISR | archive | unknown | - | yes | - |
 | `hngn` | [Hngn](https://hngn.co.il) | Countries: ISR | archive | unknown | - | yes | - |
 | `jyrics` | [Jyrics](https://jyrics.com) | Countries: ISR | archive | unknown | - | yes | - |
 | `tab4u` | [Tab4u](https://www.tab4u.com) | Countries: ISR | archive | unknown | - | yes | On hold: the pages are chord sheets, and no rows were published. |
-| `joinmyjam` | [JoinMyJam](https://joinmyjam.com) | Countries: ISR | archive | unknown | - | yes | On hold: no rows were published. |
+| `joinmyjam` | [JoinMyJam](https://joinmyjam.com) | Countries: ISR | archive | unknown | - | yes | A Hebrew chord site. A site archive dated 2026-10-07 exists (raw/joinmyjam/20261007/, 9735 pages, 9716 song JSON answers of /api/songs/<uuid>, 2 HTTP 429 answers). On 2026-12-15 the page reader wrote raw/joinmyjam/20261215/ and the clean dump clean/dumps/joinmyjam/20261215/ (9664 songs, 2148 artists; left out: 48 empty texts, 17 not songs, 3 duplicates, 2 errors, 1 with no artist). The dump comes from the saved copy of 2026-10-07; no new request was sent. The JSON prints release_year (9443 of 9664 songs), the album and the language (he). Year check: of 676 songs that ISR already holds with a year, 67% have the same year, 75% are within 1 year and 17% differ by 6 years or more, nearly always later than the first release (an album or re-release year). A sample of 30: 17 right, 4 doubtful, 9 wrong. Treat the year as source printed and unverified. robots.txt of the site allows all agents. |
 | `sarkisozum` | [Sarki Sozum](https://sarkisozum.gen.tr) | Countries: TUR | archive | unknown | - | yes | - |
 | `repertukul` | [Repertukul](https://repertukul.com) | Countries: BGR, TUR | archive | unknown | - | yes | - |
 | `lidicity` | [Lidicity](https://ip.lidicity.com) | Countries: CHN, HKG | archive | unknown | - | yes | A site archive dated 2026-11-06 exists, with Chinese songs, most of them from the 1930s and 1940s. Most artists are Shanghai singers; some sang later in Hong Kong. The songs have no year and no language. |
@@ -99,12 +102,12 @@ A run record may name only a source on this page. To use a new source, add its e
 | `tkaraoke` | [TKaraoke](https://lyric.tkaraoke.com) | Countries: VNM | archive | unknown | - | yes | - |
 | `nhaccuatui` | [NhacCuaTui](https://www.nhaccuatui.com) | Countries: VNM | archive | unknown | - | yes | - |
 | `nhac_vn` | [Nhac.vn](https://nhac.vn) | Countries: VNM | archive | unknown | - | yes | - |
-| `amnhacmiennam` | [Am nhac mien Nam](https://amnhacmiennam.blogspot.com) | Countries: VNM | archive | unknown | - | yes | - |
-| `opmtunes` | [OPM Tunes](https://opmtunes.com) | Countries: PHL | archive | unknown | - | yes | - |
+| `amnhacmiennam` | [Am nhac mien Nam](https://amnhacmiennam.blogspot.com) | Countries: VNM | archive | unknown | - | yes | Saved copy raw/amnhacmiennam/20261007 read on 2026-12-15, no request sent: 1,667 post pages and 26 feed pages. Of 1,876 post copies, 1,857 have less than 300 characters of text: scanned sheet music as images, titled 'Song (composer)'. The other 19 are index lists of titles. No performer, no year, no lyric text, so no clean dump exists. |
+| `opmtunes` | [OPM Tunes](https://opmtunes.com) | Countries: PHL | archive | unknown | - | yes | A chord site of Philippine songs. A site archive dated 2026-10-07 exists (raw/opmtunes/20261007/, 2353 pages). On 2026-12-15 the page reader wrote raw/opmtunes/20261215/ and the clean dump clean/dumps/opmtunes/20261215/ (2310 songs, 647 artists). The reader reads the saved copy; it sends no request. The pages print the performer and the title, and no year and no album. The reader drops chords and section labels from the chord sheet. |
 | `lieder_net` | [LiederNet](https://www.lieder.net) | Countries: DEU | archive | unknown | - | yes | The site also holds songs of other countries. |
 | `deutscheslied` | [Deutsches Lied](https://deutscheslied.com) | Countries: DEU | archive | unknown | - | yes | - |
 | `volksmusikdatenbank` | [Volksmusikdatenbank](https://www.volksmusikdatenbank.at) | Countries: AUT | archive | unknown | - | yes | - |
-| `guitarparty` | [Guitarparty](https://www.guitarparty.com) | Countries: ISL | archive | unknown | - | yes | - |
+| `guitarparty` | [Guitarparty](https://www.guitarparty.com) | Countries: ISL | archive | unknown | - | yes | A chord site with Icelandic songs. A site archive dated 2026-10-07 exists (raw/guitarparty/20261007/, 5822 pages: 2862 API answers and the HTML song pages of the same songs). On 2026-12-15 the page reader wrote raw/guitarparty/20261215/ and the clean dump clean/dumps/guitarparty/20261215/ (2794 songs, 1060 artists). The reader reads the saved copy; it sends no request. It uses the API answers only. The performer is the credit of type cover; 66 songs have none and are left out. The pages print no year and no album. |
 | `musik_is` | [Musik.is](https://www.musik.is) | Countries: ISL | archive | unknown | - | yes | - |
 | `local_file` | Compiled file of Greek songs | Countries: GRC | local_source | not_applicable | - | yes | A file that a researcher gave to the project. Songs carry no page link. |
 | `stixoi` | [Stixoi](https://stixoi.info) | Countries: CYP, GRC | archive, live, roster_update, recover | blocked | - | yes | A site archive dated 2026-09-25 exists. It also serves Cyprus, because Cypriot artists sing in Greek. Checked 2026-12-09. The terms at https://stixoi.info/oroi prohibit bulk scraping, and https://stixoi.info/robots.txt blocks AI crawlers. |
@@ -128,9 +131,11 @@ A run record may name only a source on this page. To use a new source, add its e
 | `kyrgyzaudio` | [Kyrgyz Audio](https://kyrgyz-audio.com) | Countries: KGZ | archive | unknown | - | yes | A site archive dated 2026-11-16 exists (raw/kyrgyzaudio/20261116/, 17921 pages). The page reader wrote the clean dump clean/dumps/kyrgyzaudio/20261125/ (7062 songs). 99% of the songs are in the section of Kyrgyz songs; the sections of Kazakh, Uzbek and Russian songs hold under 1% of them. The reader leaves out the books section. |
 | `matinder` | [Matinder](https://matinder.kz) | Countries: KAZ | archive | unknown | - | yes | A site archive dated 2026-11-16 exists (raw/matinder/20261116/, 25698 pages). The page reader wrote the clean dump clean/dumps/matinder/20261125/ (6562 songs). 12706 song pages have no text. About 5% of the texts have no Kazakh letters, probably Russian. |
 | `mediastar` | [MediaStar](https://mediastar.kz) | Countries: KAZ | archive | unknown | - | yes | A database of Kazakh songs. A site archive dated 2026-11-16 exists (raw/mediastar/20261116/, 3974 pages). The page reader wrote the clean dump clean/dumps/mediastar/20261125/ (2087 songs). The site gives 75 songs the performer "Жасанды интеллект" (artificial intelligence). |
+| `mojimlyrics` | [Mojim Lyrics](https://mojimlyrics.com) | Countries: CHN, HKG, TWN, MYS, SGP, MAC | archive | unknown | - | yes | A Chinese-language lyric site. A site archive dated 2026-11-16 exists (raw/mojimlyrics/20261116/, 1061509 song pages in 111 parts; crawled 2026-10-29 to 2026-11-16). The archive holds song pages only, no artist or album pages. The page reader keeps the plain lines of the JSON-LD text and drops the LRC copy that follows them, the credit lines and the site promotion line. The release year comes from the line 'release date' of the page when it has one. The artist name is one string, in the script that the page prints. We only read the copy; we send no request to the site. |
 | `uztext` | Uztext | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
 | `uzmatn` | Uzmatn | Countries: KAZ, KGZ, TJK, TKM, UZB | archive | unknown | - | no | A site archive dated 2026-09-13 exists. The address of the site is not confirmed. |
 | `lyricsmy` | [Lyrics.my](https://www.lyrics.my) | All countries | archive, dump_name | unknown | `clean/dumps/lyricsmy/20261124/` | yes | The clean archive contains performer credits and song URLs for artists from multiple countries. |
+| `appleofmyeye` | Apple of my eye | Countries: CHN, HKG, TWN | archive | unknown | - | yes | A Traditional Chinese lyric site (page title: Gecidaquan, 歌詞大全網; paths /geci/<id>.htm and /geshou/<id>.htm). The site address is not in the raw folder, which has no receipts. A site archive dated 2026-10-26 exists (raw/appleofmyeye/20261026/, 380405 lyric pages, 87015 artist pages, 329 index pages). It was read into the clean dump clean/dumps/appleofmyeye/20261120/ (280778 songs, 55910 artists, family kugeci). A lyric page prints the title, the performer and the length of the song, and no year and no album. The dump has no year, no album and no song URL. The lyric text starts with header lines (title, credits), and some songs carry the title and the performer of another song. Songs are mostly Mandarin from Taiwan, Hong Kong and China, with Japanese, Korean and Western artists. On 2026-12-15 the dump was matched to TWN and HKG. The copy is read; no request is sent. |
 
 ## Kind: manual
 
@@ -153,7 +158,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `jahlyrics` | [Jah Lyrics](https://jah-lyrics.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
 | `reggaetranslate` | [Reggae Translate](https://reggaetranslate.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
 | `socarecords` | [Soca Records](https://socarecords.com) | Countries: ATG, BHS, BRB, DMA, GRD, GUY, JAM, KNA, LCA, TTO, VCT | live, roster_update, recover | allowed, 0.75 s between requests | - | no | The list of Caribbean countries is not confirmed. |
-| `lyricsarabic` | [Lyrics-Arabic](https://lyrics-arabic.com) | Languages: Arabic | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `lyricsarabic` | [Lyrics-Arabic](https://lyrics-arabic.com) | Languages: Arabic | live, roster_update, recover | blocked, 1 s between requests | - | yes | Blocked 2026-12-15: /sitemap.xml answered HTTP 403 with a Cloudflare "Attention Required" page, and the project stops at a 403 and does not work around bot detection. robots.txt allows all paths except /search and /share-widget; no terms page was found. |
 | `ganjoor` | [Ganjoor](https://ganjoor.net) | Countries: IRN | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `afghansonglyrics` | [Afghan Song Lyrics](https://www.afghansonglyrics.com) | Countries: AFG | live, roster_update, recover | allowed, 1 s between requests | - | yes | Dari and Pashto songs, by singer. Each song has the text in Persian script and in Latin letters. The pages print no year. robots.txt has comments only and no rule. The pilot of 2026-11-27 used 4 s between requests. |
 | `afghanlyric` | [Afghan Lyric](https://afghanlyric.com) | Countries: AFG | live, roster_update, recover | allowed, 1 s between requests | - | no | The country is inferred from the name. |
@@ -198,21 +203,21 @@ A run record may name only a source on this page. To use a new source, add its e
 | `glatkistan` | [Glatkistan](https://glatkistan.com) | Countries: ISL | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-09. The public about page and text index list no bulk access grant or prohibition. The project registry permits public requests at 2 s intervals. Text from this source is for local scoring only. Keep raw, clean, and country versions with this text on disk. |
 | `tekstowo` | [Tekstowo](https://www.tekstowo.pl) | Countries: POL | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `teksciory` | [Teksciory](https://teksciory.interia.pl) | Countries: POL | live, roster_update, recover | blocked | - | yes | Blocked: live runs returned one row. |
-| `supermusic` | [Supermusic](https://supermusic.cz) | Countries: CZE, SVK | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `dalszoveg` | [Dalszoveg](https://www.dalszoveg.hu) | Countries: HUN | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `zeneszoveg` | [Zeneszoveg](https://www.zeneszoveg.hu) | Countries: HUN | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `versurius` | [Versuri.us](https://www.versuri.us) | Countries: ROU | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `textove` | [Textove](https://textove.com) | Countries: BGR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
-| `akordite` | [Akordite](https://akordite.com) | Countries: BGR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `supermusic` | [Supermusic](https://supermusic.cz) | Countries: CZE, SVK | live, roster_update, recover | blocked, 1 s between requests | - | yes | Blocked 2026-12-15: song and artist pages answer with a JavaScript challenge page (about 540 bytes, a proof-of-work script and a browser check) instead of the lyrics. A plain client cannot read a page without solving the challenge, and the project does not work around bot detection. robots.txt allows generic bots and gives named AI bots a 10 s Crawl-delay; it disallows /akord.php?akord=. The www.supermusic.sk host redirects to www.supermusic.cz. |
+| `dalszoveg` | [Dalszoveg](https://www.dalszoveg.hu) | Countries: HUN | live, roster_update, recover | blocked, 1 s between requests | - | yes | Checked 2026-12-15. robots.txt allows the song and artist pages. The terms page (s/jogi_informaciok.html) holds the e-commerce law only and does not forbid collection. But the song pages carry no lyric text: 0 of 28 random song pages had any, and the template slot for the text is empty. Most song pages print no album or year. Not worth a crawl. Do not send requests. |
+| `zeneszoveg` | [Zeneszoveg](https://www.zeneszoveg.hu) | Countries: HUN | live, roster_update, recover | blocked, 1 s between requests | - | yes | Checked 2026-12-15. robots.txt says: prior written permission required, mass data collection and AI use forbidden, Content-Signal ai-train=no and ai-input=no, and a honeypot with fail2ban. The terms (ASZF 8.2) reserve text and data mining. The same operator runs songbook.hu with the same policy. Do not send requests. |
+| `versurius` | [Versuri.us](https://www.versuri.us) | Countries: ROU | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-15. robots.txt allows all paths and names a sitemap. The terms page (/tos) allows viewing for personal use, teaching and scientific research, and forbids copying or republishing without written consent; it does not mention automated access. Song pages print the credit, the title and the lyrics, with no album and no year. Artist pages (/versuri/<letter>/<artist>) list 50 songs and have /page/<n>. Crawl aimed at roster artists with a Discogs id (seed list in the staging folder). |
+| `textove` | [Textove](https://textove.com) | Countries: BGR | live, roster_update, recover | blocked, 1 s between requests | - | yes | Blocked 2026-12-15. robots.txt allows all paths, but the site belongs to Media Land (the footer links to medialand.bg/terms). Those terms, in force since 2026-10-08, tell the user to use the sites only through their official interfaces and not to use automated means, scraping or bots. Never send a request to the site. |
+| `akordite` | [Akordite](https://akordite.com) | Countries: BGR | live, roster_update, recover | allowed, 10 s between requests | - | yes | Checked 2026-12-15. robots.txt allows song pages and asks for a crawl delay of 10 seconds. The site shows no terms page. About 1,980 songs, listed on one page by the index; each song page prints the title, the performer and a chord sheet (chords are removed), with no album and no year. Crawl aimed at the songs of roster artists with a Discogs id (seed list in the staging folder). |
 | `tekstovi` | [Tekstovi.net](https://tekstovi.net) | Countries: BIH, HRV, MKD, MNE, SRB, SVN | live, roster_update, recover | blocked | - | yes | Do not send requests: the site forbids mass download. A site archive dated 2026-09-25 exists, and rows from earlier runs stay. |
 | `tekstovipesama` | [Tekstovi Pesama](https://tekstovi-pesama.com) | Countries: BIH, HRV, MKD, MNE, SRB, SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-25 exists. |
 | `tekstovipjesama` | [Tekstovi Pjesama](https://tekstovi-pjesama.com) | Countries: BIH, HRV, MKD, MNE, SRB, SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-25 exists. |
 | `hitovi` | [Hitovi.ba](https://hitovi.ba) | Countries: BIH, MNE | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `besedilo` | [Besedilo.si](https://besedilo.si) | Countries: SVN | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-09. The site policy at https://besedilo.si/o-meni says the credited authors retain their rights. The robots file at https://besedilo.si/robots.txt allows public song pages. |
-| `slolyrics` | [SloLyrics](https://slolyrics.com) | Countries: SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `slolyrics` | [SloLyrics](https://slolyrics.com) | Countries: SVN | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-15: the site has no robots.txt (the address answers with the home page). The terms page (pogoji-uporabe.html) says the lyrics belong to their authors and are for non-commercial use only; it does not forbid automated reading. Plain HTML. Artists are listed under /izvajalci/<letter>/ (about 5,450 artists, many foreign), an artist page /<artist>/ lists its songs, a song page is /<artist>/<song>/. Users post the text; a song page prints no release year, and a first text line such as Artist - Album (year) is dropped, not read as a year. The crawl follows the artist pages of the roster artists only (seeds.txt in the staging folder, matched by name key). |
 | `pesmi` | [Pesmi.si](https://pesmi.si) | Countries: SVN | live, roster_update, recover | allowed, 1 s between requests | - | no | The address of the site is inferred. |
 | `dainutekstai` | [Dainu tekstai](https://www.dainutekstai.lt) | Countries: LTU | live, roster_update, recover | allowed, 2 s between requests | - | yes | Human-started collection only. Offline review on 2026-12-09 found that blank HTTP 200 pages triggered retries. Keep the first collector run to at most 200 requests. |
-| `pisniua` | [Pisni.ua](https://pisni.ua) | Countries: UKR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `pisniua` | [Pisni.ua](https://pisni.ua) | Countries: UKR | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-15: robots.txt disallows only cart, checkout, login and profile paths. The site has no terms page (only a privacy policy and a cookie policy). Plain HTML. Artists are listed under /authors/<letter> (about 680 artists), each artist is /<slug> and lists its songs, each song is /<slug>. A song page prints the performers and the lyric text (section marks in brackets are dropped). It prints no album and no release year. |
 | `pesninet` | [Pesni.net](https://www.pesni.net) | Countries: UZB | live | allowed, 2 s between requests | - | yes | The Uzbekistan pilot uses selected public song pages. The robots file allows these paths. |
 | `tekstpesnionline` | [Tekst-pesni.online](https://naizust.com) | Languages: Russian | live, roster_update, recover | allowed, 1 s between requests | - | yes | Tekst-pesni.online redirects to Naizust.com. Collect selected public song pages on the current host. |
 | `ilyrics` | [iLyrics](https://ru.ilyrics.net) | Languages: Russian | live, roster_update, recover | allowed, 1 s between requests | - | yes | Earlier runs also used it for ARM and IRN. |
@@ -229,34 +234,37 @@ A run record may name only a source on this page. To use a new source, add its e
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `held_songs` | Songs that a country holds with no year | All countries | held_title | not_applicable | - | yes | A match of the songs that a country holds with no year against the Discogs tracks of their artist. It adds no song. |
 | `text_copies` | Table of text copies | All countries | drop_copies | not_applicable | - | yes | A new songs folder without the text copies of a song that has a Discogs link. It adds no song. |
+| `confirmed_credit_songs` | Songs of a confirmed dump credit | All countries | drop_confirmed | not_applicable | - | yes | A new songs folder without the confirmed-credit songs that the changed rule refuses (a version or an unreleased take). It adds no song. |
 | `old_pipeline` | State of a country in the earlier pipeline | All countries | old_layout | not_applicable | - | yes | A one-time import of the songs that a country already had. Each song keeps its first source. |
 
 ## Sources by country
 
-These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`, `lyricsmy`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
+These sources serve every country: `review_workbook`, `held_songs`, `text_copies`, `confirmed_credit_songs`, `old_pipeline`, `genius`, `lrclib`, `lyricstranslate`, `songlyrics`, `azlyrics`, `lyrhub`, `lyricsmy`, `nicolas_bzrd_songs`, `wasabi`. The table lists the other sources. A country that is not in the table has only the sources that serve every country.
 
 | Country | Sources |
 | --- | --- |
 | AFG | `afghanlyric`, `afghansonglyrics`, `mustext` |
 | AGO | `letras` |
-| AND | `catorze`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| ALB | `eurovision_lyrics_hf` |
+| AND | `catorze`, `eurovision_lyrics_hf`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | ARE | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ARG | `buenamusica`, `letras`, `musica`, `todotango` |
-| ARM | `armlyric`, `geniusru`, `tekstpesni`, `textpesenok` |
+| ARM | `armlyric`, `eurovision_lyrics_hf`, `geniusru`, `tekstpesni`, `textpesenok` |
 | ATG | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
+| AUS | `eurovision_lyrics_hf` |
 | AUT | `songtexte`, `volksmusikdatenbank` |
-| AZE | `akkordlar`, `geniusru`, `gitar`, `tekstpesni`, `textpesenok` |
+| AZE | `akkordlar`, `eurovision_lyrics_hf`, `geniusru`, `gitar`, `tekstpesni`, `textpesenok` |
 | BDI | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | BEL | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `songteksten` |
 | BEN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | BFA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | BGD | `bengalisonglyrics4u`, `gitimala`, `tagoreweb` |
-| BGR | `akordite`, `bgtekstove`, `pevcheskipodsetnik`, `repertukul`, `textove`, `textovenapesni` |
+| BGR | `akordite`, `bgtekstove`, `eurovision_lyrics_hf`, `pevcheskipodsetnik`, `repertukul`, `textove`, `textovenapesni` |
 | BHR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | BHS | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
-| BIH | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| BIH | `cuspajz`, `eurovision_lyrics_hf`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | BLM | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
-| BLR | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
+| BLR | `eurovision_lyrics_hf`, `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
 | BOL | `buenamusica`, `letras`, `musica` |
 | BRA | `letras` |
 | BRB | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
@@ -264,7 +272,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | CAN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | CHE | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `songtexte` |
 | CHL | `buenamusica`, `letras`, `musica` |
-| CHN | `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mulanci`, `qqmusic` |
+| CHN | `appleofmyeye`, `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mojimlyrics`, `mulanci`, `qqmusic` |
 | CIV | `afrikalyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet` |
 | CMR | `afrikalyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet` |
 | COD | `afrikalyrics`, `lacoccinelle`, `lingala_cd`, `lyricsaz`, `musica`, `ndombolo`, `paroles2chansons`, `parolesnet` |
@@ -274,8 +282,8 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | CPV | `letras` |
 | CRI | `buenamusica`, `letras`, `musica` |
 | CUB | `buenamusica`, `letras`, `musica` |
-| CYP | `stixoi` |
-| CZE | `karaoketexty`, `supermusic` |
+| CYP | `eurovision_lyrics_hf`, `stixoi` |
+| CZE | `eurovision_lyrics_hf`, `karaoketexty`, `supermusic` |
 | DEU | `deutscheslied`, `lieder_net`, `songtexte` |
 | DJI | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | DMA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
@@ -285,12 +293,12 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | EGY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | ERI | `afrikalyrics`, `tewle` |
 | ESP | `buenamusica`, `catorze`, `letras`, `musica` |
-| EST | `geniusru`, `tekstpesni`, `textpesenok` |
+| EST | `eurovision_lyrics_hf`, `geniusru`, `tekstpesni`, `textpesenok` |
 | ETH | `ethiozeima`, `oromolyrics` |
 | FRA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GAB | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | GBR | `cuspajz`, `pesmarica` |
-| GEO | `geniusru`, `geolyrics`, `georgianlyrics`, `tekstpesni`, `textpesenok` |
+| GEO | `eurovision_lyrics_hf`, `geniusru`, `geolyrics`, `georgianlyrics`, `tekstpesni`, `textpesenok` |
 | GHA | `afrikalyrics` |
 | GIN | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GLP | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
@@ -301,18 +309,18 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | GTM | `buenamusica`, `letras`, `musica` |
 | GUF | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | GUY | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
-| HKG | `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mulanci`, `qqmusic` |
+| HKG | `appleofmyeye`, `kugeci`, `kugou`, `lidicity`, `lyricsasia`, `mojimlyrics`, `mulanci`, `qqmusic` |
 | HND | `buenamusica`, `letras`, `musica` |
-| HRV | `cuspajz`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| HRV | `cuspajz`, `eurovision_lyrics_hf`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | HTI | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `solfegebohio`, `wikimizik` |
-| HUN | `dalszoveg`, `zeneszoveg` |
+| HUN | `dalszoveg`, `eurovision_lyrics_hf`, `zeneszoveg` |
 | IDN | `kapanlagi`, `lirikid` |
 | IND | `bengalisonglyrics4u`, `bharatlyrics`, `giitaayan`, `gitimala`, `hindigeetmala`, `tagoreweb`, `tamilcorpus`, `wikisource` |
 | IRL | `bellsirishlyrics` |
 | IRN | `ganjoor`, `lyric_erfan`, `musicdel`, `mustext`, `navahang`, `ritmahang`, `satext`, `zibamatn` |
 | IRQ | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
-| ISL | `glatkistan`, `guitarparty`, `musik_is` |
-| ISR | `hebrew_lyrics_hf`, `hebrewsongs`, `hngn`, `joinmyjam`, `jyrics`, `shironet`, `tab4u`, `zemereshet` |
+| ISL | `eurovision_lyrics_hf`, `glatkistan`, `guitarparty`, `musik_is` |
+| ISR | `eurovision_lyrics_hf`, `hebrew_lyrics_hf`, `hebrewsongs`, `hngn`, `joinmyjam`, `jyrics`, `shironet`, `tab4u`, `zemereshet` |
 | ITA | `angolotesti`, `infinititesti`, `lyricsmania` |
 | JAM | `gutenberg_jamaica`, `jahlyrics`, `lyricsaz`, `mentomusic`, `reggaetranslate`, `socarecords` |
 | JOR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
@@ -327,25 +335,26 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | LBY | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | LCA | `jahlyrics`, `lacoccinelle`, `lyricsaz`, `musica`, `paroles2chansons`, `parolesnet`, `reggaetranslate`, `socarecords` |
 | LKA | `lankawebsites`, `lyricslk` |
-| LTU | `dainutekstai`, `dainuzodziai`, `geniusru`, `songs_lt`, `tekstpesni`, `textpesenok` |
-| LUX | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| LVA | `dziesmas_online`, `geniusru`, `tekstpesni`, `textpesenok` |
-| MAC | `kugou`, `lyricsasia`, `mulanci`, `qqmusic` |
+| LTU | `dainutekstai`, `dainuzodziai`, `eurovision_lyrics_hf`, `geniusru`, `songs_lt`, `tekstpesni`, `textpesenok` |
+| LUX | `eurovision_lyrics_hf`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| LVA | `dziesmas_online`, `eurovision_lyrics_hf`, `geniusru`, `tekstpesni`, `textpesenok` |
+| MAC | `kugou`, `lyricsasia`, `mojimlyrics`, `mulanci`, `qqmusic` |
 | MAF | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | MAR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
-| MCO | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| MDA | `geniusru`, `sergiudo`, `tekstpesni`, `textpesenok` |
+| MCO | `eurovision_lyrics_hf`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| MDA | `eurovision_lyrics_hf`, `geniusru`, `sergiudo`, `tekstpesni`, `textpesenok` |
 | MDG | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `tononkira` |
 | MEX | `buenamusica`, `letras`, `musica` |
-| MKD | `cuspajz`, `pesmarica`, `pevcheskipodsetnik`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama`, `textovenapesni` |
+| MKD | `cuspajz`, `eurovision_lyrics_hf`, `pesmarica`, `pevcheskipodsetnik`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama`, `textovenapesni` |
 | MLI | `afrikalyrics`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
+| MLT | `eurovision_lyrics_hf` |
 | MMR | `musiburma` |
-| MNE | `cuspajz`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| MNE | `cuspajz`, `eurovision_lyrics_hf`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | MOZ | `letras` |
 | MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
 | MTQ | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | MUS | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| MYS | `kapanlagi`, `nlb_sg` |
+| MYS | `kapanlagi`, `mojimlyrics`, `nlb_sg` |
 | MYT | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
 | NCL | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | NER | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
@@ -357,7 +366,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | PAN | `buenamusica`, `letras`, `musica` |
 | PER | `buenamusica`, `letras`, `musica` |
 | PHL | `opmtunes`, `pinoysonghits` |
-| POL | `teksciory`, `tekstowo` |
+| POL | `eurovision_lyrics_hf`, `teksciory`, `tekstowo` |
 | PRI | `buenamusica`, `letras`, `musica` |
 | PRT | `letras` |
 | PRY | `buenamusica`, `letras`, `musica` |
@@ -365,20 +374,21 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | PYF | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | QAT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | REU | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| ROU | `versurius` |
+| ROU | `eurovision_lyrics_hf`, `versurius` |
 | RUS | `geniusru`, `ilyrics`, `tekstpesni`, `tekstpesnionline`, `textpesenok` |
 | RWA | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SAU | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | SDN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | SEN | `afrikalyrics`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| SGP | `nlb_sg` |
+| SGP | `mojimlyrics`, `nlb_sg` |
 | SLV | `buenamusica`, `letras`, `musica` |
+| SMR | `eurovision_lyrics_hf` |
 | SPM | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
-| SRB | `cuspajz`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| SRB | `cuspajz`, `eurovision_lyrics_hf`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | STP | `letras` |
 | SUR | `songteksten` |
-| SVK | `karaoketexty`, `supermusic`, `zoznam_hudba` |
-| SVN | `besedilo`, `besedilo_akordi`, `cuspajz`, `lyric_si`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
+| SVK | `eurovision_lyrics_hf`, `karaoketexty`, `supermusic`, `zoznam_hudba` |
+| SVN | `besedilo`, `besedilo_akordi`, `cuspajz`, `eurovision_lyrics_hf`, `lyric_si`, `pesmi`, `slolyrics`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | SYC | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | SYR | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `arabiclyrics_net`, `fnanen`, `kalimat_anghami`, `lyricsarabic`, `songnu`, `tarab_hf` |
 | TCD | `lacoccinelle`, `paroles2chansons`, `parolesnet` |
@@ -389,11 +399,11 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | TLS | `letras` |
 | TTO | `jahlyrics`, `lyricsaz`, `reggaetranslate`, `socarecords` |
 | TUN | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `lyricstn`, `musica`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |
-| TUR | `alternatifim`, `repertukul`, `sarkisozum`, `turkish_folk_kaggle` |
-| TWN | `kugeci`, `kugou`, `lyricsasia`, `mulanci`, `pmdb_taipei`, `qqmusic` |
+| TUR | `alternatifim`, `eurovision_lyrics_hf`, `repertukul`, `sarkisozum`, `turkish_folk_kaggle` |
+| TWN | `appleofmyeye`, `kugeci`, `kugou`, `lyricsasia`, `mojimlyrics`, `mulanci`, `pmdb_taipei`, `qqmusic` |
 | TZA | `afrikalyrics`, `bongolyrics` |
 | UGA | `afrikalyrics`, `howwe` |
-| UKR | `geniusru`, `nashe_com_ua`, `pisni_org_ua`, `pisniua`, `tekstpesni`, `textpesenok` |
+| UKR | `eurovision_lyrics_hf`, `geniusru`, `nashe_com_ua`, `pisni_org_ua`, `pisniua`, `tekstpesni`, `textpesenok` |
 | URY | `buenamusica`, `hmpu_uy`, `jaimeroos`, `letras`, `musica`, `todotango` |
 | USA | `cuspajz`, `pesmarica` |
 | UZB | `geniusru`, `pesninet`, `tekstpesni`, `textpesenok`, `uzmatn`, `uztext` |

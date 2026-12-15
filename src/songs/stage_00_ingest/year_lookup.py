@@ -8,13 +8,15 @@ the artist and title keys and the earliest admissible year of the matching rows.
 import gzip
 import http.client
 import json
+import os
+import re
 import time
 import urllib.error
 import urllib.request
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import duckdb
 
@@ -27,11 +29,14 @@ from songs.stage_00_ingest.dump_match import (
     _keep,
     _keys_version,
     _quoted,
+    _script,
     _table,
     _work_folder,
     dump_keys,
+    fold_key,
     loose_key,
     name_key,
+    skeleton_key,
 )
 
 Song = tuple[str, str, str]
@@ -381,10 +386,25 @@ def fetch_itunes(
     return counts | {"path": folder, "stopped": stopped}
 
 
-def itunes_rows(data: Path) -> Iterable[tuple[str, str, object]]:
+def answer_artist(asked: str, results: list[dict]) -> str:
+    """Return the artist key of the songs of an answer that count as songs of the asked name.
+
+    iTunes holds most artists of Arabic or Persian script under a Latin name. So for an
+    asked name with no Latin letter and no song under that name, the songs count of the one
+    artist name that has more than half of the songs of the answer.
+    """
+    keys = Counter(name_key(result.get("artistName")) for result in results)
+    if asked in keys or _script(asked) != "OTHER" or not keys:
+        return asked
+    top, number = keys.most_common(1)[0]
+    return top if _script(top) == "LATIN" and 2 * number > len(results) else asked
+
+
+def itunes_rows(data: Path) -> Iterable[tuple[str, str, int | None]]:
     """Yield (artist key, title key, year) for each song of each kept iTunes answer.
 
-    A song counts only when the key of its artist name is the key of the name asked for.
+    A song counts only when the key of its artist name is the key that `answer_artist`
+    gives. The artist key of the row is the key of the name asked for.
     """
     for line in _itunes_lines(data):
         if line["status"] != 200:
@@ -393,8 +413,9 @@ def itunes_rows(data: Path) -> Iterable[tuple[str, str, object]]:
             results = json.loads(line["body"]).get("results", [])
         except ValueError:
             continue
+        artist = answer_artist(line["artist_key"], results)
         for result in results:
-            if name_key(result.get("artistName")) == line["artist_key"]:
+            if name_key(result.get("artistName")) == artist:
                 year = str(result.get("releaseDate") or "")[:4]
                 yield (
                     line["artist_key"],
@@ -415,25 +436,95 @@ def itunes_years(
     """
     wanted = _keys(songs)
     artists = {pair[0] for pair in wanted}
-    earliest: dict[tuple[str, str], int] = {}
+    earliest: dict[str, dict[str, int]] = {}
     for artist_key, title_key, year in itunes_rows(data) if wanted else ():
-        if artist_key in artists and is_admissible_year(year):
-            pair = (artist_key, title_key)
-            earliest[pair] = min(int(year), earliest.get(pair, int(year)))
+        if artist_key in artists and title_key and year and is_admissible_year(year):
+            titles = earliest.setdefault(artist_key, {})
+            titles[title_key] = min(int(year), titles.get(title_key, int(year)))
+    lookups = {artist: title_lookup(titles) for artist, titles in earliest.items()}
     checked, right = Counter(), Counter()
     for artist, title, year in known:
-        pair = (name_key(artist), loose_key(title))
-        if pair in earliest:
-            checked[pair[0]] += 1
-            right[pair[0]] += abs(earliest[pair] - year) <= 1
-    trusted = {
-        artist
-        for artist, number in checked.items()
-        if number >= ITUNES_MIN_KNOWN and right[artist] / number >= ITUNES_MIN_SHARE
-    }
-    return {
-        song_id: earliest[pair]
-        for pair, song_ids in wanted.items()
-        if pair in earliest and pair[0] in trusted
-        for song_id in song_ids
-    }
+        artist_key = name_key(artist)
+        found = lookups[artist_key](title) if artist_key in lookups else None
+        if found is not None:
+            checked[artist_key] += 1
+            right[artist_key] += abs(found - year) <= 1
+    years = {}
+    for (artist_key, title_key), song_ids in wanted.items():
+        number = checked[artist_key]
+        if number < ITUNES_MIN_KNOWN or right[artist_key] / number < ITUNES_MIN_SHARE:
+            continue
+        found = lookups[artist_key](title_key)
+        years |= dict.fromkeys(song_ids, found) if found is not None else {}
+    return years
+
+
+ADDRESS_TITLE_SOURCES = ("lyricstranslate",)
+# A page address of such a source ends with "<artist>-<title>-lyrics", in Latin letters.
+_ADDRESS_END = re.compile(r"-lyrics(?:\.html)?(?:-\d+)?$")
+# The artist part of the addresses of an artist is the start that they share when the
+# artist has this number of addresses or more.
+ADDRESS_MIN_PAGES = 3
+# The address drops short words such as "of" and "with", so "With You" becomes "you". A
+# shorter title names too many songs.
+ADDRESS_MIN_LETTERS = 4
+
+
+def address_titles(rows: Iterable[tuple[str, str, str, str | None]]) -> dict[str, str]:
+    """Return a title for each song from the last part of its page address.
+
+    `rows` holds (song id, artist id, artist name, page address) of every song of one source
+    of `ADDRESS_TITLE_SOURCES` in a country. The artist part is the name key of the artist
+    when it is in Latin letters and the address starts with it. Otherwise it is the words at
+    the start that all addresses of the artist share, when the artist has
+    `ADDRESS_MIN_PAGES` addresses or more. A song with no word after the artist part gets
+    no title.
+    """
+    pages: dict[str, list[tuple[str, str, list[str]]]] = {}
+    for song_id, artist_id, artist, url in rows:
+        last = unquote(str(url or "").rstrip("/").rsplit("/", 1)[-1]).lower()
+        if _ADDRESS_END.search(last):
+            words = [word for word in _ADDRESS_END.sub("", last).split("-") if word]
+            pages.setdefault(artist_id, []).append((song_id, artist, words))
+    titles = {}
+    for group in pages.values():
+        many = len(group) >= ADDRESS_MIN_PAGES
+        shared = os.path.commonprefix([words for _, _, words in group]) if many else []
+        for song_id, artist, words in group:
+            name = name_key(artist).split() if _script(artist) == "LATIN" else []
+            start = name if name and words[: len(name)] == name else shared
+            title = " ".join(words[len(start) :]) if start else ""
+            if len(title.replace(" ", "")) >= ADDRESS_MIN_LETTERS:
+                titles[song_id] = title
+    return titles
+
+
+def title_lookup(titles: Mapping[str, int]) -> Callable[[str], int | None]:
+    """Return a lookup of a title among the years of one artist by loose title key.
+
+    The lookup bridges titles as `dump_match.match_discogs` does: the same loose key first,
+    then the one title with the same fold key, then the one title with the same skeleton
+    key in another script, such as an Arabic title and its Latin spelling.
+    """
+    folds: dict[str, set[str]] = {}
+    skeletons: dict[str, set[tuple[str, str]]] = {}
+    for key in titles:
+        folds.setdefault(fold_key(key), set()).add(key)
+        script, letters = skeleton_key(key)
+        if letters:
+            skeletons.setdefault(letters, set()).add((script, key))
+
+    def year(title: str) -> int | None:
+        key = loose_key(title)
+        if key in titles:
+            return titles[key]
+        same = folds.get(fold_key(title), set())
+        if len(same) == 1:
+            return titles[next(iter(same))]
+        script, letters = skeleton_key(title)
+        bridged = skeletons.get(letters, set()) if letters else set()
+        if len(bridged) == 1 and next(iter(bridged))[0] != script:
+            return titles[next(iter(bridged))[1]]
+        return None
+
+    return year

@@ -1,0 +1,41 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 6,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261215T063438Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T06:47:27Z",
+  "iso3": "CIV",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The catalog rules changed on 2026-12-04 (MusicBrainz as second catalog) and on 2026-12-15 (songs of a confirmed dump credit) 2 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 14 songs added with no catalog track: their dump credit is confirmed as the roster artist (match method dump_confirmed_credit); 0 of them took the year of their album in Discogs (year_basis artist_album_match). 0 such songs had no year (confirmed_credit_no_year), and 3 were a version or an unreleased take (confirmed_credit_variant). 12 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 0 dump artists named in another script were identified as roster artists (script_bridges); 0 of the added songs are theirs (match method with _artist_by_script). Dump artists refused: other_artist 0. New roster artists from Discogs: 0. New roster artists from the MusicBrainz area: 2.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 16,
+  "run_id": "20261215T064328Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 16,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 22,
+    "close": 1,
+    "confirmed_credit_variant": 3,
+    "held": 593,
+    "held_loose_title": 9,
+    "held_text": 33,
+    "no_title_key": 705,
+    "no_track": 284,
+    "not_roster": 5049840,
+    "out_of_scope": 1183,
+    "same_title": 312
+  },
+  "source": "genius",
+  "started_utc": "2026-12-15T06:43:28Z",
+  "state": "complete"
+}
