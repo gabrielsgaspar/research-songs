@@ -1,3 +1,4 @@
+import ast
 import json
 import re
 import warnings
@@ -247,3 +248,36 @@ def test_only_the_style_module_sets_a_log_scale():
         and re.search(r"""scale\(\s*["']log""", path.read_text(encoding="utf-8"))
     ]
     assert found == []
+
+
+def _calls(path: Path, name: str) -> list[int]:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and name in (getattr(node.func, "attr", None), getattr(node.func, "id", None))
+    ]
+
+
+def test_only_save_figure_calls_save_png():
+    source = Path(__file__).resolve().parents[1] / "src"
+    found = [
+        f"{path.relative_to(source).as_posix()}:{line}"
+        for path in sorted(source.rglob("*.py"))
+        if path.name != "plot_style.py"
+        for line in _calls(path, "save_png")
+    ]
+    assert found == [], "save a figure with plot_style.save_figure, not save_png"
+
+
+def test_each_figure_group_calls_apply_paper_matplotlib():
+    from songs.cli import FIGURE_GROUPS
+
+    analysis = Path(__file__).resolve().parents[1] / "src" / "songs" / "stage_50_analysis"
+    missing = [
+        module
+        for module in FIGURE_GROUPS.values()
+        if not _calls(analysis / f"{module}.py", "apply_paper_matplotlib")
+    ]
+    assert missing == []
