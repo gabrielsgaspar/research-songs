@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": null,
+  "code_commit": "7c6b2d2fee92b80d64d81aebde949685934598fb",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T06:26:14Z",
+  "iso3": "SVN",
+  "known_gaps": [
+    "The run reached the song limit of 1."
+  ],
+  "limits_hit": {
+    "song_limit": 1
+  },
+  "notes": "Finish the run of 02:05 UTC: its queue is empty and its folder has no manifest Wrote raw/slolyrics/20261217/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 2,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261215T062555Z",
+  "schema_version": 2,
+  "song_limit": 1,
+  "songs_accepted": 1,
+  "songs_attempted": 1,
+  "songs_rejected": {},
+  "source": "slolyrics",
+  "started_utc": "2026-12-15T06:25:55Z",
+  "state": "complete"
+}

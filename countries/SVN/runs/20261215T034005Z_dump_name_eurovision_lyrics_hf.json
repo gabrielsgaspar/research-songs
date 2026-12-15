@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/eurovision_lyrics_hf/20261216/",
+  "campaign_id": "20261215T034003Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T03:41:08Z",
+  "iso3": "SVN",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "The catalog rules changed on 2026-12-04 (MusicBrainz as second catalog) and on 2026-12-15 (songs of a confirmed dump credit)",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 0,
+  "run_id": "20261215T034005Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 1721,
+  "songs_rejected": {
+    "held_loose_title": 5,
+    "held_text": 1,
+    "not_roster": 1693,
+    "same_title": 22
+  },
+  "source": "eurovision_lyrics_hf",
+  "started_utc": "2026-12-15T03:40:05Z",
+  "state": "complete"
+}

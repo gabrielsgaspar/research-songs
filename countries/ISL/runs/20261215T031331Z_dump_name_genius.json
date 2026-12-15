@@ -1,0 +1,40 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 7,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/genius/20261120/",
+  "campaign_id": "20261215T030558Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T03:15:47Z",
+  "iso3": "ISL",
+  "known_gaps": [
+    "close: 3 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "The catalog rules changed on 2026-12-04 (MusicBrainz as second catalog) and on 2026-12-15 (songs of a confirmed dump credit) 124 songs added with no catalog track: their dump credit is confirmed as the roster artist (match method dump_confirmed_credit). 0 such songs had no year (confirmed_credit_no_year). 124 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 124,
+  "run_id": "20261215T031331Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 124,
+  "songs_attempted": 5053001,
+  "songs_rejected": {
+    "already_linked": 68,
+    "close": 3,
+    "held": 1833,
+    "held_loose_title": 53,
+    "held_text": 108,
+    "no_title_key": 705,
+    "no_track": 3743,
+    "not_roster": 5045217,
+    "out_of_scope": 139,
+    "same_title": 1008
+  },
+  "source": "genius",
+  "started_utc": "2026-12-15T03:13:31Z",
+  "state": "complete"
+}

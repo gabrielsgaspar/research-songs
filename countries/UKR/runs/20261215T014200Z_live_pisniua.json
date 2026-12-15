@@ -1,0 +1,36 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": null,
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T01:55:43Z",
+  "iso3": "UKR",
+  "known_gaps": [
+    "1 pages timed out and 0 later pages in those sections were skipped",
+    "The run reached the song limit of 150."
+  ],
+  "limits_hit": {
+    "song_limit": 150
+  },
+  "notes": "Wrote raw/pisniua/20261215/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 154,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261215T014200Z",
+  "schema_version": 2,
+  "song_limit": 150,
+  "songs_accepted": 113,
+  "songs_attempted": 150,
+  "songs_rejected": {
+    "no_lyric_block": 18,
+    "not_song_page": 19,
+    "timeout": 1
+  },
+  "source": "pisniua",
+  "started_utc": "2026-12-15T01:42:00Z",
+  "state": "complete"
+}

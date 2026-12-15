@@ -1,0 +1,43 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 252,
+  "backfilled": false,
+  "bulk_file": "clean/dumps/mojimlyrics/20261215/",
+  "campaign_id": "20261215T055200Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T05:57:11Z",
+  "iso3": "HKG",
+  "known_gaps": [
+    "close: 1 songs match a Discogs title by close spelling, but the numbers of the titles differ or a person rejected them"
+  ],
+  "limits_hit": {},
+  "notes": "First import of this dump for the country, with the rule for artists named in another script 1450 songs added with no Discogs track: MusicBrainz has their recording under the identified roster artist (match method dump_musicbrainz_recording, year_basis artist_title_match). 2585 songs added with no catalog track: their dump credit is confirmed as the roster artist (match method dump_confirmed_credit); 50 of them took the year of their album in Discogs (year_basis artist_album_match). 1687 such songs had no year (confirmed_credit_no_year), and 1290 were a version or an unreleased take (confirmed_credit_variant). 2033 songs added for artists whose Discogs id was found by name (their match method ends with _artist_by_name). 128 dump artists named in another script were identified as roster artists (script_bridges); 3803 of the added songs are theirs (match method with _artist_by_script). Dump artists refused: more_than_one 2, other_artist 0. New roster artists from Discogs: 9. New roster artists from the MusicBrainz area: 67. 37 close matches added: the titles hold the same numbers, or resources/lyrics/reviewed_close_matches.csv accepts them.",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "dump_name",
+  "rows_added": 6875,
+  "run_id": "20261215T055204Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 6875,
+  "songs_attempted": 1031932,
+  "songs_rejected": {
+    "already_linked": 2451,
+    "close": 1,
+    "confirmed_credit_no_year": 1687,
+    "confirmed_credit_variant": 1290,
+    "held": 734,
+    "held_loose_title": 28310,
+    "held_text": 624,
+    "no_title_key": 55,
+    "no_track": 4744,
+    "not_roster": 977146,
+    "same_title": 5625,
+    "short_lyrics": 127,
+    "track_taken": 2263
+  },
+  "source": "mojimlyrics",
+  "started_utc": "2026-12-15T05:52:04Z",
+  "state": "complete"
+}
