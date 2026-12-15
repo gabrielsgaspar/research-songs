@@ -37,3 +37,7 @@ Then three sections: **Context** (the problem), **Decision** (what we do), **Con
 | 0016 | [A song with the text of another song of its country leaves the analysis](0016-text-copies-leave-the-analysis.md) | accepted | 2026-12-03 |
 | 0017 | [A kept song with no score takes the score of its text copy](0017-a-kept-song-takes-the-score-of-its-copy.md) | accepted | 2026-12-03 |
 | 0018 | [Use Discogs first and MusicBrainz second](0018-discogs-first-musicbrainz-second.md) | accepted | 2026-12-04 |
+| 0019 | [A song of a confirmed dump credit enters with the year of a fallback source](0019-confirmed-credit-songs.md) | proposed | 2026-12-15 |
+| 0020 | [Years for held songs across scripts and from page addresses](0020-years-across-scripts-and-from-page-addresses.md) | proposed | 2026-12-15 |
+| 0021 | [A re-release tag leaves a song out only from 1990 on](0021-old-re-releases-enter.md) | proposed | 2026-12-15 |
+| 0022 | [A dump artist named in another script can be a roster artist](0022-artists-named-in-another-script.md) | proposed | 2026-12-15 |
