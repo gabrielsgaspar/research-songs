@@ -36,7 +36,15 @@ filter. The rules, in the order that they are checked:
 8. `not_canonical`: another row represents the song (`canonical_song_id` is set and
    is not the `song_id` of the row): a duplicate or a re-release.
 9. `re_release`: the re-release check of the old pipeline says that the row is a
-   re-release (`re_release` is true). A row that no check saw is not left out.
+   re-release (`re_release` is true), and its year is `RE_RELEASE_KEPT_BEFORE` or
+   later, or empty. A row that no check saw is not left out. A tagged row with an
+   earlier year enters (decision 0021): such a row represents its song (rule 8 left
+   out the other rows), and the old check tagged it because its only appearance was a
+   compilation, a live album or a reissue. A hand check found such songs as often
+   right as the songs from before 2000 that were already eligible. A tagged row whose
+   `year_basis` is `INDEPENDENT_YEAR` also enters: `date-held --re-release` gave it
+   the earlier of its year and the first release year of MusicBrainz or the Genius
+   dump, which do not depend on the Discogs release that the old check saw.
 10. `text_copy`: the table of text copies (`clean/quality/text_copies/<YYYYMMDD>/` in
    the data folder, the newest complete folder) lists the song: a song of any route
    whose text another song of its country already has. A listed song that an
@@ -120,6 +128,14 @@ EXCEPTIONS_FILE = Path("resources") / "lyrics" / "eligibility_exceptions.csv"
 EXCEPTION_COLUMNS = ["country_iso3", "reason", "decided"]
 MANUAL_ROUTE = "manual_review"
 CAMPAIGN_ROUTE = "dump_name"
+# The first year of a re-release that the rule leaves out (decision 0021).
+RE_RELEASE_KEPT_BEFORE = 1990
+# The `year_basis` of a year that `date-held --re-release` took from a source other than Discogs.
+INDEPENDENT_YEAR = "independent_first_release"
+# The re-release rows that the rule leaves out and that `date-held --re-release` reads.
+RE_RELEASE_WAITING = (
+    f"re_release AND year >= {RE_RELEASE_KEPT_BEFORE} AND canonical_song_id = song_id"
+)
 SUSPECT_FILE = Path("resources") / "lyrics" / "suspect_text_hashes.csv"
 SUSPECT_COLUMNS = ["source", "lyrics_text_hash", "check_id"]
 QUARANTINE_COLUMNS = ["song_id", "artist_id", "source", "lyrics_text_hash", "check_id"]
@@ -154,7 +170,8 @@ RULES = {
     **{name: f"on_{name}" for name in MATCHES if name not in (*SONG_TABLES, SCORE_LIST)},
     "suppressed_duplicate": "duplicate_decision = 'suppress_duplicate'",
     "not_canonical": "canonical_song_id IS NOT NULL AND canonical_song_id <> song_id",
-    "re_release": "re_release",
+    "re_release": f"re_release AND NOT coalesce(year < {RE_RELEASE_KEPT_BEFORE}, false) "
+    f"AND coalesce(year_basis, '') <> '{INDEPENDENT_YEAR}'",
     **{name: f"on_{name}" for name in SONG_TABLES},
     "entered_by_hand": "{manual} AND NOT {named}",
     "year_out_of_range": f"year NOT BETWEEN {MIN_SONG_YEAR} AND {MAX_SONG_YEAR}",
@@ -173,6 +190,7 @@ COLUMNS = (
     "canonical_song_id",
     "re_release",
     "year",
+    "year_basis",
 )
 # The columns of a song that an analysis reads; no lyric text.
 SONG_COLUMNS = tuple(
