@@ -279,7 +279,7 @@ def test_every_exhibit_is_written_or_skipped_with_its_reason(built):
         path = folder / report["file"]
         if report["file"].startswith("tables/"):
             text = path.read_text(encoding="utf-8")
-            assert text.startswith(r"\begin{tabular}") and "Notes:" in text
+            assert text.startswith(r"\begin{tabular*}{\linewidth}") and "Notes:" in text
             continue
         names = sorted(item.name for item in path.iterdir())
         assert names == sorted(name + suffix for suffix in exhibits.FIGURE_SUFFIXES)
@@ -384,7 +384,9 @@ def test_add_exhibits_adds_each_new_row_once(tmp_path):
 def test_the_window_table_lists_countries_and_the_loadings_table_has_both_inputs(built):
     folder, reports = built
     windows = (folder / "tables" / "validation_sample_windows.tex").read_text(encoding="utf-8")
-    assert windows.startswith(r"\begin{tabular}{lrrrp{0.58\linewidth}}")
+    assert windows.startswith(
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrp{0.5\linewidth}}"
+    )
     assert windows.count(" to 2019 &") == 6 and "plus" in windows
     assert windows.rstrip().endswith(r"\par}")  # the note ends its paragraph: justified
     loadings = (folder / "tables" / "validation_substance_loadings.tex").read_text(encoding="utf-8")
@@ -394,6 +396,11 @@ def test_the_window_table_lists_countries_and_the_loadings_table_has_both_inputs
     text = variables.read_text(encoding="utf-8")
     assert "\u2013\u00a0Alcohol &" in text and "\u2013\u00a0Cannabis use &" in text
     assert "validation_religiosity_variables" in reports
+
+
+def test_the_widths_of_the_variables_table_fill_the_line():
+    assert sum(vf.VARIABLE_WIDTHS) == pytest.approx(1)
+    assert vf.VARIABLE_COLUMNS.count("p{") == len(vf.VARIABLE_WIDTHS)
 
 
 def test_every_measure_has_a_definition():

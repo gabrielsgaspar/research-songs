@@ -565,12 +565,14 @@ VARIABLE_HEADER = (
     "Years",
     "Countries",
 )
-VARIABLE_COLUMNS = (
-    "".join(
-        rf">{{\raggedright\arraybackslash}}p{{{width}\linewidth}}"
-        for width in (0.13, 0.35, 0.11, 0.15, 0.10, 0.10)
+VARIABLE_WIDTHS = (0.13, 0.33, 0.11, 0.15, 0.10, 0.10, 0.08)
+# Widths share the line less the space between columns, so the table is as wide as its note.
+VARIABLE_COLUMNS = "".join(
+    rf">{{\{align}\arraybackslash}}"
+    rf"p{{{width}\dimexpr\linewidth-{2 * len(VARIABLE_WIDTHS)}\tabcolsep\relax}}"
+    for align, width in zip(
+        ["raggedright"] * (len(VARIABLE_WIDTHS) - 1) + ["raggedleft"], VARIABLE_WIDTHS, strict=True
     )
-    + "r"
 )
 
 
@@ -790,6 +792,8 @@ def draw_scatters(
     columns = 2 if len(panels) == 4 else min(len(panels), 3)  # four panels: a 2 x 2 grid
     rows = math.ceil(len(panels) / columns)
     size = ps.SIZE_STANDARD if len(panels) == 1 else ps.SIZE_WIDE if rows == 1 else ps.SIZE_TALL
+    if len(panels) == 4:
+        size = ps.SIZE_LARGE  # a 2 x 2 grid as wide as a slide allows
     fig = Figure(figsize=size, layout="constrained")
     axes = fig.subplots(rows, columns, squeeze=False).ravel()
     values = []
@@ -1464,7 +1468,8 @@ def save_table(
     """Write a table as LaTeX text: the tabular, then the note.
 
     `columns` is the column format of the tabular; the default is one left column, then
-    right columns.
+    right columns. The tabular spreads its columns over the width of the line, so the note
+    under it is as wide as the table.
     """
     escape = ps.LATEX_ESCAPES
 
@@ -1472,13 +1477,15 @@ def save_table(
         return " & ".join(cell.translate(escape) for cell in cells) + r" \\"
 
     lines = [
-        r"\begin{tabular}{" + (columns or "l" + "r" * (len(header) - 1)) + "}",
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}"
+        + (columns or "l" + "r" * (len(header) - 1))
+        + "}",
         r"\hline",
         line(header),
         r"\hline",
         *(line(row) for row in rows),
         r"\hline",
-        r"\end{tabular}",
+        r"\end{tabular*}",
         "",
         r"\smallskip",
         r"{\footnotesize " + note.translate(escape) + r"\par}",
@@ -1721,7 +1728,7 @@ def sample_windows_table(release: Release, folder: Path) -> dict:
         **figure_sample,
     )
     header = ["Window", "Songs per country", "Countries", "Songs", "Countries (ISO3)"]
-    save_table(folder, name, header, rows, note, columns=r"lrrrp{0.58\linewidth}")
+    save_table(folder, name, header, rows, note, columns=r"lrrrp{0.5\linewidth}")
     return cp.report(name, release.countries, figure_sample, file=f"tables/{name}.tex")
 
 
