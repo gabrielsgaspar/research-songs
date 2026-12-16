@@ -1,5 +1,6 @@
 """The clean builders and the country-year panel, on small invented inputs."""
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -128,6 +129,22 @@ def test_income_groups_and_regions(tmp_path):
     assert regions["EGY"] == "Middle East & North Africa"
     assert regions["TWN"] == "East Asia & Pacific"  # an override
     assert "WLD" not in regions
+
+
+def test_the_country_list_reads_the_api_answer_and_refuses_a_partial_one(tmp_path):
+    paged = FIXTURES / "world_bank_countries.json"
+    records = json.loads(paged.read_text(encoding="utf-8"))["pages"][0]["records"]
+    answer = tmp_path / "countries.json"
+    information = {"page": 1, "pages": 1, "per_page": "400", "total": len(records)}
+    answer.write_text(json.dumps([information, records]), encoding="utf-8")
+    assert world_bank_countries.load_regions(answer).equals(
+        world_bank_countries.load_regions(paged)
+    )
+    assert world_bank_countries.load_alpha2_codes(answer)["BR"] == "BRA"
+
+    answer.write_text(json.dumps([information | {"pages": 2}, records]), encoding="utf-8")
+    with pytest.raises(ValueError, match="whole country list"):
+        world_bank_countries.load_regions(answer)
 
 
 def test_country_names_become_codes_and_an_unknown_name_stops_the_build():

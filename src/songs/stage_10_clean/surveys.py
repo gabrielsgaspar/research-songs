@@ -1,0 +1,193 @@
+"""Surveys of values and wellbeing: the Integrated Values Surveys, Hofstede, and the WHR.
+
+Each loader returns its table and its row counts: rows in, rows out, and rows left out
+for each reason. A country name becomes an ISO3 code through `crises.to_iso3`, which
+stops on a name that `resources/country_names.csv` and the registry do not know.
+"""
+
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+from songs.stage_10_clean import crises
+
+IVS_CONCEPT = "Religion, trust and environmental values"
+IVS_FILE_NAME = "ivs_1981_2022.parquet"
+# Panel column -> (question, lowest valid answer, highest valid answer, value of an answer).
+# A negative answer is a missing code (don't know, no answer, not asked) and is left out.
+# A recode turns the scale so that a higher value means more of the named thing.
+IVS_MEASURES = {
+    "ivs_religion_important": ("A006", 1, 4, "5 - A006"),
+    "ivs_god_important": ("F063", 1, 10, "F063"),
+    "ivs_attend_services": ("F028", 1, 8, "9 - F028"),
+    "ivs_religious_person": ("F034", 1, 3, "CAST(F034 = 1 AS INTEGER)"),
+    "ivs_trust_people": ("A165", 1, 2, "CAST(A165 = 1 AS INTEGER)"),
+    "ivs_trust_neighborhood": ("G007_18_B", 1, 4, "5 - G007_18_B"),
+    "ivs_trust_family": ("D001_B", 1, 4, "5 - D001_B"),
+    "ivs_env_over_growth": ("B008", 1, 3, "CAST(B008 = 1 AS INTEGER)"),
+    "ivs_env_give_income": ("B001", 1, 4, "5 - B001"),
+    "ivs_env_pay_taxes": ("B002", 1, 4, "5 - B002"),
+}
+IVS_COLUMNS = list(IVS_MEASURES)
+# A mean of fewer answers than this in a country and year is left out.
+IVS_MIN_ANSWERS = 100
+# IVS country codes (S009) that are not ISO alpha-2 codes of the World Bank list.
+# None: a part of a country, or an area with no ISO3 code. Its answers are left out.
+IVS_CODES = {
+    "GB-GBN": "GBR",  # Great Britain, the EVS sample of the United Kingdom
+    "RS-KM": "XKX",  # Kosovo
+    "TW": "TWN",
+    "GB-NIR": None,  # Northern Ireland, a separate EVS sample
+    "NIR": None,  # Northern Ireland, a separate WVS sample
+    "CY-TCC": None,  # the Turkish Cypriot community
+}
+
+HOFSTEDE_CONCEPT = "Cultural dimensions"
+HOFSTEDE_FILE_NAME = "6-dimensions-2015-12-08-0-100.csv"
+# Source column -> panel column. The order is the column order of the panel.
+HOFSTEDE_SOURCE = {
+    "pdi": "hofstede_pdi",
+    "idv": "hofstede_idv",
+    "mas": "hofstede_mas",
+    "uai": "hofstede_uai",
+    "ltowvs": "hofstede_lto",
+    "ivr": "hofstede_ivr",
+}
+HOFSTEDE_COLUMNS = list(HOFSTEDE_SOURCE.values())
+
+WHR_CONCEPT = "Subjective wellbeing"
+WHR_FILE_NAME = "World-happiness-report-updated_2024.csv"
+WHR_ENCODING = "cp1252"  # the copy is not UTF-8
+WHR_SOURCE = {
+    "Negative affect": "whr_negative_affect",
+    "Positive affect": "whr_positive_affect",
+    "Life Ladder": "whr_life_evaluation",
+}
+WHR_COLUMNS = list(WHR_SOURCE.values())
+
+# Lowest and highest value that can be true.
+RANGES = {
+    **{
+        column: (0, 1) if "CAST" in value else (low, high)
+        for column, (_, low, high, value) in IVS_MEASURES.items()
+    },
+    **dict.fromkeys(HOFSTEDE_COLUMNS, (0, 100)),
+    "whr_negative_affect": (0, 1),
+    "whr_positive_affect": (0, 1),
+    "whr_life_evaluation": (0, 10),
+}
+
+
+def check_ranges(frame: pd.DataFrame) -> None:
+    """Raise ValueError when a column of `RANGES` has a value outside its range."""
+    for column in frame.columns.intersection(list(RANGES)):
+        low, high = RANGES[column]
+        if not frame[column].dropna().between(low, high).all():
+            raise ValueError(f"{column} has a value outside {low} to {high}")
+
+
+def load_ivs(path: Path, alpha2: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return the weighted IVS measures by country and survey year, and the row counts.
+
+    The year is the survey year of the country (S020). The respondent weight is S017.
+    When the WVS and the EVS both surveyed a country in one year, the answers of both
+    surveys make one mean. `alpha2` turns the country code (S009) into an ISO3 code;
+    `IVS_CODES` adds the codes that it does not have. An unknown code stops the build.
+    """
+    connection = duckdb.connect()
+    connection.read_parquet(path.as_posix()).create_view("respondents")
+    codes = alpha2 | IVS_CODES
+    found = connection.sql("SELECT DISTINCT coalesce(S009, '') FROM respondents").fetchall()
+    unknown = sorted({code for (code,) in found} - set(codes))
+    if unknown:
+        raise ValueError(f"IVS country codes with no ISO3 code: {unknown}")
+    mapping = pd.DataFrame(list(codes.items()), columns=["S009", "country_iso3"])
+    connection.register("mapping", mapping)
+
+    def count(sql: str) -> int:
+        return connection.sql(sql).fetchall()[0][0]
+
+    measures = ", ".join(
+        f"sum(S017 * ({value})) FILTER (WHERE {question} BETWEEN {low} AND {high}) "
+        f"/ nullif(sum(S017) FILTER (WHERE {question} BETWEEN {low} AND {high}), 0) AS {column}, "
+        f"count(*) FILTER (WHERE {question} BETWEEN {low} AND {high}) AS {column}_answers"
+        for column, (question, low, high, value) in IVS_MEASURES.items()
+    )
+    cells = connection.sql(
+        f"""
+        SELECT country_iso3, CAST(S020 AS BIGINT) AS year, count(DISTINCT S001) AS studies,
+            {measures}
+        FROM respondents JOIN mapping USING (S009)
+        WHERE country_iso3 IS NOT NULL
+        GROUP BY ALL
+        """
+    ).df()
+    counts = {
+        "ivs_respondents_in": count("SELECT count(*) FROM respondents"),
+        "ivs_respondents_left_out_part_of_country": count(
+            "SELECT count(*) FROM respondents JOIN mapping USING (S009) WHERE country_iso3 IS NULL"
+        ),
+        "ivs_country_years": len(cells),
+        "ivs_country_years_with_wvs_and_evs": int(cells["studies"].gt(1).sum()),
+    }
+    for column in IVS_COLUMNS:
+        few = cells[f"{column}_answers"] < IVS_MIN_ANSWERS
+        cells.loc[few, column] = None
+        counts[f"{column}_left_out_fewer_than_{IVS_MIN_ANSWERS}_answers"] = int(
+            (few & cells[f"{column}_answers"].gt(0)).sum()
+        )
+    frame = cells[["country_iso3", "year", *IVS_COLUMNS]].dropna(subset=IVS_COLUMNS, how="all")
+    check_ranges(frame)
+    counts["ivs_country_years_left_out_no_measure"] = len(cells) - len(frame)
+    counts["ivs_rows_out"] = len(frame)
+    return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts
+
+
+def load_hofstede(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return the six Hofstede dimensions by country, and the row counts.
+
+    A row of a region or of a part of a country (for example "Arab countries" or
+    "Belgium French") has an empty code in `resources/country_names.csv` and is left out.
+    """
+    raw = pd.read_csv(path, sep=";", na_values="#NULL!", encoding="utf-8")
+    codes = crises.to_iso3(raw["country"], lookup)
+    rows = raw[codes.notna()]
+    frame = pd.DataFrame({"country_iso3": codes[rows.index]}).join(
+        rows[list(HOFSTEDE_SOURCE)].astype("float64").rename(columns=HOFSTEDE_SOURCE)
+    )
+    if frame["country_iso3"].duplicated().any():
+        raise ValueError("the Hofstede file has two rows for one country")
+    check_ranges(frame)
+    counts = {
+        "hofstede_rows_in": len(raw),
+        "hofstede_left_out_region_or_part_of_country": len(raw) - len(rows),
+        "hofstede_rows_out": len(frame),
+    }
+    return frame.sort_values("country_iso3").reset_index(drop=True), counts
+
+
+def load_whr(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return life evaluation and affect of the World Happiness Report by country and year.
+
+    The year is the survey year of the Gallup World Poll. A row with none of the three
+    values is left out; a row of an area with no code ("Somaliland region") too.
+    """
+    raw = pd.read_csv(path, encoding=WHR_ENCODING)
+    codes = crises.to_iso3(raw["Country name"], lookup)
+    rows = raw[codes.notna()]
+    frame = (
+        pd.DataFrame({"country_iso3": codes[rows.index], "year": rows["year"].astype("int64")})
+        .join(rows[list(WHR_SOURCE)].astype("float64").rename(columns=WHR_SOURCE))
+        .dropna(subset=WHR_COLUMNS, how="all")
+    )
+    if frame.duplicated(["country_iso3", "year"]).any():
+        raise ValueError("the WHR file has duplicate country-year rows")
+    check_ranges(frame)
+    counts = {
+        "whr_rows_in": len(raw),
+        "whr_left_out_no_code": len(raw) - len(rows),
+        "whr_left_out_no_value": len(rows) - len(frame),
+        "whr_rows_out": len(frame),
+    }
+    return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts

@@ -2,9 +2,9 @@
   "pages": [
     {
       "records": [
-        {"id": "BRA", "name": "Brazil", "region": {"id": "LCN", "value": "Latin America & Caribbean "}},
-        {"id": "EGY", "name": "Egypt", "region": {"id": "MEA", "value": "Middle East, North Africa, Afghanistan & Pakistan"}},
-        {"id": "WLD", "name": "World", "region": {"id": "NA", "value": "Aggregates"}}
+        {"id": "BRA", "iso2Code": "BR", "name": "Brazil", "region": {"id": "LCN", "value": "Latin America & Caribbean "}},
+        {"id": "EGY", "iso2Code": "EG", "name": "Egypt", "region": {"id": "MEA", "value": "Middle East, North Africa, Afghanistan & Pakistan"}},
+        {"id": "WLD", "iso2Code": "1W", "name": "World", "region": {"id": "NA", "value": "Aggregates"}}
       ]
     }
   ]

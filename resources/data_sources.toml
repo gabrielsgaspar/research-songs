@@ -347,11 +347,11 @@ concept = "World region"
 status = "canonical"
 columns = ["region_name"]
 source = "World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides"
-version = "country list retrieved 2026-06-27 (296 records)"
+version = "country list retrieved 2026-11-25 (296 records)"
 url = "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519"
-raw_path = "raw/others/20260627/world_bank_wdi/20260627/"
+raw_path = "raw/wdi_validation/20261125/"
 checked = true
-notes = "A region is the geographic group in which the World Bank places a country. There are 7 regions: East Asia & Pacific, Europe & Central Asia, Latin America & Caribbean, Middle East & North Africa, North America, South Asia and Sub-Saharan Africa. The World Bank now names one region 'Middle East, North Africa, Afghanistan & Pakistan'; the panel uses the shorter name 'Middle East & North Africa' (REGION_SHORT_NAMES). The 79 aggregate records (region id NA, for example World or Euro area) are left out. 11 economies and historical states that the list does not have get the region of their place on the map (REGION_OVERRIDES in songs.stage_10_clean.world_bank_countries: AIA, CSK, DDR, ESH, GGY, GLP, JEY, MTQ, SUN, TWN, YUG). The region does not change over time: a country has the same region in every year of the panel. The overrides must move to a tracked file with the code that applies them."
+notes = "A region is the geographic group in which the World Bank places a country. There are 7 regions: East Asia & Pacific, Europe & Central Asia, Latin America & Caribbean, Middle East & North Africa, North America, South Asia and Sub-Saharan Africa. The World Bank now names one region 'Middle East, North Africa, Afghanistan & Pakistan'; the panel uses the shorter name 'Middle East & North Africa' (REGION_SHORT_NAMES). The 79 aggregate records (region id NA, for example World or Euro area) are left out. 11 economies and historical states that the list does not have get the region of their place on the map (REGION_OVERRIDES in songs.stage_10_clean.world_bank_countries: AIA, CSK, DDR, ESH, GGY, GLP, JEY, MTQ, SUN, TWN, YUG). The region does not change over time: a country has the same region in every year of the panel. The overrides must move to a tracked file with the code that applies them. The file is countries.json, the API answer stored with the WDI validation series. The copy of 2026-06-27 in raw/others/ has no manifest in the bucket, so the build cannot read it. A check on 2026-12-16 found the same region for all 218 economies of the World Bank classification workbook of 2026-10-08 (CLASS.xlsx)."
 
 [[source]]
 id = "independence_years_old_pipeline"
@@ -429,3 +429,96 @@ url = "https://itunes.apple.com/search"
 raw_path = "raw/itunes/"
 checked = false
 notes = "`songs lyrics itunes-years` writes one dated folder for each download. `songs lyrics date-held` reads every folder. A search returns at most 200 songs of an artist. The release date is often the date of a later release."
+
+# --- Values, wellbeing and outcomes for the validation ---------------------------
+
+[[source]]
+id = "values_ivs"
+concept = "Religion, trust and environmental values"
+status = "canonical"
+columns = ["ivs_religion_important", "ivs_god_important", "ivs_attend_services", "ivs_religious_person", "ivs_trust_people", "ivs_trust_neighborhood", "ivs_trust_family", "ivs_env_over_growth", "ivs_env_give_income", "ivs_env_pay_taxes"]
+source = "Integrated Values Surveys: the World Values Survey trend file and the European Values Study trend file, appended by the project into one respondent file"
+version = "WVS trend file 1981-2022, version 4-0-0 (2026-02-14); EVS trend file 1981-2017, ZA7503 version 3.0.0 (2022-12-14)"
+unit = "weighted mean of the answers, or weighted share of one answer, in a country and survey year"
+url = "https://www.worldvaluessurvey.org/WVSEVStrend.jsp"
+raw_path = "raw/ivs/20261125/"
+checked = true
+notes = "The raw file is a copy of the project file of the old pipeline, not a web download; the version columns of the file name both trend files. songs.stage_10_clean.surveys.load_ivs makes one row per country and survey year (S020), with weight S017. Negative answers are missing codes and are left out. A mean of fewer than 100 answers is left out. When the WVS and the EVS surveyed a country in the same year (6 country-years), the answers of both make one mean. The country code S009 becomes ISO3 through the World Bank country list (region_world_bank); Northern Ireland and the Turkish Cypriot community are left out. Indonesia 2001 has no answer 1 to B008, so `ivs_env_over_growth` is 0 there."
+
+[[source]]
+id = "culture_hofstede"
+concept = "Cultural dimensions"
+status = "canonical"
+columns = ["hofstede_pdi", "hofstede_idv", "hofstede_mas", "hofstede_uai", "hofstede_lto", "hofstede_ivr"]
+source = "Hofstede, Hofstede and Minkov, six dimensions of national culture, dimension data matrix"
+version = "2015-12-08, scale 0 to 100"
+unit = "index, 0 to 100"
+url = "https://geerthofstede.com/wp-content/uploads/2016/08/6-dimensions-for-website-2015-12-08-0-100.csv"
+raw_path = "raw/hofstede/20261125/"
+checked = true
+notes = "One value per country; the panel repeats it in every year of the country. `hofstede_lto` is the long-term orientation score from the World Values Survey (`ltowvs`). Many countries have only the long-term orientation and indulgence scores. 10 rows of regions and parts of countries (for example Arab countries, Belgium French) are left out."
+
+[[source]]
+id = "wellbeing_whr"
+concept = "Subjective wellbeing"
+status = "canonical"
+columns = ["whr_negative_affect", "whr_positive_affect", "whr_life_evaluation"]
+source = "World Happiness Report 2024, data for Table 2.1 (Gallup World Poll), from a third-party copy on Hugging Face"
+version = "World Happiness Report 2024, survey years 2005 to 2023"
+unit = "life evaluation 0 to 10 (Cantril ladder); positive and negative affect, share 0 to 1"
+url = "https://huggingface.co/datasets/antitheft159/eda.363/resolve/4096be9cd6ab642b0439766786cbcb2cdae6d737/World-happiness-report-updated_2024.csv"
+raw_path = "raw/whr_table21_hf_r2e/20261125/"
+checked = false
+notes = "The official file returned HTTP 403 to the download script, so the raw file is a copy that a third party put on Hugging Face. Nobody compared it with the official file; the validation work of 2026-12 compared the life evaluation with the Cantril ladder of Our World in Data. The file is cp1252 text, not UTF-8. The year is the survey year."
+
+[[source]]
+id = "alcohol_who_owid"
+concept = "Alcohol consumption"
+status = "canonical"
+columns = ["alcohol_litres_per_capita"]
+source = "World Health Organization, total alcohol consumption per capita, through the World Bank (SH.ALC.PCAP.LI) and Our World in Data"
+version = "downloaded 2026-11-25, years 2000 to 2020"
+unit = "litres of pure alcohol per person aged 15 and over, per year"
+url = "https://ourworldindata.org/grapher/total-alcohol-consumption-per-capita-litres-of-pure-alcohol"
+raw_path = "raw/owid_alcohol_who/20261125/"
+checked = false
+notes = "The download has no metadata file. The value column is `sh_alc_pcap_li`, the World Bank code of the WHO series; the WHO edition is not stated. Rows of groups of countries (codes that start with OWID_, and rows with no code) are left out."
+
+[[source]]
+id = "drug_use_unodc"
+concept = "Drug use prevalence"
+status = "canonical"
+columns = ["cannabis_use_prevalence"]
+source = "UNODC, World Drug Report 2024, statistical annex table 1.1, prevalence of drug use in the general population, national data, sheet Cannabis"
+version = "World Drug Report 2024"
+unit = "percent of the population that used cannabis in the past year (best estimate)"
+url = "https://www.unodc.org/documents/data-and-analysis/WDR_2024/Annex/1.1_Prevalence_of_drug_use_in_the_general_population_national_data.xlsx"
+raw_path = "raw/unodc_wdr_prevalence_fbd/20261126/"
+checked = true
+notes = "The year is the survey year; a survey over two years (2022/23) gets the second year. The reference age range is 15-64, and a row with no age range is for 15-64. songs.stage_10_clean.substance_use.load_cannabis keeps one row per country and year: 15-64 before other age ranges, then a household survey before other methods, then the first row in the file. So a country-year with no 15-64 survey keeps a survey of other adult ages (12-65, 16-64, 18-64 and others). A range that starts below age 12 is left out. The rows of England and Wales, Scotland and Northern Ireland are parts of a country and are left out, so the United Kingdom has no value."
+
+[[source]]
+id = "drug_deaths_who_owid"
+concept = "Deaths from drug use disorders"
+status = "canonical"
+columns = ["drug_use_death_rate"]
+source = "World Health Organization, Global Health Estimates 2021, through Our World in Data"
+version = "WHO (2024), indicator updated 2024-07-30, years 2000 to 2021"
+unit = "deaths per 100,000 persons, all ages, both sexes"
+url = "https://ourworldindata.org/grapher/death-rate-from-drug-use-disorders"
+raw_path = "raw/ghe_drugs_owid_r2s2/20261125/"
+checked = true
+notes = "A crude rate, not age-standardized. The IHME Global Burden of Disease series was the first choice, but its download returned HTTP 403. Rows of groups of countries are left out."
+
+[[source]]
+id = "unemployment_oecd"
+concept = "Unemployment rate"
+status = "canonical"
+columns = ["unemployment_rate"]
+source = "OECD, infra-annual labour statistics, harmonised unemployment rate (DSD_LFS@DF_IALFS_UNE_M), annual, not seasonally adjusted"
+version = "downloaded 2026-11-25, years 1955 to 2025"
+unit = "percent of the labor force aged 15 and over"
+url = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N._T.Y_GE15._Z.A?startPeriod=1950&format=csvfile"
+raw_path = "raw/oecd_unemployment_r2e/20261125/"
+checked = true
+notes = "OECD members and a few partner countries only (41 countries). Rows of groups of countries (euro area, EU, G7, OECD) are left out."
