@@ -99,6 +99,8 @@ def panel_frame(rng: np.random.Generator) -> pd.DataFrame:
         rows[item] = rows["country_iso3"].map(lambda code, n=number: fixed[code][n])
     for item in vf.BARRO_MCCLEARY:
         rows[item] = rows["country_iso3"].map(lambda code: fixed[code][0] / 100)
+    for item in vf.GALLUP:
+        rows[item] = rows["country_iso3"].map(lambda code: fixed[code][1])
     for number, item in enumerate(vf.WHR):
         rows[item] = (index % 7 + noise[:, 12 + number]).where(rows["year"].between(2005, 2019))
     rows["alcohol_litres_per_capita"] = 5 + index % 4 + noise[:, 15]
@@ -244,7 +246,12 @@ def test_every_exhibit_is_written_or_skipped_with_its_reason(built):
     folder, reports = built
     assert list(reports) == list(vf.figures())
     skipped = {name: report["skipped"] for name, report in reports.items() if "skipped" in report}
-    assert set(skipped) == {"validation_drug_deaths", "validation_love_marriage_rate"}
+    assert set(skipped) == {
+        "validation_drug_deaths",
+        "validation_love_marriage_rate",
+        "validation_social_connection",  # the invented songs of 2010 to 2019 are too few
+    }
+    assert "fewer than" in skipped["validation_social_connection"]
     assert "drug_use_death_rate" in skipped["validation_drug_deaths"]
     for name, report in reports.items():
         if name in skipped:

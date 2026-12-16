@@ -1,7 +1,8 @@
 """Alcohol and drugs: alcohol consumption, cannabis use, and deaths from drug use disorders.
 
-Alcohol consumption (WHO) and deaths from drug use disorders (WHO Global Health
-Estimates) come from Our World in Data files with one row per entity and year.
+Alcohol consumption comes from the WHO data portal, with UN M49 country codes. Deaths
+from drug use disorders (WHO Global Health Estimates) come from an Our World in Data
+file with one row per entity and year.
 Cannabis use comes from the UNODC World Drug Report. Each loader returns its table
 and its row counts: rows in, rows out, and rows left out for each reason.
 """
@@ -14,7 +15,7 @@ import pandas as pd
 from songs.stage_10_clean import crises
 
 ALCOHOL_CONCEPT = "Alcohol consumption"
-ALCOHOL_FILE_NAME = "total-alcohol-consumption-per-capita-litres-of-pure-alcohol.csv"
+ALCOHOL_FILE_NAME = "EE6F72A_ALL_LATEST.csv"
 ALCOHOL_COLUMN = "alcohol_litres_per_capita"
 
 CANNABIS_CONCEPT = "Drug use prevalence"
@@ -69,6 +70,40 @@ def load_owid(path: Path, column: str, name: str) -> tuple[pd.DataFrame, dict[st
         f"{name}_left_out_not_a_country": len(raw) - len(rows),
         f"{name}_left_out_no_value": len(rows) - len(frame),
         f"{name}_rows_out": len(frame),
+    }
+    return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts
+
+
+def load_who_alcohol(path: Path, m49: dict[int, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return alcohol consumption (litres of pure alcohol per person aged 15+) by country and year.
+
+    `m49` turns the UN M49 code of a country into its ISO3 code; an unknown code stops the
+    build. Rows of groups of countries (regions, income groups, the world) and rows for one
+    sex are left out.
+    """
+    raw = pd.read_csv(path, encoding="utf-8")
+    countries = raw[raw["DIM_GEO_CODE_TYPE"].eq("COUNTRY")]
+    rows = countries[countries["DIM_SEX"].eq("TOTAL")]
+    codes = rows["DIM_GEO_CODE_M49"].astype("int64")
+    unknown = sorted(set(codes) - set(m49))
+    if unknown:
+        raise ValueError(f"the WHO alcohol file has M49 codes with no ISO3 code: {unknown}")
+    frame = pd.DataFrame(
+        {
+            "country_iso3": codes.map(m49),
+            "year": rows["DIM_TIME"].astype("int64"),
+            ALCOHOL_COLUMN: pd.to_numeric(rows["RATE_PER_CAPITA_N"], errors="raise"),
+        }
+    ).dropna(subset=[ALCOHOL_COLUMN])
+    if frame.duplicated(["country_iso3", "year"]).any():
+        raise ValueError(f"{path.name} has duplicate country-year rows")
+    _check_range(frame, ALCOHOL_COLUMN)
+    counts = {
+        "alcohol_rows_in": len(raw),
+        "alcohol_left_out_not_a_country": len(raw) - len(countries),
+        "alcohol_left_out_one_sex": len(countries) - len(rows),
+        "alcohol_left_out_no_value": len(rows) - len(frame),
+        "alcohol_rows_out": len(frame),
     }
     return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts
 

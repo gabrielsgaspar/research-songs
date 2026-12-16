@@ -10,14 +10,13 @@ Bank income workbook. The song and artist counts and the analysis tier come from
 eligible songs: `eligible_songs.classify` over the newest complete songs folder of
 each country, with the same rule and counts as the analysis release. `sample_tiers`
 gives the tier. Sources that are not lyrics are read from their raw files, at the
-paths in `resources/data_sources.toml`. The populism series is a file of the old
-pipeline, kept as received in `raw/populism_fst/<YYYYMMDD>/`; the build reads the
-newest complete folder. The survey columns and the Discogs columns have no source,
-so they are empty and the build reports them absent (`NO_SOURCE`).
+paths in `resources/data_sources.toml`. The survey columns and the Discogs columns
+have no source, so they are empty and the build reports them absent (`NO_SOURCE`).
 
 The measures of the validation exercises (`VALIDATION_COLUMNS`) come last: values
-survey means by survey year, Hofstede dimensions repeated in every year of a country,
-wellbeing, alcohol, cannabis use, drug deaths and unemployment.
+survey means by survey year, wellbeing, alcohol, cannabis use, drug deaths and
+unemployment, then the Hofstede dimensions, Barro and McCleary and Gallup social
+connection, repeated in every year of a country.
 """
 
 import re
@@ -98,14 +97,16 @@ YEARLY = [
 VALIDATION_COLUMNS = {
     "ivs": surveys.IVS_COLUMNS,
     "whr": surveys.WHR_COLUMNS,
+    "whr_life": [surveys.WHR_LIFE_COLUMN],
     "alcohol": [substance_use.ALCOHOL_COLUMN],
     "cannabis": [substance_use.CANNABIS_COLUMN],
     "drug_deaths": [substance_use.DRUG_DEATHS_COLUMN],
     "unemployment": [labor.UNEMPLOYMENT_COLUMN],
     "hofstede": surveys.HOFSTEDE_COLUMNS,
     "barro_mccleary": surveys.BARRO_COLUMNS,
+    "gallup": surveys.GALLUP_COLUMNS,
 }
-COUNTRY_ONLY = ("hofstede", "barro_mccleary")
+COUNTRY_ONLY = ("hofstede", "barro_mccleary", "gallup")
 VALIDATION_YEARLY = [name for name in VALIDATION_COLUMNS if name not in COUNTRY_ONLY]
 SCHEMAS |= {
     name: "country_iso3 VARCHAR, "
@@ -158,8 +159,6 @@ OLD_CODES = {
     "ZAR": "COD",
 }
 
-# Files of the old pipeline: input name -> (source in `raw/`, file name in its version folder).
-OLD_PIPELINE_FILES = {"populism": ("populism_fst", "populism.parquet")}
 # Columns that no input fills yet: they are empty, and the build reports them absent.
 NO_SOURCE = [
     "artists.discogs_artists_available",
@@ -178,6 +177,7 @@ RAW_FILES = {
     "marriage_rate": (family.MARRIAGE_RATE_CONCEPT, family.MARRIAGE_RATE_FILE_NAME),
     "world_marriage": (family.WORLD_MARRIAGE_CONCEPT, family.WORLD_MARRIAGE_FILE_NAME),
     "democracy": (democracy.CONCEPT, democracy.FILE_NAME),
+    "populism": (democracy.POPULISM_CONCEPT, democracy.POPULISM_FILE_NAME),
     "income_groups": (world_bank_countries.INCOME_CONCEPT, world_bank_countries.INCOME_FILE_NAME),
     "regions": (world_bank_countries.REGION_CONCEPT, world_bank_countries.REGION_FILE_NAME),
     "banking": (crises.BANKING_CONCEPT, crises.BANKING_FILE_NAME),
@@ -186,25 +186,22 @@ RAW_FILES = {
     "currency_monthly": (crises.CURRENCY_CONCEPT, crises.CURRENCY_MONTHLY_FILE_NAME),
     "ivs": (surveys.IVS_CONCEPT, surveys.IVS_FILE_NAME),
     "whr": (surveys.WHR_CONCEPT, surveys.WHR_FILE_NAME),
+    "whr_life": (surveys.WHR_LIFE_CONCEPT, surveys.WHR_LIFE_FILE_NAME),
     "alcohol": (substance_use.ALCOHOL_CONCEPT, substance_use.ALCOHOL_FILE_NAME),
     "cannabis": (substance_use.CANNABIS_CONCEPT, substance_use.CANNABIS_FILE_NAME),
     "drug_deaths": (substance_use.DRUG_DEATHS_CONCEPT, substance_use.DRUG_DEATHS_FILE_NAME),
     "unemployment": (labor.UNEMPLOYMENT_CONCEPT, labor.UNEMPLOYMENT_FILE_NAME),
     "hofstede": (surveys.HOFSTEDE_CONCEPT, surveys.HOFSTEDE_FILE_NAME),
     "barro_mccleary": (surveys.BARRO_CONCEPT, surveys.BARRO_FILE_NAME),
+    "gallup": (surveys.GALLUP_CONCEPT, ""),  # a folder of three files
 }
 # The currency table is read only when both of its files are present.
 CURRENCY_INPUTS = {"currency_episodes", "currency_monthly"}
-# How each clean file names the columns of its table: panel name -> expression on the file.
-CLEAN_SELECT = {"populism": {"country_iso3": "iso3", "populism_start": "pop_start"}}
 
 
 def default_inputs(data: Path) -> dict[str, Path | None]:
     """Return where each input is. None means that the input has no raw folder."""
     inputs: dict[str, Path | None] = {}
-    for name, (source, file_name) in OLD_PIPELINE_FILES.items():
-        folder = paths.latest_raw_dir(data, source)
-        inputs[name] = folder / file_name if folder else None
     for name, (concept, file_name) in RAW_FILES.items():
         raw_path = canonical(concept).raw_path
         inputs[name] = data / raw_path / file_name if raw_path else None
@@ -213,13 +210,6 @@ def default_inputs(data: Path) -> dict[str, Path | None]:
 
 def _columns(table: str) -> list[str]:
     return [part.split()[0] for part in SCHEMAS[table].split(", ")]
-
-
-def _read_clean(name: str, path: Path) -> pd.DataFrame:
-    """Read a clean Parquet file with the column names of its table."""
-    rename = CLEAN_SELECT[name]
-    select = ", ".join(f"{rename.get(column, column)} AS {column}" for column in _columns(name))
-    return duckdb.sql(f"SELECT {select} FROM read_parquet('{path.as_posix()}')").df()
 
 
 def registry_from_countries(root: Path, names: Path | None) -> pd.DataFrame:
@@ -335,6 +325,7 @@ def read_tables(
         raise FileNotFoundError(f"inputs of the country panel are absent: {absent}")
     countries = set(registry["country_iso3"])
     lookup = crises.name_lookup(registry.dropna(subset=["country_name"]))
+    present = {name: path for name, path in inputs.items() if path is not None}
     readers: dict[str, Callable[[], pd.DataFrame]] = {
         "regions": lambda: world_bank_countries.load_regions(inputs["regions"]),
         "income_groups": lambda: world_bank_countries.load_income_groups(inputs["income_groups"]),
@@ -343,7 +334,7 @@ def read_tables(
         "labor": lambda: labor.load_female_labor_force(inputs["labor"]),
         "fertility": lambda: fertility.load_fertility(inputs["fertility"]),
         "democracy": lambda: democracy.load_democracy(inputs["democracy"]),
-        **{name: lambda name=name: _read_clean(name, inputs[name]) for name in CLEAN_SELECT},
+        "populism": lambda: democracy.load_populism(present["populism"]),
     }
     tables = {"registry": registry, **song}
     tables |= {name: read() for name, read in readers.items() if name not in absent}
@@ -360,6 +351,8 @@ def read_tables(
     tables["crises"] = crises.combine(parts)
     if "regions" in absent:  # the IVS codes need the World Bank country list
         absent = sorted({*absent, "ivs"})
+    if "population" in absent:  # the alcohol codes need the M49 codes of the population file
+        absent = sorted({*absent, "alcohol"})
     validation, found = validation_tables(inputs, absent, lookup)
     tables |= validation
     counts |= found
@@ -376,15 +369,15 @@ def validation_tables(
     """Read the survey and outcome measures that are present. Return the tables and counts.
 
     The IVS codes become ISO3 codes through the World Bank country list, so the IVS
-    table needs the regions input too. `lookup` turns country names into ISO3 codes.
+    table needs the regions input too. The alcohol file gives UN M49 codes, which the
+    population file turns into ISO3 codes. `lookup` turns country names into ISO3 codes.
     """
     loaders: dict[str, Callable[[Path], tuple[pd.DataFrame, dict[str, int]]]] = {
         "whr": lambda path: surveys.load_whr(path, lookup),
+        "whr_life": lambda path: surveys.load_whr_life(path, lookup),
+        "gallup": lambda path: surveys.load_gallup_connection(path, lookup),
         "hofstede": lambda path: surveys.load_hofstede(path, lookup),
         "barro_mccleary": lambda path: surveys.load_barro_mccleary(path, lookup),
-        "alcohol": lambda path: substance_use.load_owid(
-            path, substance_use.ALCOHOL_COLUMN, "alcohol"
-        ),
         "cannabis": lambda path: substance_use.load_cannabis(path, lookup),
         "drug_deaths": lambda path: substance_use.load_owid(
             path, substance_use.DRUG_DEATHS_COLUMN, "drug_deaths"
@@ -395,6 +388,9 @@ def validation_tables(
     if "ivs" not in absent and regions is not None:
         alpha2 = world_bank_countries.load_alpha2_codes(regions)
         loaders["ivs"] = lambda path: surveys.load_ivs(path, alpha2)
+    if "alcohol" not in absent and inputs["population"] is not None:
+        m49 = population.load_m49_codes(inputs["population"])
+        loaders["alcohol"] = lambda path: substance_use.load_who_alcohol(path, m49)
     tables, counts = {}, {}
     for name, load in loaders.items():
         path = inputs[name]

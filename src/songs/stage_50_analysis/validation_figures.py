@@ -10,7 +10,8 @@ outcome of a topic is the percent of the songs of a country with a score of
 has at least a threshold of these songs. The baseline is `BASELINE_FIRST_YEAR` to
 `LAST_YEAR` and `BASELINE_THRESHOLD` songs; the appendix figures change the window, the
 threshold, the countries and the outcome. A survey measure (the Integrated Values Survey,
-Hofstede, and Barro and McCleary) is the mean of the country over all its years; another
+Hofstede, Barro and McCleary, and Gallup social connection) is the mean of the country
+over all its years; another
 measure, and each control, is the mean of the country over the years of the window.
 
 A figure whose measure has no value in the release is skipped: its report has the key
@@ -91,9 +92,14 @@ HOFSTEDE = (
 )
 DIVORCE = "divorce_rate_per_1000"
 BARRO_MCCLEARY = ("bm_attend_monthly", "bm_believe_god")
+GALLUP = ("gallup_connected", "gallup_not_connected")
+# The Gallup survey of social connection ran in 2022 and 2023: its songs are those of 2010 on.
+CONNECTION_FIRST_YEAR = 2010
 MEASURE_LABELS = {
     "bm_attend_monthly": "Monthly attendance (share)",
     "bm_believe_god": "Belief in God (share)",
+    "gallup_connected": "Feel connected (%)",
+    "gallup_not_connected": "Feel not at all connected (%)",
     "ivs_trust_people": "Trust in people",
     "ivs_trust_neighborhood": "Trust in the neighborhood",
     "ivs_trust_family": "Trust in the family",
@@ -120,7 +126,7 @@ MEASURE_LABELS = {
 LABELS = COMPONENT_LABELS | MEASURE_LABELS
 MEASURES = (*RELIGION_ITEMS, *MEASURE_LABELS)
 SURVEY_MEASURES = tuple(
-    m for m in MEASURES if m.startswith("ivs_") or m in HOFSTEDE or m in BARRO_MCCLEARY
+    m for m in MEASURES if m.startswith("ivs_") or m in (*HOFSTEDE, *BARRO_MCCLEARY, *GALLUP)
 )
 YEARLY_MEASURES = tuple(m for m in MEASURES if m not in SURVEY_MEASURES)
 
@@ -488,6 +494,16 @@ def describe(
     unit = f" ({unit})" if unit else ""
     if key in HOFSTEDE:
         return f"{LABELS[key]}{unit} is the Hofstede index, one value per country."
+    if key in BARRO_MCCLEARY:
+        return (
+            f"{LABELS[key]}{unit} is the mean of the surveys of 1981 to 2000 in Barro and "
+            "McCleary (World Values Survey, ISSP and Gallup), one value per country."
+        )
+    if key in GALLUP:
+        return (
+            f"{LABELS[key]}{unit} is from the Meta-Gallup survey of 2022 and 2023, "
+            "one value per country."
+        )
     first, last = measure_years(release, key, list(kept["country_iso3"]), first_year)
     years = "all the survey years" if key in SURVEY_MEASURES else "the years of the window"
     return (
@@ -1438,6 +1454,7 @@ def figures() -> dict[str, partial]:
             ("T38", "cannabis_use_prevalence"),
         ],
         "validation_loneliness_gallup": [("T08", measure) for measure in WHR],
+        "validation_social_connection": [("T08", measure) for measure in GALLUP],
         "validation_love_divorce": [(LOVE, DIVORCE)],
         "validation_love_marriage": [
             (LOVE, "singulate_mean_age_at_marriage_women"),
@@ -1473,6 +1490,9 @@ def figures() -> dict[str, partial]:
         "validation_trust_community": scatter("validation_trust_community"),
         "validation_substance_use": scatter("validation_substance_use"),
         "validation_loneliness_gallup": scatter("validation_loneliness_gallup"),
+        "validation_social_connection": scatter(
+            "validation_social_connection", first_year=CONNECTION_FIRST_YEAR
+        ),
         "validation_love_divorce": scatter("validation_love_divorce"),
         "validation_love_divorce_specifications": partial(
             specifications_figure,
