@@ -94,7 +94,7 @@ YEARLY = [
     "populism",
 ]
 # The survey and outcome measures of the validation exercises. They come last in the
-# panel: the yearly tables, then the Hofstede table, which has one row per country.
+# panel: the yearly tables, then the tables with one row per country (`COUNTRY_ONLY`).
 VALIDATION_COLUMNS = {
     "ivs": surveys.IVS_COLUMNS,
     "whr": surveys.WHR_COLUMNS,
@@ -103,8 +103,10 @@ VALIDATION_COLUMNS = {
     "drug_deaths": [substance_use.DRUG_DEATHS_COLUMN],
     "unemployment": [labor.UNEMPLOYMENT_COLUMN],
     "hofstede": surveys.HOFSTEDE_COLUMNS,
+    "barro_mccleary": surveys.BARRO_COLUMNS,
 }
-VALIDATION_YEARLY = [name for name in VALIDATION_COLUMNS if name != "hofstede"]
+COUNTRY_ONLY = ("hofstede", "barro_mccleary")
+VALIDATION_YEARLY = [name for name in VALIDATION_COLUMNS if name not in COUNTRY_ONLY]
 SCHEMAS |= {
     name: "country_iso3 VARCHAR, "
     + ("year INTEGER, " if name in VALIDATION_YEARLY else "")
@@ -189,6 +191,7 @@ RAW_FILES = {
     "drug_deaths": (substance_use.DRUG_DEATHS_CONCEPT, substance_use.DRUG_DEATHS_FILE_NAME),
     "unemployment": (labor.UNEMPLOYMENT_CONCEPT, labor.UNEMPLOYMENT_FILE_NAME),
     "hofstede": (surveys.HOFSTEDE_CONCEPT, surveys.HOFSTEDE_FILE_NAME),
+    "barro_mccleary": (surveys.BARRO_CONCEPT, surveys.BARRO_FILE_NAME),
 }
 # The currency table is read only when both of its files are present.
 CURRENCY_INPUTS = {"currency_episodes", "currency_monthly"}
@@ -378,6 +381,7 @@ def validation_tables(
     loaders: dict[str, Callable[[Path], tuple[pd.DataFrame, dict[str, int]]]] = {
         "whr": lambda path: surveys.load_whr(path, lookup),
         "hofstede": lambda path: surveys.load_hofstede(path, lookup),
+        "barro_mccleary": lambda path: surveys.load_barro_mccleary(path, lookup),
         "alcohol": lambda path: substance_use.load_owid(
             path, substance_use.ALCOHOL_COLUMN, "alcohol"
         ),

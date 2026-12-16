@@ -1,4 +1,5 @@
-"""Surveys of values and wellbeing: the Integrated Values Surveys, Hofstede, and the WHR.
+"""Surveys of values and wellbeing: the Integrated Values Surveys, Hofstede, Barro and
+McCleary, and the WHR.
 
 Each loader returns its table and its row counts: rows in, rows out, and rows left out
 for each reason. A country name becomes an ISO3 code through `crises.to_iso3`, which
@@ -56,6 +57,15 @@ HOFSTEDE_SOURCE = {
 }
 HOFSTEDE_COLUMNS = list(HOFSTEDE_SOURCE.values())
 
+BARRO_CONCEPT = "Religious attendance and belief"
+BARRO_FILE_NAME = "7_religion_adherence_data.xls"
+BARRO_SHEET = "Sheet1"
+# The surveys of the file: the World Values Survey (WV), the ISSP (IS) and Gallup (GA).
+BARRO_SURVEYS = ("WV81", "WV90", "WV95", "WV00", "IS91", "IS98", "GA00")
+# Item of the file -> panel column. A column of the file is the survey and the item: WV90CHMO.
+BARRO_SOURCE = {"CHMO": "bm_attend_monthly", "GOD": "bm_believe_god"}
+BARRO_COLUMNS = list(BARRO_SOURCE.values())
+
 WHR_CONCEPT = "Subjective wellbeing"
 WHR_FILE_NAME = "World-happiness-report-updated_2024.csv"
 WHR_ENCODING = "cp1252"  # the copy is not UTF-8
@@ -73,6 +83,7 @@ RANGES = {
         for column, (_, low, high, value) in IVS_MEASURES.items()
     },
     **dict.fromkeys(HOFSTEDE_COLUMNS, (0, 100)),
+    **dict.fromkeys(BARRO_COLUMNS, (0, 1)),
     "whr_negative_affect": (0, 1),
     "whr_positive_affect": (0, 1),
     "whr_life_evaluation": (0, 10),
@@ -163,6 +174,39 @@ def load_hofstede(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dic
         "hofstede_rows_in": len(raw),
         "hofstede_left_out_region_or_part_of_country": len(raw) - len(rows),
         "hofstede_rows_out": len(frame),
+    }
+    return frame.sort_values("country_iso3").reset_index(drop=True), counts
+
+
+def load_barro_mccleary(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return monthly attendance and belief in God by country, and the row counts.
+
+    Each value is the mean of the surveys of `BARRO_SURVEYS` that have one. The rows under
+    the table are notes, with no number in the column Ordering, and are left out. A row of
+    a part of a country (the ISSP samples of East and West Germany) or of a territory
+    outside the registry has an empty code in `resources/country_names.csv` and is left out.
+    """
+    raw = pd.read_excel(path, sheet_name=BARRO_SHEET, engine="calamine")
+    columns = [f"{survey}{item}" for item in BARRO_SOURCE for survey in BARRO_SURVEYS]
+    missing = sorted({"Ordering", "Country", *columns} - set(raw.columns))
+    if missing:
+        raise ValueError(f"the Barro and McCleary file lacks columns: {missing}")
+    table = raw[pd.to_numeric(raw["Ordering"], errors="coerce").notna()]
+    codes = crises.to_iso3(table["Country"], lookup)
+    rows = table[codes.notna()]
+    frame = pd.DataFrame({"country_iso3": codes[rows.index]})
+    for item, column in BARRO_SOURCE.items():
+        answers = rows[[f"{survey}{item}" for survey in BARRO_SURVEYS]].astype("float64")
+        frame[column] = answers.mean(axis=1)
+    frame = frame.dropna(subset=BARRO_COLUMNS, how="all")
+    if frame["country_iso3"].duplicated().any():
+        raise ValueError("the Barro and McCleary file has two rows for one country")
+    check_ranges(frame)
+    counts = {
+        "barro_mccleary_rows_in": len(table),
+        "barro_mccleary_left_out_part_of_country_or_territory": len(table) - len(rows),
+        "barro_mccleary_left_out_no_survey": len(rows) - len(frame),
+        "barro_mccleary_rows_out": len(frame),
     }
     return frame.sort_values("country_iso3").reset_index(drop=True), counts
 

@@ -78,7 +78,7 @@ def test_the_panel_repeats_hofstede_in_every_year_and_puts_the_measures_last():
     result = panel.join_panel(tables, "x")
     columns = [column for columns in panel.VALIDATION_COLUMNS.values() for column in columns]
     assert result.columns[-len(columns) :] == columns
-    assert result.columns[-6:] == surveys.HOFSTEDE_COLUMNS
+    assert result.columns[-8:] == surveys.HOFSTEDE_COLUMNS + surveys.BARRO_COLUMNS
     brazil = result.filter("country_iso3 = 'BRA'")
     assert brazil.aggregate("count(hofstede_idv), count(*)").fetchall() == [(127, 127)]
     assert brazil.filter("ivs_trust_people IS NOT NULL").project("year").fetchall() == [(1991,)]
@@ -241,3 +241,34 @@ def test_an_owid_file_keeps_countries_and_kosovo(tmp_path):
     source.assign(second=1.0).to_csv(path, index=False, encoding="utf-8")
     with pytest.raises(ValueError, match="2 value columns"):
         substance_use.load_owid(path, column, "alcohol")
+
+
+def test_barro_mccleary_means_the_surveys_and_leaves_out_notes_and_parts(tmp_path):
+    path = tmp_path / "religion.xlsx"
+    columns = [f"{s}{i}" for i in surveys.BARRO_SOURCE for s in surveys.BARRO_SURVEYS]
+    rows = pd.DataFrame(
+        {
+            "Ordering": [1, 2, 3, 4, None],
+            "Country": ["Brazil", "Portugal", "Arab countries", "Kosovo", "CHMO is a note."],
+        },
+        columns=["Ordering", "Country", *columns],
+    )
+    rows.loc[0, ["WV90CHMO", "IS98CHMO", "WV90GOD"]] = [0.4, 0.6, 0.9]
+    rows.loc[1, "GA00GOD"] = 0.8  # one survey only
+    rows.loc[2, "WV00CHMO"] = 0.5  # a group of countries: left out
+    rows.to_excel(path, sheet_name=surveys.BARRO_SHEET, index=False)  # Kosovo has no survey
+    clean, counts = surveys.load_barro_mccleary(path, LOOKUP)
+    assert clean["country_iso3"].tolist() == ["BRA", "PRT"]
+    assert clean["bm_attend_monthly"].tolist()[0] == pytest.approx(0.5)
+    assert pd.isna(clean.loc[1, "bm_attend_monthly"])
+    assert clean["bm_believe_god"].tolist() == [0.9, 0.8]
+    assert counts == {
+        "barro_mccleary_rows_in": 4,
+        "barro_mccleary_left_out_part_of_country_or_territory": 1,
+        "barro_mccleary_left_out_no_survey": 1,
+        "barro_mccleary_rows_out": 2,
+    }
+    rows.loc[0, "WV90GOD"] = 1.5
+    rows.to_excel(path, sheet_name=surveys.BARRO_SHEET, index=False)
+    with pytest.raises(ValueError, match="bm_believe_god has a value outside 0 to 1"):
+        surveys.load_barro_mccleary(path, LOOKUP)
