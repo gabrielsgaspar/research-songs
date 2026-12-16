@@ -34,19 +34,23 @@ def test_each_figure_folder_holds_the_image_the_note_and_the_data():
 def test_each_presentation_figure_fits_the_path_limit_of_overleaf():
     # Overleaf refused a push with 162-character paths ("invalid project") and holds 148.
     for row in exhibits.load_exhibits(ROOT):
-        if row["document"] == exhibits.PRESENTATION:
+        if row["document"] in exhibits.PRESENTATION_DOCUMENTS:
             name = Path(row["file"]).name
             path = f"00_resources/figures/{name}/{name}{exhibits.SLIDE_NOTE_SUFFIX}"
             assert len(path) <= 150, path
 
 
 def test_copy_takes_the_presentation_folders_and_touches_no_other_file(tmp_path):
-    for name in ("a", "b"):
+    for name in ("a", "b", "v"):
         (tmp_path / "exhibits" / "figures" / name).mkdir(parents=True)
         (tmp_path / "exhibits" / "figures" / name / f"{name}.png").write_bytes(name.encode())
+    (tmp_path / "exhibits" / "tables").mkdir()
+    (tmp_path / "exhibits" / "tables" / "t.tex").write_bytes(b"table")
     (tmp_path / "pyproject.toml").write_text("", encoding="utf-8")
     (tmp_path / exhibits.EXHIBITS_FILE).write_text(
-        "file,command,document\nfigures/a,invented,presentation\nfigures/b,invented,paper\n",
+        "file,command,document\nfigures/a,invented,presentation\nfigures/b,invented,paper\n"
+        "figures/v,invented,validation presentation\n"
+        "tables/t.tex,invented,validation presentation\n",
         encoding="utf-8",
     )
     target = tmp_path / "overleaf" / "figures"
@@ -64,10 +68,17 @@ def test_copy_takes_the_presentation_folders_and_touches_no_other_file(tmp_path)
             "left_out": {"no region": ["ZZZ"], "no GDP": []},
         },
     }
-    (tmp_path / "exhibits" / "figures" / "a" / "a.json").write_text(
-        json.dumps(record), encoding="utf-8"
-    )
-    assert exhibits.copy_to_presentation(target, tmp_path) == [target / "a"]
+    for name in ("a", "v"):
+        (tmp_path / "exhibits" / "figures" / name / f"{name}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+    assert exhibits.copy_to_presentation(target, tmp_path) == [
+        target / "a",
+        target / "v",
+        target.parent / "tables" / "t.tex",
+    ]
+    assert (target / "v" / "v_slide.tex").read_text(encoding="utf-8").startswith("Notes:")
+    assert (target.parent / "tables" / "t.tex").read_bytes() == b"table"
     assert (target / "a" / "a.png").read_bytes() == b"a"
     assert (target / "a" / "a_slide.tex").read_text(encoding="utf-8") == (
         "Notes: Each point is one country. The line is a fit. Sample: 2 countries, 1990 to 2000, "

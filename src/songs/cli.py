@@ -721,7 +721,7 @@ def figures_validation() -> None:
 
 @figures_app.command("to-presentation")
 def figures_to_presentation() -> None:
-    """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""
+    """Copy the figures and tables of the presentations to overleaf/00_resources/."""
     from songs.common import exhibits
 
     resources = resolve_project_root() / "overleaf" / "00_resources"
