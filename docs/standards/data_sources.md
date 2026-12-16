@@ -24,7 +24,9 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Income group | World Bank country classification by income | fiscal year 2027 |
 | Population | United Nations, World Population Prospects | 2024, medium variant |
 | Fertility | Human Fertility Database | downloaded 2026-09-21 |
-| Divorce rate | United Nations Statistics Division, Demographic Yearbook, table 16 | not stated |
+| Divorce rate | United Nations Statistics Division, Demographic Yearbook, table 16 | UNdata export of 2026-09-21 |
+| Marriage rate | Our World in Data, crude marriage rate (OECD Family Database; US Census Bureau 1886-1945 and CDC 1946-1989 for the United States) | downloaded 2026-12-15, indicator updated 2026-10-09 |
+| Age at marriage and share married | United Nations, Department of Economic and Social Affairs, Population Division, World Marriage Data | 2019 (POP/DB/Marr/Rev2019) |
 | Female labor force participation | World Bank, World Development Indicators, SL.TLF.CACT.FE.ZS (ILO modeled estimate) | downloaded 2026-09-21 |
 | Democracy | Acemoglu, Naidu, Restrepo and Robinson (2019), Democracy Does Cause Growth, replication data | Journal of Political Economy 2019 |
 | Populist leaders | Funke, Schularick and Trebesch, Populist Leaders and the Economy | not stated |
@@ -144,13 +146,39 @@ It answers one question: where does a variable come from? Each concept has at mo
 ### `divorce_unsd` (canonical)
 
 - Source: United Nations Statistics Division, Demographic Yearbook, table 16
-- Version: not stated
+- Version: UNdata export of 2026-09-21
 - Unit: divorces per 1,000 persons
 - Columns: `divorce_rate_per_1000`
 - Link: <https://unstats.un.org/unsd/demographic-social/products/dyb/>
 - Raw files: `raw/divorce_unsd/20260921/`
 - Checked: yes
-- Notes: Divorce counts divided by the population from `population_un_wpp`.
+- Notes: Divorce counts divided by `population_total` from `population_un_wpp`, times 1,000. The file is UTF-8 and ends with a table of footnotes; those rows are not data. Rule: area Total only. For each country and year, keep one row: year of occurrence before year of registration before other record types, then final figures before other figures, then the latest source year. The UN M49 code becomes an ISO3 code through the WPP file. A rate above 30 per 1,000 is a unit error and is left out (SEN 2013, MWI 2018); the highest real rate is about 25 per 1,000 (Maldives, 1970s). Many rows carry a footnote that limits the count, for example US years that leave out some states. The loader keeps the footnote text, and the panel build counts the rows that carry one. Codes with no ISO3 code in the WPP file are left out: 248 Åland Islands, 574 Norfolk Island, 612 Pitcairn, 653 Saint Helena without dependencies, 655 Ascension.
+
+## Marriage rate
+
+### `marriage_rate_owid` (canonical)
+
+- Source: Our World in Data, crude marriage rate (OECD Family Database; US Census Bureau 1886-1945 and CDC 1946-1989 for the United States)
+- Version: downloaded 2026-12-15, indicator updated 2026-10-09
+- Unit: marriages per 1,000 persons
+- Columns: `marriage_rate_per_1000`
+- Link: <https://ourworldindata.org/grapher/marriage-rate-per-1000-inhabitants>
+- Raw files: `raw/marriage_rate_owid/20261215/`
+- Checked: yes
+- Notes: 46 countries, mostly OECD members, 1886 to 2022. The file has ISO3 codes.
+
+## Age at marriage and share married
+
+### `marriage_unpd_wmd` (canonical)
+
+- Source: United Nations, Department of Economic and Social Affairs, Population Division, World Marriage Data
+- Version: 2019 (POP/DB/Marr/Rev2019)
+- Unit: years (singulate mean age at marriage); percent of women aged 25 to 29 (currently married)
+- Columns: `singulate_mean_age_at_marriage_women`, `singulate_mean_age_at_marriage_men`, `currently_married_women_25_29`
+- Link: <https://www.un.org/development/desa/pd/data/world-marriage-data>
+- Raw files: `raw/marriage_unpd_wmd/20261215/`
+- Checked: yes
+- Notes: Census and survey values for 229 countries, 1960 to 2019, in irregular years. License CC BY 3.0 IGO. Rule: an observation belongs to its `YearEnd`. When one country, year and sex has more than one observation, keep one: census before survey before estimate and other processes, then the higher `DataCatalog ID`, then a published tabulation before a value that the household file gives again (a `Data Source` that ends in `_HH`), then the first `Data Source` in alphabetical order. Some values of currently married women include consensual unions (`Including_consensual_unions`). Years with no observation stay empty; there is no interpolation. The UN M49 code becomes an ISO3 code through the WPP file; Kosovo has the code 11578 in this file. The Channel Islands (830) and the Netherlands Antilles (530) have no ISO3 code and are left out.
 
 ## Female labor force participation
 
