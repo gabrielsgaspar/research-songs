@@ -197,6 +197,19 @@ def test_first_component_points_up_and_has_unit_spread():
     assert few.isna().all() and info == {}
 
 
+def test_first_component_gives_the_named_input_a_positive_loading():
+    rng = np.random.default_rng(2)
+    base = rng.normal(size=30)
+    frame = pd.DataFrame({"up": base + rng.normal(0, 0.1, 30), "down": -base})
+    for positive in ("up", "down"):
+        component, info = vf.first_component(frame, ["up", "down"], positive)
+        assert info["loadings"][positive] > 0
+        assert np.corrcoef(component, frame[positive])[0, 1] > 0.9
+    assert set(vf.COMPONENT_DIRECTION) <= set(vf.COMPONENT_INPUTS)
+    for key, column in vf.COMPONENT_DIRECTION.items():
+        assert column in vf.COMPONENT_INPUTS[key]
+
+
 def test_the_country_table_counts_the_songs_of_the_window(release, release_root):
     frame, components = vf.country_table(release, 1990, 5000)
     path = fd.latest_release(release_root) / "songs.parquet"
@@ -246,11 +259,17 @@ def test_every_exhibit_is_written_or_skipped_with_its_reason(built):
     folder, reports = built
     assert list(reports) == list(vf.figures())
     skipped = {name: report["skipped"] for name, report in reports.items() if "skipped" in report}
+    # The test panel has no drug deaths and no marriage rate, and too few invented songs of
+    # 2010 to 2019 for the social connection exhibits.
+    unseen = ("validation_drug_deaths", "validation_love_marriage_rate")
+    connection = (
+        "validation_social_connection",
+        "validation_social_connection_component",
+        "validation_isolation_loadings",
+    )
     assert set(skipped) == {
-        "validation_drug_deaths",
-        "validation_love_marriage_rate",
-        "validation_social_connection",  # the invented songs of 2010 to 2019 are too few
-    }
+        name for figure in (*unseen, *connection) for name in (figure, f"{figure}_variables")
+    } - {"validation_isolation_loadings_variables"}
     assert "fewer than" in skipped["validation_social_connection"]
     assert "drug_use_death_rate" in skipped["validation_drug_deaths"]
     for name, report in reports.items():
@@ -371,3 +390,12 @@ def test_the_window_table_lists_countries_and_the_loadings_table_has_both_inputs
     loadings = (folder / "tables" / "validation_substance_loadings.tex").read_text(encoding="utf-8")
     assert "Alcohol &" in loadings and "Cannabis use &" in loadings
     assert "validation_hofstede_idv" in reports and "validation_individualism" not in reports
+    variables = folder / "tables" / "validation_substance_component_variables.tex"
+    text = variables.read_text(encoding="utf-8")
+    assert "\u2013\u00a0Alcohol &" in text and "\u2013\u00a0Cannabis use &" in text
+    assert "validation_religiosity_variables" in reports
+
+
+def test_every_measure_has_a_definition():
+    assert set(vf.MEASURES) <= set(vf.DEFINITIONS)
+    assert all(what and read for what, read in vf.DEFINITIONS.values())

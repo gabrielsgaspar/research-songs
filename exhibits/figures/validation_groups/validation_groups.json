@@ -212,6 +212,31 @@
      "alcohol_litres_per_capita": 0.7071067811865475,
      "cannabis_use_prevalence": 0.7071067811865475
     }
+   },
+   "loneliness": {
+    "countries": 60,
+    "variance_share": 0.6581733389232889,
+    "loadings": {
+     "whr_negative_affect": 0.5072797692039468,
+     "whr_positive_affect": -0.613845471384538,
+     "whr_life_evaluation": -0.6048644253194969
+    }
+   },
+   "isolation": {
+    "countries": 59,
+    "variance_share": 0.8765855675402525,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 61,
+    "variance_share": 0.948430591136795,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
+    }
    }
   },
   "estimates": [
@@ -760,6 +785,74 @@
     "measure": "whr_life_evaluation"
    },
    {
+    "topic": "T08|loneliness",
+    "series": "All countries",
+    "estimate": 0.2932403437,
+    "standard_error": 0.1122828752,
+    "ci90_low": 0.1052014301,
+    "ci90_high": 0.4812792572,
+    "ci95_low": 0.0679282704,
+    "ci95_high": 0.518552417,
+    "n": 60,
+    "clusters": null,
+    "r_squared": 0.4517314711,
+    "countries": 60,
+    "songs": 3484953,
+    "outcome": "T08",
+    "measure": "loneliness"
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "Without the United States",
+    "estimate": 0.2938447747,
+    "standard_error": 0.1120459537,
+    "ci90_low": 0.1061358745,
+    "ci90_high": 0.4815536749,
+    "ci95_low": 0.0689031363,
+    "ci95_high": 0.5187864132,
+    "n": 59,
+    "clusters": null,
+    "r_squared": 0.451969852,
+    "countries": 59,
+    "songs": 2663828,
+    "outcome": "T08",
+    "measure": "loneliness"
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "Without English-speaking countries",
+    "estimate": 0.2463324627,
+    "standard_error": 0.1065382434,
+    "ci90_low": 0.0675690968,
+    "ci90_high": 0.4250958285,
+    "ci95_low": 0.0320051616,
+    "ci95_high": 0.4606597637,
+    "n": 54,
+    "clusters": null,
+    "r_squared": 0.4794684235,
+    "countries": 54,
+    "songs": 2143280,
+    "outcome": "T08",
+    "measure": "loneliness"
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "Without high-income countries",
+    "estimate": 0.1940491202,
+    "standard_error": 0.3750582348,
+    "ci90_low": -0.4584047084,
+    "ci90_high": 0.8465029487,
+    "ci95_low": -0.5972545871,
+    "ci95_high": 0.9853528274,
+    "n": 24,
+    "clusters": null,
+    "r_squared": 0.5258965135,
+    "countries": 24,
+    "songs": 647139,
+    "outcome": "T08",
+    "measure": "loneliness"
+   },
+   {
     "topic": "love|divorce_rate_per_1000",
     "series": "All countries",
     "estimate": -0.365329201,
@@ -964,6 +1057,74 @@
     "measure": "currently_married_women_25_29"
    },
    {
+    "topic": "love|marriage",
+    "series": "All countries",
+    "estimate": 0.267849795,
+    "standard_error": 0.1305466089,
+    "ci90_low": 0.0492995971,
+    "ci90_high": 0.4863999929,
+    "ci95_low": 0.0060064565,
+    "ci95_high": 0.5296931334,
+    "n": 61,
+    "clusters": null,
+    "r_squared": 0.3733349183,
+    "countries": 61,
+    "songs": 3500135,
+    "outcome": "love",
+    "measure": "marriage"
+   },
+   {
+    "topic": "love|marriage",
+    "series": "Without the United States",
+    "estimate": 0.2695125862,
+    "standard_error": 0.1313641208,
+    "ci90_low": 0.0495185177,
+    "ci90_high": 0.4895066547,
+    "ci95_low": 0.0059111924,
+    "ci95_high": 0.53311398,
+    "n": 60,
+    "clusters": null,
+    "r_squared": 0.3681281213,
+    "countries": 60,
+    "songs": 2679010,
+    "outcome": "love",
+    "measure": "marriage"
+   },
+   {
+    "topic": "love|marriage",
+    "series": "Without English-speaking countries",
+    "estimate": 0.202136306,
+    "standard_error": 0.1282926404,
+    "ci90_low": -0.013039215,
+    "ci90_high": 0.417311827,
+    "ci95_low": -0.0558133364,
+    "ci95_high": 0.4600859484,
+    "n": 55,
+    "clusters": null,
+    "r_squared": 0.4174051801,
+    "countries": 55,
+    "songs": 2158462,
+    "outcome": "love",
+    "measure": "marriage"
+   },
+   {
+    "topic": "love|marriage",
+    "series": "Without high-income countries",
+    "estimate": -0.0020502884,
+    "standard_error": 0.2036879438,
+    "ci90_low": -0.3563872058,
+    "ci90_high": 0.3522866291,
+    "ci95_low": -0.4317942858,
+    "ci95_high": 0.4276937091,
+    "n": 24,
+    "clusters": null,
+    "r_squared": 0.5216183801,
+    "countries": 24,
+    "songs": 647139,
+    "outcome": "love",
+    "measure": "marriage"
+   },
+   {
     "topic": "love|hofstede_idv",
     "series": "All countries",
     "estimate": -0.7107230883,
@@ -1098,6 +1259,23 @@
     "songs": 575701,
     "outcome": "self",
     "measure": "hofstede_idv"
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "Without one region, lowest",
+    "estimate": 0.0811611297,
+    "standard_error": 0.2330988012,
+    "ci90_low": -0.3176434327,
+    "ci90_high": 0.4799656921,
+    "ci95_low": -0.3999311512,
+    "ci95_high": 0.5622534106,
+    "n": 31,
+    "clusters": null,
+    "r_squared": 0.4959546759,
+    "countries": 31,
+    "songs": 1885571,
+    "outcome": "T08",
+    "measure": "loneliness"
    },
    {
     "topic": "T08|whr_life_evaluation",
@@ -1287,6 +1465,23 @@
     "measure": "hofstede_idv"
    },
    {
+    "topic": "love|marriage",
+    "series": "Without one region, lowest",
+    "estimate": 0.2213424631,
+    "standard_error": 0.196829859,
+    "ci90_low": -0.1148706428,
+    "ci90_high": 0.5575555689,
+    "ci95_low": -0.1840362206,
+    "ci95_high": 0.6267211467,
+    "n": 32,
+    "clusters": null,
+    "r_squared": 0.4159782185,
+    "countries": 32,
+    "songs": 1900753,
+    "outcome": "love",
+    "measure": "marriage"
+   },
+   {
     "topic": "love|singulate_mean_age_at_marriage_women",
     "series": "Without one region, lowest",
     "estimate": -0.301351154,
@@ -1319,6 +1514,23 @@
     "songs": 2989336,
     "outcome": "self",
     "measure": "hofstede_idv"
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "Without one region, highest",
+    "estimate": 0.367587797,
+    "standard_error": 0.1319590445,
+    "ci90_low": 0.1455168234,
+    "ci90_high": 0.5896587705,
+    "ci95_low": 0.1010910997,
+    "ci95_high": 0.6340844943,
+    "n": 48,
+    "clusters": null,
+    "r_squared": 0.429396666,
+    "countries": 48,
+    "songs": 3062826,
+    "outcome": "T08",
+    "measure": "loneliness"
    },
    {
     "topic": "T08|whr_life_evaluation",
@@ -1506,6 +1718,23 @@
     "songs": 2989336,
     "outcome": "love",
     "measure": "hofstede_idv"
+   },
+   {
+    "topic": "love|marriage",
+    "series": "Without one region, highest",
+    "estimate": 0.3109638808,
+    "standard_error": 0.1358789479,
+    "ci90_low": 0.0834088802,
+    "ci90_high": 0.5385188814,
+    "ci95_low": 0.0383028236,
+    "ci95_high": 0.583624938,
+    "n": 59,
+    "clusters": null,
+    "r_squared": 0.3625891419,
+    "countries": 59,
+    "songs": 3482206,
+    "outcome": "love",
+    "measure": "marriage"
    },
    {
     "topic": "love|singulate_mean_age_at_marriage_women",
