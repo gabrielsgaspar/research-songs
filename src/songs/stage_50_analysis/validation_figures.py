@@ -9,9 +9,9 @@ outcome of a topic is the percent of the songs of a country with a score of
 `SCORE_CUTOFF` or more, counted from `songs.parquet`. A country enters a sample when it
 has at least a threshold of these songs. The baseline is `BASELINE_FIRST_YEAR` to
 `LAST_YEAR` and `BASELINE_THRESHOLD` songs; the appendix figures change the window, the
-threshold, the countries and the outcome. A survey measure (the Integrated Values Survey
-and Hofstede) is the mean of the country over all its years; another measure, and each
-control, is the mean of the country over the years of the window.
+threshold, the countries and the outcome. A survey measure (the Integrated Values Survey,
+Hofstede, and Barro and McCleary) is the mean of the country over all its years; another
+measure, and each control, is the mean of the country over the years of the window.
 
 A figure whose measure has no value in the release is skipped: its report has the key
 `skipped` with the reason, and no file is written. Each other report names the file.
@@ -90,7 +90,10 @@ HOFSTEDE = (
     "hofstede_ivr",
 )
 DIVORCE = "divorce_rate_per_1000"
+BARRO_MCCLEARY = ("bm_attend_monthly", "bm_believe_god")
 MEASURE_LABELS = {
+    "bm_attend_monthly": "Monthly attendance (share)",
+    "bm_believe_god": "Belief in God (share)",
     "ivs_trust_people": "Trust in people",
     "ivs_trust_neighborhood": "Trust in the neighborhood",
     "ivs_trust_family": "Trust in the family",
@@ -116,7 +119,9 @@ MEASURE_LABELS = {
 }
 LABELS = COMPONENT_LABELS | MEASURE_LABELS
 MEASURES = (*RELIGION_ITEMS, *MEASURE_LABELS)
-SURVEY_MEASURES = tuple(m for m in MEASURES if m.startswith("ivs_") or m in HOFSTEDE)
+SURVEY_MEASURES = tuple(
+    m for m in MEASURES if m.startswith("ivs_") or m in HOFSTEDE or m in BARRO_MCCLEARY
+)
 YEARLY_MEASURES = tuple(m for m in MEASURES if m not in SURVEY_MEASURES)
 
 # An exercise: the topic or component of the songs, the measure of the country, the expected sign.
@@ -1426,6 +1431,7 @@ def figures() -> dict[str, partial]:
     """Return each exhibit of the validation presentation and the function that makes it."""
     scatters = {
         "validation_religiosity": [("T13", RELIGIOSITY)],
+        "validation_religiosity_barro_mccleary": [("T13", measure) for measure in BARRO_MCCLEARY],
         "validation_trust_community": [("T30", "ivs_trust_people")],
         "validation_substance_use": [
             ("T38", "alcohol_litres_per_capita"),
@@ -1457,6 +1463,7 @@ def figures() -> dict[str, partial]:
         "validation_sample_counts": partial(sample_counts_table),
         "validation_sample_funnel": partial(sample_funnel),
         "validation_religiosity": scatter("validation_religiosity"),
+        "validation_religiosity_barro_mccleary": scatter("validation_religiosity_barro_mccleary"),
         "validation_religiosity_specifications": partial(
             specifications_figure,
             name="validation_religiosity_specifications",

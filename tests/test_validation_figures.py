@@ -97,6 +97,8 @@ def panel_frame(rng: np.random.Generator) -> pd.DataFrame:
         rows[item] = (rng.uniform(0, 1) + index % 5 + noise[:, 6 + number]).where(survey)
     for number, item in enumerate(vf.HOFSTEDE):
         rows[item] = rows["country_iso3"].map(lambda code, n=number: fixed[code][n])
+    for item in vf.BARRO_MCCLEARY:
+        rows[item] = rows["country_iso3"].map(lambda code: fixed[code][0] / 100)
     for number, item in enumerate(vf.WHR):
         rows[item] = (index % 7 + noise[:, 12 + number]).where(rows["year"].between(2005, 2019))
     rows["alcohol_litres_per_capita"] = 5 + index % 4 + noise[:, 15]

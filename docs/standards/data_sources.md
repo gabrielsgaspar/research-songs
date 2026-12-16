@@ -46,6 +46,7 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Drug use prevalence | UNODC, World Drug Report 2024, statistical annex table 1.1, prevalence of drug use in the general population, national data, sheet Cannabis | World Drug Report 2024 |
 | Deaths from drug use disorders | World Health Organization, Global Health Estimates 2021, through Our World in Data | WHO (2024), indicator updated 2024-07-30, years 2000 to 2021 |
 | Unemployment rate | OECD, infra-annual labour statistics, harmonised unemployment rate (DSD_LFS@DF_IALFS_UNE_M), annual, not seasonally adjusted | downloaded 2026-11-25, years 1955 to 2025 |
+| Religious attendance and belief | Barro and McCleary, Religion Adherence Data | file 7_religion_adherence_data.xls, downloaded 2026-12-16 |
 
 ## GDP per capita
 
@@ -485,3 +486,16 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Raw files: `raw/oecd_unemployment_r2e/20261125/`
 - Checked: yes
 - Notes: OECD members and a few partner countries only (41 countries). Rows of groups of countries (euro area, EU, G7, OECD) are left out.
+
+## Religious attendance and belief
+
+### `religion_barro_mccleary` (canonical)
+
+- Source: Barro and McCleary, Religion Adherence Data
+- Version: file 7_religion_adherence_data.xls, downloaded 2026-12-16
+- Unit: share of the adult population, 0 to 1
+- Columns: `bm_attend_monthly`, `bm_believe_god`
+- Link: <https://mccleary.scholars.harvard.edu/data-sets>
+- Raw files: `raw/religion_barro_mccleary/20261216/`
+- Checked: yes
+- Notes: One value per country; the panel repeats it in every year of the country. `bm_attend_monthly` is the share that attends religious services at least monthly (CHMO) and `bm_believe_god` the share that believes in God (GOD). Each is the mean of the surveys of the file that have a value: the World Values Survey of 1981, 1990, 1995 and 2000, the ISSP of 1991 and 1998, and Gallup of 2000. Rows of East and West Germany (ISSP samples) and of four territories outside the registry are left out.
