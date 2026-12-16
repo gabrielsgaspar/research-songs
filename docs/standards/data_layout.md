@@ -686,7 +686,7 @@ Three integration builds have no column map yet: `deungdutjai`, `lidicity` and `
 
 These things do not follow the layout yet. Each one needs its own task. Do not copy them in new code.
 
-- **Populism from the old pipeline.** `OLD_PIPELINE_FILES` in `countries_panel.py` reads one file of the old pipeline, `populism_fst/populism.parquet`, from the newest complete folder of `raw/populism_fst/<YYYYMMDD>/`. No such folder exists yet, so the three populism columns are empty and the build reports the input absent. The source is `populism_fst` in `resources/data_sources.toml`.
+- **Populism.** The panel reads the sheet `PLE_panel` of `PLE.xlsx` (Funke, Schularick and Trebesch) from `raw/populism_fst/20261216/`. The file covers 60 countries from 1900 to 2018; other countries and years have no value.
 - **Raw manifests.** The site collector, saved-page parser and packer write manifests for their raw folders. The checked workbook selection writer records a `raw_manual_review` manifest for the frozen workbook before it writes a country snapshot. The basic workbook importer also accepts a workbook folder without a manifest.
 - **Earlier builds have no manifest.** A `clean/countries/<YYYYMMDD>/` folder that was built before this standard has no manifest, so `latest_clean_countries_dir` does not return it. Build the table again to get a folder with a manifest.
 - **Earlier imports of a review workbook.** Before this standard, the import wrote `lyrics/<ISO3>/manual_review/<run id>/songs.parquet`. A folder of that form is not in the layout, and no code reads it.

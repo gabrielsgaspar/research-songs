@@ -29,8 +29,8 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Age at marriage and share married | United Nations, Department of Economic and Social Affairs, Population Division, World Marriage Data | 2019 (POP/DB/Marr/Rev2019) |
 | Female labor force participation | World Bank, World Development Indicators, SL.TLF.CACT.FE.ZS (ILO modeled estimate) | downloaded 2026-09-21 |
 | Democracy | Acemoglu, Naidu, Restrepo and Robinson (2019), Democracy Does Cause Growth, replication data | Journal of Political Economy 2019 |
-| Populist leaders | Funke, Schularick and Trebesch, Populist Leaders and the Economy | not stated |
-| Banking crises | Laeven and Valencia, Systemic Banking Crises Database | 2026 edition, 1970 to 2025 |
+| Populist leaders | Funke, Schularick and Trebesch, Populist Leaders and the Economy | PLE.xlsx, the data of CEPR Discussion Paper 15405 (January 2021); 60 countries, 1900 to 2018 |
+| Banking crises | Laeven and Valencia, Systemic Banking Crises Database, IMF Economic Review 61(2), 2013 | 2013 database, crises from 1970 to 2011 |
 | Sovereign defaults | Bank of Canada and Bank of England, Sovereign Default Database | 2024 |
 | Hyperinflations | Hanke and Krus, World Hyperinflations, table of episodes | May 2013 |
 | Currency crises | Culiuc and Park, Large Depreciations, IMF Working Paper 25/221 | November 2025 |
@@ -42,7 +42,9 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Religion, trust and environmental values | Integrated Values Surveys: the World Values Survey trend file and the European Values Study trend file, appended by the project into one respondent file | WVS trend file 1981-2022, version 4-0-0 (2026-02-14); EVS trend file 1981-2017, ZA7503 version 3.0.0 (2022-12-14) |
 | Cultural dimensions | Hofstede, Hofstede and Minkov, six dimensions of national culture, dimension data matrix | 2015-12-08, scale 0 to 100 |
 | Subjective wellbeing | World Happiness Report 2024, data for Table 2.1 (Gallup World Poll), from a third-party copy on Hugging Face | World Happiness Report 2024, survey years 2005 to 2023 |
-| Alcohol consumption | World Health Organization, total alcohol consumption per capita, through the World Bank (SH.ALC.PCAP.LI) and Our World in Data | downloaded 2026-11-25, years 2000 to 2020 |
+| Life evaluation | World Happiness Report 2026, data for Figure 2.1 (Gallup World Poll) | World Happiness Report 2026, 3-year averages ending 2011 to 2025 |
+| Alcohol consumption | World Health Organization, alcohol consumption (age 15+), indicator EE6F72A of the WHO data portal | latest edition, downloaded 2026-12-16, years 2000 to 2022 |
+| Social connection | Meta-Gallup, Global State of Social Connections (2023) | survey of 2022 and 2023, 142 countries |
 | Drug use prevalence | UNODC, World Drug Report 2024, statistical annex table 1.1, prevalence of drug use in the general population, national data, sheet Cannabis | World Drug Report 2024 |
 | Deaths from drug use disorders | World Health Organization, Global Health Estimates 2021, through Our World in Data | WHO (2024), indicator updated 2024-07-30, years 2000 to 2021 |
 | Unemployment rate | OECD, infra-annual labour statistics, harmonised unemployment rate (DSD_LFS@DF_IALFS_UNE_M), annual, not seasonally adjusted | downloaded 2026-11-25, years 1955 to 2025 |
@@ -237,21 +239,24 @@ It answers one question: where does a variable come from? Each concept has at mo
 ### `populism_fst` (canonical)
 
 - Source: Funke, Schularick and Trebesch, Populist Leaders and the Economy
-- Version: not stated
+- Version: PLE.xlsx, the data of CEPR Discussion Paper 15405 (January 2021); 60 countries, 1900 to 2018
 - Columns: `populist`, `populism_start`, `independent`
 - Link: <https://www.aeaweb.org/articles?id=10.1257/aer.20202045>
-- Checked: no
-- Notes: The raw file and the code that cleans it were not found when this entry was written.
+- Raw files: `raw/populism_fst/20261216/`
+- Checked: yes
+- Notes: Downloaded by hand on 2026-12-16. The panel reads the sheet PLE_panel, which has ISO3 codes: `populist` is `pop`, `independent` is `ind`, and `populism_start` is 1 in the first year of a populist spell. The 60 countries are the sample of the authors; other countries have no value, not a 0.
 
 ## Banking crises
 
 ### `banking_crises_laeven_valencia` (canonical)
 
-- Source: Laeven and Valencia, Systemic Banking Crises Database
-- Version: 2026 edition, 1970 to 2025
+- Source: Laeven and Valencia, Systemic Banking Crises Database, IMF Economic Review 61(2), 2013
+- Version: 2013 database, crises from 1970 to 2011
 - Columns: `banking_crisis_*`
-- Checked: no
-- Notes: The raw file was not found on the workstation when this entry was written.
+- Link: <https://link.springer.com/article/10.1057/imfer.2013.12>
+- Raw files: `raw/banking_laeven_valencia/20261216/`
+- Checked: yes
+- Notes: The electronic supplementary material of the article, downloaded by hand on 2026-12-16. The panel reads the start and end years of the sheet Crisis Resolution and Outcomes; an end year is at most 5 years after the start. Years after 2011 have no value. The 2018 update (IMF Working Paper 18/206, crises to 2017) is not used.
 
 ## Sovereign defaults
 
@@ -428,16 +433,40 @@ It answers one question: where does a variable come from? Each concept has at mo
 
 - Source: World Happiness Report 2024, data for Table 2.1 (Gallup World Poll), from a third-party copy on Hugging Face
 - Version: World Happiness Report 2024, survey years 2005 to 2023
-- Unit: life evaluation 0 to 10 (Cantril ladder); positive and negative affect, share 0 to 1
-- Columns: `whr_negative_affect`, `whr_positive_affect`, `whr_life_evaluation`
+- Unit: positive and negative affect, share 0 to 1
+- Columns: `whr_negative_affect`, `whr_positive_affect`
 - Link: <https://huggingface.co/datasets/antitheft159/eda.363/resolve/4096be9cd6ab642b0439766786cbcb2cdae6d737/World-happiness-report-updated_2024.csv>
 - Raw files: `raw/whr_table21_hf_r2e/20261125/`
 - Checked: no
-- Notes: The official file returned HTTP 403 to the download script, so the raw file is a copy that a third party put on Hugging Face. Nobody compared it with the official file; the validation work of 2026-12 compared the life evaluation with the Cantril ladder of Our World in Data. The file is cp1252 text, not UTF-8. The year is the survey year.
+- Notes: The official file returned HTTP 403 to the download script, so the raw file is a copy that a third party put on Hugging Face. Nobody compared it with the official file; the validation work of 2026-12 compared the life evaluation with the Cantril ladder of Our World in Data. The file is cp1252 text, not UTF-8. The year is the survey year. Since 2026-12-16 the life evaluation comes from the official file of the World Happiness Report 2026 (`life_evaluation_whr`); this copy gives only the affect columns, which the official data for Figure 2.1 does not have.
+
+## Life evaluation
+
+### `life_evaluation_whr` (canonical)
+
+- Source: World Happiness Report 2026, data for Figure 2.1 (Gallup World Poll)
+- Version: World Happiness Report 2026, 3-year averages ending 2011 to 2025
+- Unit: life evaluation 0 to 10 (Cantril ladder)
+- Columns: `whr_life_evaluation`
+- Link: <https://worldhappiness.report/data-sharing/>
+- Raw files: `raw/whr_figure21/20261216/`
+- Checked: yes
+- Notes: Downloaded by hand on 2026-12-16 (WHR26_Data_Figure_2.1.xlsx). Each value is the mean of 3 survey years; the year is the last of the 3. North Cyprus (9 rows) and Somaliland Region (4 rows) have no code and are left out.
 
 ## Alcohol consumption
 
-### `alcohol_who_owid` (canonical)
+### `alcohol_who` (canonical)
+
+- Source: World Health Organization, alcohol consumption (age 15+), indicator EE6F72A of the WHO data portal
+- Version: latest edition, downloaded 2026-12-16, years 2000 to 2022
+- Unit: litres of pure alcohol per person aged 15 and over, per year
+- Columns: `alcohol_litres_per_capita`
+- Link: <https://data.who.int/indicators/i/EE6F72A>
+- Raw files: `raw/who_alcohol/20261216/`
+- Checked: yes
+- Notes: Downloaded by hand (EE6F72A_ALL_LATEST.csv). A country carries its UN M49 code, which the M49 codes of the population source turn into an ISO3 code; all 188 codes have one, and the WHO names agree with the World Bank names. Rows of regions, income groups and the world are left out. Nauru, Niue, Solomon Islands and Tuvalu are not in the registry.
+
+### `alcohol_who_owid` (retired)
 
 - Source: World Health Organization, total alcohol consumption per capita, through the World Bank (SH.ALC.PCAP.LI) and Our World in Data
 - Version: downloaded 2026-11-25, years 2000 to 2020
@@ -446,7 +475,20 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Link: <https://ourworldindata.org/grapher/total-alcohol-consumption-per-capita-litres-of-pure-alcohol>
 - Raw files: `raw/owid_alcohol_who/20261125/`
 - Checked: no
-- Notes: The download has no metadata file. The value column is `sh_alc_pcap_li`, the World Bank code of the WHO series; the WHO edition is not stated. Rows of groups of countries (codes that start with OWID_, and rows with no code) are left out.
+- Notes: The download has no metadata file. The value column is `sh_alc_pcap_li`, the World Bank code of the WHO series; the WHO edition is not stated. Rows of groups of countries (codes that start with OWID_, and rows with no code) are left out. Retired on 2026-12-16: the same WHO series now comes from the WHO data portal (`alcohol_who`).
+
+## Social connection
+
+### `social_connection_gallup` (canonical)
+
+- Source: Meta-Gallup, Global State of Social Connections (2023)
+- Version: survey of 2022 and 2023, 142 countries
+- Unit: percent of people
+- Columns: `gallup_connected`, `gallup_not_connected`, `gallup_connected_male`, `gallup_connected_female`
+- Link: <https://www.gallup.com/analytics/509675/state-of-social-connections.aspx>
+- Raw files: `raw/gallup_social_connection/20261216/`
+- Checked: yes
+- Notes: Downloaded by hand on 2026-12-16 as three files, for all people, men and women, stored as all_connected.csv, male_connected.csv and female_connected.csv. `gallup_connected` is the percent who feel very or fairly connected to others and `gallup_not_connected` the percent who feel not at all connected, of all people; the male and female columns give the first percent. The files measure connection, not loneliness. One value per country; the panel repeats it in every year of the country. Northern Cyprus has no code and is left out.
 
 ## Drug use prevalence
 

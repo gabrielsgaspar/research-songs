@@ -1,5 +1,5 @@
 """Surveys of values and wellbeing: the Integrated Values Surveys, Hofstede, Barro and
-McCleary, and the WHR.
+McCleary, the WHR, and the Meta-Gallup survey of social connection.
 
 Each loader returns its table and its row counts: rows in, rows out, and rows left out
 for each reason. A country name becomes an ISO3 code through `crises.to_iso3`, which
@@ -72,9 +72,27 @@ WHR_ENCODING = "cp1252"  # the copy is not UTF-8
 WHR_SOURCE = {
     "Negative affect": "whr_negative_affect",
     "Positive affect": "whr_positive_affect",
-    "Life Ladder": "whr_life_evaluation",
 }
 WHR_COLUMNS = list(WHR_SOURCE.values())
+
+WHR_LIFE_CONCEPT = "Life evaluation"
+WHR_LIFE_FILE_NAME = "WHR26_Data_Figure_2.1.xlsx"
+WHR_LIFE_SOURCE = "Life evaluation (3-year average)"
+WHR_LIFE_COLUMN = "whr_life_evaluation"
+
+GALLUP_CONCEPT = "Social connection"
+# The raw folder has one file per group of people; each gives the percent of each answer.
+GALLUP_FILES = {
+    "": "all_connected.csv",
+    "_male": "male_connected.csv",
+    "_female": "female_connected.csv",
+}
+GALLUP_COLUMNS = [
+    "gallup_connected",
+    "gallup_not_connected",
+    "gallup_connected_male",
+    "gallup_connected_female",
+]
 
 # Lowest and highest value that can be true.
 RANGES = {
@@ -86,7 +104,8 @@ RANGES = {
     **dict.fromkeys(BARRO_COLUMNS, (0, 1)),
     "whr_negative_affect": (0, 1),
     "whr_positive_affect": (0, 1),
-    "whr_life_evaluation": (0, 10),
+    WHR_LIFE_COLUMN: (0, 10),
+    **dict.fromkeys(GALLUP_COLUMNS, (0, 100)),
 }
 
 
@@ -212,10 +231,10 @@ def load_barro_mccleary(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFram
 
 
 def load_whr(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Return life evaluation and affect of the World Happiness Report by country and year.
+    """Return positive and negative affect of the World Happiness Report by country and year.
 
-    The year is the survey year of the Gallup World Poll. A row with none of the three
-    values is left out; a row of an area with no code ("Somaliland region") too.
+    The year is the survey year of the Gallup World Poll. A row with neither value is left
+    out; a row of an area with no code ("Somaliland region") too.
     """
     raw = pd.read_csv(path, encoding=WHR_ENCODING)
     codes = crises.to_iso3(raw["Country name"], lookup)
@@ -235,3 +254,73 @@ def load_whr(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str
         "whr_rows_out": len(frame),
     }
     return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts
+
+
+def load_whr_life(path: Path, lookup: dict[str, str]) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return the life evaluation of the World Happiness Report 2026 by country and year.
+
+    The value is the mean of the Cantril ladder over 3 survey years; the year is the last
+    of the 3. A row of an area with no code ("North Cyprus") is left out.
+    """
+    raw = pd.read_excel(path, sheet_name=0, engine="calamine")
+    missing = sorted({"Year", "Country name", WHR_LIFE_SOURCE} - set(raw.columns))
+    if missing:
+        raise ValueError(f"the WHR 2026 file lacks columns: {missing}")
+    codes = crises.to_iso3(raw["Country name"], lookup)
+    rows = raw[codes.notna()]
+    frame = pd.DataFrame(
+        {
+            "country_iso3": codes[rows.index],
+            "year": rows["Year"].astype("int64"),
+            WHR_LIFE_COLUMN: rows[WHR_LIFE_SOURCE].astype("float64"),
+        }
+    ).dropna(subset=[WHR_LIFE_COLUMN])
+    if frame.duplicated(["country_iso3", "year"]).any():
+        raise ValueError("the WHR 2026 file has duplicate country-year rows")
+    check_ranges(frame)
+    counts = {
+        "whr_life_rows_in": len(raw),
+        "whr_life_left_out_no_code": len(raw) - len(rows),
+        "whr_life_left_out_no_value": len(rows) - len(frame),
+        "whr_life_rows_out": len(frame),
+    }
+    return frame.sort_values(["country_iso3", "year"]).reset_index(drop=True), counts
+
+
+def _percent(values: pd.Series) -> pd.Series:
+    return pd.to_numeric(values.astype(str).str.strip().str.removesuffix("%"), errors="raise")
+
+
+def load_gallup_connection(
+    folder: Path, lookup: dict[str, str]
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Return the percent of people who feel connected to others, one row per country.
+
+    `gallup_connected` is the percent who feel very or fairly connected, and
+    `gallup_not_connected` the percent who feel not at all connected, of all people. The
+    male and female columns give the first percent for men and for women. Each file of
+    `GALLUP_FILES` must name the same countries. A row of an area with no code
+    ("Northern Cyprus") is left out.
+    """
+    parts = []
+    for group, name in GALLUP_FILES.items():
+        raw = pd.read_csv(folder / name, encoding="utf-8-sig")
+        part = pd.DataFrame({f"gallup_connected{group}": _percent(raw["Very+Fairly"])})
+        if not group:
+            part["gallup_not_connected"] = _percent(raw["Not at all connected"])
+        parts.append(part.set_axis(raw["Country"].str.strip()))
+    if any(set(part.index) != set(parts[0].index) for part in parts):
+        raise ValueError("the Gallup files do not name the same countries")
+    table = pd.concat(parts, axis=1)
+    codes = crises.to_iso3(table.index.to_series(), lookup)
+    frame = table[codes.notna().to_numpy()][GALLUP_COLUMNS]
+    frame.insert(0, "country_iso3", codes.dropna().to_numpy())
+    if frame["country_iso3"].duplicated().any():
+        raise ValueError("the Gallup files have two rows for one country")
+    check_ranges(frame)
+    counts = {
+        "gallup_rows_in": len(table),
+        "gallup_left_out_no_code": len(table) - len(frame),
+        "gallup_rows_out": len(frame),
+    }
+    return frame.sort_values("country_iso3").reset_index(drop=True), counts

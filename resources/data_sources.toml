@@ -245,11 +245,11 @@ concept = "Populist leaders"
 status = "canonical"
 columns = ["populist", "populism_start", "independent"]
 source = "Funke, Schularick and Trebesch, Populist Leaders and the Economy"
-version = "not stated"
+version = "PLE.xlsx, the data of CEPR Discussion Paper 15405 (January 2021); 60 countries, 1900 to 2018"
 url = "https://www.aeaweb.org/articles?id=10.1257/aer.20202045"
-raw_path = ""
-checked = false
-notes = "The raw file and the code that cleans it were not found when this entry was written."
+raw_path = "raw/populism_fst/20261216/"
+checked = true
+notes = "Downloaded by hand on 2026-12-16. The panel reads the sheet PLE_panel, which has ISO3 codes: `populist` is `pop`, `independent` is `ind`, and `populism_start` is 1 in the first year of a populist spell. The 60 countries are the sample of the authors; other countries have no value, not a 0."
 
 # --- Crises -------------------------------------------------------------------
 
@@ -258,12 +258,12 @@ id = "banking_crises_laeven_valencia"
 concept = "Banking crises"
 status = "canonical"
 columns = ["banking_crisis_*"]
-source = "Laeven and Valencia, Systemic Banking Crises Database"
-version = "2026 edition, 1970 to 2025"
-url = ""
-raw_path = ""
-checked = false
-notes = "The raw file was not found on the workstation when this entry was written."
+source = "Laeven and Valencia, Systemic Banking Crises Database, IMF Economic Review 61(2), 2013"
+version = "2013 database, crises from 1970 to 2011"
+url = "https://link.springer.com/article/10.1057/imfer.2013.12"
+raw_path = "raw/banking_laeven_valencia/20261216/"
+checked = true
+notes = "The electronic supplementary material of the article, downloaded by hand on 2026-12-16. The panel reads the start and end years of the sheet Crisis Resolution and Outcomes; an end year is at most 5 years after the start. Years after 2011 have no value. The 2018 update (IMF Working Paper 18/206, crises to 2017) is not used."
 
 [[source]]
 id = "sovereign_default_boc_boe"
@@ -462,19 +462,32 @@ notes = "One value per country; the panel repeats it in every year of the countr
 id = "wellbeing_whr"
 concept = "Subjective wellbeing"
 status = "canonical"
-columns = ["whr_negative_affect", "whr_positive_affect", "whr_life_evaluation"]
+columns = ["whr_negative_affect", "whr_positive_affect"]
 source = "World Happiness Report 2024, data for Table 2.1 (Gallup World Poll), from a third-party copy on Hugging Face"
 version = "World Happiness Report 2024, survey years 2005 to 2023"
-unit = "life evaluation 0 to 10 (Cantril ladder); positive and negative affect, share 0 to 1"
+unit = "positive and negative affect, share 0 to 1"
 url = "https://huggingface.co/datasets/antitheft159/eda.363/resolve/4096be9cd6ab642b0439766786cbcb2cdae6d737/World-happiness-report-updated_2024.csv"
 raw_path = "raw/whr_table21_hf_r2e/20261125/"
 checked = false
-notes = "The official file returned HTTP 403 to the download script, so the raw file is a copy that a third party put on Hugging Face. Nobody compared it with the official file; the validation work of 2026-12 compared the life evaluation with the Cantril ladder of Our World in Data. The file is cp1252 text, not UTF-8. The year is the survey year."
+notes = "The official file returned HTTP 403 to the download script, so the raw file is a copy that a third party put on Hugging Face. Nobody compared it with the official file; the validation work of 2026-12 compared the life evaluation with the Cantril ladder of Our World in Data. The file is cp1252 text, not UTF-8. The year is the survey year. Since 2026-12-16 the life evaluation comes from the official file of the World Happiness Report 2026 (`life_evaluation_whr`); this copy gives only the affect columns, which the official data for Figure 2.1 does not have."
+
+[[source]]
+id = "life_evaluation_whr"
+concept = "Life evaluation"
+status = "canonical"
+columns = ["whr_life_evaluation"]
+source = "World Happiness Report 2026, data for Figure 2.1 (Gallup World Poll)"
+version = "World Happiness Report 2026, 3-year averages ending 2011 to 2025"
+unit = "life evaluation 0 to 10 (Cantril ladder)"
+url = "https://worldhappiness.report/data-sharing/"
+raw_path = "raw/whr_figure21/20261216/"
+checked = true
+notes = "Downloaded by hand on 2026-12-16 (WHR26_Data_Figure_2.1.xlsx). Each value is the mean of 3 survey years; the year is the last of the 3. North Cyprus (9 rows) and Somaliland Region (4 rows) have no code and are left out."
 
 [[source]]
 id = "alcohol_who_owid"
 concept = "Alcohol consumption"
-status = "canonical"
+status = "retired"
 columns = ["alcohol_litres_per_capita"]
 source = "World Health Organization, total alcohol consumption per capita, through the World Bank (SH.ALC.PCAP.LI) and Our World in Data"
 version = "downloaded 2026-11-25, years 2000 to 2020"
@@ -482,7 +495,33 @@ unit = "litres of pure alcohol per person aged 15 and over, per year"
 url = "https://ourworldindata.org/grapher/total-alcohol-consumption-per-capita-litres-of-pure-alcohol"
 raw_path = "raw/owid_alcohol_who/20261125/"
 checked = false
-notes = "The download has no metadata file. The value column is `sh_alc_pcap_li`, the World Bank code of the WHO series; the WHO edition is not stated. Rows of groups of countries (codes that start with OWID_, and rows with no code) are left out."
+notes = "The download has no metadata file. The value column is `sh_alc_pcap_li`, the World Bank code of the WHO series; the WHO edition is not stated. Rows of groups of countries (codes that start with OWID_, and rows with no code) are left out. Retired on 2026-12-16: the same WHO series now comes from the WHO data portal (`alcohol_who`)."
+
+[[source]]
+id = "alcohol_who"
+concept = "Alcohol consumption"
+status = "canonical"
+columns = ["alcohol_litres_per_capita"]
+source = "World Health Organization, alcohol consumption (age 15+), indicator EE6F72A of the WHO data portal"
+version = "latest edition, downloaded 2026-12-16, years 2000 to 2022"
+unit = "litres of pure alcohol per person aged 15 and over, per year"
+url = "https://data.who.int/indicators/i/EE6F72A"
+raw_path = "raw/who_alcohol/20261216/"
+checked = true
+notes = "Downloaded by hand (EE6F72A_ALL_LATEST.csv). A country carries its UN M49 code, which the M49 codes of the population source turn into an ISO3 code; all 188 codes have one, and the WHO names agree with the World Bank names. Rows of regions, income groups and the world are left out. Nauru, Niue, Solomon Islands and Tuvalu are not in the registry."
+
+[[source]]
+id = "social_connection_gallup"
+concept = "Social connection"
+status = "canonical"
+columns = ["gallup_connected", "gallup_not_connected", "gallup_connected_male", "gallup_connected_female"]
+source = "Meta-Gallup, Global State of Social Connections (2023)"
+version = "survey of 2022 and 2023, 142 countries"
+unit = "percent of people"
+url = "https://www.gallup.com/analytics/509675/state-of-social-connections.aspx"
+raw_path = "raw/gallup_social_connection/20261216/"
+checked = true
+notes = "Downloaded by hand on 2026-12-16 as three files, for all people, men and women, stored as all_connected.csv, male_connected.csv and female_connected.csv. `gallup_connected` is the percent who feel very or fairly connected to others and `gallup_not_connected` the percent who feel not at all connected, of all people; the male and female columns give the first percent. The files measure connection, not loneliness. One value per country; the panel repeats it in every year of the country. Northern Cyprus has no code and is left out."
 
 [[source]]
 id = "drug_use_unodc"

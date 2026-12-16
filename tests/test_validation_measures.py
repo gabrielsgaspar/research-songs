@@ -78,7 +78,8 @@ def test_the_panel_repeats_hofstede_in_every_year_and_puts_the_measures_last():
     result = panel.join_panel(tables, "x")
     columns = [column for columns in panel.VALIDATION_COLUMNS.values() for column in columns]
     assert result.columns[-len(columns) :] == columns
-    assert result.columns[-8:] == surveys.HOFSTEDE_COLUMNS + surveys.BARRO_COLUMNS
+    country_only = surveys.HOFSTEDE_COLUMNS + surveys.BARRO_COLUMNS + surveys.GALLUP_COLUMNS
+    assert result.columns[-len(country_only) :] == country_only
     brazil = result.filter("country_iso3 = 'BRA'")
     assert brazil.aggregate("count(hofstede_idv), count(*)").fetchall() == [(127, 127)]
     assert brazil.filter("ivs_trust_people IS NOT NULL").project("year").fetchall() == [(1991,)]
@@ -180,7 +181,7 @@ def test_the_whr_file_is_read_as_cp1252(tmp_path):
     source.to_csv(path, index=False, encoding="cp1252")
     clean, counts = surveys.load_whr(path, LOOKUP)
     assert list(clean.columns) == ["country_iso3", "year", *surveys.WHR_COLUMNS]
-    assert clean.values.tolist() == [["BRA", 2010, 0.2, 0.7, 6.5], ["XKX", 2010, 0.25, 0.6, 5.0]]
+    assert clean.values.tolist() == [["BRA", 2010, 0.2, 0.7], ["XKX", 2010, 0.25, 0.6]]
     assert counts == {
         "whr_rows_in": 4,
         "whr_left_out_no_code": 1,
@@ -272,3 +273,76 @@ def test_barro_mccleary_means_the_surveys_and_leaves_out_notes_and_parts(tmp_pat
     rows.to_excel(path, sheet_name=surveys.BARRO_SHEET, index=False)
     with pytest.raises(ValueError, match="bm_believe_god has a value outside 0 to 1"):
         surveys.load_barro_mccleary(path, LOOKUP)
+
+
+def test_whr_2026_gives_the_life_evaluation_by_last_survey_year(tmp_path):
+    path = tmp_path / surveys.WHR_LIFE_FILE_NAME
+    sheet = pd.DataFrame(
+        {
+            "Year": [2025, 2024, 2025, 2025],
+            "Rank": [1, 2, 3, 4],
+            "Country name": ["Brazil", "Brazil", "Arab countries", "Kosovo"],
+            surveys.WHR_LIFE_SOURCE: [6.5, 6.25, 5.0, None],
+        }
+    )
+    sheet.to_excel(path, sheet_name="Data for Figure 2.1", index=False)
+    clean, counts = surveys.load_whr_life(path, LOOKUP)
+    assert clean.values.tolist() == [["BRA", 2024, 6.25], ["BRA", 2025, 6.5]]
+    assert counts == {
+        "whr_life_rows_in": 4,
+        "whr_life_left_out_no_code": 1,
+        "whr_life_left_out_no_value": 1,
+        "whr_life_rows_out": 2,
+    }
+    sheet.assign(**{surveys.WHR_LIFE_SOURCE: 11.0}).to_excel(path, index=False)
+    with pytest.raises(ValueError, match="whr_life_evaluation has a value outside 0 to 10"):
+        surveys.load_whr_life(path, LOOKUP)
+
+
+def write_gallup(folder: Path, names: list[str]) -> None:
+    """Write the three invented Gallup files, with a byte order mark like the download."""
+    for number, name in enumerate(surveys.GALLUP_FILES.values()):
+        rows = [f"{country},{60 + number + i}%,30%,{5 + i}%" for i, country in enumerate(names)]
+        header = "Country,Very+Fairly,A little connected,Not at all connected"
+        (folder / name).write_text("\n".join([header, *rows]) + "\n", encoding="utf-8-sig")
+
+
+def test_gallup_joins_the_three_files_and_leaves_out_areas_with_no_code(tmp_path):
+    write_gallup(tmp_path, ["Brazil", "Portugal", "Arab countries"])
+    clean, counts = surveys.load_gallup_connection(tmp_path, LOOKUP)
+    assert list(clean.columns) == ["country_iso3", *surveys.GALLUP_COLUMNS]
+    assert clean.values.tolist() == [["BRA", 60, 5, 61, 62], ["PRT", 61, 6, 62, 63]]
+    assert counts == {"gallup_rows_in": 3, "gallup_left_out_no_code": 1, "gallup_rows_out": 2}
+    (tmp_path / surveys.GALLUP_FILES["_male"]).write_text(
+        "Country,Very+Fairly,A little connected,Not at all connected\nBrazil,50%,40%,10%\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="do not name the same countries"):
+        surveys.load_gallup_connection(tmp_path, LOOKUP)
+
+
+def test_who_alcohol_maps_m49_codes_and_keeps_country_totals(tmp_path):
+    path = tmp_path / substance_use.ALCOHOL_FILE_NAME
+    source = pd.DataFrame(
+        {
+            "DIM_TIME": [2000, 2001, 2000, 2000, 2000],
+            "DIM_GEO_CODE_M49": [76, 76, 202, 620, 76],
+            "DIM_GEO_CODE_TYPE": ["COUNTRY", "COUNTRY", "REGION", "COUNTRY", "COUNTRY"],
+            "DIM_SEX": ["TOTAL", "TOTAL", "TOTAL", "TOTAL", "MALE"],
+            "GEO_NAME_SHORT": ["Brazil", "Brazil", "Sub-Saharan Africa", "Portugal", "Brazil"],
+            "RATE_PER_CAPITA_N": [7.5, None, 3.0, 12.25, 12.0],
+        }
+    )
+    source.to_csv(path, index=False, encoding="utf-8")
+    m49 = {76: "BRA", 620: "PRT"}
+    clean, counts = substance_use.load_who_alcohol(path, m49)
+    assert clean.values.tolist() == [["BRA", 2000, 7.5], ["PRT", 2000, 12.25]]
+    assert counts == {
+        "alcohol_rows_in": 5,
+        "alcohol_left_out_not_a_country": 1,
+        "alcohol_left_out_one_sex": 1,
+        "alcohol_left_out_no_value": 1,
+        "alcohol_rows_out": 2,
+    }
+    with pytest.raises(ValueError, match=r"M49 codes with no ISO3 code: \[620\]"):
+        substance_use.load_who_alcohol(path, {76: "BRA"})
