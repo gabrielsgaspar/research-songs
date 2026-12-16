@@ -75,6 +75,17 @@ def load_names(path: Path) -> pd.DataFrame:
     return names
 
 
+def load_alpha2_codes(path: Path) -> dict[str, str]:
+    """Return ISO alpha-2 code -> ISO3 code for each country of the stored World Bank list."""
+    pages = json.loads(path.read_text(encoding="utf-8"))["pages"]
+    return {
+        record["iso2Code"].upper(): record["id"].upper()
+        for page in pages
+        for record in page["records"]
+        if record["region"]["id"] != "NA"  # an aggregate, not a country
+    }
+
+
 def load_regions(path: Path) -> pd.DataFrame:
     """Return `country_iso3`, `region_name` from the stored World Bank country list."""
     pages = json.loads(path.read_text(encoding="utf-8"))["pages"]

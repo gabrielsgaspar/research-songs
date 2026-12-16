@@ -34,8 +34,8 @@ CURRENCY_YEARS = range(1971, 2025)
 HYPERINFLATION_FILE = Path("resources") / "hyperinflation_episodes.csv"
 HYPERINFLATION_YEARS = range(1795, 2013)
 
-# Country names as the crisis sources spell them, where the registry spells them differently.
-NAMES_FILE = Path("resources") / "crisis_country_names.csv"
+# Country names as the sources spell them, where the registry spells them differently.
+NAMES_FILE = Path("resources") / "country_names.csv"
 
 
 def name_lookup(registry: pd.DataFrame) -> dict[str, str]:

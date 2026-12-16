@@ -14,6 +14,10 @@ paths in `resources/data_sources.toml`. The populism series is a file of the old
 pipeline, kept as received in `raw/populism_fst/<YYYYMMDD>/`; the build reads the
 newest complete folder. The survey columns and the Discogs columns have no source,
 so they are empty and the build reports them absent (`NO_SOURCE`).
+
+The measures of the validation exercises (`VALIDATION_COLUMNS`) come last: values
+survey means by survey year, Hofstede dimensions repeated in every year of a country,
+wellbeing, alcohol, cannabis use, drug deaths and unemployment.
 """
 
 import re
@@ -34,6 +38,8 @@ from songs.stage_10_clean import (
     gdp,
     labor,
     population,
+    substance_use,
+    surveys,
     world_bank_countries,
 )
 from songs.stage_50_analysis import eligible_songs, sample_tiers
@@ -70,6 +76,24 @@ SCHEMAS = {
     "event_count BIGINT, clean_event BOOLEAN",
 }
 YEARLY = ["gdp", "population", "labor", "fertility", "democracy", "songs", "artists", "populism"]
+# The survey and outcome measures of the validation exercises. They come last in the
+# panel: the yearly tables, then the Hofstede table, which has one row per country.
+VALIDATION_COLUMNS = {
+    "ivs": surveys.IVS_COLUMNS,
+    "whr": surveys.WHR_COLUMNS,
+    "alcohol": [substance_use.ALCOHOL_COLUMN],
+    "cannabis": [substance_use.CANNABIS_COLUMN],
+    "drug_deaths": [substance_use.DRUG_DEATHS_COLUMN],
+    "unemployment": [labor.UNEMPLOYMENT_COLUMN],
+    "hofstede": surveys.HOFSTEDE_COLUMNS,
+}
+VALIDATION_YEARLY = [name for name in VALIDATION_COLUMNS if name != "hofstede"]
+SCHEMAS |= {
+    name: "country_iso3 VARCHAR, "
+    + ("year INTEGER, " if name in VALIDATION_YEARLY else "")
+    + ", ".join(f"{column} DOUBLE" for column in columns)
+    for name, columns in VALIDATION_COLUMNS.items()
+}
 COUNTRY_COLUMNS = (
     "country_iso3",
     "country_name",
@@ -100,6 +124,7 @@ COUNTRY_COLUMNS = (
     *CRISIS_COLUMNS,
     "any_crisis_state",
     "any_crisis_onset",
+    *(column for columns in VALIDATION_COLUMNS.values() for column in columns),
 )
 
 # Codes that some sources still use for a country that has an ISO3 code.
@@ -136,6 +161,13 @@ RAW_FILES = {
     "sovereign_default": (crises.DEFAULT_CONCEPT, crises.DEFAULT_FILE_NAME),
     "currency_episodes": (crises.CURRENCY_CONCEPT, crises.CURRENCY_EPISODES_FILE_NAME),
     "currency_monthly": (crises.CURRENCY_CONCEPT, crises.CURRENCY_MONTHLY_FILE_NAME),
+    "ivs": (surveys.IVS_CONCEPT, surveys.IVS_FILE_NAME),
+    "whr": (surveys.WHR_CONCEPT, surveys.WHR_FILE_NAME),
+    "alcohol": (substance_use.ALCOHOL_CONCEPT, substance_use.ALCOHOL_FILE_NAME),
+    "cannabis": (substance_use.CANNABIS_CONCEPT, substance_use.CANNABIS_FILE_NAME),
+    "drug_deaths": (substance_use.DRUG_DEATHS_CONCEPT, substance_use.DRUG_DEATHS_FILE_NAME),
+    "unemployment": (labor.UNEMPLOYMENT_CONCEPT, labor.UNEMPLOYMENT_FILE_NAME),
+    "hofstede": (surveys.HOFSTEDE_CONCEPT, surveys.HOFSTEDE_FILE_NAME),
 }
 # The currency table is read only when both of its files are present.
 CURRENCY_INPUTS = {"currency_episodes", "currency_monthly"}
@@ -301,11 +333,49 @@ def read_tables(
             crises.load_currency(inputs["currency_episodes"], inputs["currency_monthly"], countries)
         )
     tables["crises"] = crises.combine(parts)
+    if "regions" in absent:  # the IVS codes need the World Bank country list
+        absent = sorted({*absent, "ivs"})
+    validation, found = validation_tables(inputs, absent, lookup)
+    tables |= validation
+    counts |= found
     counts |= {
         "registry_countries": len(registry),
         "registry_no_name": int(registry["country_name"].isna().sum()),
     }
     return tables, absent, counts
+
+
+def validation_tables(
+    inputs: dict[str, Path | None], absent: list[str], lookup: dict[str, str]
+) -> tuple[dict[str, pd.DataFrame], dict[str, int]]:
+    """Read the survey and outcome measures that are present. Return the tables and counts.
+
+    The IVS codes become ISO3 codes through the World Bank country list, so the IVS
+    table needs the regions input too. `lookup` turns country names into ISO3 codes.
+    """
+    loaders: dict[str, Callable[[Path], tuple[pd.DataFrame, dict[str, int]]]] = {
+        "whr": lambda path: surveys.load_whr(path, lookup),
+        "hofstede": lambda path: surveys.load_hofstede(path, lookup),
+        "alcohol": lambda path: substance_use.load_owid(
+            path, substance_use.ALCOHOL_COLUMN, "alcohol"
+        ),
+        "cannabis": lambda path: substance_use.load_cannabis(path, lookup),
+        "drug_deaths": lambda path: substance_use.load_owid(
+            path, substance_use.DRUG_DEATHS_COLUMN, "drug_deaths"
+        ),
+        "unemployment": labor.load_unemployment,
+    }
+    regions = inputs["regions"]
+    if "ivs" not in absent and regions is not None:
+        alpha2 = world_bank_countries.load_alpha2_codes(regions)
+        loaders["ivs"] = lambda path: surveys.load_ivs(path, alpha2)
+    tables, counts = {}, {}
+    for name, load in loaders.items():
+        path = inputs[name]
+        if name not in absent and path is not None:
+            tables[name], found = load(path)
+            counts |= found
+    return tables, counts
 
 
 def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.DuckDBPyRelation:
@@ -339,6 +409,16 @@ def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.
     )
     yearly_columns = ", ".join(f"{name}.* EXCLUDE (country_iso3, year)" for name in YEARLY[1:])
     yearly_joins = " ".join(f"LEFT JOIN {name} USING (country_iso3, year)" for name in YEARLY)
+    validation_keys = {
+        name: "country_iso3, year" if name in VALIDATION_YEARLY else "country_iso3"
+        for name in VALIDATION_COLUMNS
+    }
+    validation_columns = ", ".join(
+        f"{name}.* EXCLUDE ({keys})" for name, keys in validation_keys.items()
+    )
+    validation_joins = " ".join(
+        f"LEFT JOIN {name} USING ({keys})" for name, keys in validation_keys.items()
+    )
 
     def any_crisis(measure: str) -> str:
         # Empty when no family covers the row; otherwise 1 when any family has a 1.
@@ -359,7 +439,8 @@ def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.
             {yearly_columns},
             crisis_wide.* EXCLUDE (country_iso3, year),
             {any_crisis("state")} AS any_crisis_state,
-            {any_crisis("onset")} AS any_crisis_onset
+            {any_crisis("onset")} AS any_crisis_onset,
+            {validation_columns}
         FROM registry
         CROSS JOIN (
             SELECT CAST(year AS INTEGER) AS year
@@ -370,6 +451,7 @@ def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.
         LEFT JOIN sample USING (country_iso3)
         {yearly_joins}
         LEFT JOIN crisis_wide USING (country_iso3, year)
+        {validation_joins}
         ORDER BY country_iso3, year
         """,
         params={"gdp_source_name": gdp_source_name},
