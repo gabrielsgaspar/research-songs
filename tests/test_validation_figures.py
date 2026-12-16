@@ -360,3 +360,14 @@ def test_add_exhibits_adds_each_new_row_once(tmp_path):
     assert exhibits.add_exhibits(rows, tmp_path) == 0
     assert [row["file"] for row in exhibits.load_exhibits(tmp_path)] == ["figures/a", "figures/b"]
     assert exhibits.load_exhibits(tmp_path)[1]["document"] == "validation presentation"
+
+
+def test_the_window_table_lists_countries_and_the_loadings_table_has_both_inputs(built):
+    folder, reports = built
+    windows = (folder / "tables" / "validation_sample_windows.tex").read_text(encoding="utf-8")
+    assert windows.startswith(r"\begin{tabular}{lrrrp{0.58\linewidth}}")
+    assert windows.count(" to 2019 &") == 6 and "plus" in windows
+    assert windows.rstrip().endswith(r"\par}")  # the note ends its paragraph: justified
+    loadings = (folder / "tables" / "validation_substance_loadings.tex").read_text(encoding="utf-8")
+    assert "Alcohol &" in loadings and "Cannabis use &" in loadings
+    assert "validation_hofstede_idv" in reports and "validation_individualism" not in reports

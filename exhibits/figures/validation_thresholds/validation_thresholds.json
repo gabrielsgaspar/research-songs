@@ -204,6 +204,14 @@
      "ivs_attend_services": 0.5033838837274294,
      "ivs_religious_person": 0.4630490839367087
     }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
    }
   },
   "estimates": [
@@ -350,6 +358,42 @@
     "r_squared": 0.5621240256,
     "countries": 54,
     "songs": 3079032
+   },
+   {
+    "topic": "T38|substance",
+    "series": "1,000 songs or more",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.2570406103,
+    "standard_error": 0.1010315669,
+    "ci90_low": 0.0885968871,
+    "ci90_high": 0.4254843335,
+    "ci95_low": 0.0554881488,
+    "ci95_high": 0.4585930718,
+    "n": 76,
+    "clusters": null,
+    "r_squared": 0.2298236914,
+    "countries": 76,
+    "songs": 3064506
+   },
+   {
+    "topic": "T38|substance",
+    "series": "5,000 songs or more",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.4518311118,
+    "standard_error": 0.0716229186,
+    "ci90_low": 0.3315456201,
+    "ci90_high": 0.5721166035,
+    "ci95_low": 0.3075751485,
+    "ci95_high": 0.5960870751,
+    "n": 52,
+    "clusters": null,
+    "r_squared": 0.6536008847,
+    "countries": 52,
+    "songs": 3012624
    },
    {
     "topic": "T08|whr_negative_affect",

@@ -61,7 +61,7 @@ SERIES_MIN_SONGS = 10
 # The characters of one line of the label of a y-axis.
 WRAP = 28
 
-LOVE, SELF, RELIGIOSITY = "love", "self", "religiosity"
+LOVE, SELF, RELIGIOSITY, SUBSTANCE = "love", "self", "religiosity", "substance"
 COMPONENT_FAMILIES = {LOVE: "A", SELF: "C"}
 RELIGION_ITEMS = (
     "ivs_religion_important",
@@ -73,12 +73,19 @@ COMPONENT_INPUTS: dict[str, tuple[str, ...]] = {
     LOVE: FAMILY_TOPIC_IDS["A"],
     SELF: FAMILY_TOPIC_IDS["C"],
     RELIGIOSITY: RELIGION_ITEMS,
+    SUBSTANCE: ("alcohol_litres_per_capita", "cannabis_use_prevalence"),
 }
-COMPONENT_LABELS = {LOVE: "Love component", SELF: "Self component", RELIGIOSITY: "Religiosity"}
+COMPONENT_LABELS = {
+    LOVE: "Love component",
+    SELF: "Self component",
+    RELIGIOSITY: "Religiosity",
+    SUBSTANCE: "Substance use component",
+}
 COMPONENT_MEANING = {
     LOVE: "more songs on romantic love",
     SELF: "more songs on the self",
     RELIGIOSITY: "a more religious population",
+    SUBSTANCE: "more alcohol and cannabis use",
 }
 WHR = ("whr_negative_affect", "whr_positive_affect", "whr_life_evaluation")
 ENVIRONMENT = ("ivs_env_over_growth", "ivs_env_give_income", "ivs_env_pay_taxes")
@@ -137,6 +144,7 @@ MAIN_EXERCISES: tuple[Exercise, ...] = (
     ("T30", "ivs_trust_people", 1),
     ("T38", "alcohol_litres_per_capita", 1),
     ("T38", "cannabis_use_prevalence", 1),
+    ("T38", SUBSTANCE, 1),
     ("T08", "whr_negative_affect", 1),
     ("T08", "whr_positive_affect", -1),
     ("T08", "whr_life_evaluation", -1),
@@ -473,6 +481,12 @@ def describe(
                 "of God, attendance at religious services, and a religious person), each the "
                 "mean of the country over all survey years"
             )
+        elif key == SUBSTANCE:
+            inputs = (
+                "alcohol consumption (litres of pure alcohol per person aged 15 and over) and "
+                "cannabis use (percent of adults), each the mean of the country over the years "
+                "of the window"
+            )
         else:
             family = COMPONENT_FAMILIES[key]
             kind = (
@@ -593,7 +607,7 @@ def draw_scatters(
 
     With `marks` each x label ends with the number of its panel, (1), (2) and so on.
     """
-    columns = min(len(panels), 3)
+    columns = 2 if len(panels) == 4 else min(len(panels), 3)  # four panels: a 2 x 2 grid
     rows = math.ceil(len(panels) / columns)
     size = ps.SIZE_STANDARD if len(panels) == 1 else ps.SIZE_WIDE if rows == 1 else ps.SIZE_TALL
     fig = Figure(figsize=size, layout="constrained")
@@ -1260,16 +1274,25 @@ def series_figure(
 
 
 def save_table(
-    folder: Path, name: str, header: Sequence[str], rows: Sequence[Sequence[str]], note: str
+    folder: Path,
+    name: str,
+    header: Sequence[str],
+    rows: Sequence[Sequence[str]],
+    note: str,
+    columns: str = "",
 ) -> Path:
-    """Write a table as LaTeX text: the tabular, then the note."""
+    """Write a table as LaTeX text: the tabular, then the note.
+
+    `columns` is the column format of the tabular; the default is one left column, then
+    right columns.
+    """
     escape = ps.LATEX_ESCAPES
 
     def line(cells: Sequence[str]) -> str:
         return " & ".join(cell.translate(escape) for cell in cells) + r" \\"
 
     lines = [
-        r"\begin{tabular}{l" + "r" * (len(header) - 1) + "}",
+        r"\begin{tabular}{" + (columns or "l" + "r" * (len(header) - 1)) + "}",
         r"\hline",
         line(header),
         r"\hline",
@@ -1278,7 +1301,7 @@ def save_table(
         r"\end{tabular}",
         "",
         r"\smallskip",
-        r"{\footnotesize " + note.translate(escape) + "}",
+        r"{\footnotesize " + note.translate(escape) + r"\par}",
     ]
     path = folder / "tables" / f"{name}.tex"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1443,6 +1466,77 @@ def summary_table(release: Release, folder: Path) -> dict:
     return cp.report(name, release.countries, figure_sample, file=f"tables/{name}.tex")
 
 
+def hofstede_figure(dimension: str) -> str:
+    """Return the name of the scatter of one Hofstede dimension: validation_hofstede_idv."""
+    return f"validation_{dimension}"
+
+
+def substance_loadings(release: Release, folder: Path) -> dict:
+    """Write the loadings of the substance use component, baseline sample."""
+    name = "validation_substance_loadings"
+    frame, components = country_table(release)
+    info = components[SUBSTANCE]
+    if not info:
+        return skipped(name, f"fewer than {MIN_COUNTRIES} countries with both inputs")
+    rows = [(LABELS[item], f"{loading:.2f}") for item, loading in info["loadings"].items()]
+    rows += [
+        ("Share of the variance", ps.percent(info["variance_share"])),
+        ("Countries", ps.thousands(info["countries"])),
+    ]
+    inputs = list(COMPONENT_INPUTS[SUBSTANCE])
+    kept, left_out = sample(frame, inputs, BASELINE_THRESHOLD, BASELINE_FIRST_YEAR)
+    figure_sample = fd.sample_of(kept, left_out)
+    note = ps.figure_note(
+        data="The first principal component of the standardized alcohol consumption and "
+        "cannabis use of each country, the mean of the country over the years of the window. "
+        f"It uses the countries with at least {BASELINE_THRESHOLD:,} scored songs from "
+        f"{BASELINE_FIRST_YEAR} to {LAST_YEAR} and both inputs. A loading is the weight of an "
+        "input; the sign makes the sum of the loadings positive. With two inputs, the "
+        "loadings are equal and the share of the variance is (1 + r) / 2, where r is the "
+        "correlation of the two inputs.",
+        source=sources_text(release, inputs, base=False),
+        **figure_sample,
+    )
+    save_table(folder, name, ["Input", "Loading"], rows, note)
+    return cp.report(name, release.countries, figure_sample, file=f"tables/{name}.tex")
+
+
+def sample_windows_table(release: Release, folder: Path) -> dict:
+    """Write the countries that pass each threshold in each window, with their songs."""
+    name = "validation_sample_windows"
+    rows = []
+    for first_year in FIRST_YEARS:
+        frame, _ = country_table(release, first_year)
+        listed: set[str] = set()
+        for threshold in sorted(THRESHOLDS, reverse=True):
+            passing = frame[frame["scored_songs"] >= threshold]
+            new = sorted(set(passing["country_iso3"]) - listed)
+            codes = " ".join(new) or "none"
+            codes = f"plus {codes}" if listed else codes
+            listed |= set(new)
+            rows.append(
+                (
+                    f"{first_year} to {LAST_YEAR}",
+                    ps.thousands(threshold),
+                    ps.thousands(len(passing)),
+                    ps.thousands(int(passing["scored_songs"].sum())),
+                    codes,
+                )
+            )
+    kept, left_out = baseline(release)
+    figure_sample = fd.sample_of(kept, left_out)
+    note = ps.figure_note(
+        data="Each row gives the countries with at least the number of scored songs in the "
+        "window, and their scored songs. The codes are ISO3 codes; a row of 1,000 songs lists "
+        "only the countries that the row of 5,000 songs does not have.",
+        source=f"analysis release {release.name}",
+        **figure_sample,
+    )
+    header = ["Window", "Songs per country", "Countries", "Songs", "Countries (ISO3)"]
+    save_table(folder, name, header, rows, note, columns=r"lrrrp{0.58\linewidth}")
+    return cp.report(name, release.countries, figure_sample, file=f"tables/{name}.tex")
+
+
 def figures() -> dict[str, partial]:
     """Return each exhibit of the validation presentation and the function that makes it."""
     scatters = {
@@ -1460,16 +1554,15 @@ def figures() -> dict[str, partial]:
             (LOVE, "singulate_mean_age_at_marriage_women"),
             (LOVE, "currently_married_women_25_29"),
         ],
-        "validation_individualism": [(LOVE, "hofstede_idv"), (SELF, "hofstede_idv")],
         "validation_trust_other": [("T30", "ivs_trust_neighborhood"), ("T30", "ivs_trust_family")],
         "validation_drug_deaths": [("T38", "drug_use_death_rate")],
         "validation_environment": [("T35", measure) for measure in ENVIRONMENT],
         "validation_love_marriage_rate": [(LOVE, "marriage_rate_per_1000")],
-        "validation_hofstede_dimensions": [
-            (key, measure)
-            for key, measure, _ in HOFSTEDE_EXERCISES
-            if measure in ("hofstede_ivr", "hofstede_mas", "hofstede_uai", "hofstede_lto")
-        ],
+        **{
+            hofstede_figure(dimension): [(k, m) for k, m, _ in HOFSTEDE_EXERCISES if m == dimension]
+            for dimension in HOFSTEDE
+        },
+        "validation_substance_component": [("T38", SUBSTANCE)],
     }
 
     def scatter(name: str, **options) -> partial:
@@ -1489,6 +1582,8 @@ def figures() -> dict[str, partial]:
         ),
         "validation_trust_community": scatter("validation_trust_community"),
         "validation_substance_use": scatter("validation_substance_use"),
+        "validation_substance_component": scatter("validation_substance_component"),
+        "validation_substance_loadings": partial(substance_loadings),
         "validation_loneliness_gallup": scatter("validation_loneliness_gallup"),
         "validation_social_connection": scatter(
             "validation_social_connection", first_year=CONNECTION_FIRST_YEAR
@@ -1503,7 +1598,7 @@ def figures() -> dict[str, partial]:
         ),
         "validation_love_divorce_panel": partial(love_divorce_panel),
         "validation_love_marriage": scatter("validation_love_marriage"),
-        "validation_individualism": scatter("validation_individualism"),
+        **{hofstede_figure(d): scatter(hofstede_figure(d)) for d in HOFSTEDE},
         "validation_hofstede_specifications": partial(hofstede_specifications),
         "validation_debt_crisis": partial(
             series_figure,
@@ -1521,6 +1616,7 @@ def figures() -> dict[str, partial]:
             event=(ARAB_SPRING_YEAR, "the Arab Spring"),
         ),
         "validation_summary": partial(summary_table),
+        "validation_sample_windows": partial(sample_windows_table),
         "validation_windows": partial(windows_figure),
         "validation_thresholds": partial(thresholds_figure),
         "validation_groups": partial(groups_figure),
@@ -1537,7 +1633,6 @@ def figures() -> dict[str, partial]:
         "validation_environment": scatter("validation_environment"),
         "validation_love_topics_divorce": partial(love_topics_divorce),
         "validation_love_marriage_rate": scatter("validation_love_marriage_rate"),
-        "validation_hofstede_dimensions": scatter("validation_hofstede_dimensions"),
         "validation_debt_crisis_countries": partial(
             series_figure,
             name="validation_debt_crisis_countries",

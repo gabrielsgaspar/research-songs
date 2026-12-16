@@ -1,0 +1,553 @@
+{
+ "figure": "validation_substance_component",
+ "note": "Notes: Each point is one country, in the color of its World Bank region, with its ISO3 code. The line is the least-squares fit, and each panel gives the number of countries (N) and the correlation (r). Substance use & addiction (%) is the percent of the scored songs of a country from 1970 to 2019 with a score of 20 or more on the topic. Substance use component is the first principal component of alcohol consumption (litres of pure alcohol per person aged 15 and over) and cannabis use (percent of adults), each the mean of the country over the years of the window, across the 52 countries with at least 5,000 scored songs and all inputs. It holds 53% of their variance, it is in standard deviations, and a higher value means more alcohol and cannabis use. All panels use the same 52 countries. Source: analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); World Health Organization, alcohol consumption (age 15+), indicator EE6F72A of the WHO data portal (latest edition, downloaded 2026-12-16, years 2000 to 2022); UNODC, World Drug Report 2024, statistical annex table 1.1, prevalence of drug use in the general population, national data, sheet Cannabis (World Drug Report 2024). Sample: 52 countries, 1970 to 2019, 3,012,624 songs, of which 2,502 entered by exception. Left out, under 5,000 scored songs from 1970 to 2019: 151 countries; the data file of the figure names them. Left out, no value of substance use component (9): CHN, CUB, GBR, HKG, IND, PHL, PRI, TWN, VNM.",
+ "source": "analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); World Health Organization, alcohol consumption (age 15+), indicator EE6F72A of the WHO data portal (latest edition, downloaded 2026-12-16, years 2000 to 2022); UNODC, World Drug Report 2024, statistical annex table 1.1, prevalence of drug use in the general population, national data, sheet Cannabis (World Drug Report 2024)",
+ "sample": {
+  "countries": 52,
+  "first_year": 1970,
+  "last_year": 2019,
+  "songs": 3012624,
+  "by_exception": 2502,
+  "left_out": {
+   "under 5,000 scored songs from 1970 to 2019": [
+    "ABW",
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUF",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAF",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYT",
+    "NAM",
+    "NCL",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "PYF",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ],
+   "no region": [],
+   "no GDP per capita in the window": [],
+   "no population in the window": [],
+   "no value of substance use component": [
+    "CHN",
+    "CUB",
+    "GBR",
+    "HKG",
+    "IND",
+    "PHL",
+    "PRI",
+    "TWN",
+    "VNM"
+   ]
+  }
+ },
+ "values": {
+  "panels": [
+   {
+    "panel": 1,
+    "x": "Substance use component",
+    "y": "Substance use & addiction (%)",
+    "n": 52,
+    "correlation": 0.6662623233658419,
+    "slope": 3.3690112413073674,
+    "intercept": 10.920430323368446,
+    "points": [
+     {
+      "country_iso3": "ARG",
+      "region_name": "Latin America & Caribbean",
+      "x": -0.1374490184,
+      "y": 9.0330626079
+     },
+     {
+      "country_iso3": "AUS",
+      "region_name": "East Asia & Pacific",
+      "x": 1.2231103135,
+      "y": 11.4108687234
+     },
+     {
+      "country_iso3": "AUT",
+      "region_name": "Europe & Central Asia",
+      "x": 0.702145181,
+      "y": 14.1333775347
+     },
+     {
+      "country_iso3": "BEL",
+      "region_name": "Europe & Central Asia",
+      "x": 0.4173401382,
+      "y": 10.7598406491
+     },
+     {
+      "country_iso3": "BGR",
+      "region_name": "Europe & Central Asia",
+      "x": 0.0175420878,
+      "y": 10.5964698722
+     },
+     {
+      "country_iso3": "BIH",
+      "region_name": "Europe & Central Asia",
+      "x": -1.0659417183,
+      "y": 12.3872848165
+     },
+     {
+      "country_iso3": "BRA",
+      "region_name": "Latin America & Caribbean",
+      "x": -0.3632444595,
+      "y": 6.2105231346
+     },
+     {
+      "country_iso3": "CAN",
+      "region_name": "North America",
+      "x": 1.6291140102,
+      "y": 12.7948236276
+     },
+     {
+      "country_iso3": "CHE",
+      "region_name": "Europe & Central Asia",
+      "x": 0.4448032558,
+      "y": 11.8707015131
+     },
+     {
+      "country_iso3": "CHL",
+      "region_name": "Latin America & Caribbean",
+      "x": 0.5037604884,
+      "y": 8.2258255415
+     },
+     {
+      "country_iso3": "COL",
+      "region_name": "Latin America & Caribbean",
+      "x": -1.2599860761,
+      "y": 9.5854810066
+     },
+     {
+      "country_iso3": "CZE",
+      "region_name": "Europe & Central Asia",
+      "x": 1.671716002,
+      "y": 17.4257932446
+     },
+     {
+      "country_iso3": "DEU",
+      "region_name": "Europe & Central Asia",
+      "x": 0.6313288171,
+      "y": 16.3415009678
+     },
+     {
+      "country_iso3": "DNK",
+      "region_name": "Europe & Central Asia",
+      "x": 0.4713922805,
+      "y": 14.7649674448
+     },
+     {
+      "country_iso3": "DOM",
+      "region_name": "Latin America & Caribbean",
+      "x": -1.3906823781,
+      "y": 9.1677295918
+     },
+     {
+      "country_iso3": "EGY",
+      "region_name": "Middle East & North Africa",
+      "x": -1.5634338789,
+      "y": 1.4729241877
+     },
+     {
+      "country_iso3": "ESP",
+      "region_name": "Europe & Central Asia",
+      "x": 1.1355708346,
+      "y": 12.2764996509
+     },
+     {
+      "country_iso3": "FIN",
+      "region_name": "Europe & Central Asia",
+      "x": 0.6410957918,
+      "y": 13.7053244186
+     },
+     {
+      "country_iso3": "FRA",
+      "region_name": "Europe & Central Asia",
+      "x": 1.528493401,
+      "y": 19.421752482
+     },
+     {
+      "country_iso3": "GRC",
+      "region_name": "Europe & Central Asia",
+      "x": -0.5732531712,
+      "y": 8.3404147378
+     },
+     {
+      "country_iso3": "HRV",
+      "region_name": "Europe & Central Asia",
+      "x": 0.7307412972,
+      "y": 11.6813833701
+     },
+     {
+      "country_iso3": "HUN",
+      "region_name": "Europe & Central Asia",
+      "x": 0.0795621783,
+      "y": 13.079681517
+     },
+     {
+      "country_iso3": "IDN",
+      "region_name": "East Asia & Pacific",
+      "x": -2.1762455632,
+      "y": 2.1696658098
+     },
+     {
+      "country_iso3": "IRL",
+      "region_name": "Europe & Central Asia",
+      "x": 0.9119191946,
+      "y": 9.3438900856
+     },
+     {
+      "country_iso3": "ISR",
+      "region_name": "Middle East & North Africa",
+      "x": 0.5221594595,
+      "y": 6.925952371
+     },
+     {
+      "country_iso3": "ITA",
+      "region_name": "Europe & Central Asia",
+      "x": 0.6311367629,
+      "y": 13.9109043743
+     },
+     {
+      "country_iso3": "JAM",
+      "region_name": "Latin America & Caribbean",
+      "x": 0.0751181311,
+      "y": 11.0333441011
+     },
+     {
+      "country_iso3": "JPN",
+      "region_name": "East Asia & Pacific",
+      "x": -1.1830281515,
+      "y": 4.2852977715
+     },
+     {
+      "country_iso3": "KOR",
+      "region_name": "East Asia & Pacific",
+      "x": -0.6845697815,
+      "y": 5.4826018088
+     },
+     {
+      "country_iso3": "LBN",
+      "region_name": "Middle East & North Africa",
+      "x": -1.4516892767,
+      "y": 1.7109249688
+     },
+     {
+      "country_iso3": "MEX",
+      "region_name": "Latin America & Caribbean",
+      "x": -1.2508115618,
+      "y": 9.4976710856
+     },
+     {
+      "country_iso3": "MYS",
+      "region_name": "East Asia & Pacific",
+      "x": -2.0477215047,
+      "y": 1.7777240295
+     },
+     {
+      "country_iso3": "NGA",
+      "region_name": "Sub-Saharan Africa",
+      "x": 0.0990829017,
+      "y": 12.2003994674
+     },
+     {
+      "country_iso3": "NLD",
+      "region_name": "Europe & Central Asia",
+      "x": 0.637963231,
+      "y": 12.1574239714
+     },
+     {
+      "country_iso3": "NOR",
+      "region_name": "Europe & Central Asia",
+      "x": -0.4570671773,
+      "y": 10.5469224232
+     },
+     {
+      "country_iso3": "NZL",
+      "region_name": "East Asia & Pacific",
+      "x": 1.4742213574,
+      "y": 8.2162273054
+     },
+     {
+      "country_iso3": "PER",
+      "region_name": "Latin America & Caribbean",
+      "x": -0.994814942,
+      "y": 8.973354232
+     },
+     {
+      "country_iso3": "POL",
+      "region_name": "Europe & Central Asia",
+      "x": 0.2921698401,
+      "y": 27.0918184312
+     },
+     {
+      "country_iso3": "PRT",
+      "region_name": "Europe & Central Asia",
+      "x": 0.3115637455,
+      "y": 8.5119175435
+     },
+     {
+      "country_iso3": "ROU",
+      "region_name": "Europe & Central Asia",
+      "x": 1.0203453665,
+      "y": 17.3345407894
+     },
+     {
+      "country_iso3": "RUS",
+      "region_name": "Europe & Central Asia",
+      "x": 0.4972140455,
+      "y": 19.309134571
+     },
+     {
+      "country_iso3": "SRB",
+      "region_name": "Europe & Central Asia",
+      "x": -0.2133426721,
+      "y": 13.2085198752
+     },
+     {
+      "country_iso3": "SVK",
+      "region_name": "Europe & Central Asia",
+      "x": 0.3568622501,
+      "y": 18.9147286822
+     },
+     {
+      "country_iso3": "SVN",
+      "region_name": "Europe & Central Asia",
+      "x": 0.3653403448,
+      "y": 14.1994917408
+     },
+     {
+      "country_iso3": "SWE",
+      "region_name": "Europe & Central Asia",
+      "x": -0.2508761828,
+      "y": 10.2925923246
+     },
+     {
+      "country_iso3": "THA",
+      "region_name": "East Asia & Pacific",
+      "x": -0.751692793,
+      "y": 3.2794117647
+     },
+     {
+      "country_iso3": "TUR",
+      "region_name": "Europe & Central Asia",
+      "x": -1.8562500775,
+      "y": 6.0554446141
+     },
+     {
+      "country_iso3": "UKR",
+      "region_name": "Europe & Central Asia",
+      "x": -0.1649157386,
+      "y": 10.4993678887
+     },
+     {
+      "country_iso3": "URY",
+      "region_name": "Latin America & Caribbean",
+      "x": 0.2898394462,
+      "y": 10.3715937242
+     },
+     {
+      "country_iso3": "USA",
+      "region_name": "North America",
+      "x": 1.8273821256,
+      "y": 18.3431268077
+     },
+     {
+      "country_iso3": "VEN",
+      "region_name": "Latin America & Caribbean",
+      "x": -0.99812017,
+      "y": 6.4257028112
+     },
+     {
+      "country_iso3": "ZAF",
+      "region_name": "Sub-Saharan Africa",
+      "x": -0.3048979867,
+      "y": 11.1064508011
+     }
+    ]
+   }
+  ],
+  "components": {
+   "love": {
+    "countries": 61,
+    "variance_share": 0.6701236789322819,
+    "loadings": {
+     "T01": 0.4449824183578079,
+     "T02": 0.46646583196875185,
+     "T03": 0.4773840004808392,
+     "T04": 0.4697481433818091,
+     "T05": -0.10033765866507678,
+     "T06": 0.35464605888970635
+    }
+   },
+   "self": {
+    "countries": 61,
+    "variance_share": 0.6572986867008763,
+    "loadings": {
+     "T14": 0.23527753024475329,
+     "T15": 0.40371586241334706,
+     "T16": 0.4449610290326013,
+     "T17": 0.4330292667983807,
+     "T18": 0.3176131157036054,
+     "T19": 0.38139761502452924,
+     "T20": 0.38705437721686003
+    }
+   },
+   "religiosity": {
+    "countries": 58,
+    "variance_share": 0.8741872796663117,
+    "loadings": {
+     "ivs_religion_important": 0.5162650601826142,
+     "ivs_god_important": 0.515422738248427,
+     "ivs_attend_services": 0.5033838837274294,
+     "ivs_religious_person": 0.4630490839367087
+    }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   }
+  }
+ }
+}

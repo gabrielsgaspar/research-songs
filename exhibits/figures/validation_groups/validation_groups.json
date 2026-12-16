@@ -204,6 +204,14 @@
      "ivs_attend_services": 0.5033838837274294,
      "ivs_religious_person": 0.4630490839367087
     }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
    }
   },
   "estimates": [
@@ -478,6 +486,74 @@
     "songs": 570188,
     "outcome": "T38",
     "measure": "cannabis_use_prevalence"
+   },
+   {
+    "topic": "T38|substance",
+    "series": "All countries",
+    "estimate": 0.4518311118,
+    "standard_error": 0.0716229186,
+    "ci90_low": 0.3315456201,
+    "ci90_high": 0.5721166035,
+    "ci95_low": 0.3075751485,
+    "ci95_high": 0.5960870751,
+    "n": 52,
+    "clusters": null,
+    "r_squared": 0.6536008847,
+    "countries": 52,
+    "songs": 3012624,
+    "outcome": "T38",
+    "measure": "substance"
+   },
+   {
+    "topic": "T38|substance",
+    "series": "Without the United States",
+    "estimate": 0.4433513388,
+    "standard_error": 0.0709905751,
+    "ci90_low": 0.3240708462,
+    "ci90_high": 0.5626318314,
+    "ci95_low": 0.3002792354,
+    "ci95_high": 0.5864234423,
+    "n": 51,
+    "clusters": null,
+    "r_squared": 0.6484150833,
+    "countries": 51,
+    "songs": 2191499,
+    "outcome": "T38",
+    "measure": "substance"
+   },
+   {
+    "topic": "T38|substance",
+    "series": "Without English-speaking countries",
+    "estimate": 0.4277512085,
+    "standard_error": 0.0798884213,
+    "ci90_low": 0.2933087415,
+    "ci90_high": 0.5621936756,
+    "ci95_low": 0.2664132684,
+    "ci95_high": 0.5890891487,
+    "n": 47,
+    "clusters": null,
+    "r_squared": 0.676272069,
+    "countries": 47,
+    "songs": 1984657,
+    "outcome": "T38",
+    "measure": "substance"
+   },
+   {
+    "topic": "T38|substance",
+    "series": "Without high-income countries",
+    "estimate": 0.2549391894,
+    "standard_error": 0.1621433202,
+    "ci90_low": -0.0322058317,
+    "ci90_high": 0.5420842105,
+    "ci95_low": -0.0953501578,
+    "ci95_high": 0.6052285367,
+    "n": 19,
+    "clusters": null,
+    "r_squared": 0.8569616314,
+    "countries": 19,
+    "songs": 570188,
+    "outcome": "T38",
+    "measure": "substance"
    },
    {
     "topic": "T08|whr_negative_affect",
@@ -1143,6 +1219,23 @@
     "measure": "cannabis_use_prevalence"
    },
    {
+    "topic": "T38|substance",
+    "series": "Without one region, lowest",
+    "estimate": 0.4306994814,
+    "standard_error": 0.0682852546,
+    "ci90_low": 0.3159645494,
+    "ci90_high": 0.5454344135,
+    "ci95_low": 0.2930795932,
+    "ci95_high": 0.5683193697,
+    "n": 50,
+    "clusters": null,
+    "r_squared": 0.6472385716,
+    "countries": 50,
+    "songs": 2081306,
+    "outcome": "T38",
+    "measure": "substance"
+   },
+   {
     "topic": "love|currently_married_women_25_29",
     "series": "Without one region, lowest",
     "estimate": 0.2133868029,
@@ -1345,6 +1438,23 @@
     "songs": 1793356,
     "outcome": "T38",
     "measure": "cannabis_use_prevalence"
+   },
+   {
+    "topic": "T38|substance",
+    "series": "Without one region, highest",
+    "estimate": 0.5189967057,
+    "standard_error": 0.1104986332,
+    "ci90_low": 0.3273850469,
+    "ci90_high": 0.7106083644,
+    "ci95_low": 0.2868476915,
+    "ci95_high": 0.7511457199,
+    "n": 24,
+    "clusters": null,
+    "r_squared": 0.8504894246,
+    "countries": 24,
+    "songs": 1726948,
+    "outcome": "T38",
+    "measure": "substance"
    },
    {
     "topic": "love|currently_married_women_25_29",
