@@ -684,6 +684,41 @@ def figures_draw(
                 typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
 
 
+@figures_app.command("validation")
+def figures_validation() -> None:
+    """Write the exhibits of the validation presentation to exhibits/ and list them.
+
+    The command reads the newest analysis release. It skips a figure whose measure the
+    release does not have, and it adds a row to exhibits/exhibits.csv for each new exhibit.
+    """
+    from songs.common import exhibits
+    from songs.common.paths import data_root
+    from songs.stage_50_analysis import validation_figures
+
+    root = resolve_project_root()
+    reports = validation_figures.build(data_root(), root / "exhibits")
+    for report in reports:
+        if "skipped" in report:
+            typer.echo(f"skipped {report['figure']}: {report['skipped']}")
+            continue
+        typer.echo(
+            f"wrote {report['file']}: {report['countries_out']} countries, {report['songs']} "
+            f"songs ({report['songs_by_exception']} by exception)"
+        )
+        for reason, codes in report["left_out"].items():
+            typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+    rows = [
+        {
+            "file": report["file"],
+            "command": validation_figures.COMMAND,
+            "document": validation_figures.DOCUMENT,
+        }
+        for report in reports
+        if "file" in report
+    ]
+    typer.echo(f"added {exhibits.add_exhibits(rows, root)} rows to {exhibits.EXHIBITS_FILE}")
+
+
 @figures_app.command("to-presentation")
 def figures_to_presentation() -> None:
     """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""

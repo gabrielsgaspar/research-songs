@@ -28,6 +28,20 @@ def load_exhibits(root: Path | None = None) -> list[dict[str, str]]:
     return rows
 
 
+def add_exhibits(rows: list[dict[str, str]], root: Path | None = None) -> int:
+    """Add to the list each row whose file it does not hold yet; return the rows added.
+
+    A command that writes exhibits adds their rows with this function, so the list and
+    the folders agree once the command has run.
+    """
+    root = resolve_project_root(root)
+    known = {row["file"] for row in load_exhibits(root)}
+    new = [row for row in rows if row["file"] not in known]
+    with (root / EXHIBITS_FILE).open("a", encoding="utf-8", newline="") as handle:
+        csv.DictWriter(handle, COLUMNS, lineterminator="\n").writerows(new)
+    return len(new)
+
+
 def copy_to_presentation(target: Path, root: Path | None = None) -> list[Path]:
     """Copy the folder of each presentation figure into `target`, with the same name.
 
