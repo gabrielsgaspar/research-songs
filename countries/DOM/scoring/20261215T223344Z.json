@@ -1,0 +1,53 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d170c6e1ce34ba15c8fb663418f3d6640dd892c0",
+  "collected": {
+    "answers": 205,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 755744,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 82918,
+    "reasoning_tokens": 39458,
+    "request_error": 0,
+    "requests": 205,
+    "songs_song_lyrics": 205
+  },
+  "collected_utc": "2026-12-16T00:07:58Z",
+  "decades": [
+    "1900s",
+    "1910s",
+    "1920s",
+    "1930s",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s"
+  ],
+  "iso3": "DOM",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 7613,
+    "in_open_run": 0,
+    "left_for_next_run": 0,
+    "other_decade": 578,
+    "requests": 205,
+    "reused": 0,
+    "reused_copy": 3,
+    "scored": 6827,
+    "scores_folder": "lyrics/DOM/scores/20261203T215814Z/",
+    "songs": 8776,
+    "songs_folder": "lyrics/DOM/songs/20261215T070006Z/",
+    "songs_to_score": 205
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 7.8353,
+  "run_id": "20261215T223344Z",
+  "run_requests": 7778,
+  "scores_folder": "lyrics/DOM/scores/20261216T000809Z/",
+  "usage_usd": 0.1253
+}

@@ -1,15 +1,16 @@
 {
  "figure": "love_and_selfhood_share_of_songs_core",
- "note": "Notes: Each line is the share of songs with a score of 10 or more (0 to 100) in one or more topics of a group, by year. Love is the topics T01 and T02. Selfhood is the topics T15 to T18. The sample is Core. Source: analysis release 20261212. Sample: 28 countries, 1950 to 2019, 2,940,815 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (1,768 country-years of 28 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years.",
- "source": "analysis release 20261212",
+ "note": "Notes: Each line is the share of songs with a score of 10 or more (0 to 100) in one or more topics of a group, by year. Love is the topics T01 and T02. Selfhood is the topics T15 to T18. The sample is Core. Source: analysis release 20261216. Sample: 28 countries, 1950 to 2019, 2,999,080 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 180 countries; the data file of the figure names them. Song-weighted: each song has the same weight. Equal per country: the mean of the country means of the year, for the country-years with 25 or more scored songs (1,766 country-years of 28 countries). Each line is a centered 5-year moving average of the yearly values, with 3 or more years.",
+ "source": "analysis release 20261216",
  "sample": {
   "countries": 28,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 2940815,
+  "songs": 2999080,
   "by_exception": 445,
   "left_out": {
    "not in the Core sample (under 100 songs in a required decade)": [
+    "ABW",
     "AFG",
     "AGO",
     "AIA",
@@ -141,6 +142,7 @@
     "PRK",
     "PRY",
     "PSE",
+    "PYF",
     "QAT",
     "REU",
     "ROU",
@@ -196,1681 +198,1681 @@
   "lines": [
    {
     "year": 1950,
-    "value": 0.6509721897,
+    "value": 0.6466023656,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1951,
-    "value": 0.6506188777,
+    "value": 0.6475989447,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1952,
-    "value": 0.6507772769,
+    "value": 0.6487702793,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1953,
-    "value": 0.6564468759,
+    "value": 0.6554790779,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1954,
-    "value": 0.6625285512,
+    "value": 0.6609803881,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1955,
-    "value": 0.6677110327,
+    "value": 0.6672197607,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1956,
-    "value": 0.6752474386,
+    "value": 0.6742165929,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1957,
-    "value": 0.6805498874,
+    "value": 0.6786203898,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1958,
-    "value": 0.684192789,
+    "value": 0.6823192445,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1959,
-    "value": 0.6869382901,
+    "value": 0.6857451791,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1960,
-    "value": 0.6837621799,
+    "value": 0.6816856471,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1961,
-    "value": 0.6838356583,
+    "value": 0.6815684239,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1962,
-    "value": 0.6838135565,
+    "value": 0.6816859421,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1963,
-    "value": 0.6817765048,
+    "value": 0.6796676528,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1964,
-    "value": 0.6719150006,
+    "value": 0.6694244535,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1965,
-    "value": 0.6625998108,
+    "value": 0.66046471,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1966,
-    "value": 0.6456316881,
+    "value": 0.6440151515,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1967,
-    "value": 0.6297403418,
+    "value": 0.6282701552,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1968,
-    "value": 0.6091548299,
+    "value": 0.6083676452,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1969,
-    "value": 0.5877750133,
+    "value": 0.5873613154,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1970,
-    "value": 0.5696594015,
+    "value": 0.5695662771,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1971,
-    "value": 0.5597352587,
+    "value": 0.5592543156,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1972,
-    "value": 0.5484290622,
+    "value": 0.5479799261,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1973,
-    "value": 0.5452660496,
+    "value": 0.5445393058,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1974,
-    "value": 0.5440537443,
+    "value": 0.5435073745,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1975,
-    "value": 0.545540802,
+    "value": 0.5446603021,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1976,
-    "value": 0.5410197132,
+    "value": 0.5403382847,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1977,
-    "value": 0.5363673983,
+    "value": 0.5354435024,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1978,
-    "value": 0.5291353516,
+    "value": 0.5281110806,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1979,
-    "value": 0.5219483808,
+    "value": 0.5209352797,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1980,
-    "value": 0.5121310635,
+    "value": 0.5113128617,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1981,
-    "value": 0.5067288353,
+    "value": 0.5060550698,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1982,
-    "value": 0.5043351354,
+    "value": 0.5040517743,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1983,
-    "value": 0.5060083171,
+    "value": 0.5057486017,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1984,
-    "value": 0.5078238805,
+    "value": 0.5075226964,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1985,
-    "value": 0.5063843491,
+    "value": 0.5058164971,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1986,
-    "value": 0.5034345374,
+    "value": 0.5028126896,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1987,
-    "value": 0.4978459976,
+    "value": 0.4970988923,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1988,
-    "value": 0.4887585919,
+    "value": 0.4879281484,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1989,
-    "value": 0.4786590705,
+    "value": 0.4778211408,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1990,
-    "value": 0.4703561879,
+    "value": 0.4696993614,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1991,
-    "value": 0.4602134765,
+    "value": 0.4596163416,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1992,
-    "value": 0.4497233703,
+    "value": 0.4490172362,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1993,
-    "value": 0.4390182981,
+    "value": 0.4384517065,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1994,
-    "value": 0.4304451934,
+    "value": 0.4298944703,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1995,
-    "value": 0.4235374976,
+    "value": 0.4231180652,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1996,
-    "value": 0.4186452866,
+    "value": 0.4183481587,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1997,
-    "value": 0.4148290823,
+    "value": 0.4146897786,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1998,
-    "value": 0.4130135305,
+    "value": 0.4130714319,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1999,
-    "value": 0.4126474549,
+    "value": 0.4127345328,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2000,
-    "value": 0.412429108,
+    "value": 0.4124999174,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2001,
-    "value": 0.4123879819,
+    "value": 0.4124123703,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2002,
-    "value": 0.4117226555,
+    "value": 0.4119232278,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2003,
-    "value": 0.409550402,
+    "value": 0.4095932805,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2004,
-    "value": 0.4070217082,
+    "value": 0.407027298,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2005,
-    "value": 0.4043055846,
+    "value": 0.4043408408,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2006,
-    "value": 0.4012947841,
+    "value": 0.4013757389,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2007,
-    "value": 0.4009439672,
+    "value": 0.4010255258,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2008,
-    "value": 0.4004149897,
+    "value": 0.4006411576,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2009,
-    "value": 0.3970230062,
+    "value": 0.397462452,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2010,
-    "value": 0.3925438401,
+    "value": 0.3930795721,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2011,
-    "value": 0.3889039082,
+    "value": 0.389407896,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2012,
-    "value": 0.3860709477,
+    "value": 0.3865165373,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2013,
-    "value": 0.3828233204,
+    "value": 0.3832104974,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2014,
-    "value": 0.3812771603,
+    "value": 0.3814465875,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2015,
-    "value": 0.3807458756,
+    "value": 0.3807984932,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2016,
-    "value": 0.3803752435,
+    "value": 0.3803907978,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2017,
-    "value": 0.378476624,
+    "value": 0.378502288,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2018,
-    "value": 0.3773423162,
+    "value": 0.3773696401,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 2019,
-    "value": 0.3776132885,
+    "value": 0.3777122868,
     "line": "Love (T01 and T02)",
     "weight": "Song-weighted"
    },
    {
     "year": 1950,
-    "value": 0.6278665426,
+    "value": 0.616152288,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1951,
-    "value": 0.6269931959,
+    "value": 0.6203557643,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1952,
-    "value": 0.6237575455,
+    "value": 0.620311707,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1953,
-    "value": 0.6190457887,
+    "value": 0.6240629233,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1954,
-    "value": 0.6263583741,
+    "value": 0.6293873389,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1955,
-    "value": 0.6264501969,
+    "value": 0.6315140913,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1956,
-    "value": 0.635600817,
+    "value": 0.6376261172,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1957,
-    "value": 0.6511916702,
+    "value": 0.6506642401,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1958,
-    "value": 0.6639072818,
+    "value": 0.6621475886,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1959,
-    "value": 0.6742891169,
+    "value": 0.669431069,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1960,
-    "value": 0.6750947925,
+    "value": 0.6670725922,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1961,
-    "value": 0.6690163288,
+    "value": 0.6623190596,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1962,
-    "value": 0.6676617469,
+    "value": 0.6590379023,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1963,
-    "value": 0.6642589837,
+    "value": 0.6557032729,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1964,
-    "value": 0.6492666845,
+    "value": 0.6402899851,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1965,
-    "value": 0.6417926954,
+    "value": 0.6334993847,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1966,
-    "value": 0.6323186336,
+    "value": 0.6234085235,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1967,
-    "value": 0.6115240054,
+    "value": 0.6050460668,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1968,
-    "value": 0.5904576522,
+    "value": 0.5861518411,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1969,
-    "value": 0.5782743134,
+    "value": 0.57458412,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1970,
-    "value": 0.5614339003,
+    "value": 0.555797216,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1971,
-    "value": 0.5567242449,
+    "value": 0.549525153,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1972,
-    "value": 0.5493408846,
+    "value": 0.5391861243,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1973,
-    "value": 0.5450140984,
+    "value": 0.5338466866,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1974,
-    "value": 0.5350299539,
+    "value": 0.5273693045,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1975,
-    "value": 0.532583587,
+    "value": 0.527749774,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1976,
-    "value": 0.5212854952,
+    "value": 0.5181609837,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1977,
-    "value": 0.5128301502,
+    "value": 0.5117373702,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1978,
-    "value": 0.5067022187,
+    "value": 0.5050338356,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1979,
-    "value": 0.5064082437,
+    "value": 0.5035997271,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1980,
-    "value": 0.5008293977,
+    "value": 0.4981742787,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1981,
-    "value": 0.499990537,
+    "value": 0.4973505454,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1982,
-    "value": 0.5014628677,
+    "value": 0.4988903538,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1983,
-    "value": 0.5091641992,
+    "value": 0.5054909538,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1984,
-    "value": 0.5137842935,
+    "value": 0.5100711301,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1985,
-    "value": 0.513200921,
+    "value": 0.5080196692,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1986,
-    "value": 0.5140663199,
+    "value": 0.5079993615,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1987,
-    "value": 0.5155027605,
+    "value": 0.5093574924,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1988,
-    "value": 0.5097470719,
+    "value": 0.5033351733,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1989,
-    "value": 0.5029354526,
+    "value": 0.4949950059,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1990,
-    "value": 0.5046782639,
+    "value": 0.4971366054,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1991,
-    "value": 0.499937091,
+    "value": 0.4929905447,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1992,
-    "value": 0.4927302878,
+    "value": 0.4861161038,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1993,
-    "value": 0.4881890215,
+    "value": 0.4834790206,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1994,
-    "value": 0.4851246604,
+    "value": 0.4801588954,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1995,
-    "value": 0.4774450231,
+    "value": 0.4730493192,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1996,
-    "value": 0.4709690973,
+    "value": 0.4668635882,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1997,
-    "value": 0.4669390664,
+    "value": 0.4630204914,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1998,
-    "value": 0.4600805591,
+    "value": 0.4557684899,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1999,
-    "value": 0.4575175043,
+    "value": 0.4554412041,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2000,
-    "value": 0.4583415189,
+    "value": 0.4563055874,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2001,
-    "value": 0.4591247054,
+    "value": 0.4574532925,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2002,
-    "value": 0.4598119581,
+    "value": 0.4587430064,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2003,
-    "value": 0.4608531631,
+    "value": 0.4602697265,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2004,
-    "value": 0.4590975543,
+    "value": 0.4582894283,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2005,
-    "value": 0.4570192114,
+    "value": 0.4564968535,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2006,
-    "value": 0.4515119261,
+    "value": 0.4509648977,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2007,
-    "value": 0.4497962499,
+    "value": 0.449137538,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2008,
-    "value": 0.4478633793,
+    "value": 0.4472661083,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2009,
-    "value": 0.4417549429,
+    "value": 0.4415957476,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2010,
-    "value": 0.4353615821,
+    "value": 0.4354638775,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2011,
-    "value": 0.4301688123,
+    "value": 0.4301895546,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2012,
-    "value": 0.4241109445,
+    "value": 0.4239967149,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2013,
-    "value": 0.4216178905,
+    "value": 0.4215627841,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2014,
-    "value": 0.4181603084,
+    "value": 0.4176690835,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2015,
-    "value": 0.4162679124,
+    "value": 0.415528107,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2016,
-    "value": 0.42010849,
+    "value": 0.419363252,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2017,
-    "value": 0.4188511191,
+    "value": 0.4184225415,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2018,
-    "value": 0.415481258,
+    "value": 0.415038391,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 2019,
-    "value": 0.418586486,
+    "value": 0.4184842405,
     "line": "Love (T01 and T02)",
     "weight": "Equal per country"
    },
    {
     "year": 1950,
-    "value": 0.3634034654,
+    "value": 0.3638831972,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1951,
-    "value": 0.3652751331,
+    "value": 0.3646328688,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1952,
-    "value": 0.3673061354,
+    "value": 0.3666489744,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1953,
-    "value": 0.3740123782,
+    "value": 0.3733696767,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1954,
-    "value": 0.3774379436,
+    "value": 0.3754398155,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1955,
-    "value": 0.3805755068,
+    "value": 0.3781563408,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1956,
-    "value": 0.3777414701,
+    "value": 0.3754730333,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1957,
-    "value": 0.3767344588,
+    "value": 0.3744400513,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1958,
-    "value": 0.3695120172,
+    "value": 0.3670876687,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1959,
-    "value": 0.3671724862,
+    "value": 0.3651911651,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1960,
-    "value": 0.3663665121,
+    "value": 0.3649950566,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1961,
-    "value": 0.3707593905,
+    "value": 0.3702630531,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1962,
-    "value": 0.3757294847,
+    "value": 0.3752425219,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1963,
-    "value": 0.3866965369,
+    "value": 0.3865648706,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1964,
-    "value": 0.4026877185,
+    "value": 0.4027578807,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1965,
-    "value": 0.4196473689,
+    "value": 0.419623933,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1966,
-    "value": 0.4387721125,
+    "value": 0.4380232047,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1967,
-    "value": 0.4583120865,
+    "value": 0.4575788809,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1968,
-    "value": 0.4783351131,
+    "value": 0.4769046628,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1969,
-    "value": 0.4959466762,
+    "value": 0.4940476693,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1970,
-    "value": 0.512688917,
+    "value": 0.5105418713,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1971,
-    "value": 0.5257614909,
+    "value": 0.5238182624,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1972,
-    "value": 0.53642346,
+    "value": 0.5341360708,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1973,
-    "value": 0.542806799,
+    "value": 0.5405928008,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1974,
-    "value": 0.547221488,
+    "value": 0.5450484312,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1975,
-    "value": 0.549512091,
+    "value": 0.5477196737,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1976,
-    "value": 0.5538609359,
+    "value": 0.5521960553,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1977,
-    "value": 0.5590883401,
+    "value": 0.5574644262,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1978,
-    "value": 0.5628422883,
+    "value": 0.5613319964,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1979,
-    "value": 0.5669773979,
+    "value": 0.5658693871,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1980,
-    "value": 0.5728800781,
+    "value": 0.5715260845,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1981,
-    "value": 0.5771259723,
+    "value": 0.5755972763,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1982,
-    "value": 0.5802685523,
+    "value": 0.5788661927,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1983,
-    "value": 0.5845617146,
+    "value": 0.5832627333,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1984,
-    "value": 0.5894487698,
+    "value": 0.5880278565,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1985,
-    "value": 0.5933786907,
+    "value": 0.5920075844,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1986,
-    "value": 0.5980038752,
+    "value": 0.5968141301,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1987,
-    "value": 0.6028830789,
+    "value": 0.601589605,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1988,
-    "value": 0.6036764768,
+    "value": 0.6027414847,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1989,
-    "value": 0.6074340693,
+    "value": 0.6067691135,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1990,
-    "value": 0.6093156341,
+    "value": 0.60883353,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1991,
-    "value": 0.6110017715,
+    "value": 0.6104748301,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1992,
-    "value": 0.6117680124,
+    "value": 0.6116698574,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1993,
-    "value": 0.6169326136,
+    "value": 0.6167155558,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1994,
-    "value": 0.6212509352,
+    "value": 0.6208003329,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1995,
-    "value": 0.6276201436,
+    "value": 0.6268941165,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1996,
-    "value": 0.6349741033,
+    "value": 0.6342525695,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1997,
-    "value": 0.6444510391,
+    "value": 0.6434419547,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1998,
-    "value": 0.6523904452,
+    "value": 0.6511569155,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1999,
-    "value": 0.6603549338,
+    "value": 0.6592193624,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2000,
-    "value": 0.6659932642,
+    "value": 0.664940267,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2001,
-    "value": 0.6728056972,
+    "value": 0.6718249442,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2002,
-    "value": 0.6780274591,
+    "value": 0.6771607393,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2003,
-    "value": 0.6846342642,
+    "value": 0.6838853243,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2004,
-    "value": 0.6907843387,
+    "value": 0.6900807203,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2005,
-    "value": 0.6987069423,
+    "value": 0.698054413,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2006,
-    "value": 0.7048338001,
+    "value": 0.704157907,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2007,
-    "value": 0.7105322676,
+    "value": 0.7099614867,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2008,
-    "value": 0.7164528697,
+    "value": 0.7160261612,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2009,
-    "value": 0.7236870688,
+    "value": 0.7233009415,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2010,
-    "value": 0.7310176325,
+    "value": 0.7306595711,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2011,
-    "value": 0.7392237333,
+    "value": 0.7389428023,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2012,
-    "value": 0.7473089135,
+    "value": 0.7471835267,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2013,
-    "value": 0.7535868422,
+    "value": 0.7535514814,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2014,
-    "value": 0.7596358492,
+    "value": 0.7596850963,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2015,
-    "value": 0.7650587295,
+    "value": 0.765135537,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2016,
-    "value": 0.7706507651,
+    "value": 0.7708381195,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2017,
-    "value": 0.7764030826,
+    "value": 0.7764899648,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2018,
-    "value": 0.7802906731,
+    "value": 0.780309387,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 2019,
-    "value": 0.7827401786,
+    "value": 0.7827259569,
     "line": "Selfhood (T15 to T18)",
     "weight": "Song-weighted"
    },
    {
     "year": 1950,
-    "value": 0.3509757083,
+    "value": 0.3489568944,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1951,
-    "value": 0.349811937,
+    "value": 0.3455701992,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1952,
-    "value": 0.357283365,
+    "value": 0.3535981873,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1953,
-    "value": 0.363741605,
+    "value": 0.3594266271,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1954,
-    "value": 0.3681849033,
+    "value": 0.3635157503,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1955,
-    "value": 0.3794473777,
+    "value": 0.3724989812,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1956,
-    "value": 0.3822804922,
+    "value": 0.3763767215,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1957,
-    "value": 0.3794853932,
+    "value": 0.3732354724,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1958,
-    "value": 0.3702600864,
+    "value": 0.3634470242,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1959,
-    "value": 0.3689189734,
+    "value": 0.3640107852,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1960,
-    "value": 0.367988905,
+    "value": 0.3669538876,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1961,
-    "value": 0.3708752499,
+    "value": 0.3711493477,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1962,
-    "value": 0.3741173236,
+    "value": 0.3769525683,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1963,
-    "value": 0.3813009582,
+    "value": 0.3864091777,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1964,
-    "value": 0.3952125692,
+    "value": 0.4015267083,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1965,
-    "value": 0.4062059087,
+    "value": 0.4112678962,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1966,
-    "value": 0.4200662642,
+    "value": 0.4247936229,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1967,
-    "value": 0.437257985,
+    "value": 0.4400302022,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1968,
-    "value": 0.4600857523,
+    "value": 0.4601273307,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1969,
-    "value": 0.4739863537,
+    "value": 0.4740316009,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1970,
-    "value": 0.4863787478,
+    "value": 0.4883834356,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1971,
-    "value": 0.4995800646,
+    "value": 0.5030525769,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1972,
-    "value": 0.5089943501,
+    "value": 0.5132124628,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1973,
-    "value": 0.5137992652,
+    "value": 0.5191107759,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1974,
-    "value": 0.5219038104,
+    "value": 0.5256256706,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1975,
-    "value": 0.532626203,
+    "value": 0.5337638083,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1976,
-    "value": 0.5394215606,
+    "value": 0.5392833374,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1977,
-    "value": 0.5478609038,
+    "value": 0.5471285221,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1978,
-    "value": 0.5540012118,
+    "value": 0.5534101139,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1979,
-    "value": 0.5562558157,
+    "value": 0.5550848268,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1980,
-    "value": 0.5611048458,
+    "value": 0.5596787388,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1981,
-    "value": 0.5638300338,
+    "value": 0.5622224155,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1982,
-    "value": 0.5671225433,
+    "value": 0.5648619989,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1983,
-    "value": 0.5707671426,
+    "value": 0.5681642547,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1984,
-    "value": 0.5751297376,
+    "value": 0.5730490846,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1985,
-    "value": 0.5766414637,
+    "value": 0.5746895619,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1986,
-    "value": 0.5806786033,
+    "value": 0.5785011605,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1987,
-    "value": 0.5810739355,
+    "value": 0.5806078088,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1988,
-    "value": 0.5796788267,
+    "value": 0.5799047403,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1989,
-    "value": 0.5796873976,
+    "value": 0.580822166,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1990,
-    "value": 0.5787497533,
+    "value": 0.5813516642,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1991,
-    "value": 0.5784516403,
+    "value": 0.5812826027,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1992,
-    "value": 0.5765276782,
+    "value": 0.5788877849,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1993,
-    "value": 0.5778708183,
+    "value": 0.5805065541,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1994,
-    "value": 0.5823338967,
+    "value": 0.5837938394,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1995,
-    "value": 0.5893792494,
+    "value": 0.5894421521,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1996,
-    "value": 0.5935712915,
+    "value": 0.5939090696,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1997,
-    "value": 0.6024021997,
+    "value": 0.6018917262,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1998,
-    "value": 0.6081157181,
+    "value": 0.6072960858,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 1999,
-    "value": 0.61562717,
+    "value": 0.6153560692,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2000,
-    "value": 0.6190414841,
+    "value": 0.6188955791,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2001,
-    "value": 0.6295886712,
+    "value": 0.6291156428,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2002,
-    "value": 0.6367394174,
+    "value": 0.6361629085,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2003,
-    "value": 0.6461425143,
+    "value": 0.6453990889,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2004,
-    "value": 0.6526457378,
+    "value": 0.651821067,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2005,
-    "value": 0.6599297959,
+    "value": 0.6588778323,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2006,
-    "value": 0.6669096481,
+    "value": 0.6657613371,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2007,
-    "value": 0.6718698514,
+    "value": 0.6709878782,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2008,
-    "value": 0.6794398112,
+    "value": 0.6784112365,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2009,
-    "value": 0.688202307,
+    "value": 0.6871267687,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2010,
-    "value": 0.6958575063,
+    "value": 0.6947928752,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2011,
-    "value": 0.7017906664,
+    "value": 0.7008123372,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2012,
-    "value": 0.7094684965,
+    "value": 0.7085309875,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2013,
-    "value": 0.713308507,
+    "value": 0.7126070637,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2014,
-    "value": 0.7190595871,
+    "value": 0.71843281,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2015,
-    "value": 0.7250679888,
+    "value": 0.7247923001,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2016,
-    "value": 0.7319343435,
+    "value": 0.7319361201,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2017,
-    "value": 0.7396281832,
+    "value": 0.7394479308,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2018,
-    "value": 0.7458108712,
+    "value": 0.7455470065,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    },
    {
     "year": 2019,
-    "value": 0.7474235093,
+    "value": 0.7471528427,
     "line": "Selfhood (T15 to T18)",
     "weight": "Equal per country"
    }

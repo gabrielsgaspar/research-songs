@@ -1,0 +1,53 @@
+{
+  "batch_status": "completed",
+  "code_commit": "d170c6e1ce34ba15c8fb663418f3d6640dd892c0",
+  "collected": {
+    "answers": 64,
+    "bad_answer": 0,
+    "cached_input_tokens": 0,
+    "http_error": 0,
+    "input_tokens": 226606,
+    "no_answer": 0,
+    "not_completed": 0,
+    "output_tokens": 25743,
+    "reasoning_tokens": 12175,
+    "request_error": 0,
+    "requests": 64,
+    "songs_song_lyrics": 64
+  },
+  "collected_utc": "2026-12-16T00:07:21Z",
+  "decades": [
+    "1900s",
+    "1910s",
+    "1920s",
+    "1930s",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s"
+  ],
+  "iso3": "PHL",
+  "model": "gpt-5.6-luna",
+  "prepared": {
+    "eligible": 14056,
+    "in_open_run": 5000,
+    "left_for_next_run": 0,
+    "other_decade": 181,
+    "requests": 64,
+    "reused": 0,
+    "reused_copy": 0,
+    "scored": 8811,
+    "scores_folder": "lyrics/PHL/scores/20261215T103218Z/",
+    "songs": 18240,
+    "songs_folder": "lyrics/PHL/songs/20261215T050201Z/",
+    "songs_to_score": 64
+  },
+  "prompt_sha256": "c51d257f2d6be1f2117aee6e9684117ae61c693c8752517d8d4e36bcb30e4793",
+  "run_estimate_usd": 12.3394,
+  "run_id": "20261215T223343Z",
+  "run_requests": 12265,
+  "scores_folder": "lyrics/PHL/scores/20261216T000726Z/",
+  "usage_usd": 0.0381
+}

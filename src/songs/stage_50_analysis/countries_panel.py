@@ -34,6 +34,7 @@ from songs.common.years import MAX_SONG_YEAR, MIN_SONG_YEAR
 from songs.stage_10_clean import (
     crises,
     democracy,
+    family,
     fertility,
     gdp,
     labor,
@@ -66,6 +67,10 @@ SCHEMAS = {
     "labor": f"country_iso3 VARCHAR, year INTEGER, {labor.COLUMN} DOUBLE",
     "fertility": "country_iso3 VARCHAR, year INTEGER, "
     + ", ".join(f"{column} DOUBLE" for column in fertility.COLUMNS),
+    "divorce": f"country_iso3 VARCHAR, year INTEGER, {family.DIVORCE_COLUMN} DOUBLE",
+    "marriage_rate": f"country_iso3 VARCHAR, year INTEGER, {family.MARRIAGE_RATE_COLUMN} DOUBLE",
+    "world_marriage": "country_iso3 VARCHAR, year INTEGER, "
+    + ", ".join(f"{column} DOUBLE" for column in family.WORLD_MARRIAGE_COLUMNS),
     "democracy": "country_iso3 VARCHAR, year INTEGER, anrr_democracy DOUBLE",
     "songs": "country_iso3 VARCHAR, year INTEGER, num_songs BIGINT",
     "artists": "country_iso3 VARCHAR, year INTEGER, num_artists BIGINT, "
@@ -75,7 +80,19 @@ SCHEMAS = {
     "crises": "country_iso3 VARCHAR, year INTEGER, family VARCHAR, state BIGINT, onset BIGINT, "
     "event_count BIGINT, clean_event BOOLEAN",
 }
-YEARLY = ["gdp", "population", "labor", "fertility", "democracy", "songs", "artists", "populism"]
+YEARLY = [
+    "gdp",
+    "population",
+    "labor",
+    "fertility",
+    "divorce",
+    "marriage_rate",
+    "world_marriage",
+    "democracy",
+    "songs",
+    "artists",
+    "populism",
+]
 # The survey and outcome measures of the validation exercises. They come last in the
 # panel: the yearly tables, then the Hofstede table, which has one row per country.
 VALIDATION_COLUMNS = {
@@ -112,6 +129,7 @@ COUNTRY_COLUMNS = (
     "log_population",
     labor.COLUMN,
     *fertility.COLUMNS,
+    *family.COLUMNS,
     "anrr_democracy",
     "num_songs",
     "num_artists",
@@ -154,6 +172,9 @@ RAW_FILES = {
     "population": (population.CONCEPT, population.FILE_NAME),
     "labor": (labor.CONCEPT, labor.FILE_NAME),
     "fertility": (fertility.CONCEPT, ""),
+    "divorce": (family.DIVORCE_CONCEPT, family.DIVORCE_FILE_NAME),
+    "marriage_rate": (family.MARRIAGE_RATE_CONCEPT, family.MARRIAGE_RATE_FILE_NAME),
+    "world_marriage": (family.WORLD_MARRIAGE_CONCEPT, family.WORLD_MARRIAGE_FILE_NAME),
     "democracy": (democracy.CONCEPT, democracy.FILE_NAME),
     "income_groups": (world_bank_countries.INCOME_CONCEPT, world_bank_countries.INCOME_FILE_NAME),
     "regions": (world_bank_countries.REGION_CONCEPT, world_bank_countries.REGION_FILE_NAME),
@@ -323,6 +344,7 @@ def read_tables(
     }
     tables = {"registry": registry, **song}
     tables |= {name: read() for name, read in readers.items() if name not in absent}
+    tables, absent, counts = _family_tables(inputs, tables, absent, counts)
     parts = [crises.load_hyperinflation(countries)]  # the episodes are a tracked file
     if "banking" not in absent:
         parts.append(crises.load_banking(inputs["banking"], countries, lookup))
@@ -376,6 +398,34 @@ def validation_tables(
             tables[name], found = load(path)
             counts |= found
     return tables, counts
+
+
+def _family_tables(
+    inputs: dict[str, Path | None],
+    tables: dict[str, pd.DataFrame],
+    absent: list[str],
+    counts: dict[str, int],
+) -> tuple[dict[str, pd.DataFrame], list[str], dict[str, int]]:
+    """Add the divorce and marriage tables and their counts.
+
+    The UN files give M49 codes, which the population file turns into ISO3 codes, and
+    the divorce rate needs the population. With no population file, both are absent.
+    """
+    files = {name: path for name, path in inputs.items() if path and name not in absent}
+    if "marriage_rate" in files:
+        tables["marriage_rate"], found = family.load_marriage_rate(files["marriage_rate"])
+        counts = counts | found
+    if "population" not in files:
+        return tables, sorted({*absent, "divorce", "world_marriage"}), counts
+    m49 = population.load_m49_codes(files["population"])
+    if "divorce" in files:
+        divorces, found = family.load_divorces(files["divorce"], m49)
+        tables["divorce"], rates = family.divorce_rates(divorces, tables["population"])
+        counts = counts | found | rates
+    if "world_marriage" in files:
+        tables["world_marriage"], found = family.load_world_marriage(files["world_marriage"], m49)
+        counts = counts | found
+    return tables, absent, counts
 
 
 def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.DuckDBPyRelation:

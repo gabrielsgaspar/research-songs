@@ -62,12 +62,18 @@ def legend_below_figure(axes: np.ndarray, *, columns: int = 4):
 
 
 def draw(
-    estimates: pd.DataFrame, topics: tuple[str, ...], x_label: str, *, panels: str | None = None
+    estimates: pd.DataFrame,
+    topics: tuple[str, ...],
+    x_label: str,
+    *,
+    panels: str | None = None,
+    labels: Mapping[str, str] = TOPIC_LABELS,
 ) -> Figure:
     """Draw the rows of `estimates`: topics down, the series of each topic as marks with bars.
 
     `estimates` has the columns of `estimate_row`. `panels` names a column: each of its
-    values gets one panel, and the value follows `x_label` under the panel.
+    values gets one panel, and the value follows `x_label` under the panel. `labels` gives
+    the text of each row; a row that is not a topic needs its own text.
     """
     series = list(dict.fromkeys(estimates["series"]))
     if len(series) > len(ps.CATEGORICAL):
@@ -87,7 +93,7 @@ def draw(
             ax.hlines(y, part["ci90_low"], part["ci90_high"], color=color, linewidth=3.0)
             ax.plot(part["estimate"], y, "o", color=color, markersize=4, label=name)
         ax.set_xlabel(f"{x_label} {panel}".strip())
-    axes[0].set_yticks(np.arange(len(topics)), [TOPIC_LABELS[topic] for topic in topics])
+    axes[0].set_yticks(np.arange(len(topics)), [labels[topic] for topic in topics])
     axes[0].invert_yaxis()
     legend_below_figure(
         axes, columns=len(series) if sum(map(len, series)) <= LEGEND_ROW_CHARACTERS else 2
