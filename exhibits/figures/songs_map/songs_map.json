@@ -1,13 +1,13 @@
 {
  "figure": "songs_map",
- "note": "Notes: The map shows the eligible songs of each country, of all years and with no year, on a log scale. A gray country has no eligible song. Source: analysis release 20261212; country shapes from Natural Earth, Admin 0 - Countries, scale 1:110m (5.1.2). Sample: 167 countries, 1900 to 2026, 4,883,768 songs, of which 7,907 entered by exception. Left out, no shape on the map (45): ABW, AIA, AND, ATG, BHR, BMU, BRB, COM, CPV, CSK, CUW, CYM, DDR, DMA, FRO, GGY, GIB, GLP, GRD, GUF, HKG, JEY, KNA, LCA, LIE, MAC, MAF, MCO, MDV, MLT, MTQ, MUS, MYT, PYF, REU, SGP, SMR, STP, SUN, SYC, TON, VCT, VGB, VIR, YUG. The map leaves out Antarctica.",
- "source": "analysis release 20261212; country shapes from Natural Earth, Admin 0 - Countries, scale 1:110m (5.1.2)",
+ "note": "Notes: The map shows the eligible songs of each country, of all years and with no year, on a log scale. A gray country has no eligible song. Source: analysis release 20261216; country shapes from Natural Earth, Admin 0 - Countries, scale 1:110m (5.1.2). Sample: 167 countries, 1900 to 2026, 5,035,983 songs, of which 7,861 entered by exception. Left out, no shape on the map (45): ABW, AIA, AND, ATG, BHR, BMU, BRB, COM, CPV, CSK, CUW, CYM, DDR, DMA, FRO, GGY, GIB, GLP, GRD, GUF, HKG, JEY, KNA, LCA, LIE, MAC, MAF, MCO, MDV, MLT, MTQ, MUS, MYT, PYF, REU, SGP, SMR, STP, SUN, SYC, TON, VCT, VGB, VIR, YUG. The map leaves out Antarctica.",
+ "source": "analysis release 20261216; country shapes from Natural Earth, Admin 0 - Countries, scale 1:110m (5.1.2)",
  "sample": {
   "countries": 167,
   "first_year": 1900,
   "last_year": 2026,
-  "songs": 4883768,
-  "by_exception": 7907,
+  "songs": 5035983,
+  "by_exception": 7861,
   "left_out": {
    "no shape on the map": [
     "ABW",
@@ -67,35 +67,35 @@
    },
    {
     "country_iso3": "AGO",
-    "songs": 1314
+    "songs": 1700
    },
    {
     "country_iso3": "ALB",
-    "songs": 699
+    "songs": 862
    },
    {
     "country_iso3": "ARE",
-    "songs": 2146
+    "songs": 2315
    },
    {
     "country_iso3": "ARG",
-    "songs": 74931
+    "songs": 76413
    },
    {
     "country_iso3": "ARM",
-    "songs": 406
+    "songs": 477
    },
    {
     "country_iso3": "AUS",
-    "songs": 87062
+    "songs": 87868
    },
    {
     "country_iso3": "AUT",
-    "songs": 22569
+    "songs": 23154
    },
    {
     "country_iso3": "AZE",
-    "songs": 1223
+    "songs": 1568
    },
    {
     "country_iso3": "BDI",
@@ -103,7 +103,7 @@
    },
    {
     "country_iso3": "BEL",
-    "songs": 37181
+    "songs": 37606
    },
    {
     "country_iso3": "BEN",
@@ -111,27 +111,27 @@
    },
    {
     "country_iso3": "BFA",
-    "songs": 79
+    "songs": 78
    },
    {
     "country_iso3": "BGD",
-    "songs": 566
+    "songs": 588
    },
    {
     "country_iso3": "BGR",
-    "songs": 18921
+    "songs": 19719
    },
    {
     "country_iso3": "BHS",
-    "songs": 250
+    "songs": 253
    },
    {
     "country_iso3": "BIH",
-    "songs": 11750
+    "songs": 12416
    },
    {
     "country_iso3": "BLR",
-    "songs": 2786
+    "songs": 3112
    },
    {
     "country_iso3": "BLZ",
@@ -139,11 +139,11 @@
    },
    {
     "country_iso3": "BOL",
-    "songs": 1877
+    "songs": 2021
    },
    {
     "country_iso3": "BRA",
-    "songs": 232361
+    "songs": 238544
    },
    {
     "country_iso3": "BTN",
@@ -151,7 +151,7 @@
    },
    {
     "country_iso3": "BWA",
-    "songs": 36
+    "songs": 95
    },
    {
     "country_iso3": "CAF",
@@ -159,83 +159,83 @@
    },
    {
     "country_iso3": "CAN",
-    "songs": 149397
+    "songs": 150813
    },
    {
     "country_iso3": "CHE",
-    "songs": 19492
+    "songs": 20285
    },
    {
     "country_iso3": "CHL",
-    "songs": 21407
+    "songs": 21599
    },
    {
     "country_iso3": "CHN",
-    "songs": 28128
+    "songs": 25618
    },
    {
     "country_iso3": "CIV",
-    "songs": 2536
+    "songs": 2583
    },
    {
     "country_iso3": "CMR",
-    "songs": 1623
+    "songs": 1784
    },
    {
     "country_iso3": "COD",
-    "songs": 3581
+    "songs": 3717
    },
    {
     "country_iso3": "COG",
-    "songs": 356
+    "songs": 392
    },
    {
     "country_iso3": "COL",
-    "songs": 27748
+    "songs": 28772
    },
    {
     "country_iso3": "CRI",
-    "songs": 1184
+    "songs": 1807
    },
    {
     "country_iso3": "CUB",
-    "songs": 9685
+    "songs": 10796
    },
    {
     "country_iso3": "CYP",
-    "songs": 612
+    "songs": 1284
    },
    {
     "country_iso3": "CZE",
-    "songs": 45044
+    "songs": 45875
    },
    {
     "country_iso3": "DEU",
-    "songs": 226125
+    "songs": 228669
    },
    {
     "country_iso3": "DNK",
-    "songs": 30038
+    "songs": 30663
    },
    {
     "country_iso3": "DOM",
-    "songs": 7036
+    "songs": 7613
    },
    {
     "country_iso3": "DZA",
-    "songs": 2916
+    "songs": 3584
    },
    {
     "country_iso3": "ECU",
-    "songs": 3765
+    "songs": 4100
    },
    {
     "country_iso3": "EGY",
-    "songs": 13402
+    "songs": 14656
    },
    {
     "country_iso3": "ERI",
-    "songs": 27
+    "songs": 91
    },
    {
     "country_iso3": "ESH",
@@ -243,19 +243,19 @@
    },
    {
     "country_iso3": "ESP",
-    "songs": 134824
+    "songs": 136779
    },
    {
     "country_iso3": "EST",
-    "songs": 2510
+    "songs": 3184
    },
    {
     "country_iso3": "ETH",
-    "songs": 772
+    "songs": 910
    },
    {
     "country_iso3": "FIN",
-    "songs": 52922
+    "songs": 53283
    },
    {
     "country_iso3": "FJI",
@@ -263,23 +263,23 @@
    },
    {
     "country_iso3": "FRA",
-    "songs": 198421
+    "songs": 200302
    },
    {
     "country_iso3": "GAB",
-    "songs": 269
+    "songs": 268
    },
    {
     "country_iso3": "GBR",
-    "songs": 386905
+    "songs": 391505
    },
    {
     "country_iso3": "GEO",
-    "songs": 307
+    "songs": 477
    },
    {
     "country_iso3": "GHA",
-    "songs": 3972
+    "songs": 4243
    },
    {
     "country_iso3": "GIN",
@@ -287,7 +287,7 @@
    },
    {
     "country_iso3": "GMB",
-    "songs": 18
+    "songs": 21
    },
    {
     "country_iso3": "GNB",
@@ -299,155 +299,155 @@
    },
    {
     "country_iso3": "GRC",
-    "songs": 112903
+    "songs": 114285
    },
    {
     "country_iso3": "GRL",
-    "songs": 47
+    "songs": 184
    },
    {
     "country_iso3": "GTM",
-    "songs": 1303
+    "songs": 1583
    },
    {
     "country_iso3": "GUY",
-    "songs": 43
+    "songs": 45
    },
    {
     "country_iso3": "HND",
-    "songs": 263
+    "songs": 307
    },
    {
     "country_iso3": "HRV",
-    "songs": 24133
+    "songs": 24547
    },
    {
     "country_iso3": "HTI",
-    "songs": 1677
+    "songs": 1779
    },
    {
     "country_iso3": "HUN",
-    "songs": 15142
+    "songs": 20654
    },
    {
     "country_iso3": "IDN",
-    "songs": 24294
+    "songs": 24498
    },
    {
     "country_iso3": "IND",
-    "songs": 58667
+    "songs": 59690
    },
    {
     "country_iso3": "IRL",
-    "songs": 21081
+    "songs": 21566
    },
    {
     "country_iso3": "IRN",
-    "songs": 11467
+    "songs": 12546
    },
    {
     "country_iso3": "IRQ",
-    "songs": 3346
+    "songs": 3379
    },
    {
     "country_iso3": "ISL",
-    "songs": 5192
+    "songs": 6774
    },
    {
     "country_iso3": "ISR",
-    "songs": 20822
+    "songs": 30698
    },
    {
     "country_iso3": "ITA",
-    "songs": 145948
+    "songs": 147136
    },
    {
     "country_iso3": "JAM",
-    "songs": 30385
+    "songs": 31707
    },
    {
     "country_iso3": "JOR",
-    "songs": 688
+    "songs": 802
    },
    {
     "country_iso3": "JPN",
-    "songs": 177874
+    "songs": 189962
    },
    {
     "country_iso3": "KAZ",
-    "songs": 1565
+    "songs": 1812
    },
    {
     "country_iso3": "KEN",
-    "songs": 5091
+    "songs": 5388
    },
    {
     "country_iso3": "KGZ",
-    "songs": 191
+    "songs": 197
    },
    {
     "country_iso3": "KHM",
-    "songs": 100
+    "songs": 138
    },
    {
     "country_iso3": "KOR",
-    "songs": 56675
+    "songs": 58607
    },
    {
     "country_iso3": "KWT",
-    "songs": 2004
+    "songs": 2046
    },
    {
     "country_iso3": "LBN",
-    "songs": 9951
+    "songs": 10933
    },
    {
     "country_iso3": "LBR",
-    "songs": 65
+    "songs": 70
    },
    {
     "country_iso3": "LBY",
-    "songs": 165
+    "songs": 177
    },
    {
     "country_iso3": "LKA",
-    "songs": 328
+    "songs": 528
    },
    {
     "country_iso3": "LSO",
-    "songs": 24
+    "songs": 38
    },
    {
     "country_iso3": "LTU",
-    "songs": 5785
+    "songs": 5902
    },
    {
     "country_iso3": "LUX",
-    "songs": 635
+    "songs": 636
    },
    {
     "country_iso3": "LVA",
-    "songs": 5358
+    "songs": 5646
    },
    {
     "country_iso3": "MAR",
-    "songs": 4155
+    "songs": 4523
    },
    {
     "country_iso3": "MDA",
-    "songs": 694
+    "songs": 853
    },
    {
     "country_iso3": "MDG",
-    "songs": 1482
+    "songs": 1509
    },
    {
     "country_iso3": "MEX",
-    "songs": 78542
+    "songs": 84081
    },
    {
     "country_iso3": "MKD",
-    "songs": 1861
+    "songs": 2033
    },
    {
     "country_iso3": "MLI",
@@ -455,19 +455,19 @@
    },
    {
     "country_iso3": "MMR",
-    "songs": 90
+    "songs": 121
    },
    {
     "country_iso3": "MNE",
-    "songs": 1064
+    "songs": 1295
    },
    {
     "country_iso3": "MNG",
-    "songs": 62
+    "songs": 126
    },
    {
     "country_iso3": "MOZ",
-    "songs": 162
+    "songs": 213
    },
    {
     "country_iso3": "MRT",
@@ -479,7 +479,7 @@
    },
    {
     "country_iso3": "MYS",
-    "songs": 8624
+    "songs": 10116
    },
    {
     "country_iso3": "NAM",
@@ -491,31 +491,31 @@
    },
    {
     "country_iso3": "NER",
-    "songs": 100
+    "songs": 101
    },
    {
     "country_iso3": "NGA",
-    "songs": 14225
+    "songs": 15444
    },
    {
     "country_iso3": "NIC",
-    "songs": 523
+    "songs": 540
    },
    {
     "country_iso3": "NLD",
-    "songs": 71870
+    "songs": 72835
    },
    {
     "country_iso3": "NOR",
-    "songs": 38225
+    "songs": 38835
    },
    {
     "country_iso3": "NPL",
-    "songs": 153
+    "songs": 210
    },
    {
     "country_iso3": "NZL",
-    "songs": 11772
+    "songs": 12728
    },
    {
     "country_iso3": "OMN",
@@ -523,19 +523,19 @@
    },
    {
     "country_iso3": "PAK",
-    "songs": 2571
+    "songs": 2868
    },
    {
     "country_iso3": "PAN",
-    "songs": 2237
+    "songs": 2633
    },
    {
     "country_iso3": "PER",
-    "songs": 11732
+    "songs": 12662
    },
    {
     "country_iso3": "PHL",
-    "songs": 8895
+    "songs": 14056
    },
    {
     "country_iso3": "PNG",
@@ -543,11 +543,11 @@
    },
    {
     "country_iso3": "POL",
-    "songs": 60118
+    "songs": 61541
    },
    {
     "country_iso3": "PRI",
-    "songs": 16403
+    "songs": 23784
    },
    {
     "country_iso3": "PRK",
@@ -555,51 +555,51 @@
    },
    {
     "country_iso3": "PRT",
-    "songs": 27836
+    "songs": 28297
    },
    {
     "country_iso3": "PRY",
-    "songs": 611
+    "songs": 637
    },
    {
     "country_iso3": "PSE",
-    "songs": 1096
+    "songs": 1308
    },
    {
     "country_iso3": "QAT",
-    "songs": 454
+    "songs": 456
    },
    {
     "country_iso3": "ROU",
-    "songs": 17374
+    "songs": 18672
    },
    {
     "country_iso3": "RUS",
-    "songs": 68870
+    "songs": 71521
    },
    {
     "country_iso3": "RWA",
-    "songs": 1998
+    "songs": 2018
    },
    {
     "country_iso3": "SAU",
-    "songs": 4605
+    "songs": 4979
    },
    {
     "country_iso3": "SDN",
-    "songs": 1213
+    "songs": 1256
    },
    {
     "country_iso3": "SEN",
-    "songs": 1210
+    "songs": 1248
    },
    {
     "country_iso3": "SLE",
-    "songs": 11
+    "songs": 36
    },
    {
     "country_iso3": "SLV",
-    "songs": 447
+    "songs": 469
    },
    {
     "country_iso3": "SOM",
@@ -607,7 +607,7 @@
    },
    {
     "country_iso3": "SRB",
-    "songs": 39746
+    "songs": 40741
    },
    {
     "country_iso3": "SSD",
@@ -615,19 +615,19 @@
    },
    {
     "country_iso3": "SUR",
-    "songs": 114
+    "songs": 118
    },
    {
     "country_iso3": "SVK",
-    "songs": 11842
+    "songs": 13433
    },
    {
     "country_iso3": "SVN",
-    "songs": 7150
+    "songs": 7970
    },
    {
     "country_iso3": "SWE",
-    "songs": 97643
+    "songs": 98302
    },
    {
     "country_iso3": "SWZ",
@@ -635,7 +635,7 @@
    },
    {
     "country_iso3": "SYR",
-    "songs": 2941
+    "songs": 3354
    },
    {
     "country_iso3": "TCD",
@@ -647,7 +647,7 @@
    },
    {
     "country_iso3": "THA",
-    "songs": 8361
+    "songs": 9141
    },
    {
     "country_iso3": "TJK",
@@ -663,71 +663,71 @@
    },
    {
     "country_iso3": "TTO",
-    "songs": 1781
+    "songs": 2002
    },
    {
     "country_iso3": "TUN",
-    "songs": 1237
+    "songs": 1281
    },
    {
     "country_iso3": "TUR",
-    "songs": 34361
+    "songs": 42451
    },
    {
     "country_iso3": "TWN",
-    "songs": 58740
+    "songs": 59193
    },
    {
     "country_iso3": "TZA",
-    "songs": 3497
+    "songs": 3539
    },
    {
     "country_iso3": "UGA",
-    "songs": 950
+    "songs": 985
    },
    {
     "country_iso3": "UKR",
-    "songs": 19264
+    "songs": 21484
    },
    {
     "country_iso3": "URY",
-    "songs": 6814
+    "songs": 7403
    },
    {
     "country_iso3": "USA",
-    "songs": 1471471
+    "songs": 1496588
    },
    {
     "country_iso3": "UZB",
-    "songs": 177
+    "songs": 232
    },
    {
     "country_iso3": "VEN",
-    "songs": 10722
+    "songs": 11712
    },
    {
     "country_iso3": "VNM",
-    "songs": 8898
+    "songs": 9190
    },
    {
     "country_iso3": "XKX",
-    "songs": 480
+    "songs": 536
    },
    {
     "country_iso3": "YEM",
-    "songs": 681
+    "songs": 690
    },
    {
     "country_iso3": "ZAF",
-    "songs": 15976
+    "songs": 17638
    },
    {
     "country_iso3": "ZMB",
-    "songs": 340
+    "songs": 344
    },
    {
     "country_iso3": "ZWE",
-    "songs": 1564
+    "songs": 1588
    }
   ]
  }

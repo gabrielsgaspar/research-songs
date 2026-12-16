@@ -1,15 +1,16 @@
 {
  "figure": "love_and_selfhood_year_effects_high_income_without_usa",
- "note": "Notes: Each line is the year effect of one measure. A measure is the mean of the scores (0 to 100) of its topics over the scored songs of a country-year. The effects are from a least-squares model of the country-year means with country and year fixed effects, relative to 1965. The band is the 95% interval. The unit is one standard deviation of the country-year means of 1960 to 1969. The figure uses 2,408 country-years with 25 scored songs or more. Source: analysis release 20261212; World Bank country classification by income (fiscal year 2027). Sample: 54 countries, 1950 to 2019, 2,056,212 songs, of which 645 entered by exception. Left out, no country-year with 25 scored songs or more: 79 countries; the data file of the figure names them. Left out, no World Bank income group (2): SUN, YUG. Left out, not a high-income country: 70 countries; the data file of the figure names them. Left out, USA is left out by design (1): USA. The standard errors have one cluster for each country. The intervals use a t distribution with 53 degrees of freedom.",
- "source": "analysis release 20261212; World Bank country classification by income (fiscal year 2027)",
+ "note": "Notes: Each line is the year effect of one measure. A measure is the mean of the scores (0 to 100) of its topics over the scored songs of a country-year. The effects are from a least-squares model of the country-year means with country and year fixed effects, relative to 1965. The band is the 95% interval. The unit is one standard deviation of the country-year means of 1960 to 1969. The figure uses 2,477 country-years with 25 scored songs or more. Source: analysis release 20261216; World Bank country classification by income (fiscal year 2027). Sample: 55 countries, 1950 to 2019, 2,123,713 songs, of which 646 entered by exception. Left out, no country-year with 25 scored songs or more: 75 countries; the data file of the figure names them. Left out, no World Bank income group (2): SUN, YUG. Left out, not a high-income country: 74 countries; the data file of the figure names them. Left out, USA is left out by design (1): USA. The standard errors have one cluster for each country. The intervals use a t distribution with 54 degrees of freedom.",
+ "source": "analysis release 20261216; World Bank country classification by income (fiscal year 2027)",
  "sample": {
-  "countries": 54,
+  "countries": 55,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 2056212,
-  "by_exception": 645,
+  "songs": 2123713,
+  "by_exception": 646,
   "left_out": {
    "no country-year with 25 scored songs or more": [
+    "ABW",
     "AFG",
     "AIA",
     "AND",
@@ -38,11 +39,9 @@
     "GNB",
     "GNQ",
     "GRD",
-    "GRL",
     "GUY",
     "HND",
     "JEY",
-    "JOR",
     "KGZ",
     "KHM",
     "KNA",
@@ -50,13 +49,11 @@
     "LBY",
     "LCA",
     "LIE",
-    "LKA",
     "LSO",
     "MCO",
     "MDV",
     "MMR",
     "MNG",
-    "MOZ",
     "MRT",
     "MTQ",
     "MUS",
@@ -83,7 +80,6 @@
     "TKM",
     "TLS",
     "TON",
-    "UZB",
     "VCT",
     "VGB",
     "VIR",
@@ -130,9 +126,11 @@
     "IRN",
     "IRQ",
     "JAM",
+    "JOR",
     "KAZ",
     "KEN",
     "LBN",
+    "LKA",
     "MAR",
     "MDA",
     "MDG",
@@ -140,6 +138,7 @@
     "MKD",
     "MLI",
     "MNE",
+    "MOZ",
     "MYS",
     "NGA",
     "NIC",
@@ -160,6 +159,7 @@
     "TZA",
     "UGA",
     "UKR",
+    "UZB",
     "VEN",
     "VNM",
     "XKX",
@@ -178,7 +178,7 @@
    1960,
    1969
   ],
-  "country_years": 2408,
+  "country_years": 2477,
   "measures": {
    "Romantic love, desire & conflict": {
     "topics": [
@@ -189,144 +189,144 @@
      "T05",
      "T06"
     ],
-    "base_sd": 3.681004875186576,
-    "n": 2408,
-    "clusters": 54,
+    "base_sd": 3.76404024901197,
+    "n": 2477,
+    "clusters": 55,
     "effects": [
      {
       "year": 1950,
-      "estimate": -0.5030309834,
-      "standard_error": 0.230788232,
-      "ci90_low": -0.8893973104,
-      "ci90_high": -0.1166646563,
-      "ci95_low": -0.9659335565,
-      "ci95_high": -0.0401284103
+      "estimate": -0.5547818452,
+      "standard_error": 0.1864641986,
+      "ci90_low": -0.8668417849,
+      "ci90_high": -0.2427219055,
+      "ci95_low": -0.9286200555,
+      "ci95_high": -0.1809436348
      },
      {
       "year": 1951,
-      "estimate": -0.5722186802,
-      "standard_error": 0.3297176819,
-      "ci90_low": -1.1242044058,
-      "ci90_high": -0.0202329547,
-      "ci95_low": -1.2335486015,
-      "ci95_high": 0.0891112411
+      "estimate": -0.5687920597,
+      "standard_error": 0.2829932062,
+      "ci90_low": -1.0423995592,
+      "ci90_high": -0.0951845603,
+      "ci95_low": -1.1361592784,
+      "ci95_high": -0.0014248411
      },
      {
       "year": 1952,
-      "estimate": -0.1444728092,
-      "standard_error": 0.3844525052,
-      "ci90_low": -0.7880909914,
-      "ci90_high": 0.4991453729,
-      "ci95_low": -0.9155868835,
-      "ci95_high": 0.626641265
+      "estimate": -0.2452100871,
+      "standard_error": 0.339180388,
+      "ci90_low": -0.8128504824,
+      "ci90_high": 0.3224303083,
+      "ci95_low": -0.9252258229,
+      "ci95_high": 0.4348056488
      },
      {
       "year": 1953,
-      "estimate": -0.6170872999,
-      "standard_error": 0.2648902684,
-      "ci90_low": -1.0605443997,
-      "ci90_high": -0.1736302,
-      "ci95_low": -1.1483898959,
-      "ci95_high": -0.0857847039
+      "estimate": -0.5877363773,
+      "standard_error": 0.2658169214,
+      "ci90_low": -1.0325982493,
+      "ci90_high": -0.1428745054,
+      "ci95_low": -1.1206672183,
+      "ci95_high": -0.0548055364
      },
      {
       "year": 1954,
-      "estimate": -0.730549323,
-      "standard_error": 0.3798562862,
-      "ci90_low": -1.3664729003,
-      "ci90_high": -0.0946257458,
-      "ci95_low": -1.4924445494,
-      "ci95_high": 0.0313459033
+      "estimate": -0.7135978997,
+      "standard_error": 0.3639974712,
+      "ci90_low": -1.3227712947,
+      "ci90_high": -0.1044245048,
+      "ci95_low": -1.4433688918,
+      "ci95_high": 0.0161730923
      },
      {
       "year": 1955,
-      "estimate": 0.1512542201,
-      "standard_error": 0.2563870064,
-      "ci90_low": -0.2779674308,
-      "ci90_high": 0.580475871,
-      "ci95_low": -0.3629929922,
-      "ci95_high": 0.6655014325
+      "estimate": 0.0541569116,
+      "standard_error": 0.2348209143,
+      "ci90_low": -0.3388311306,
+      "ci90_high": 0.4471449539,
+      "ci95_low": -0.4166306766,
+      "ci95_high": 0.5249444999
      },
      {
       "year": 1956,
-      "estimate": -0.2719489387,
-      "standard_error": 0.3099984034,
-      "ci90_low": -0.7909223,
-      "ci90_high": 0.2470244226,
-      "ci95_low": -0.8937269962,
-      "ci95_high": 0.3498291187
+      "estimate": -0.3214271399,
+      "standard_error": 0.2964838052,
+      "ci90_low": -0.8176120325,
+      "ci90_high": 0.1747577526,
+      "ci95_low": -0.9158413811,
+      "ci95_high": 0.2729871012
      },
      {
       "year": 1957,
-      "estimate": -0.0948164166,
-      "standard_error": 0.2886615147,
-      "ci90_low": -0.578069346,
-      "ci90_high": 0.3884365128,
-      "ci95_low": -0.6737980949,
-      "ci95_high": 0.4841652616
+      "estimate": -0.2376331813,
+      "standard_error": 0.2691711114,
+      "ci90_low": -0.688108508,
+      "ci90_high": 0.2128421454,
+      "ci95_low": -0.7772887684,
+      "ci95_high": 0.3020224058
      },
      {
       "year": 1958,
-      "estimate": 0.0055501476,
-      "standard_error": 0.284916814,
-      "ci90_low": -0.4714337175,
-      "ci90_high": 0.4825340128,
-      "ci95_low": -0.5659206122,
-      "ci95_high": 0.5770209075
+      "estimate": -0.4761328342,
+      "standard_error": 0.3212152177,
+      "ci90_low": -1.013707351,
+      "ci90_high": 0.0614416825,
+      "ci95_low": -1.1201305723,
+      "ci95_high": 0.1678649038
      },
      {
       "year": 1959,
-      "estimate": -0.2073883655,
-      "standard_error": 0.2431316807,
-      "ci90_low": -0.6144190605,
-      "ci90_high": 0.1996423294,
-      "ci95_low": -0.6950487614,
-      "ci95_high": 0.2802720303
+      "estimate": -0.267798366,
+      "standard_error": 0.2155459943,
+      "ci90_low": -0.6285285784,
+      "ci90_high": 0.0929318463,
+      "ci95_low": -0.6999420663,
+      "ci95_high": 0.1643453342
      },
      {
       "year": 1960,
-      "estimate": -0.262506822,
-      "standard_error": 0.2864690489,
-      "ci90_low": -0.7420893088,
-      "ci90_high": 0.2170756648,
-      "ci95_low": -0.8370909708,
-      "ci95_high": 0.3120773268
+      "estimate": -0.3076011473,
+      "standard_error": 0.2463450238,
+      "ci90_low": -0.7198755347,
+      "ci90_high": 0.1046732402,
+      "ci95_low": -0.801493184,
+      "ci95_high": 0.1862908895
      },
      {
       "year": 1961,
-      "estimate": 0.1769626611,
-      "standard_error": 0.2862316585,
-      "ci90_low": -0.3022224065,
-      "ci90_high": 0.6561477287,
-      "ci95_low": -0.3971453427,
-      "ci95_high": 0.7510706649
+      "estimate": 0.1210074669,
+      "standard_error": 0.2665505416,
+      "ci90_low": -0.3250821662,
+      "ci90_high": 0.5670971,
+      "ci95_low": -0.4133941941,
+      "ci95_high": 0.655409128
      },
      {
       "year": 1962,
-      "estimate": 0.1883861246,
-      "standard_error": 0.2343656547,
-      "ci90_low": -0.2039692238,
-      "ci90_high": 0.5807414731,
-      "ci95_low": -0.2816918496,
-      "ci95_high": 0.6584640989
+      "estimate": -0.1499559724,
+      "standard_error": 0.1933154063,
+      "ci90_low": -0.4734818528,
+      "ci90_high": 0.173569908,
+      "ci95_low": -0.5375300271,
+      "ci95_high": 0.2376180823
      },
      {
       "year": 1963,
-      "estimate": -0.179540743,
-      "standard_error": 0.1934319591,
-      "ci90_low": -0.5033683269,
-      "ci90_high": 0.144286841,
-      "ci95_low": -0.5675161211,
-      "ci95_high": 0.2084346352
+      "estimate": -0.215456965,
+      "standard_error": 0.1762818481,
+      "ci90_low": -0.5104760802,
+      "ci90_high": 0.0795621501,
+      "ci95_low": -0.5688807917,
+      "ci95_high": 0.1379668616
      },
      {
       "year": 1964,
-      "estimate": -0.1349896201,
-      "standard_error": 0.2012040659,
-      "ci90_low": -0.4718286143,
-      "ci90_high": 0.201849374,
-      "ci95_low": -0.5385538704,
-      "ci95_high": 0.2685746301
+      "estimate": -0.18093417,
+      "standard_error": 0.1712270888,
+      "ci90_low": -0.4674938173,
+      "ci90_high": 0.1056254773,
+      "ci95_low": -0.5242238144,
+      "ci95_high": 0.1623554744
      },
      {
       "year": 1965,
@@ -339,489 +339,489 @@
      },
      {
       "year": 1966,
-      "estimate": -0.0909999208,
-      "standard_error": 0.1683601085,
-      "ci90_low": -0.3728543124,
-      "ci90_high": 0.1908544709,
-      "ci95_low": -0.4286875348,
-      "ci95_high": 0.2466876933
+      "estimate": -0.1063753203,
+      "standard_error": 0.1598827716,
+      "ci90_low": -0.3739495164,
+      "ci90_high": 0.1611988759,
+      "ci95_low": -0.426920978,
+      "ci95_high": 0.2141703375
      },
      {
       "year": 1967,
-      "estimate": -0.2925342429,
-      "standard_error": 0.1903537176,
-      "ci90_low": -0.6112084927,
-      "ci90_high": 0.026140007,
-      "ci95_low": -0.6743354504,
-      "ci95_high": 0.0892669647
+      "estimate": -0.3765767814,
+      "standard_error": 0.1580427823,
+      "ci90_low": -0.641071636,
+      "ci90_high": -0.1120819268,
+      "ci95_low": -0.6934334827,
+      "ci95_high": -0.0597200801
      },
      {
       "year": 1968,
-      "estimate": -0.4411034789,
-      "standard_error": 0.2107269242,
-      "ci90_low": -0.7938848447,
-      "ci90_high": -0.0883221131,
-      "ci95_low": -0.863768164,
-      "ci95_high": -0.0184387938
+      "estimate": -0.427718285,
+      "standard_error": 0.1957941835,
+      "ci90_low": -0.75539256,
+      "ci90_high": -0.1000440099,
+      "ci95_low": -0.8202619889,
+      "ci95_high": -0.0351745811
      },
      {
       "year": 1969,
-      "estimate": -0.6466008109,
-      "standard_error": 0.1900463288,
-      "ci90_low": -0.9647604561,
-      "ci90_high": -0.3284411657,
-      "ci95_low": -1.0277854746,
-      "ci95_high": -0.2654161473
+      "estimate": -0.6975291403,
+      "standard_error": 0.1738983146,
+      "ci90_low": -0.9885592574,
+      "ci90_high": -0.4064990231,
+      "ci95_low": -1.04617427,
+      "ci95_high": -0.3488840105
      },
      {
       "year": 1970,
-      "estimate": -0.7068744253,
-      "standard_error": 0.2010101914,
-      "ci90_low": -1.0433888509,
-      "ci90_high": -0.3703599997,
-      "ci95_low": -1.1100498124,
-      "ci95_high": -0.3036990382
+      "estimate": -0.7066944149,
+      "standard_error": 0.1857367079,
+      "ci90_low": -1.0175368517,
+      "ci90_high": -0.3958519781,
+      "ci95_low": -1.0790740943,
+      "ci95_high": -0.3343147355
      },
      {
       "year": 1971,
-      "estimate": -0.6622305203,
-      "standard_error": 0.2340279956,
-      "ci90_low": -1.0540205882,
-      "ci90_high": -0.2704404525,
-      "ci95_low": -1.1316312362,
-      "ci95_high": -0.1928298044
+      "estimate": -0.7507739603,
+      "standard_error": 0.2022662251,
+      "ci90_low": -1.089279617,
+      "ci90_high": -0.4122683036,
+      "ci95_low": -1.1562933263,
+      "ci95_high": -0.3452545943
      },
      {
       "year": 1972,
-      "estimate": -0.9289956615,
-      "standard_error": 0.2265137658,
-      "ci90_low": -1.3082060352,
-      "ci90_high": -0.5497852879,
-      "ci95_low": -1.383324741,
-      "ci95_high": -0.4746665821
+      "estimate": -0.955391486,
+      "standard_error": 0.2082686883,
+      "ci90_low": -1.3039426546,
+      "ci90_high": -0.6068403175,
+      "ci95_low": -1.3729450663,
+      "ci95_high": -0.5378379058
      },
      {
       "year": 1973,
-      "estimate": -0.7217763539,
-      "standard_error": 0.1935168889,
-      "ci90_low": -1.0457461201,
-      "ci90_high": -0.3978065877,
-      "ci95_low": -1.1099220795,
-      "ci95_high": -0.3336306283
+      "estimate": -0.7937742803,
+      "standard_error": 0.1767594655,
+      "ci90_low": -1.0895927192,
+      "ci90_high": -0.4979558413,
+      "ci95_low": -1.1481556722,
+      "ci95_high": -0.4393928883
      },
      {
       "year": 1974,
-      "estimate": -1.0288048591,
-      "standard_error": 0.173172469,
-      "ci90_low": -1.3187157016,
-      "ci90_high": -0.7388940165,
-      "ci95_low": -1.376144846,
-      "ci95_high": -0.6814648721
+      "estimate": -1.0258042838,
+      "standard_error": 0.1665726095,
+      "ci90_low": -1.304574358,
+      "ci90_high": -0.7470342097,
+      "ci95_low": -1.3597622591,
+      "ci95_high": -0.6918463085
      },
      {
       "year": 1975,
-      "estimate": -1.0194665398,
-      "standard_error": 0.1989035706,
-      "ci90_low": -1.3524542373,
-      "ci90_high": -0.6864788422,
-      "ci95_low": -1.4184165808,
-      "ci95_high": -0.6205164988
+      "estimate": -1.0678792708,
+      "standard_error": 0.1755835134,
+      "ci90_low": -1.3617296774,
+      "ci90_high": -0.7740288641,
+      "ci95_low": -1.4199030206,
+      "ci95_high": -0.7158555209
      },
      {
       "year": 1976,
-      "estimate": -0.9318646306,
-      "standard_error": 0.1838018257,
-      "ci90_low": -1.2395702518,
-      "ci90_high": -0.6241590094,
-      "ci95_low": -1.3005244072,
-      "ci95_high": -0.563204854
+      "estimate": -0.8788936801,
+      "standard_error": 0.1793336179,
+      "ci90_low": -1.1790201302,
+      "ci90_high": -0.5787672301,
+      "ci95_low": -1.2384359369,
+      "ci95_high": -0.5193514233
      },
      {
       "year": 1977,
-      "estimate": -0.9036985252,
-      "standard_error": 0.1942172736,
-      "ci90_low": -1.2288408169,
-      "ci90_high": -0.5785562336,
-      "ci95_low": -1.2932490447,
-      "ci95_high": -0.5141480057
+      "estimate": -0.9020396746,
+      "standard_error": 0.1747444234,
+      "ci90_low": -1.1944858097,
+      "ci90_high": -0.6095935395,
+      "ci95_low": -1.2523811503,
+      "ci95_high": -0.551698199
      },
      {
       "year": 1978,
-      "estimate": -1.0754515781,
-      "standard_error": 0.1848690672,
-      "ci90_low": -1.3849438857,
-      "ci90_high": -0.7659592705,
-      "ci95_low": -1.4462519701,
-      "ci95_high": -0.7046511861
+      "estimate": -1.0577257136,
+      "standard_error": 0.1709998792,
+      "ci90_low": -1.3439051109,
+      "ci90_high": -0.7715463162,
+      "ci95_low": -1.4005598301,
+      "ci95_high": -0.714891597
      },
      {
       "year": 1979,
-      "estimate": -1.1871060939,
-      "standard_error": 0.1992275643,
-      "ci90_low": -1.5206361946,
-      "ci90_high": -0.8535759932,
-      "ci95_low": -1.586705984,
-      "ci95_high": -0.7875062038
+      "estimate": -1.2113733545,
+      "standard_error": 0.1915786159,
+      "ci90_low": -1.5319926035,
+      "ci90_high": -0.8907541055,
+      "ci95_low": -1.5954653542,
+      "ci95_high": -0.8272813548
      },
      {
       "year": 1980,
-      "estimate": -1.0159317419,
-      "standard_error": 0.2122069012,
-      "ci90_low": -1.3711907613,
-      "ci90_high": -0.6606727226,
-      "ci95_low": -1.441564885,
-      "ci95_high": -0.5902985989
+      "estimate": -1.0535971493,
+      "standard_error": 0.2028694939,
+      "ci90_low": -1.3931124155,
+      "ci90_high": -0.7140818832,
+      "ci95_low": -1.4603259964,
+      "ci95_high": -0.6468683022
      },
      {
       "year": 1981,
-      "estimate": -1.1838884354,
-      "standard_error": 0.2027853361,
-      "ci90_low": -1.5233746596,
-      "ci90_high": -0.8444022112,
-      "ci95_low": -1.5906243119,
-      "ci95_high": -0.7771525589
+      "estimate": -1.2181176505,
+      "standard_error": 0.1909328018,
+      "ci90_low": -1.5376560876,
+      "ci90_high": -0.8985792134,
+      "ci95_low": -1.6009148708,
+      "ci95_high": -0.8353204302
      },
      {
       "year": 1982,
-      "estimate": -1.1684111789,
-      "standard_error": 0.2321885427,
-      "ci90_low": -1.5571217889,
-      "ci90_high": -0.779700569,
-      "ci95_low": -1.6341224196,
-      "ci95_high": -0.7026999383
+      "estimate": -1.2024525255,
+      "standard_error": 0.2041795199,
+      "ci90_low": -1.5441602053,
+      "ci90_high": -0.8607448458,
+      "ci95_low": -1.6118078167,
+      "ci95_high": -0.7930972344
      },
      {
       "year": 1983,
-      "estimate": -1.0198268713,
-      "standard_error": 0.2222867511,
-      "ci90_low": -1.3919607311,
-      "ci90_high": -0.6476930115,
-      "ci95_low": -1.465677633,
-      "ci95_high": -0.5739761095
+      "estimate": -1.0457874311,
+      "standard_error": 0.1998712772,
+      "ci90_low": -1.3802849871,
+      "ci90_high": -0.7112898752,
+      "ci95_low": -1.4465052157,
+      "ci95_high": -0.6450696465
      },
      {
       "year": 1984,
-      "estimate": -1.0739772877,
-      "standard_error": 0.243445374,
-      "ci90_low": -1.4815331417,
-      "ci90_high": -0.6664214337,
-      "ci95_low": -1.5622668727,
-      "ci95_high": -0.5856877027
+      "estimate": -1.0794529313,
+      "standard_error": 0.208002564,
+      "ci90_low": -1.4275587234,
+      "ci90_high": -0.7313471392,
+      "ci95_low": -1.4964729643,
+      "ci95_high": -0.6624328983
      },
      {
       "year": 1985,
-      "estimate": -0.8629369759,
-      "standard_error": 0.2523234555,
-      "ci90_low": -1.2853557703,
-      "ci90_high": -0.4405181815,
-      "ci95_low": -1.3690337373,
-      "ci95_high": -0.3568402145
+      "estimate": -0.8945359595,
+      "standard_error": 0.2126808437,
+      "ci90_low": -1.2504711564,
+      "ci90_high": -0.5386007626,
+      "ci95_low": -1.3209353786,
+      "ci95_high": -0.4681365404
      },
      {
       "year": 1986,
-      "estimate": -0.7119745408,
-      "standard_error": 0.229433282,
-      "ci90_low": -1.0960725239,
-      "ci90_high": -0.3278765576,
-      "ci95_low": -1.1721594282,
-      "ci95_high": -0.2517896534
+      "estimate": -0.7272618196,
+      "standard_error": 0.2072552995,
+      "ci90_low": -1.0741170161,
+      "ci90_high": -0.3804066231,
+      "ci95_low": -1.1427836775,
+      "ci95_high": -0.3117399617
      },
      {
       "year": 1987,
-      "estimate": -0.8848805419,
-      "standard_error": 0.2420771876,
-      "ci90_low": -1.2901458928,
-      "ci90_high": -0.479615191,
-      "ci95_low": -1.3704258925,
-      "ci95_high": -0.3993351914
+      "estimate": -0.9127257893,
+      "standard_error": 0.2160395652,
+      "ci90_low": -1.2742820247,
+      "ci90_high": -0.551169554,
+      "ci95_low": -1.3458590397,
+      "ci95_high": -0.479592539
      },
      {
       "year": 1988,
-      "estimate": -0.8578067226,
-      "standard_error": 0.2815351658,
-      "ci90_low": -1.3291293156,
-      "ci90_high": -0.3864841297,
-      "ci95_low": -1.4224947551,
-      "ci95_high": -0.2931186902
+      "estimate": -0.8281051473,
+      "standard_error": 0.2470966098,
+      "ci90_low": -1.2416373627,
+      "ci90_high": -0.4145729319,
+      "ci95_low": -1.3235040233,
+      "ci95_high": -0.3327062714
      },
      {
       "year": 1989,
-      "estimate": -0.8319444657,
-      "standard_error": 0.2511627319,
-      "ci90_low": -1.252420074,
-      "ci90_high": -0.4114688575,
-      "ci95_low": -1.3357131105,
-      "ci95_high": -0.328175821
+      "estimate": -0.8577942302,
+      "standard_error": 0.2324269332,
+      "ci90_low": -1.2467757897,
+      "ci90_high": -0.4688126707,
+      "ci95_low": -1.3237821754,
+      "ci95_high": -0.391806285
      },
      {
       "year": 1990,
-      "estimate": -0.7200866558,
-      "standard_error": 0.259214562,
-      "ci90_low": -1.1540419634,
-      "ci90_high": -0.2861313481,
-      "ci95_low": -1.2400052264,
-      "ci95_high": -0.2001680851
+      "estimate": -0.7549542653,
+      "standard_error": 0.2374868039,
+      "ci90_low": -1.1524038468,
+      "ci90_high": -0.3575046837,
+      "ci95_low": -1.2310866405,
+      "ci95_high": -0.2788218901
      },
      {
       "year": 1991,
-      "estimate": -0.9664773578,
-      "standard_error": 0.2596970711,
-      "ci90_low": -1.4012404418,
-      "ci90_high": -0.5317142738,
-      "ci95_low": -1.4873637192,
-      "ci95_high": -0.4455909964
+      "estimate": -0.9836719045,
+      "standard_error": 0.2406882935,
+      "ci90_low": -1.3864793867,
+      "ci90_high": -0.5808644224,
+      "ci95_low": -1.4662228798,
+      "ci95_high": -0.5011209292
      },
      {
       "year": 1992,
-      "estimate": -1.1113181123,
-      "standard_error": 0.263794188,
-      "ci90_low": -1.5529402463,
-      "ci90_high": -0.6696959783,
-      "ci95_low": -1.6404222496,
-      "ci95_high": -0.582213975
+      "estimate": -1.1051747505,
+      "standard_error": 0.2432123064,
+      "ci90_low": -1.512206332,
+      "ci90_high": -0.6981431689,
+      "ci95_low": -1.5927860669,
+      "ci95_high": -0.617563434
      },
      {
       "year": 1993,
-      "estimate": -0.9893097834,
-      "standard_error": 0.2655482214,
-      "ci90_low": -1.4338683731,
-      "ci90_high": -0.5447511936,
-      "ci95_low": -1.5219320661,
-      "ci95_high": -0.4566875007
+      "estimate": -1.0228396146,
+      "standard_error": 0.2455007399,
+      "ci90_low": -1.4337010381,
+      "ci90_high": -0.611978191,
+      "ci95_low": -1.515038964,
+      "ci95_high": -0.5306402651
      },
      {
       "year": 1994,
-      "estimate": -0.9751116685,
-      "standard_error": 0.2747932498,
-      "ci90_low": -1.4351475103,
-      "ci90_high": -0.5150758266,
-      "ci95_low": -1.5262771298,
-      "ci95_high": -0.4239462072
+      "estimate": -1.0206927853,
+      "standard_error": 0.2494722591,
+      "ci90_low": -1.438200804,
+      "ci90_high": -0.6031847666,
+      "ci95_low": -1.5208545513,
+      "ci95_high": -0.5205310193
      },
      {
       "year": 1995,
-      "estimate": -1.0625526655,
-      "standard_error": 0.2539214165,
-      "ci90_low": -1.4876466323,
-      "ci90_high": -0.6374586987,
-      "ci95_low": -1.5718545308,
-      "ci95_high": -0.5532508002
+      "estimate": -1.1157162122,
+      "standard_error": 0.2348503668,
+      "ci90_low": -1.5087535451,
+      "ci90_high": -0.7226788793,
+      "ci95_low": -1.5865628492,
+      "ci95_high": -0.6448695752
      },
      {
       "year": 1996,
-      "estimate": -0.9476397577,
-      "standard_error": 0.2560851298,
-      "ci90_low": -1.3763560321,
-      "ci90_high": -0.5189234833,
-      "ci95_low": -1.4612814823,
-      "ci95_high": -0.4339980331
+      "estimate": -0.9105282492,
+      "standard_error": 0.2315203389,
+      "ci90_low": -1.2979925642,
+      "ci90_high": -0.5230639341,
+      "ci95_low": -1.3746985822,
+      "ci95_high": -0.4463579161
      },
      {
       "year": 1997,
-      "estimate": -1.0004227857,
-      "standard_error": 0.2551450995,
-      "ci90_low": -1.4275653401,
-      "ci90_high": -0.5732802312,
-      "ci95_low": -1.5121790483,
-      "ci95_high": -0.4886665231
+      "estimate": -1.038320521,
+      "standard_error": 0.224884788,
+      "ci90_low": -1.4146798108,
+      "ci90_high": -0.6619612311,
+      "ci95_low": -1.4891873753,
+      "ci95_high": -0.5874536666
      },
      {
       "year": 1998,
-      "estimate": -0.9330975471,
-      "standard_error": 0.2506270156,
-      "ci90_low": -1.3526763039,
-      "ci90_high": -0.5135187904,
-      "ci95_low": -1.4357916809,
-      "ci95_high": -0.4304034134
+      "estimate": -0.8837374742,
+      "standard_error": 0.2336449921,
+      "ci90_low": -1.2747575343,
+      "ci90_high": -0.4927174141,
+      "ci95_low": -1.3521674805,
+      "ci95_high": -0.415307468
      },
      {
       "year": 1999,
-      "estimate": -0.9113745323,
-      "standard_error": 0.2602469347,
-      "ci90_low": -1.3470581518,
-      "ci90_high": -0.4756909127,
-      "ci95_low": -1.4333637803,
-      "ci95_high": -0.3893852842
+      "estimate": -0.9182031367,
+      "standard_error": 0.2335177785,
+      "ci90_low": -1.3090102965,
+      "ci90_high": -0.5273959769,
+      "ci95_low": -1.3863780949,
+      "ci95_high": -0.4500281785
      },
      {
       "year": 2000,
-      "estimate": -0.9104400036,
-      "standard_error": 0.2473986593,
-      "ci90_low": -1.3246141166,
-      "ci90_high": -0.4962658906,
-      "ci95_low": -1.4066588746,
-      "ci95_high": -0.4142211325
+      "estimate": -0.8868362157,
+      "standard_error": 0.2256336313,
+      "ci90_low": -1.2644487434,
+      "ci90_high": -0.509223688,
+      "ci95_low": -1.3392044105,
+      "ci95_high": -0.4344680209
      },
      {
       "year": 2001,
-      "estimate": -0.8360263157,
-      "standard_error": 0.2589951811,
-      "ci90_low": -1.2696143542,
-      "ci90_high": -0.4024382772,
-      "ci95_low": -1.355504864,
-      "ci95_high": -0.3165477674
+      "estimate": -0.8999188848,
+      "standard_error": 0.2308544097,
+      "ci90_low": -1.286268724,
+      "ci90_high": -0.5135690455,
+      "ci95_low": -1.36275411,
+      "ci95_high": -0.4370836595
      },
      {
       "year": 2002,
-      "estimate": -0.9610908895,
-      "standard_error": 0.2500867053,
-      "ci90_low": -1.3797651041,
-      "ci90_high": -0.5424166749,
-      "ci95_low": -1.4627012981,
-      "ci95_high": -0.4594804808
+      "estimate": -0.9645430971,
+      "standard_error": 0.2274763283,
+      "ci90_low": -1.3452394979,
+      "ci90_high": -0.5838466963,
+      "ci95_low": -1.4206056769,
+      "ci95_high": -0.5084805173
      },
      {
       "year": 2003,
-      "estimate": -0.9017740752,
-      "standard_error": 0.2439370824,
-      "ci90_low": -1.3101531062,
-      "ci90_high": -0.4933950443,
-      "ci95_low": -1.3910499023,
-      "ci95_high": -0.4124982482
+      "estimate": -0.9325440192,
+      "standard_error": 0.2219306899,
+      "ci90_low": -1.3039594341,
+      "ci90_high": -0.5611286042,
+      "ci95_low": -1.3774882635,
+      "ci95_high": -0.4875997749
      },
      {
       "year": 2004,
-      "estimate": -0.9292186459,
-      "standard_error": 0.2552129811,
-      "ci90_low": -1.356474842,
-      "ci90_high": -0.5019624497,
-      "ci95_low": -1.4411110618,
-      "ci95_high": -0.41732623
+      "estimate": -0.9451746084,
+      "standard_error": 0.2270261951,
+      "ci90_low": -1.3251176821,
+      "ci90_high": -0.5652315347,
+      "ci95_low": -1.4003347256,
+      "ci95_high": -0.4900144912
      },
      {
       "year": 2005,
-      "estimate": -0.8297827974,
-      "standard_error": 0.2529271121,
-      "ci90_low": -1.2532121831,
-      "ci90_high": -0.4063534117,
-      "ci95_low": -1.3370903407,
-      "ci95_high": -0.3224752541
+      "estimate": -0.8855606954,
+      "standard_error": 0.2306707204,
+      "ci90_low": -1.2716031188,
+      "ci90_high": -0.499518272,
+      "ci95_low": -1.3480276459,
+      "ci95_high": -0.4230937449
      },
      {
       "year": 2006,
-      "estimate": -0.876776436,
-      "standard_error": 0.2474531484,
-      "ci90_low": -1.2910417701,
-      "ci90_high": -0.4625111019,
-      "ci95_low": -1.3731045984,
-      "ci95_high": -0.3804482736
+      "estimate": -0.9140391639,
+      "standard_error": 0.2243546842,
+      "ci90_low": -1.2895112908,
+      "ci90_high": -0.5385670371,
+      "ci95_low": -1.3638432243,
+      "ci95_high": -0.4642351036
      },
      {
       "year": 2007,
-      "estimate": -0.9580133562,
-      "standard_error": 0.2608313709,
-      "ci90_low": -1.39467539,
-      "ci90_high": -0.5213513224,
-      "ci95_low": -1.481174835,
-      "ci95_high": -0.4348518775
+      "estimate": -0.9902321281,
+      "standard_error": 0.2348601197,
+      "ci90_low": -1.3832857831,
+      "ci90_high": -0.5971784731,
+      "ci95_low": -1.4610983184,
+      "ci95_high": -0.5193659378
      },
      {
       "year": 2008,
-      "estimate": -1.0346599721,
-      "standard_error": 0.2498912953,
-      "ci90_low": -1.4530070476,
-      "ci90_high": -0.6163128967,
-      "ci95_low": -1.5358784379,
-      "ci95_high": -0.5334415064
+      "estimate": -1.0348081626,
+      "standard_error": 0.2259589161,
+      "ci90_low": -1.4129650756,
+      "ci90_high": -0.6566512497,
+      "ci95_low": -1.4878285141,
+      "ci95_high": -0.5817878111
      },
      {
       "year": 2009,
-      "estimate": -0.9419754468,
-      "standard_error": 0.241801682,
-      "ci90_low": -1.3467795693,
-      "ci90_high": -0.5371713243,
-      "ci95_low": -1.426968203,
-      "ci95_high": -0.4569826905
+      "estimate": -0.9066412378,
+      "standard_error": 0.2204978691,
+      "ci90_low": -1.2756587341,
+      "ci90_high": -0.5376237415,
+      "ci95_low": -1.3487128493,
+      "ci95_high": -0.4645696264
      },
      {
       "year": 2010,
-      "estimate": -1.0339498682,
-      "standard_error": 0.2483639316,
-      "ci90_low": -1.4497399594,
-      "ci90_high": -0.6181597771,
-      "ci95_low": -1.5321048304,
-      "ci95_high": -0.535794906
+      "estimate": -1.0964292979,
+      "standard_error": 0.2253228372,
+      "ci90_low": -1.4735216916,
+      "ci90_high": -0.7193369042,
+      "ci95_low": -1.5481743881,
+      "ci95_high": -0.6446842076
      },
      {
       "year": 2011,
-      "estimate": -1.1508576385,
-      "standard_error": 0.2439177157,
-      "ci90_low": -1.5592042473,
-      "ci90_high": -0.7425110297,
-      "ci95_low": -1.6400946208,
-      "ci95_high": -0.6616206561
+      "estimate": -1.1610581379,
+      "standard_error": 0.2191474233,
+      "ci90_low": -1.5278155756,
+      "ci90_high": -0.7943007002,
+      "ci95_low": -1.6004222687,
+      "ci95_high": -0.7216940071
      },
      {
       "year": 2012,
-      "estimate": -1.1841289326,
-      "standard_error": 0.2378928159,
-      "ci90_low": -1.5823891589,
-      "ci90_high": -0.7858687063,
-      "ci95_low": -1.6612814964,
-      "ci95_high": -0.7069763689
+      "estimate": -1.2254486572,
+      "standard_error": 0.2190385499,
+      "ci90_low": -1.5920238881,
+      "ci90_high": -0.8588734263,
+      "ci95_low": -1.6645945099,
+      "ci95_high": -0.7863028046
      },
      {
       "year": 2013,
-      "estimate": -1.1752521258,
-      "standard_error": 0.2424093984,
-      "ci90_low": -1.5810736363,
-      "ci90_high": -0.7694306153,
-      "ci95_low": -1.6614638069,
-      "ci95_high": -0.6890404447
+      "estimate": -1.193671604,
+      "standard_error": 0.2194816831,
+      "ci90_low": -1.5609884471,
+      "ci90_high": -0.8263547609,
+      "ci95_low": -1.6337058852,
+      "ci95_high": -0.7536373228
      },
      {
       "year": 2014,
-      "estimate": -1.1423664473,
-      "standard_error": 0.2404486966,
-      "ci90_low": -1.544905515,
-      "ci90_high": -0.7398273796,
-      "ci95_low": -1.6246454586,
-      "ci95_high": -0.660087436
+      "estimate": -1.1544497809,
+      "standard_error": 0.2169610221,
+      "ci90_low": -1.5175481342,
+      "ci90_high": -0.7913514276,
+      "ci95_low": -1.5894304411,
+      "ci95_high": -0.7194691207
      },
      {
       "year": 2015,
-      "estimate": -1.1021823009,
-      "standard_error": 0.2355530359,
-      "ci90_low": -1.4965254635,
-      "ci90_high": -0.7078391383,
-      "ci95_low": -1.5746418603,
-      "ci95_high": -0.6297227416
+      "estimate": -1.1789749257,
+      "standard_error": 0.2187234007,
+      "ci90_low": -1.545022734,
+      "ci90_high": -0.8129271174,
+      "ci95_low": -1.6174889423,
+      "ci95_high": -0.7404609091
      },
      {
       "year": 2016,
-      "estimate": -1.0057559596,
-      "standard_error": 0.2327883103,
-      "ci90_low": -1.3954706502,
-      "ci90_high": -0.616041269,
-      "ci95_low": -1.4726701817,
-      "ci95_high": -0.5388417374
+      "estimate": -0.9893051973,
+      "standard_error": 0.2134100278,
+      "ci90_low": -1.3464607313,
+      "ci90_high": -0.6321496634,
+      "ci95_low": -1.4171665427,
+      "ci95_high": -0.561443852
      },
      {
       "year": 2017,
-      "estimate": -1.1438692698,
-      "standard_error": 0.2463337808,
-      "ci90_low": -1.5562606525,
-      "ci90_high": -0.7314778871,
-      "ci95_low": -1.6379522651,
-      "ci95_high": -0.6497862744
+      "estimate": -1.1605678382,
+      "standard_error": 0.2203452507,
+      "ci90_low": -1.5293299178,
+      "ci90_high": -0.7918057587,
+      "ci95_low": -1.6023334683,
+      "ci95_high": -0.7188022082
      },
      {
       "year": 2018,
-      "estimate": -1.0287226776,
-      "standard_error": 0.2400299696,
-      "ci90_low": -1.4305607477,
-      "ci90_high": -0.6268846076,
-      "ci95_low": -1.5101618289,
-      "ci95_high": -0.5472835263
+      "estimate": -1.035916329,
+      "standard_error": 0.2129562065,
+      "ci90_low": -1.3923123635,
+      "ci90_high": -0.6795202945,
+      "ci95_low": -1.4628678174,
+      "ci95_high": -0.6089648406
      },
      {
       "year": 2019,
-      "estimate": -1.0344815992,
-      "standard_error": 0.2399141098,
-      "ci90_low": -1.4361257065,
-      "ci90_high": -0.6328374919,
-      "ci95_low": -1.5156883652,
-      "ci95_high": -0.5532748332
+      "estimate": -1.0610322832,
+      "standard_error": 0.2171490597,
+      "ci90_low": -1.4244453297,
+      "ci90_high": -0.6976192367,
+      "ci95_low": -1.4963899362,
+      "ci95_high": -0.6256746303
      }
     ]
    },
@@ -832,144 +832,144 @@
      "T17",
      "T18"
     ],
-    "base_sd": 1.7227858418685646,
-    "n": 2408,
-    "clusters": 54,
+    "base_sd": 1.7504153250947312,
+    "n": 2477,
+    "clusters": 55,
     "effects": [
      {
       "year": 1950,
-      "estimate": -0.3328541073,
-      "standard_error": 0.9446772281,
-      "ci90_low": -1.9143535956,
-      "ci90_high": 1.2486453811,
-      "ci95_low": -2.2276366781,
-      "ci95_high": 1.5619284636
+      "estimate": -0.5738428794,
+      "standard_error": 0.7206714793,
+      "ci90_low": -1.7799333784,
+      "ci90_high": 0.6322476196,
+      "ci95_low": -2.018702204,
+      "ci95_high": 0.8710164452
      },
      {
       "year": 1951,
-      "estimate": -0.8811768519,
-      "standard_error": 0.474603889,
-      "ci90_low": -1.6757189296,
-      "ci90_high": -0.0866347741,
-      "ci95_low": -1.8331117035,
-      "ci95_high": 0.0707579998
+      "estimate": -1.0014722601,
+      "standard_error": 0.4955822755,
+      "ci90_low": -1.8308613661,
+      "ci90_high": -0.1720831541,
+      "ci95_low": -1.9950549014,
+      "ci95_high": -0.0078896189
      },
      {
       "year": 1952,
-      "estimate": -0.9442266147,
-      "standard_error": 0.5620652324,
-      "ci90_low": -1.8851891477,
-      "ci90_high": -0.0032640817,
-      "ci95_low": -2.0715867059,
-      "ci95_high": 0.1831334765
+      "estimate": -1.0264943568,
+      "standard_error": 0.5736616649,
+      "ci90_low": -1.9865543892,
+      "ci90_high": -0.0664343245,
+      "ci95_low": -2.176616749,
+      "ci95_high": 0.1236280354
      },
      {
       "year": 1953,
-      "estimate": -0.8310704876,
-      "standard_error": 0.5994506733,
-      "ci90_low": -1.8346205944,
-      "ci90_high": 0.1724796191,
-      "ci95_low": -2.0334162774,
-      "ci95_high": 0.3712753021
+      "estimate": -0.9805922349,
+      "standard_error": 0.5991584509,
+      "ci90_low": -1.9833227936,
+      "ci90_high": 0.0221383237,
+      "ci95_low": -2.1818326053,
+      "ci95_high": 0.2206481355
      },
      {
       "year": 1954,
-      "estimate": -0.4405953441,
-      "standard_error": 0.3718294467,
-      "ci90_low": -1.0630810591,
-      "ci90_high": 0.1818903709,
-      "ci95_low": -1.1863907693,
-      "ci95_high": 0.3052000811
+      "estimate": -0.4948172843,
+      "standard_error": 0.3750449683,
+      "ci90_low": -1.1224793827,
+      "ci90_high": 0.1328448142,
+      "ci95_low": -1.2467371745,
+      "ci95_high": 0.257102606
      },
      {
       "year": 1955,
-      "estimate": -0.5225266927,
-      "standard_error": 0.3803787106,
-      "ci90_low": -1.159324869,
-      "ci90_high": 0.1142714837,
-      "ci95_low": -1.2854697696,
-      "ci95_high": 0.2404163842
+      "estimate": -0.602849897,
+      "standard_error": 0.3804177288,
+      "ci90_low": -1.2395036589,
+      "ci90_high": 0.0338038648,
+      "ci95_low": -1.3655415235,
+      "ci95_high": 0.1598417295
      },
      {
       "year": 1956,
-      "estimate": -0.4145517824,
-      "standard_error": 0.4408837048,
-      "ci90_low": -1.1526423522,
-      "ci90_high": 0.3235387874,
-      "ci95_low": -1.2988525095,
-      "ci95_high": 0.4697489446
+      "estimate": -0.5286855763,
+      "standard_error": 0.4725665034,
+      "ci90_low": -1.3195562938,
+      "ci90_high": 0.2621851412,
+      "ci95_low": -1.4761243727,
+      "ci95_high": 0.4187532201
      },
      {
       "year": 1957,
-      "estimate": -0.5887109415,
-      "standard_error": 0.403047109,
-      "ci90_low": -1.2634586519,
-      "ci90_high": 0.0860367689,
-      "ci95_low": -1.397121068,
-      "ci95_high": 0.2196991849
+      "estimate": -0.6831603459,
+      "standard_error": 0.3846253448,
+      "ci90_low": -1.3268558264,
+      "ci90_high": -0.0394648655,
+      "ci95_low": -1.4542877347,
+      "ci95_high": 0.0879670429
      },
      {
       "year": 1958,
-      "estimate": -0.4670825922,
-      "standard_error": 0.2618143767,
-      "ci90_low": -0.9053902918,
-      "ci90_high": -0.0287748926,
-      "ci95_low": -0.9922157307,
-      "ci95_high": 0.0580505463
+      "estimate": -0.5666551001,
+      "standard_error": 0.2882045717,
+      "ci90_low": -1.0489841581,
+      "ci90_high": -0.0843260421,
+      "ci95_low": -1.1444704776,
+      "ci95_high": 0.0111602774
      },
      {
       "year": 1959,
-      "estimate": -0.6994536817,
-      "standard_error": 0.2738127626,
-      "ci90_low": -1.1578480741,
-      "ci90_high": -0.2410592893,
-      "ci95_low": -1.2486525349,
-      "ci95_high": -0.1502548285
+      "estimate": -0.8033926825,
+      "standard_error": 0.2828847462,
+      "ci90_low": -1.2768186671,
+      "ci90_high": -0.3299666978,
+      "ci95_low": -1.3705424519,
+      "ci95_high": -0.236242913
      },
      {
       "year": 1960,
-      "estimate": -0.781516351,
-      "standard_error": 0.2530874847,
-      "ci90_low": -1.205214219,
-      "ci90_high": -0.357818483,
-      "ci95_low": -1.2891455608,
-      "ci95_high": -0.2738871412
+      "estimate": -0.8777389592,
+      "standard_error": 0.2485565541,
+      "ci90_low": -1.2937144861,
+      "ci90_high": -0.4617634323,
+      "ci95_low": -1.3760648471,
+      "ci95_high": -0.3794130712
      },
      {
       "year": 1961,
-      "estimate": -0.8188688714,
-      "standard_error": 0.21422984,
-      "ci90_low": -1.1775145254,
-      "ci90_high": -0.4602232174,
-      "ci95_low": -1.2485595158,
-      "ci95_high": -0.389178227
+      "estimate": -1.018923506,
+      "standard_error": 0.2338549866,
+      "ci90_low": -1.4102950055,
+      "ci90_high": -0.6275520064,
+      "ci95_low": -1.4877745258,
+      "ci95_high": -0.5500724861
      },
      {
       "year": 1962,
-      "estimate": -0.466699739,
-      "standard_error": 0.2284616515,
-      "ci90_low": -0.8491710998,
-      "ci90_high": -0.0842283783,
-      "ci95_low": -0.9249357825,
-      "ci95_high": -0.0084636956
+      "estimate": -0.5392719687,
+      "standard_error": 0.2249593329,
+      "ci90_low": -0.9157560143,
+      "ci90_high": -0.1627879231,
+      "ci95_low": -0.9902882766,
+      "ci95_high": -0.0882556608
      },
      {
       "year": 1963,
-      "estimate": -0.4118177112,
-      "standard_error": 0.2071965022,
-      "ci90_low": -0.7586887401,
-      "ci90_high": -0.0649466822,
-      "ci95_low": -0.8274012664,
-      "ci95_high": 0.0037658441
+      "estimate": -0.4431273605,
+      "standard_error": 0.2202149068,
+      "ci90_low": -0.8116713011,
+      "ci90_high": -0.0745834199,
+      "ci95_low": -0.8846316668,
+      "ci95_high": -0.0016230541
      },
      {
       "year": 1964,
-      "estimate": 0.1889444077,
-      "standard_error": 0.2007475824,
-      "ci90_low": -0.14713038,
-      "ci90_high": 0.5250191954,
-      "ci95_low": -0.2137042526,
-      "ci95_high": 0.5915930681
+      "estimate": -0.088844412,
+      "standard_error": 0.1807478083,
+      "ci90_low": -0.3913376013,
+      "ci90_high": 0.2136487774,
+      "ci95_low": -0.4512219497,
+      "ci95_high": 0.2735331258
      },
      {
       "year": 1965,
@@ -982,489 +982,489 @@
      },
      {
       "year": 1966,
-      "estimate": 0.2855995607,
-      "standard_error": 0.1968084453,
-      "ci90_low": -0.0438806536,
-      "ci90_high": 0.615079775,
-      "ci95_low": -0.1091481911,
-      "ci95_high": 0.6803473125
+      "estimate": 0.1050290605,
+      "standard_error": 0.2339964772,
+      "ci90_low": -0.2865792328,
+      "ci90_high": 0.4966373538,
+      "ci95_low": -0.364105631,
+      "ci95_high": 0.574163752
      },
      {
       "year": 1967,
-      "estimate": 0.2381938958,
-      "standard_error": 0.1824451204,
-      "ci90_low": -0.067240443,
-      "ci90_high": 0.5436282346,
-      "ci95_low": -0.1277446745,
-      "ci95_high": 0.6041324661
+      "estimate": 0.1520120082,
+      "standard_error": 0.2175571243,
+      "ci90_low": -0.2120839608,
+      "ci90_high": 0.5161079772,
+      "ci95_low": -0.2841637649,
+      "ci95_high": 0.5881877813
      },
      {
       "year": 1968,
-      "estimate": 0.2765021225,
-      "standard_error": 0.1610937275,
-      "ci90_low": 0.0068124973,
-      "ci90_high": 0.5461917476,
-      "ci95_low": -0.0466109769,
-      "ci95_high": 0.5996152218
+      "estimate": 0.2040012511,
+      "standard_error": 0.1815471234,
+      "ci90_low": -0.099829644,
+      "ci90_high": 0.5078321463,
+      "ci95_low": -0.1599788169,
+      "ci95_high": 0.5679813192
      },
      {
       "year": 1969,
-      "estimate": 0.3846072148,
-      "standard_error": 0.2419018099,
-      "ci90_low": -0.0203645335,
-      "ci90_high": 0.789578963,
-      "ci95_low": -0.1005863727,
-      "ci95_high": 0.8698008022
+      "estimate": 0.2997698879,
+      "standard_error": 0.2344564328,
+      "ci90_low": -0.0926081707,
+      "ci90_high": 0.6921479466,
+      "ci95_low": -0.1702869588,
+      "ci95_high": 0.7698267347
      },
      {
       "year": 1970,
-      "estimate": 0.784340764,
-      "standard_error": 0.2062818464,
-      "ci90_low": 0.4390009752,
-      "ci90_high": 1.1296805529,
-      "ci95_low": 0.3705917759,
-      "ci95_high": 1.1980897521
+      "estimate": 0.641595119,
+      "standard_error": 0.2139408164,
+      "ci90_low": 0.2835512759,
+      "ci90_high": 0.9996389621,
+      "ci95_low": 0.2126696065,
+      "ci95_high": 1.0705206314
      },
      {
       "year": 1971,
-      "estimate": 0.8434825699,
-      "standard_error": 0.2015865968,
-      "ci90_low": 0.5060031746,
-      "ci90_high": 1.1809619653,
-      "ci95_low": 0.4391510598,
-      "ci95_high": 1.24781408
+      "estimate": 0.7587429195,
+      "standard_error": 0.189075351,
+      "ci90_low": 0.4423130469,
+      "ci90_high": 1.0751727921,
+      "ci95_low": 0.3796696639,
+      "ci95_high": 1.1378161752
      },
      {
       "year": 1972,
-      "estimate": 1.0067814187,
-      "standard_error": 0.243754648,
-      "ci90_low": 0.5987078041,
-      "ci90_high": 1.4148550333,
-      "ci95_low": 0.5178715087,
-      "ci95_high": 1.4956913287
+      "estimate": 0.8678200075,
+      "standard_error": 0.2250364812,
+      "ci90_low": 0.4912068492,
+      "ci90_high": 1.2444331659,
+      "ci95_low": 0.4166490265,
+      "ci95_high": 1.3189909886
      },
      {
       "year": 1973,
-      "estimate": 1.1954618124,
-      "standard_error": 0.2351390439,
-      "ci90_low": 0.8018117205,
-      "ci90_high": 1.5891119043,
-      "ci95_low": 0.7238326158,
-      "ci95_high": 1.667091009
+      "estimate": 1.0483022157,
+      "standard_error": 0.2576381414,
+      "ci90_low": 0.6171280628,
+      "ci90_high": 1.4794763686,
+      "ci95_low": 0.5317688412,
+      "ci95_high": 1.5648355901
      },
      {
       "year": 1974,
-      "estimate": 1.5424874243,
-      "standard_error": 0.3077959991,
-      "ci90_low": 1.0272011439,
-      "ci90_high": 2.0577737047,
-      "ci95_low": 0.9251268306,
-      "ci95_high": 2.159848018
+      "estimate": 1.3945938645,
+      "standard_error": 0.307155527,
+      "ci90_low": 0.8805491527,
+      "ci90_high": 1.9086385764,
+      "ci95_low": 0.7787841091,
+      "ci95_high": 2.0104036199
      },
      {
       "year": 1975,
-      "estimate": 1.3839848034,
-      "standard_error": 0.26745839,
-      "ci90_low": 0.9362283695,
-      "ci90_high": 1.8317412374,
-      "ci95_low": 0.8475312078,
-      "ci95_high": 1.9204383991
+      "estimate": 1.2658416598,
+      "standard_error": 0.2967158619,
+      "ci90_low": 0.7692684053,
+      "ci90_high": 1.7624149143,
+      "ci95_low": 0.670962173,
+      "ci95_high": 1.8607211467
      },
      {
       "year": 1976,
-      "estimate": 1.6426359045,
-      "standard_error": 0.2616696216,
-      "ci90_low": 1.2045705417,
-      "ci90_high": 2.0807012672,
-      "ci95_low": 1.1177931079,
-      "ci95_high": 2.1674787011
+      "estimate": 1.3878690397,
+      "standard_error": 0.2832257276,
+      "ci90_low": 0.9138724005,
+      "ci90_high": 1.8618656788,
+      "ci95_low": 0.8200356437,
+      "ci95_high": 1.9557024356
      },
      {
       "year": 1977,
-      "estimate": 1.8511933657,
-      "standard_error": 0.2748437912,
-      "ci90_low": 1.3910729117,
-      "ci90_high": 2.3113138197,
-      "ci95_low": 1.2999265312,
-      "ci95_high": 2.4024602002
+      "estimate": 1.6393724958,
+      "standard_error": 0.2994240792,
+      "ci90_low": 1.1382668637,
+      "ci90_high": 2.1404781279,
+      "ci95_low": 1.03906336,
+      "ci95_high": 2.2396816316
      },
      {
       "year": 1978,
-      "estimate": 1.811310353,
-      "standard_error": 0.2883827218,
-      "ci90_low": 1.3285241553,
-      "ci90_high": 2.2940965507,
-      "ci95_low": 1.2328878624,
-      "ci95_high": 2.3897328435
+      "estimate": 1.6960516722,
+      "standard_error": 0.2936615072,
+      "ci90_low": 1.2045900784,
+      "ci90_high": 2.187513266,
+      "ci95_low": 1.1072957977,
+      "ci95_high": 2.2848075468
      },
      {
       "year": 1979,
-      "estimate": 2.0400851223,
-      "standard_error": 0.2837531979,
-      "ci90_low": 1.5650492858,
-      "ci90_high": 2.5151209588,
-      "ci95_low": 1.4709482808,
-      "ci95_high": 2.6092219637
+      "estimate": 1.9161450939,
+      "standard_error": 0.3015536302,
+      "ci90_low": 1.4114755201,
+      "ci90_high": 2.4208146677,
+      "ci95_low": 1.3115664655,
+      "ci95_high": 2.5207237223
      },
      {
       "year": 1980,
-      "estimate": 1.8234308383,
-      "standard_error": 0.259695101,
-      "ci90_low": 1.3886710525,
-      "ci90_high": 2.2581906241,
-      "ci95_low": 1.3025484284,
-      "ci95_high": 2.3443132481
+      "estimate": 1.7160395324,
+      "standard_error": 0.2812862338,
+      "ci90_low": 1.245288762,
+      "ci90_high": 2.1867903028,
+      "ci95_low": 1.1520945873,
+      "ci95_high": 2.2799844774
      },
      {
       "year": 1981,
-      "estimate": 1.8600435631,
-      "standard_error": 0.2744822735,
-      "ci90_low": 1.4005283317,
-      "ci90_high": 2.3195587945,
-      "ci95_low": 1.3095018412,
-      "ci95_high": 2.410585285
+      "estimate": 1.8092357428,
+      "standard_error": 0.3070881668,
+      "ci90_low": 1.2953037626,
+      "ci90_high": 2.3231677229,
+      "ci95_low": 1.1935610365,
+      "ci95_high": 2.4249104491
      },
      {
       "year": 1982,
-      "estimate": 1.8329798809,
-      "standard_error": 0.2771645004,
-      "ci90_low": 1.3689742898,
-      "ci90_high": 2.296985472,
-      "ci95_low": 1.277058293,
-      "ci95_high": 2.3889014687
+      "estimate": 1.6985162482,
+      "standard_error": 0.2825442041,
+      "ci90_low": 1.2256601828,
+      "ci90_high": 2.1713723136,
+      "ci95_low": 1.1320492245,
+      "ci95_high": 2.2649832719
      },
      {
       "year": 1983,
-      "estimate": 1.774037476,
-      "standard_error": 0.2811315854,
-      "ci90_low": 1.3033905236,
-      "ci90_high": 2.2446844285,
-      "ci95_low": 1.2101589234,
-      "ci95_high": 2.3379160287
+      "estimate": 1.6124516875,
+      "standard_error": 0.2727434022,
+      "ci90_low": 1.1559979003,
+      "ci90_high": 2.0689054747,
+      "ci95_low": 1.0656340886,
+      "ci95_high": 2.1592692864
      },
      {
       "year": 1984,
-      "estimate": 1.9312789151,
-      "standard_error": 0.2736410101,
-      "ci90_low": 1.4731720564,
-      "ci90_high": 2.3893857737,
-      "ci95_low": 1.3824245539,
-      "ci95_high": 2.4801332762
+      "estimate": 1.866971614,
+      "standard_error": 0.2827370245,
+      "ci90_low": 1.3937928511,
+      "ci90_high": 2.3401503769,
+      "ci95_low": 1.3001180086,
+      "ci95_high": 2.4338252194
      },
      {
       "year": 1985,
-      "estimate": 1.9817344521,
-      "standard_error": 0.2340777645,
-      "ci90_low": 1.5898610653,
-      "ci90_high": 2.3736078389,
-      "ci95_low": 1.5122339124,
-      "ci95_high": 2.4512349918
+      "estimate": 1.7723874299,
+      "standard_error": 0.2515833051,
+      "ci90_low": 1.3513464386,
+      "ci90_high": 2.1934284212,
+      "ci95_low": 1.2679932714,
+      "ci95_high": 2.2767815884
      },
      {
       "year": 1986,
-      "estimate": 1.9189115095,
-      "standard_error": 0.2754271749,
-      "ci90_low": 1.4578144033,
-      "ci90_high": 2.3800086157,
-      "ci95_low": 1.3664745553,
-      "ci95_high": 2.4713484636
+      "estimate": 1.7700059381,
+      "standard_error": 0.2782224318,
+      "ci90_low": 1.3043826391,
+      "ci90_high": 2.2356292371,
+      "ci95_low": 1.2122035461,
+      "ci95_high": 2.3278083301
      },
      {
       "year": 1987,
-      "estimate": 2.2338215702,
-      "standard_error": 0.2715987658,
-      "ci90_low": 1.7791336659,
-      "ci90_high": 2.6885094745,
-      "ci95_low": 1.6890634323,
-      "ci95_high": 2.7785797081
+      "estimate": 2.0711027775,
+      "standard_error": 0.2619807086,
+      "ci90_low": 1.6326610566,
+      "ci90_high": 2.5095444985,
+      "ci95_low": 1.5458630801,
+      "ci95_high": 2.596342475
      },
      {
       "year": 1988,
-      "estimate": 2.2811917486,
-      "standard_error": 0.299855451,
-      "ci90_low": 1.7791988687,
-      "ci90_high": 2.7831846285,
-      "ci95_low": 1.6797578774,
-      "ci95_high": 2.8826256198
+      "estimate": 2.1909746034,
+      "standard_error": 0.3214472741,
+      "ci90_low": 1.6530117251,
+      "ci90_high": 2.7289374817,
+      "ci95_low": 1.5465116202,
+      "ci95_high": 2.8354375866
      },
      {
       "year": 1989,
-      "estimate": 2.2386619119,
-      "standard_error": 0.2710763355,
-      "ci90_low": 1.7848486166,
-      "ci90_high": 2.6924752071,
-      "ci95_low": 1.6949516365,
-      "ci95_high": 2.7823721872
+      "estimate": 2.1007186708,
+      "standard_error": 0.2833459161,
+      "ci90_low": 1.6265208883,
+      "ci90_high": 2.5749164532,
+      "ci95_low": 1.5326443113,
+      "ci95_high": 2.6687930303
      },
      {
       "year": 1990,
-      "estimate": 2.0407541549,
-      "standard_error": 0.2637429283,
-      "ci90_low": 1.5992178357,
-      "ci90_high": 2.4822904742,
-      "ci95_low": 1.5117528316,
-      "ci95_high": 2.5697554782
+      "estimate": 1.869119474,
+      "standard_error": 0.2555476275,
+      "ci90_low": 1.4414439319,
+      "ci90_high": 2.2967950161,
+      "ci95_low": 1.3567773277,
+      "ci95_high": 2.3814616203
      },
      {
       "year": 1991,
-      "estimate": 2.0992358873,
-      "standard_error": 0.2706966963,
-      "ci90_low": 1.6460581521,
-      "ci90_high": 2.5524136224,
-      "ci95_low": 1.5562870716,
-      "ci95_high": 2.6421847029
+      "estimate": 1.9283440501,
+      "standard_error": 0.2772880609,
+      "ci90_low": 1.4642844815,
+      "ci90_high": 2.3924036187,
+      "ci95_low": 1.3724149591,
+      "ci95_high": 2.4842731412
      },
      {
       "year": 1992,
-      "estimate": 2.1411060995,
-      "standard_error": 0.2378508362,
-      "ci90_low": 1.7429161522,
-      "ci90_high": 2.5392960469,
-      "ci95_low": 1.6640377365,
-      "ci95_high": 2.6181744626
+      "estimate": 2.053974175,
+      "standard_error": 0.2411635158,
+      "ci90_low": 1.6503713775,
+      "ci90_high": 2.4575769725,
+      "ci95_low": 1.5704704363,
+      "ci95_high": 2.5374779137
      },
      {
       "year": 1993,
-      "estimate": 2.0200358164,
-      "standard_error": 0.2665165153,
-      "ci90_low": 1.5738561901,
-      "ci90_high": 2.4662154426,
-      "ci95_low": 1.485471382,
-      "ci95_high": 2.5546002507
+      "estimate": 1.9209200737,
+      "standard_error": 0.2808312481,
+      "ci90_low": 1.4509307515,
+      "ci90_high": 2.390909396,
+      "ci95_low": 1.3578873201,
+      "ci95_high": 2.4839528273
      },
      {
       "year": 1994,
-      "estimate": 2.054565677,
-      "standard_error": 0.2623381771,
-      "ci90_low": 1.6153810745,
-      "ci90_high": 2.4937502794,
-      "ci95_low": 1.5283819278,
-      "ci95_high": 2.5807494261
+      "estimate": 1.9188669175,
+      "standard_error": 0.2640734946,
+      "ci90_low": 1.4769227834,
+      "ci90_high": 2.3608110517,
+      "ci95_low": 1.3894314367,
+      "ci95_high": 2.4483023983
      },
      {
       "year": 1995,
-      "estimate": 2.6112776158,
-      "standard_error": 0.2820925102,
-      "ci90_low": 2.1390219635,
-      "ci90_high": 3.0835332681,
-      "ci95_low": 2.045471692,
-      "ci95_high": 3.1770835396
+      "estimate": 2.4567040805,
+      "standard_error": 0.2920345509,
+      "ci90_low": 1.9679653038,
+      "ci90_high": 2.9454428572,
+      "ci95_low": 1.8712100571,
+      "ci95_high": 3.0421981039
      },
      {
       "year": 1996,
-      "estimate": 2.3169476702,
-      "standard_error": 0.2894971605,
-      "ci90_low": 1.8322957726,
-      "ci90_high": 2.8015995678,
-      "ci95_low": 1.7362898987,
-      "ci95_high": 2.8976054417
+      "estimate": 2.2418509872,
+      "standard_error": 0.2883171619,
+      "ci90_low": 1.7593335022,
+      "ci90_high": 2.7243684722,
+      "ci95_low": 1.6638098799,
+      "ci95_high": 2.8198920945
      },
      {
       "year": 1997,
-      "estimate": 2.8056506298,
-      "standard_error": 0.3007710424,
-      "ci90_low": 2.3021249435,
-      "ci90_high": 3.3091763161,
-      "ci95_low": 2.2023803149,
-      "ci95_high": 3.4089209447
+      "estimate": 2.6630530103,
+      "standard_error": 0.3078098753,
+      "ci90_low": 2.1479132042,
+      "ci90_high": 3.1781928165,
+      "ci95_low": 2.0459313657,
+      "ci95_high": 3.280174655
      },
      {
       "year": 1998,
-      "estimate": 2.7619455112,
-      "standard_error": 0.3055348063,
-      "ci90_low": 2.2504447303,
-      "ci90_high": 3.273446292,
-      "ci95_low": 2.1491202958,
-      "ci95_high": 3.3747707266
+      "estimate": 2.5504800637,
+      "standard_error": 0.3053495446,
+      "ci90_low": 2.0394577807,
+      "ci90_high": 3.0615023466,
+      "ci95_low": 1.9382910851,
+      "ci95_high": 3.1626690422
      },
      {
       "year": 1999,
-      "estimate": 3.1860097743,
-      "standard_error": 0.315827807,
-      "ci90_low": 2.6572773138,
-      "ci90_high": 3.7147422348,
-      "ci95_low": 2.5525394139,
-      "ci95_high": 3.8194801347
+      "estimate": 3.1097128139,
+      "standard_error": 0.3126552877,
+      "ci90_low": 2.5864638957,
+      "ci90_high": 3.6329617321,
+      "ci95_low": 2.4828767023,
+      "ci95_high": 3.7365489254
      },
      {
       "year": 2000,
-      "estimate": 3.1645842911,
-      "standard_error": 0.3386365778,
-      "ci90_low": 2.5976672972,
-      "ci90_high": 3.7315012851,
-      "ci95_low": 2.4853653301,
-      "ci95_high": 3.8438032522
+      "estimate": 2.9896483504,
+      "standard_error": 0.3456310618,
+      "ci90_low": 2.4112123336,
+      "ci90_high": 3.5680843671,
+      "ci95_low": 2.2966997921,
+      "ci95_high": 3.6825969087
      },
      {
       "year": 2001,
-      "estimate": 3.3945828383,
-      "standard_error": 0.3274811468,
-      "ci90_low": 2.8463413323,
-      "ci90_high": 3.9428243442,
-      "ci95_low": 2.7377388382,
-      "ci95_high": 4.0514268384
+      "estimate": 3.3022205351,
+      "standard_error": 0.331127853,
+      "ci90_low": 2.7480565798,
+      "ci90_high": 3.8563844905,
+      "ci95_low": 2.6383491599,
+      "ci95_high": 3.9660919104
      },
      {
       "year": 2002,
-      "estimate": 3.4107105775,
-      "standard_error": 0.3262384824,
-      "ci90_low": 2.8645494362,
-      "ci90_high": 3.9568717188,
-      "ci95_low": 2.7563590466,
-      "ci95_high": 4.0650621085
+      "estimate": 3.3179861026,
+      "standard_error": 0.3267065406,
+      "ci90_low": 2.7712215005,
+      "ci90_high": 3.8647507047,
+      "ci95_low": 2.662978925,
+      "ci95_high": 3.9729932802
      },
      {
       "year": 2003,
-      "estimate": 3.6098357787,
-      "standard_error": 0.3429285426,
-      "ci90_low": 3.0357335367,
-      "ci90_high": 4.1839380207,
-      "ci95_low": 2.9220082264,
-      "ci95_high": 4.297663331
+      "estimate": 3.4760384173,
+      "standard_error": 0.3443848044,
+      "ci90_low": 2.8996880933,
+      "ci90_high": 4.0523887412,
+      "ci95_low": 2.7855884547,
+      "ci95_high": 4.1664883798
      },
      {
       "year": 2004,
-      "estimate": 3.7991621849,
-      "standard_error": 0.3375856566,
-      "ci90_low": 3.2340045551,
-      "ci90_high": 4.3643198148,
-      "ci95_low": 3.1220511047,
-      "ci95_high": 4.4762732651
+      "estimate": 3.6133187592,
+      "standard_error": 0.3377916672,
+      "ci90_low": 3.0480024783,
+      "ci90_high": 4.17863504,
+      "ci95_low": 2.9360872409,
+      "ci95_high": 4.2905502774
      },
      {
       "year": 2005,
-      "estimate": 3.6928199946,
-      "standard_error": 0.3340379254,
-      "ci90_low": 3.1336016793,
-      "ci90_high": 4.25203831,
-      "ci95_low": 3.0228247622,
-      "ci95_high": 4.362815227
+      "estimate": 3.5453725323,
+      "standard_error": 0.3279129811,
+      "ci90_low": 2.9965888738,
+      "ci90_high": 4.0941561908,
+      "ci95_low": 2.8879465872,
+      "ci95_high": 4.2027984774
      },
      {
       "year": 2006,
-      "estimate": 3.7300464941,
-      "standard_error": 0.3504786251,
-      "ci90_low": 3.1433045363,
-      "ci90_high": 4.3167884519,
-      "ci95_low": 3.027075394,
-      "ci95_high": 4.4330175942
+      "estimate": 3.5931490011,
+      "standard_error": 0.3525266808,
+      "ci90_low": 3.0031727185,
+      "ci90_high": 4.1831252838,
+      "ci95_low": 2.8863755592,
+      "ci95_high": 4.2999224431
      },
      {
       "year": 2007,
-      "estimate": 4.1338257064,
-      "standard_error": 0.3431063139,
-      "ci90_low": 3.5594258546,
-      "ci90_high": 4.7082255582,
-      "ci95_low": 3.44564159,
-      "ci95_high": 4.8220098227
+      "estimate": 3.971055797,
+      "standard_error": 0.3434282929,
+      "ci90_low": 3.396306257,
+      "ci90_high": 4.545805337,
+      "ci95_low": 3.2825235244,
+      "ci95_high": 4.6595880695
      },
      {
       "year": 2008,
-      "estimate": 4.359746701,
-      "standard_error": 0.3328690117,
-      "ci90_low": 3.8024852831,
-      "ci90_high": 4.917008119,
-      "ci95_low": 3.6920960126,
-      "ci95_high": 5.0273973895
+      "estimate": 4.2059043338,
+      "standard_error": 0.3358496032,
+      "ci90_low": 3.6438382231,
+      "ci90_high": 4.7679704446,
+      "ci95_low": 3.5325664195,
+      "ci95_high": 4.8792422482
      },
      {
       "year": 2009,
-      "estimate": 4.7047400601,
-      "standard_error": 0.3621568474,
-      "ci90_low": 4.0984474008,
-      "ci90_high": 5.3110327195,
-      "ci95_low": 3.9783454124,
-      "ci95_high": 5.4311347079
+      "estimate": 4.5076037516,
+      "standard_error": 0.3577986167,
+      "ci90_low": 3.908804542,
+      "ci90_high": 5.1064029612,
+      "ci95_low": 3.7902607145,
+      "ci95_high": 5.2249467887
      },
      {
       "year": 2010,
-      "estimate": 4.6526842887,
-      "standard_error": 0.3478179655,
-      "ci90_low": 4.0703965844,
-      "ci90_high": 5.2349719931,
-      "ci95_low": 3.9550497959,
-      "ci95_high": 5.3503187815
+      "estimate": 4.4938751238,
+      "standard_error": 0.3502712577,
+      "ci90_low": 3.9076734381,
+      "ci90_high": 5.0800768095,
+      "ci95_low": 3.7916235329,
+      "ci95_high": 5.1961267147
      },
      {
       "year": 2011,
-      "estimate": 4.9583412175,
-      "standard_error": 0.3597189382,
-      "ci90_low": 4.3561299015,
-      "ci90_high": 5.5605525336,
-      "ci95_low": 4.2368363963,
-      "ci95_high": 5.6798460388
+      "estimate": 4.8047553872,
+      "standard_error": 0.3572182924,
+      "ci90_low": 4.2069273879,
+      "ci90_high": 5.4025833864,
+      "ci95_low": 4.0885758302,
+      "ci95_high": 5.5209349441
      },
      {
       "year": 2012,
-      "estimate": 5.1756339636,
-      "standard_error": 0.3742285639,
-      "ci90_low": 4.5491318476,
-      "ci90_high": 5.8021360796,
-      "ci95_low": 4.4250265188,
-      "ci95_high": 5.9262414085
+      "estimate": 5.0898520779,
+      "standard_error": 0.3785511217,
+      "ci90_low": 4.4563222041,
+      "ci90_high": 5.7233819517,
+      "ci95_low": 4.3309027733,
+      "ci95_high": 5.8488013826
      },
      {
       "year": 2013,
-      "estimate": 5.3609793312,
-      "standard_error": 0.3717409681,
-      "ci90_low": 4.7386417398,
-      "ci90_high": 5.9833169226,
-      "ci95_low": 4.6153613717,
-      "ci95_high": 6.1065972907
+      "estimate": 5.1395861572,
+      "standard_error": 0.3646648945,
+      "ci90_low": 4.529295786,
+      "ci90_high": 5.7498765284,
+      "ci95_low": 4.4084770619,
+      "ci95_high": 5.8706952525
      },
      {
       "year": 2014,
-      "estimate": 5.6646395541,
-      "standard_error": 0.353689593,
-      "ci90_low": 5.0725220628,
-      "ci90_high": 6.2567570454,
-      "ci95_low": 4.9552280679,
-      "ci95_high": 6.3740510403
+      "estimate": 5.4677281422,
+      "standard_error": 0.3487576902,
+      "ci90_low": 4.8840595099,
+      "ci90_high": 6.0513967745,
+      "ci95_low": 4.7685110714,
+      "ci95_high": 6.166945213
      },
      {
       "year": 2015,
-      "estimate": 5.722908265,
-      "standard_error": 0.3766166009,
-      "ci90_low": 5.0924082975,
-      "ci90_high": 6.3534082325,
-      "ci95_low": 4.9675110245,
-      "ci95_high": 6.4783055055
+      "estimate": 5.5878384673,
+      "standard_error": 0.3651376666,
+      "ci90_low": 4.9767568813,
+      "ci90_high": 6.1989200532,
+      "ci95_low": 4.8557815211,
+      "ci95_high": 6.3198954135
      },
      {
       "year": 2016,
-      "estimate": 5.7291628545,
-      "standard_error": 0.3750242748,
-      "ci90_low": 5.1013286259,
-      "ci90_high": 6.356997083,
-      "ci95_low": 4.9769594156,
-      "ci95_high": 6.4813662933
+      "estimate": 5.4849214371,
+      "standard_error": 0.3756254904,
+      "ci90_low": 4.8562877973,
+      "ci90_high": 6.1135550769,
+      "ci95_low": 4.7318376702,
+      "ci95_high": 6.238005204
      },
      {
       "year": 2017,
-      "estimate": 6.1513380741,
-      "standard_error": 0.3790710763,
-      "ci90_low": 5.5167290294,
-      "ci90_high": 6.7859471187,
-      "ci95_low": 5.3910177793,
-      "ci95_high": 6.9116583688
+      "estimate": 5.8905633015,
+      "standard_error": 0.3733898673,
+      "ci90_low": 5.2656711219,
+      "ci90_high": 6.515455481,
+      "ci95_low": 5.1419616888,
+      "ci95_high": 6.6391649141
      },
      {
       "year": 2018,
-      "estimate": 6.0956684462,
-      "standard_error": 0.3843245518,
-      "ci90_low": 5.452264473,
-      "ci90_high": 6.7390724195,
-      "ci95_low": 5.324811014,
-      "ci95_high": 6.8665258784
+      "estimate": 5.8703216461,
+      "standard_error": 0.3927812685,
+      "ci90_low": 5.2129766981,
+      "ci90_high": 6.5276665942,
+      "ci95_low": 5.0828426149,
+      "ci95_high": 6.6578006773
      },
      {
       "year": 2019,
-      "estimate": 6.3548989157,
-      "standard_error": 0.3878423635,
-      "ci90_low": 5.7056057167,
-      "ci90_high": 7.0041921147,
-      "ci95_low": 5.5769856467,
-      "ci95_high": 7.1328121847
+      "estimate": 6.1284154123,
+      "standard_error": 0.3842504048,
+      "ci90_low": 5.4853474185,
+      "ci90_high": 6.7714834062,
+      "ci95_low": 5.3580397332,
+      "ci95_high": 6.8987910915
      }
     ]
    }

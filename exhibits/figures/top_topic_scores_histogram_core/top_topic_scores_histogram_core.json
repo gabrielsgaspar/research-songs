@@ -1,15 +1,16 @@
 {
  "figure": "top_topic_scores_histogram_core",
- "note": "Notes: Each song has 38 topic scores from 0 to 100. The bars show the share of songs by the highest, the second highest and the third highest score of the song, in bins of 5 points, in the Core sample. Each bin has three bars. The last bin includes the score 100. Source: analysis release 20261212. Sample: 28 countries, 1950 to 2019, 2,940,815 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. The dashed lines are the means: highest score, 79.2; second highest score, 59.9; third highest score, 47.2. Each song has the same weight.",
- "source": "analysis release 20261212",
+ "note": "Notes: Each song has 38 topic scores from 0 to 100. The bars show the share of songs by the highest, the second highest and the third highest score of the song, in bins of 5 points, in the Core sample. Each bin has three bars. The last bin includes the score 100. Source: analysis release 20261216. Sample: 28 countries, 1950 to 2019, 2,999,080 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 180 countries; the data file of the figure names them. The dashed lines are the means: highest score, 79.2; second highest score, 59.9; third highest score, 47.1. Each song has the same weight.",
+ "source": "analysis release 20261216",
  "sample": {
   "countries": 28,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 2940815,
+  "songs": 2999080,
   "by_exception": 445,
   "left_out": {
    "not in the Core sample (under 100 songs in a required decade)": [
+    "ABW",
     "AFG",
     "AGO",
     "AIA",
@@ -141,6 +142,7 @@
     "PRK",
     "PRY",
     "PSE",
+    "PYF",
     "QAT",
     "REU",
     "ROU",
@@ -199,367 +201,367 @@
     "score": "Highest score",
     "bin_low": 0,
     "bin_high": 5,
-    "share": 0.0034412229
+    "share": 0.003447724
    },
    {
     "score": "Highest score",
     "bin_low": 5,
     "bin_high": 10,
-    "share": 0.0025472531
+    "share": 0.0025577844
    },
    {
     "score": "Highest score",
     "bin_low": 10,
     "bin_high": 15,
-    "share": 0.0019674818
+    "share": 0.0019612681
    },
    {
     "score": "Highest score",
     "bin_low": 15,
     "bin_high": 20,
-    "share": 0.0040281351
+    "share": 0.0040322366
    },
    {
     "score": "Highest score",
     "bin_low": 20,
     "bin_high": 25,
-    "share": 0.0046021256
+    "share": 0.0046000774
    },
    {
     "score": "Highest score",
     "bin_low": 25,
     "bin_high": 30,
-    "share": 0.0041447694
+    "share": 0.0041295997
    },
    {
     "score": "Highest score",
     "bin_low": 30,
     "bin_high": 35,
-    "share": 0.0065553256
+    "share": 0.0065593449
    },
    {
     "score": "Highest score",
     "bin_low": 35,
     "bin_high": 40,
-    "share": 0.0125880071
+    "share": 0.0125411793
    },
    {
     "score": "Highest score",
     "bin_low": 40,
     "bin_high": 45,
-    "share": 0.0084667006
+    "share": 0.0084635955
    },
    {
     "score": "Highest score",
     "bin_low": 45,
     "bin_high": 50,
-    "share": 0.0191858379
+    "share": 0.0191622097
    },
    {
     "score": "Highest score",
     "bin_low": 50,
     "bin_high": 55,
-    "share": 0.0069093092
+    "share": 0.0069141203
    },
    {
     "score": "Highest score",
     "bin_low": 55,
     "bin_high": 60,
-    "share": 0.0307197155
+    "share": 0.0306387292
    },
    {
     "score": "Highest score",
     "bin_low": 60,
     "bin_high": 65,
-    "share": 0.0288212621
+    "share": 0.0288341758
    },
    {
     "score": "Highest score",
     "bin_low": 65,
     "bin_high": 70,
-    "share": 0.0520008909
+    "share": 0.0519165878
    },
    {
     "score": "Highest score",
     "bin_low": 70,
     "bin_high": 75,
-    "share": 0.0661020839
+    "share": 0.066085933
    },
    {
     "score": "Highest score",
     "bin_low": 75,
     "bin_high": 80,
-    "share": 0.1557632833
+    "share": 0.155650066
    },
    {
     "score": "Highest score",
     "bin_low": 80,
     "bin_high": 85,
-    "share": 0.1372840522
+    "share": 0.1374134735
    },
    {
     "score": "Highest score",
     "bin_low": 85,
     "bin_high": 90,
-    "share": 0.1726048731
+    "share": 0.1725389119
    },
    {
     "score": "Highest score",
     "bin_low": 90,
     "bin_high": 95,
-    "share": 0.1735573302
+    "share": 0.1736792616
    },
    {
     "score": "Highest score",
     "bin_low": 95,
     "bin_high": 100,
-    "share": 0.1087103405
+    "share": 0.1088737213
    },
    {
     "score": "Second highest score",
     "bin_low": 0,
     "bin_high": 5,
-    "share": 0.0084034528
+    "share": 0.0084492578
    },
    {
     "score": "Second highest score",
     "bin_low": 5,
     "bin_high": 10,
-    "share": 0.0097782417
+    "share": 0.0098166771
    },
    {
     "score": "Second highest score",
     "bin_low": 10,
     "bin_high": 15,
-    "share": 0.0115610809
+    "share": 0.0116178962
    },
    {
     "score": "Second highest score",
     "bin_low": 15,
     "bin_high": 20,
-    "share": 0.0236791502
+    "share": 0.0237806261
    },
    {
     "score": "Second highest score",
     "bin_low": 20,
     "bin_high": 25,
-    "share": 0.0262090611
+    "share": 0.0263390773
    },
    {
     "score": "Second highest score",
     "bin_low": 25,
     "bin_high": 30,
-    "share": 0.0234275192
+    "share": 0.0234548595
    },
    {
     "score": "Second highest score",
     "bin_low": 30,
     "bin_high": 35,
-    "share": 0.0324049626
+    "share": 0.0325559838
    },
    {
     "score": "Second highest score",
     "bin_low": 35,
     "bin_high": 40,
-    "share": 0.0548062357
+    "share": 0.0548544887
    },
    {
     "score": "Second highest score",
     "bin_low": 40,
     "bin_high": 45,
-    "share": 0.0364480595
+    "share": 0.0365308695
    },
    {
     "score": "Second highest score",
     "bin_low": 45,
     "bin_high": 50,
-    "share": 0.0720211914
+    "share": 0.0721594622
    },
    {
     "score": "Second highest score",
     "bin_low": 50,
     "bin_high": 55,
-    "share": 0.0256401712
+    "share": 0.0257138856
    },
    {
     "score": "Second highest score",
     "bin_low": 55,
     "bin_high": 60,
-    "share": 0.0900134827
+    "share": 0.0899365806
    },
    {
     "score": "Second highest score",
     "bin_low": 60,
     "bin_high": 65,
-    "share": 0.0778410067
+    "share": 0.0779959187
    },
    {
     "score": "Second highest score",
     "bin_low": 65,
     "bin_high": 70,
-    "share": 0.106379014
+    "share": 0.1062422476
    },
    {
     "score": "Second highest score",
     "bin_low": 70,
     "bin_high": 75,
-    "share": 0.1027980339
+    "share": 0.1027485095
    },
    {
     "score": "Second highest score",
     "bin_low": 75,
     "bin_high": 80,
-    "share": 0.1435244992
+    "share": 0.1433052803
    },
    {
     "score": "Second highest score",
     "bin_low": 80,
     "bin_high": 85,
-    "share": 0.0738016502
+    "share": 0.0736035718
    },
    {
     "score": "Second highest score",
     "bin_low": 85,
     "bin_high": 90,
-    "share": 0.0550194419
+    "share": 0.0547557918
    },
    {
     "score": "Second highest score",
     "bin_low": 90,
     "bin_high": 95,
-    "share": 0.0237379774
+    "share": 0.0236439175
    },
    {
     "score": "Second highest score",
     "bin_low": 95,
     "bin_high": 100,
-    "share": 0.002505768
+    "share": 0.0024950985
    },
    {
     "score": "Third highest score",
     "bin_low": 0,
     "bin_high": 5,
-    "share": 0.01724998
+    "share": 0.0173603238
    },
    {
     "score": "Third highest score",
     "bin_low": 5,
     "bin_high": 10,
-    "share": 0.0249947719
+    "share": 0.0251530469
    },
    {
     "score": "Third highest score",
     "bin_low": 10,
     "bin_high": 15,
-    "share": 0.0299291183
+    "share": 0.0300508823
    },
    {
     "score": "Third highest score",
     "bin_low": 15,
     "bin_high": 20,
-    "share": 0.0537028001
+    "share": 0.0539485442
    },
    {
     "score": "Third highest score",
     "bin_low": 20,
     "bin_high": 25,
-    "share": 0.0553584636
+    "share": 0.0555270283
    },
    {
     "score": "Third highest score",
     "bin_low": 25,
     "bin_high": 30,
-    "share": 0.0485498068
+    "share": 0.0486569215
    },
    {
     "score": "Third highest score",
     "bin_low": 30,
     "bin_high": 35,
-    "share": 0.0581668687
+    "share": 0.0583435587
    },
    {
     "score": "Third highest score",
     "bin_low": 35,
     "bin_high": 40,
-    "share": 0.0924043165
+    "share": 0.0923916668
    },
    {
     "score": "Third highest score",
     "bin_low": 40,
     "bin_high": 45,
-    "share": 0.0553645843
+    "share": 0.0554826814
    },
    {
     "score": "Third highest score",
     "bin_low": 45,
     "bin_high": 50,
-    "share": 0.0991884903
+    "share": 0.0991530736
    },
    {
     "score": "Third highest score",
     "bin_low": 50,
     "bin_high": 55,
-    "share": 0.0343231383
+    "share": 0.0344092188
    },
    {
     "score": "Third highest score",
     "bin_low": 55,
     "bin_high": 60,
-    "share": 0.100846534
+    "share": 0.1006518666
    },
    {
     "score": "Third highest score",
     "bin_low": 60,
     "bin_high": 65,
-    "share": 0.0744841141
+    "share": 0.0744765061
    },
    {
     "score": "Third highest score",
     "bin_low": 65,
     "bin_high": 70,
-    "share": 0.0852151529
+    "share": 0.0849663897
    },
    {
     "score": "Third highest score",
     "bin_low": 70,
     "bin_high": 75,
-    "share": 0.0656644502
+    "share": 0.0654494045
    },
    {
     "score": "Third highest score",
     "bin_low": 75,
     "bin_high": 80,
-    "share": 0.0652676214
+    "share": 0.06492391
    },
    {
     "score": "Third highest score",
     "bin_low": 80,
     "bin_high": 85,
-    "share": 0.0239270406
+    "share": 0.0237796258
    },
    {
     "score": "Third highest score",
     "bin_low": 85,
     "bin_high": 90,
-    "share": 0.0128301168
+    "share": 0.0127509103
    },
    {
     "score": "Third highest score",
     "bin_low": 90,
     "bin_high": 95,
-    "share": 0.0024744841
+    "share": 0.0024654227
    },
    {
     "score": "Third highest score",
     "bin_low": 95,
     "bin_high": 100,
-    "share": 5.81471e-05
+    "share": 5.90181e-05
    }
   ],
   "means": {
-   "Highest score": 79.17645822671606,
-   "Second highest score": 59.94933411316251,
-   "Third highest score": 47.18866334672531
+   "Highest score": 79.18889826213372,
+   "Second highest score": 59.90646731664377,
+   "Third highest score": 47.129012897288504
   }
  }
 }

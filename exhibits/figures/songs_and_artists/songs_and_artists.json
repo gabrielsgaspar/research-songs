@@ -1,13 +1,13 @@
 {
  "figure": "songs_and_artists",
- "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its artists with an eligible song. Both axes have a log scale. The line is a least-squares fit of log songs on log artists. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records)). Sample: 207 countries, 1900 to 2026, 4,923,692 songs, of which 7,907 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
- "source": "analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records))",
+ "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its artists with an eligible song. Both axes have a log scale. The line is a least-squares fit of log songs on log artists. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261216; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records)). Sample: 207 countries, 1900 to 2026, 5,085,900 songs, of which 7,861 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
+ "source": "analysis release 20261216; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records))",
  "sample": {
   "countries": 207,
   "first_year": 1900,
   "last_year": 2026,
-  "songs": 4923692,
-  "by_exception": 7907,
+  "songs": 5085900,
+  "by_exception": 7861,
   "left_out": {
    "no region": [
     "GUF",
@@ -25,8 +25,8 @@
    {
     "country_iso3": "ABW",
     "region_name": "Latin America & Caribbean",
-    "artists": 1,
-    "songs": 1
+    "artists": 2,
+    "songs": 2
    },
    {
     "country_iso3": "AFG",
@@ -37,8 +37,8 @@
    {
     "country_iso3": "AGO",
     "region_name": "Sub-Saharan Africa",
-    "artists": 109,
-    "songs": 1314
+    "artists": 121,
+    "songs": 1700
    },
    {
     "country_iso3": "AIA",
@@ -49,8 +49,8 @@
    {
     "country_iso3": "ALB",
     "region_name": "Europe & Central Asia",
-    "artists": 81,
-    "songs": 699
+    "artists": 91,
+    "songs": 862
    },
    {
     "country_iso3": "AND",
@@ -61,20 +61,20 @@
    {
     "country_iso3": "ARE",
     "region_name": "Middle East & North Africa",
-    "artists": 56,
-    "songs": 2146
+    "artists": 74,
+    "songs": 2315
    },
    {
     "country_iso3": "ARG",
     "region_name": "Latin America & Caribbean",
-    "artists": 2564,
-    "songs": 74931
+    "artists": 2595,
+    "songs": 76413
    },
    {
     "country_iso3": "ARM",
     "region_name": "Europe & Central Asia",
-    "artists": 60,
-    "songs": 406
+    "artists": 78,
+    "songs": 477
    },
    {
     "country_iso3": "ATG",
@@ -85,20 +85,20 @@
    {
     "country_iso3": "AUS",
     "region_name": "East Asia & Pacific",
-    "artists": 4464,
-    "songs": 87062
+    "artists": 4511,
+    "songs": 87868
    },
    {
     "country_iso3": "AUT",
     "region_name": "Europe & Central Asia",
-    "artists": 1415,
-    "songs": 22569
+    "artists": 1472,
+    "songs": 23154
    },
    {
     "country_iso3": "AZE",
     "region_name": "Europe & Central Asia",
-    "artists": 89,
-    "songs": 1223
+    "artists": 101,
+    "songs": 1568
    },
    {
     "country_iso3": "BDI",
@@ -109,8 +109,8 @@
    {
     "country_iso3": "BEL",
     "region_name": "Europe & Central Asia",
-    "artists": 2515,
-    "songs": 37181
+    "artists": 2538,
+    "songs": 37606
    },
    {
     "country_iso3": "BEN",
@@ -122,43 +122,43 @@
     "country_iso3": "BFA",
     "region_name": "Sub-Saharan Africa",
     "artists": 27,
-    "songs": 79
+    "songs": 78
    },
    {
     "country_iso3": "BGD",
     "region_name": "South Asia",
-    "artists": 94,
-    "songs": 566
+    "artists": 104,
+    "songs": 588
    },
    {
     "country_iso3": "BGR",
     "region_name": "Europe & Central Asia",
-    "artists": 808,
-    "songs": 18921
+    "artists": 845,
+    "songs": 19719
    },
    {
     "country_iso3": "BHR",
     "region_name": "Middle East & North Africa",
-    "artists": 34,
-    "songs": 671
+    "artists": 36,
+    "songs": 684
    },
    {
     "country_iso3": "BHS",
     "region_name": "Latin America & Caribbean",
-    "artists": 16,
-    "songs": 250
+    "artists": 17,
+    "songs": 253
    },
    {
     "country_iso3": "BIH",
     "region_name": "Europe & Central Asia",
-    "artists": 269,
-    "songs": 11750
+    "artists": 277,
+    "songs": 12416
    },
    {
     "country_iso3": "BLR",
     "region_name": "Europe & Central Asia",
-    "artists": 170,
-    "songs": 2786
+    "artists": 225,
+    "songs": 3112
    },
    {
     "country_iso3": "BLZ",
@@ -175,20 +175,20 @@
    {
     "country_iso3": "BOL",
     "region_name": "Latin America & Caribbean",
-    "artists": 176,
-    "songs": 1877
+    "artists": 186,
+    "songs": 2021
    },
    {
     "country_iso3": "BRA",
     "region_name": "Latin America & Caribbean",
-    "artists": 7243,
-    "songs": 232361
+    "artists": 7343,
+    "songs": 238544
    },
    {
     "country_iso3": "BRB",
     "region_name": "Latin America & Caribbean",
-    "artists": 37,
-    "songs": 670
+    "artists": 43,
+    "songs": 777
    },
    {
     "country_iso3": "BTN",
@@ -199,8 +199,8 @@
    {
     "country_iso3": "BWA",
     "region_name": "Sub-Saharan Africa",
-    "artists": 15,
-    "songs": 36
+    "artists": 18,
+    "songs": 95
    },
    {
     "country_iso3": "CAF",
@@ -211,56 +211,56 @@
    {
     "country_iso3": "CAN",
     "region_name": "North America",
-    "artists": 7394,
-    "songs": 149397
+    "artists": 7442,
+    "songs": 150813
    },
    {
     "country_iso3": "CHE",
     "region_name": "Europe & Central Asia",
-    "artists": 1500,
-    "songs": 19492
+    "artists": 1551,
+    "songs": 20285
    },
    {
     "country_iso3": "CHL",
     "region_name": "Latin America & Caribbean",
-    "artists": 1106,
-    "songs": 21407
+    "artists": 1117,
+    "songs": 21599
    },
    {
     "country_iso3": "CHN",
     "region_name": "East Asia & Pacific",
-    "artists": 1427,
-    "songs": 28128
+    "artists": 1407,
+    "songs": 25618
    },
    {
     "country_iso3": "CIV",
     "region_name": "Sub-Saharan Africa",
-    "artists": 294,
-    "songs": 2536
+    "artists": 297,
+    "songs": 2583
    },
    {
     "country_iso3": "CMR",
     "region_name": "Sub-Saharan Africa",
-    "artists": 308,
-    "songs": 1623
+    "artists": 315,
+    "songs": 1784
    },
    {
     "country_iso3": "COD",
     "region_name": "Sub-Saharan Africa",
-    "artists": 414,
-    "songs": 3581
+    "artists": 419,
+    "songs": 3717
    },
    {
     "country_iso3": "COG",
     "region_name": "Sub-Saharan Africa",
-    "artists": 82,
-    "songs": 356
+    "artists": 87,
+    "songs": 392
    },
    {
     "country_iso3": "COL",
     "region_name": "Latin America & Caribbean",
-    "artists": 1255,
-    "songs": 27748
+    "artists": 1320,
+    "songs": 28772
    },
    {
     "country_iso3": "COM",
@@ -271,14 +271,14 @@
    {
     "country_iso3": "CPV",
     "region_name": "Sub-Saharan Africa",
-    "artists": 79,
-    "songs": 877
+    "artists": 84,
+    "songs": 1431
    },
    {
     "country_iso3": "CRI",
     "region_name": "Latin America & Caribbean",
-    "artists": 150,
-    "songs": 1184
+    "artists": 185,
+    "songs": 1807
    },
    {
     "country_iso3": "CSK",
@@ -289,8 +289,8 @@
    {
     "country_iso3": "CUB",
     "region_name": "Latin America & Caribbean",
-    "artists": 576,
-    "songs": 9685
+    "artists": 661,
+    "songs": 10796
    },
    {
     "country_iso3": "CUW",
@@ -307,26 +307,26 @@
    {
     "country_iso3": "CYP",
     "region_name": "Europe & Central Asia",
-    "artists": 45,
-    "songs": 612
+    "artists": 58,
+    "songs": 1284
    },
    {
     "country_iso3": "CZE",
     "region_name": "Europe & Central Asia",
-    "artists": 1189,
-    "songs": 45044
+    "artists": 1212,
+    "songs": 45875
    },
    {
     "country_iso3": "DDR",
     "region_name": "Europe & Central Asia",
-    "artists": 12,
-    "songs": 159
+    "artists": 14,
+    "songs": 162
    },
    {
     "country_iso3": "DEU",
     "region_name": "Europe & Central Asia",
-    "artists": 12015,
-    "songs": 226125
+    "artists": 12173,
+    "songs": 228669
    },
    {
     "country_iso3": "DMA",
@@ -337,38 +337,38 @@
    {
     "country_iso3": "DNK",
     "region_name": "Europe & Central Asia",
-    "artists": 2151,
-    "songs": 30038
+    "artists": 2186,
+    "songs": 30663
    },
    {
     "country_iso3": "DOM",
     "region_name": "Latin America & Caribbean",
-    "artists": 295,
-    "songs": 7036
+    "artists": 316,
+    "songs": 7613
    },
    {
     "country_iso3": "DZA",
     "region_name": "Middle East & North Africa",
-    "artists": 197,
-    "songs": 2916
+    "artists": 216,
+    "songs": 3584
    },
    {
     "country_iso3": "ECU",
     "region_name": "Latin America & Caribbean",
-    "artists": 236,
-    "songs": 3765
+    "artists": 289,
+    "songs": 4100
    },
    {
     "country_iso3": "EGY",
     "region_name": "Middle East & North Africa",
-    "artists": 428,
-    "songs": 13402
+    "artists": 482,
+    "songs": 14656
    },
    {
     "country_iso3": "ERI",
     "region_name": "Sub-Saharan Africa",
     "artists": 7,
-    "songs": 27
+    "songs": 91
    },
    {
     "country_iso3": "ESH",
@@ -379,26 +379,26 @@
    {
     "country_iso3": "ESP",
     "region_name": "Europe & Central Asia",
-    "artists": 5732,
-    "songs": 134824
+    "artists": 5791,
+    "songs": 136779
    },
    {
     "country_iso3": "EST",
     "region_name": "Europe & Central Asia",
-    "artists": 280,
-    "songs": 2510
+    "artists": 352,
+    "songs": 3184
    },
    {
     "country_iso3": "ETH",
     "region_name": "Sub-Saharan Africa",
-    "artists": 89,
-    "songs": 772
+    "artists": 103,
+    "songs": 910
    },
    {
     "country_iso3": "FIN",
     "region_name": "Europe & Central Asia",
-    "artists": 2835,
-    "songs": 52922
+    "artists": 2868,
+    "songs": 53283
    },
    {
     "country_iso3": "FJI",
@@ -409,32 +409,32 @@
    {
     "country_iso3": "FRA",
     "region_name": "Europe & Central Asia",
-    "artists": 9265,
-    "songs": 198421
+    "artists": 9358,
+    "songs": 200302
    },
    {
     "country_iso3": "FRO",
     "region_name": "Europe & Central Asia",
-    "artists": 41,
-    "songs": 431
+    "artists": 51,
+    "songs": 492
    },
    {
     "country_iso3": "GAB",
     "region_name": "Sub-Saharan Africa",
     "artists": 65,
-    "songs": 269
+    "songs": 268
    },
    {
     "country_iso3": "GBR",
     "region_name": "Europe & Central Asia",
-    "artists": 18883,
-    "songs": 386905
+    "artists": 19169,
+    "songs": 391505
    },
    {
     "country_iso3": "GEO",
     "region_name": "Europe & Central Asia",
-    "artists": 40,
-    "songs": 307
+    "artists": 67,
+    "songs": 477
    },
    {
     "country_iso3": "GGY",
@@ -445,8 +445,8 @@
    {
     "country_iso3": "GHA",
     "region_name": "Sub-Saharan Africa",
-    "artists": 426,
-    "songs": 3972
+    "artists": 447,
+    "songs": 4243
    },
    {
     "country_iso3": "GIB",
@@ -469,8 +469,8 @@
    {
     "country_iso3": "GMB",
     "region_name": "Sub-Saharan Africa",
-    "artists": 6,
-    "songs": 18
+    "artists": 8,
+    "songs": 21
    },
    {
     "country_iso3": "GNB",
@@ -487,8 +487,8 @@
    {
     "country_iso3": "GRC",
     "region_name": "Europe & Central Asia",
-    "artists": 6736,
-    "songs": 112903
+    "artists": 6767,
+    "songs": 114285
    },
    {
     "country_iso3": "GRD",
@@ -499,104 +499,104 @@
    {
     "country_iso3": "GRL",
     "region_name": "Europe & Central Asia",
-    "artists": 10,
-    "songs": 47
+    "artists": 16,
+    "songs": 184
    },
    {
     "country_iso3": "GTM",
     "region_name": "Latin America & Caribbean",
-    "artists": 63,
-    "songs": 1303
+    "artists": 73,
+    "songs": 1583
    },
    {
     "country_iso3": "GUY",
     "region_name": "Latin America & Caribbean",
-    "artists": 6,
-    "songs": 43
+    "artists": 7,
+    "songs": 45
    },
    {
     "country_iso3": "HKG",
     "region_name": "East Asia & Pacific",
-    "artists": 373,
-    "songs": 31202
+    "artists": 457,
+    "songs": 39102
    },
    {
     "country_iso3": "HND",
     "region_name": "Latin America & Caribbean",
-    "artists": 35,
-    "songs": 263
+    "artists": 37,
+    "songs": 307
    },
    {
     "country_iso3": "HRV",
     "region_name": "Europe & Central Asia",
-    "artists": 798,
-    "songs": 24133
+    "artists": 808,
+    "songs": 24547
    },
    {
     "country_iso3": "HTI",
     "region_name": "Latin America & Caribbean",
-    "artists": 130,
-    "songs": 1677
+    "artists": 137,
+    "songs": 1779
    },
    {
     "country_iso3": "HUN",
     "region_name": "Europe & Central Asia",
-    "artists": 992,
-    "songs": 15142
+    "artists": 1172,
+    "songs": 20654
    },
    {
     "country_iso3": "IDN",
     "region_name": "East Asia & Pacific",
-    "artists": 1762,
-    "songs": 24294
+    "artists": 1782,
+    "songs": 24498
    },
    {
     "country_iso3": "IND",
     "region_name": "South Asia",
-    "artists": 1803,
-    "songs": 58667
+    "artists": 1824,
+    "songs": 59690
    },
    {
     "country_iso3": "IRL",
     "region_name": "Europe & Central Asia",
-    "artists": 1152,
-    "songs": 21081
+    "artists": 1178,
+    "songs": 21566
    },
    {
     "country_iso3": "IRN",
     "region_name": "Middle East & North Africa",
-    "artists": 576,
-    "songs": 11467
+    "artists": 595,
+    "songs": 12546
    },
    {
     "country_iso3": "IRQ",
     "region_name": "Middle East & North Africa",
-    "artists": 110,
-    "songs": 3346
+    "artists": 114,
+    "songs": 3379
    },
    {
     "country_iso3": "ISL",
     "region_name": "Europe & Central Asia",
-    "artists": 403,
-    "songs": 5192
+    "artists": 582,
+    "songs": 6774
    },
    {
     "country_iso3": "ISR",
     "region_name": "Middle East & North Africa",
-    "artists": 1193,
-    "songs": 20822
+    "artists": 1680,
+    "songs": 30698
    },
    {
     "country_iso3": "ITA",
     "region_name": "Europe & Central Asia",
-    "artists": 7603,
-    "songs": 145948
+    "artists": 7684,
+    "songs": 147136
    },
    {
     "country_iso3": "JAM",
     "region_name": "Latin America & Caribbean",
-    "artists": 1066,
-    "songs": 30385
+    "artists": 1147,
+    "songs": 31707
    },
    {
     "country_iso3": "JEY",
@@ -607,38 +607,38 @@
    {
     "country_iso3": "JOR",
     "region_name": "Middle East & North Africa",
-    "artists": 40,
-    "songs": 688
+    "artists": 54,
+    "songs": 802
    },
    {
     "country_iso3": "JPN",
     "region_name": "East Asia & Pacific",
-    "artists": 8768,
-    "songs": 177874
+    "artists": 9170,
+    "songs": 189962
    },
    {
     "country_iso3": "KAZ",
     "region_name": "Europe & Central Asia",
-    "artists": 115,
-    "songs": 1565
+    "artists": 128,
+    "songs": 1812
    },
    {
     "country_iso3": "KEN",
     "region_name": "Sub-Saharan Africa",
-    "artists": 965,
-    "songs": 5091
+    "artists": 978,
+    "songs": 5388
    },
    {
     "country_iso3": "KGZ",
     "region_name": "Europe & Central Asia",
-    "artists": 8,
-    "songs": 191
+    "artists": 10,
+    "songs": 197
    },
    {
     "country_iso3": "KHM",
     "region_name": "East Asia & Pacific",
-    "artists": 9,
-    "songs": 100
+    "artists": 12,
+    "songs": 138
    },
    {
     "country_iso3": "KNA",
@@ -649,32 +649,32 @@
    {
     "country_iso3": "KOR",
     "region_name": "East Asia & Pacific",
-    "artists": 2502,
-    "songs": 56675
+    "artists": 2520,
+    "songs": 58607
    },
    {
     "country_iso3": "KWT",
     "region_name": "Middle East & North Africa",
-    "artists": 60,
-    "songs": 2004
+    "artists": 67,
+    "songs": 2046
    },
    {
     "country_iso3": "LBN",
     "region_name": "Middle East & North Africa",
-    "artists": 392,
-    "songs": 9951
+    "artists": 421,
+    "songs": 10933
    },
    {
     "country_iso3": "LBR",
     "region_name": "Sub-Saharan Africa",
-    "artists": 11,
-    "songs": 65
+    "artists": 12,
+    "songs": 70
    },
    {
     "country_iso3": "LBY",
     "region_name": "Middle East & North Africa",
     "artists": 16,
-    "songs": 165
+    "songs": 177
    },
    {
     "country_iso3": "LCA",
@@ -686,37 +686,37 @@
     "country_iso3": "LIE",
     "region_name": "Europe & Central Asia",
     "artists": 6,
-    "songs": 116
+    "songs": 117
    },
    {
     "country_iso3": "LKA",
     "region_name": "South Asia",
-    "artists": 61,
-    "songs": 328
+    "artists": 67,
+    "songs": 528
    },
    {
     "country_iso3": "LSO",
     "region_name": "Sub-Saharan Africa",
     "artists": 6,
-    "songs": 24
+    "songs": 38
    },
    {
     "country_iso3": "LTU",
     "region_name": "Europe & Central Asia",
-    "artists": 468,
-    "songs": 5785
+    "artists": 472,
+    "songs": 5902
    },
    {
     "country_iso3": "LUX",
     "region_name": "Europe & Central Asia",
-    "artists": 49,
-    "songs": 635
+    "artists": 51,
+    "songs": 636
    },
    {
     "country_iso3": "LVA",
     "region_name": "Europe & Central Asia",
-    "artists": 330,
-    "songs": 5358
+    "artists": 336,
+    "songs": 5646
    },
    {
     "country_iso3": "MAC",
@@ -727,26 +727,26 @@
    {
     "country_iso3": "MAR",
     "region_name": "Middle East & North Africa",
-    "artists": 237,
-    "songs": 4155
+    "artists": 245,
+    "songs": 4523
    },
    {
     "country_iso3": "MCO",
     "region_name": "Europe & Central Asia",
     "artists": 6,
-    "songs": 73
+    "songs": 75
    },
    {
     "country_iso3": "MDA",
     "region_name": "Europe & Central Asia",
-    "artists": 41,
-    "songs": 694
+    "artists": 55,
+    "songs": 853
    },
    {
     "country_iso3": "MDG",
     "region_name": "Sub-Saharan Africa",
-    "artists": 127,
-    "songs": 1482
+    "artists": 131,
+    "songs": 1509
    },
    {
     "country_iso3": "MDV",
@@ -757,14 +757,14 @@
    {
     "country_iso3": "MEX",
     "region_name": "Latin America & Caribbean",
-    "artists": 2377,
-    "songs": 78542
+    "artists": 2512,
+    "songs": 84081
    },
    {
     "country_iso3": "MKD",
     "region_name": "Europe & Central Asia",
-    "artists": 128,
-    "songs": 1861
+    "artists": 142,
+    "songs": 2033
    },
    {
     "country_iso3": "MLI",
@@ -775,32 +775,32 @@
    {
     "country_iso3": "MLT",
     "region_name": "Middle East & North Africa",
-    "artists": 70,
-    "songs": 438
+    "artists": 77,
+    "songs": 451
    },
    {
     "country_iso3": "MMR",
     "region_name": "East Asia & Pacific",
-    "artists": 36,
-    "songs": 90
+    "artists": 47,
+    "songs": 121
    },
    {
     "country_iso3": "MNE",
     "region_name": "Europe & Central Asia",
-    "artists": 50,
-    "songs": 1064
+    "artists": 52,
+    "songs": 1295
    },
    {
     "country_iso3": "MNG",
     "region_name": "East Asia & Pacific",
-    "artists": 16,
-    "songs": 62
+    "artists": 26,
+    "songs": 126
    },
    {
     "country_iso3": "MOZ",
     "region_name": "Sub-Saharan Africa",
-    "artists": 33,
-    "songs": 162
+    "artists": 36,
+    "songs": 213
    },
    {
     "country_iso3": "MRT",
@@ -811,14 +811,14 @@
    {
     "country_iso3": "MTQ",
     "region_name": "Latin America & Caribbean",
-    "artists": 16,
-    "songs": 111
+    "artists": 17,
+    "songs": 118
    },
    {
     "country_iso3": "MUS",
     "region_name": "Sub-Saharan Africa",
     "artists": 26,
-    "songs": 99
+    "songs": 102
    },
    {
     "country_iso3": "MWI",
@@ -829,8 +829,8 @@
    {
     "country_iso3": "MYS",
     "region_name": "East Asia & Pacific",
-    "artists": 603,
-    "songs": 8624
+    "artists": 661,
+    "songs": 10116
    },
    {
     "country_iso3": "NAM",
@@ -848,43 +848,43 @@
     "country_iso3": "NER",
     "region_name": "Sub-Saharan Africa",
     "artists": 12,
-    "songs": 100
+    "songs": 101
    },
    {
     "country_iso3": "NGA",
     "region_name": "Sub-Saharan Africa",
-    "artists": 1172,
-    "songs": 14225
+    "artists": 1247,
+    "songs": 15444
    },
    {
     "country_iso3": "NIC",
     "region_name": "Latin America & Caribbean",
-    "artists": 33,
-    "songs": 523
+    "artists": 38,
+    "songs": 540
    },
    {
     "country_iso3": "NLD",
     "region_name": "Europe & Central Asia",
-    "artists": 4829,
-    "songs": 71870
+    "artists": 4903,
+    "songs": 72835
    },
    {
     "country_iso3": "NOR",
     "region_name": "Europe & Central Asia",
-    "artists": 2327,
-    "songs": 38225
+    "artists": 2364,
+    "songs": 38835
    },
    {
     "country_iso3": "NPL",
     "region_name": "South Asia",
-    "artists": 34,
-    "songs": 153
+    "artists": 44,
+    "songs": 210
    },
    {
     "country_iso3": "NZL",
     "region_name": "East Asia & Pacific",
-    "artists": 858,
-    "songs": 11772
+    "artists": 1003,
+    "songs": 12728
    },
    {
     "country_iso3": "OMN",
@@ -895,26 +895,26 @@
    {
     "country_iso3": "PAK",
     "region_name": "Middle East & North Africa",
-    "artists": 200,
-    "songs": 2571
+    "artists": 207,
+    "songs": 2868
    },
    {
     "country_iso3": "PAN",
     "region_name": "Latin America & Caribbean",
-    "artists": 103,
-    "songs": 2237
+    "artists": 124,
+    "songs": 2633
    },
    {
     "country_iso3": "PER",
     "region_name": "Latin America & Caribbean",
-    "artists": 691,
-    "songs": 11732
+    "artists": 777,
+    "songs": 12662
    },
    {
     "country_iso3": "PHL",
     "region_name": "East Asia & Pacific",
-    "artists": 781,
-    "songs": 8895
+    "artists": 1228,
+    "songs": 14056
    },
    {
     "country_iso3": "PNG",
@@ -925,14 +925,14 @@
    {
     "country_iso3": "POL",
     "region_name": "Europe & Central Asia",
-    "artists": 3141,
-    "songs": 60118
+    "artists": 3203,
+    "songs": 61541
    },
    {
     "country_iso3": "PRI",
     "region_name": "Latin America & Caribbean",
-    "artists": 616,
-    "songs": 16403
+    "artists": 665,
+    "songs": 23784
    },
    {
     "country_iso3": "PRK",
@@ -943,80 +943,80 @@
    {
     "country_iso3": "PRT",
     "region_name": "Europe & Central Asia",
-    "artists": 1525,
-    "songs": 27836
+    "artists": 1549,
+    "songs": 28297
    },
    {
     "country_iso3": "PRY",
     "region_name": "Latin America & Caribbean",
-    "artists": 90,
-    "songs": 611
+    "artists": 98,
+    "songs": 637
    },
    {
     "country_iso3": "PSE",
     "region_name": "Middle East & North Africa",
-    "artists": 46,
-    "songs": 1096
+    "artists": 63,
+    "songs": 1308
    },
    {
     "country_iso3": "QAT",
     "region_name": "Middle East & North Africa",
     "artists": 10,
-    "songs": 454
+    "songs": 456
    },
    {
     "country_iso3": "ROU",
     "region_name": "Europe & Central Asia",
-    "artists": 1152,
-    "songs": 17374
+    "artists": 1210,
+    "songs": 18672
    },
    {
     "country_iso3": "RUS",
     "region_name": "Europe & Central Asia",
-    "artists": 3081,
-    "songs": 68870
+    "artists": 3144,
+    "songs": 71521
    },
    {
     "country_iso3": "RWA",
     "region_name": "Sub-Saharan Africa",
     "artists": 466,
-    "songs": 1998
+    "songs": 2018
    },
    {
     "country_iso3": "SAU",
     "region_name": "Middle East & North Africa",
-    "artists": 81,
-    "songs": 4605
+    "artists": 93,
+    "songs": 4979
    },
    {
     "country_iso3": "SDN",
     "region_name": "Sub-Saharan Africa",
-    "artists": 66,
-    "songs": 1213
+    "artists": 70,
+    "songs": 1256
    },
    {
     "country_iso3": "SEN",
     "region_name": "Sub-Saharan Africa",
-    "artists": 184,
-    "songs": 1210
+    "artists": 185,
+    "songs": 1248
    },
    {
     "country_iso3": "SGP",
     "region_name": "East Asia & Pacific",
-    "artists": 150,
-    "songs": 2387
+    "artists": 215,
+    "songs": 3581
    },
    {
     "country_iso3": "SLE",
     "region_name": "Sub-Saharan Africa",
-    "artists": 4,
-    "songs": 11
+    "artists": 6,
+    "songs": 36
    },
    {
     "country_iso3": "SLV",
     "region_name": "Latin America & Caribbean",
-    "artists": 49,
-    "songs": 447
+    "artists": 56,
+    "songs": 469
    },
    {
     "country_iso3": "SMR",
@@ -1033,8 +1033,8 @@
    {
     "country_iso3": "SRB",
     "region_name": "Europe & Central Asia",
-    "artists": 1032,
-    "songs": 39746
+    "artists": 1060,
+    "songs": 40741
    },
    {
     "country_iso3": "SSD",
@@ -1046,37 +1046,37 @@
     "country_iso3": "STP",
     "region_name": "Sub-Saharan Africa",
     "artists": 4,
-    "songs": 15
+    "songs": 60
    },
    {
     "country_iso3": "SUN",
     "region_name": "Europe & Central Asia",
-    "artists": 35,
-    "songs": 740
+    "artists": 37,
+    "songs": 828
    },
    {
     "country_iso3": "SUR",
     "region_name": "Latin America & Caribbean",
-    "artists": 9,
-    "songs": 114
+    "artists": 13,
+    "songs": 118
    },
    {
     "country_iso3": "SVK",
     "region_name": "Europe & Central Asia",
-    "artists": 529,
-    "songs": 11842
+    "artists": 597,
+    "songs": 13433
    },
    {
     "country_iso3": "SVN",
     "region_name": "Europe & Central Asia",
-    "artists": 448,
-    "songs": 7150
+    "artists": 473,
+    "songs": 7970
    },
    {
     "country_iso3": "SWE",
     "region_name": "Europe & Central Asia",
-    "artists": 5120,
-    "songs": 97643
+    "artists": 5184,
+    "songs": 98302
    },
    {
     "country_iso3": "SWZ",
@@ -1093,8 +1093,8 @@
    {
     "country_iso3": "SYR",
     "region_name": "Middle East & North Africa",
-    "artists": 80,
-    "songs": 2941
+    "artists": 99,
+    "songs": 3354
    },
    {
     "country_iso3": "TCD",
@@ -1111,8 +1111,8 @@
    {
     "country_iso3": "THA",
     "region_name": "East Asia & Pacific",
-    "artists": 625,
-    "songs": 8361
+    "artists": 646,
+    "songs": 9141
    },
    {
     "country_iso3": "TJK",
@@ -1141,62 +1141,62 @@
    {
     "country_iso3": "TTO",
     "region_name": "Latin America & Caribbean",
-    "artists": 91,
-    "songs": 1781
+    "artists": 115,
+    "songs": 2002
    },
    {
     "country_iso3": "TUN",
     "region_name": "Middle East & North Africa",
-    "artists": 85,
-    "songs": 1237
+    "artists": 92,
+    "songs": 1281
    },
    {
     "country_iso3": "TUR",
     "region_name": "Europe & Central Asia",
-    "artists": 1572,
-    "songs": 34361
+    "artists": 1593,
+    "songs": 42451
    },
    {
     "country_iso3": "TWN",
     "region_name": "East Asia & Pacific",
-    "artists": 1021,
-    "songs": 58740
+    "artists": 1024,
+    "songs": 59193
    },
    {
     "country_iso3": "TZA",
     "region_name": "Sub-Saharan Africa",
-    "artists": 517,
-    "songs": 3497
+    "artists": 523,
+    "songs": 3539
    },
    {
     "country_iso3": "UGA",
     "region_name": "Sub-Saharan Africa",
-    "artists": 183,
-    "songs": 950
+    "artists": 187,
+    "songs": 985
    },
    {
     "country_iso3": "UKR",
     "region_name": "Europe & Central Asia",
-    "artists": 983,
-    "songs": 19264
+    "artists": 1142,
+    "songs": 21484
    },
    {
     "country_iso3": "URY",
     "region_name": "Latin America & Caribbean",
-    "artists": 295,
-    "songs": 6814
+    "artists": 315,
+    "songs": 7403
    },
    {
     "country_iso3": "USA",
     "region_name": "North America",
-    "artists": 53173,
-    "songs": 1471471
+    "artists": 54020,
+    "songs": 1496588
    },
    {
     "country_iso3": "UZB",
     "region_name": "Europe & Central Asia",
-    "artists": 18,
-    "songs": 177
+    "artists": 24,
+    "songs": 232
    },
    {
     "country_iso3": "VCT",
@@ -1207,8 +1207,8 @@
    {
     "country_iso3": "VEN",
     "region_name": "Latin America & Caribbean",
-    "artists": 434,
-    "songs": 10722
+    "artists": 520,
+    "songs": 11712
    },
    {
     "country_iso3": "VGB",
@@ -1225,51 +1225,51 @@
    {
     "country_iso3": "VNM",
     "region_name": "East Asia & Pacific",
-    "artists": 482,
-    "songs": 8898
+    "artists": 495,
+    "songs": 9190
    },
    {
     "country_iso3": "XKX",
     "region_name": "Europe & Central Asia",
-    "artists": 29,
-    "songs": 480
+    "artists": 39,
+    "songs": 536
    },
    {
     "country_iso3": "YEM",
     "region_name": "Middle East & North Africa",
     "artists": 28,
-    "songs": 681
+    "songs": 690
    },
    {
     "country_iso3": "YUG",
     "region_name": "Europe & Central Asia",
     "artists": 28,
-    "songs": 545
+    "songs": 546
    },
    {
     "country_iso3": "ZAF",
     "region_name": "Sub-Saharan Africa",
-    "artists": 1506,
-    "songs": 15976
+    "artists": 1654,
+    "songs": 17638
    },
    {
     "country_iso3": "ZMB",
     "region_name": "Sub-Saharan Africa",
-    "artists": 71,
-    "songs": 340
+    "artists": 72,
+    "songs": 344
    },
    {
     "country_iso3": "ZWE",
     "region_name": "Sub-Saharan Africa",
-    "artists": 161,
-    "songs": 1564
+    "artists": 167,
+    "songs": 1588
    }
   ],
   "fit": {
-   "intercept": 1.4846137604733798,
-   "slope": 1.2009761123578877,
-   "standard_error": 0.024213894104141428,
-   "r_squared": 0.9400912648088693
+   "intercept": 1.5322008217466279,
+   "slope": 1.1937795312264978,
+   "standard_error": 0.024552230546573586,
+   "r_squared": 0.9410507856712333
   }
  }
 }

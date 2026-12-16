@@ -1,15 +1,16 @@
 {
  "figure": "topic_breadth_distribution_core",
- "note": "Notes: Each line is the density of the effective number of topics across the songs of one group of years, in the Core sample, in bins of 0.75. The effective number of topics of a song is the exponential of the entropy of its 38 topic scores as shares of their sum. Source: analysis release 20261212. Sample: 28 countries, 1950 to 2019, 2,940,815 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Medians: 1950 to 1969, 12.5 topics; 1970 to 1989, 13.7 topics; 1990 to 2009, 14.3 topics; 2010 to 2019, 15.1 topics. 307 songs with no score above 0 have no effective number.",
- "source": "analysis release 20261212",
+ "note": "Notes: Each line is the density of the effective number of topics across the songs of one group of years, in the Core sample, in bins of 0.75. The effective number of topics of a song is the exponential of the entropy of its 38 topic scores as shares of their sum. Source: analysis release 20261216. Sample: 28 countries, 1950 to 2019, 2,999,080 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 180 countries; the data file of the figure names them. Medians: 1950 to 1969, 12.5 topics; 1970 to 1989, 13.7 topics; 1990 to 2009, 14.3 topics; 2010 to 2019, 15.1 topics. 315 songs with no score above 0 have no effective number.",
+ "source": "analysis release 20261216",
  "sample": {
   "countries": 28,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 2940815,
+  "songs": 2999080,
   "by_exception": 445,
   "left_out": {
    "not in the Core sample (under 100 songs in a required decade)": [
+    "ABW",
     "AFG",
     "AGO",
     "AIA",
@@ -141,6 +142,7 @@
     "PRK",
     "PRY",
     "PSE",
+    "PYF",
     "QAT",
     "REU",
     "ROU",
@@ -199,1231 +201,1231 @@
     "years": "1950 to 1969",
     "bin_low": 1.0,
     "bin_high": 1.75,
-    "density": 0.0001375196
+    "density": 0.0001398504
    },
    {
     "years": "1950 to 1969",
     "bin_low": 1.75,
     "bin_high": 2.5,
-    "density": 0.000291218
+    "density": 0.000318548
    },
    {
     "years": "1950 to 1969",
     "bin_low": 2.5,
     "bin_high": 3.25,
-    "density": 0.0006309722
+    "density": 0.0006681739
    },
    {
     "years": "1950 to 1969",
     "bin_low": 3.25,
     "bin_high": 4.0,
-    "density": 0.0012376763
+    "density": 0.0012586532
    },
    {
     "years": "1950 to 1969",
     "bin_low": 4.0,
     "bin_high": 4.75,
-    "density": 0.0023216543
+    "density": 0.0023774561
    },
    {
     "years": "1950 to 1969",
     "bin_low": 4.75,
     "bin_high": 5.5,
-    "density": 0.0048374539
+    "density": 0.0049879962
    },
    {
     "years": "1950 to 1969",
     "bin_low": 5.5,
     "bin_high": 6.25,
-    "density": 0.0111795338
+    "density": 0.0113201097
    },
    {
     "years": "1950 to 1969",
     "bin_low": 6.25,
     "bin_high": 7.0,
-    "density": 0.0217119167
+    "density": 0.0218865814
    },
    {
     "years": "1950 to 1969",
     "bin_low": 7.0,
     "bin_high": 7.75,
-    "density": 0.0331341322
+    "density": 0.0334086971
    },
    {
     "years": "1950 to 1969",
     "bin_low": 7.75,
     "bin_high": 8.5,
-    "density": 0.0490864048
+    "density": 0.0491962489
    },
    {
     "years": "1950 to 1969",
     "bin_low": 8.5,
     "bin_high": 9.25,
-    "density": 0.0651923758
+    "density": 0.0655898189
    },
    {
     "years": "1950 to 1969",
     "bin_low": 9.25,
     "bin_high": 10.0,
-    "density": 0.085998281
+    "density": 0.0862099775
    },
    {
     "years": "1950 to 1969",
     "bin_low": 10.0,
     "bin_high": 10.75,
-    "density": 0.106820365
+    "density": 0.1072341484
    },
    {
     "years": "1950 to 1969",
     "bin_low": 10.75,
     "bin_high": 11.5,
-    "density": 0.1219313413
+    "density": 0.1221126728
    },
    {
     "years": "1950 to 1969",
     "bin_low": 11.5,
     "bin_high": 12.25,
-    "density": 0.1232741797
+    "density": 0.1230450085
    },
    {
     "years": "1950 to 1969",
     "bin_low": 12.25,
     "bin_high": 13.0,
-    "density": 0.1199817989
+    "density": 0.1198206808
    },
    {
     "years": "1950 to 1969",
     "bin_low": 13.0,
     "bin_high": 13.75,
-    "density": 0.1085110471
+    "density": 0.1081120978
    },
    {
     "years": "1950 to 1969",
     "bin_low": 13.75,
     "bin_high": 14.5,
-    "density": 0.0957217251
+    "density": 0.0954245624
    },
    {
     "years": "1950 to 1969",
     "bin_low": 14.5,
     "bin_high": 15.25,
-    "density": 0.0812578998
+    "density": 0.0808956639
    },
    {
     "years": "1950 to 1969",
     "bin_low": 15.25,
     "bin_high": 16.0,
-    "density": 0.0666889125
+    "density": 0.066327918
    },
    {
     "years": "1950 to 1969",
     "bin_low": 16.0,
     "bin_high": 16.75,
-    "density": 0.0544254007
+    "density": 0.0542464008
    },
    {
     "years": "1950 to 1969",
     "bin_low": 16.75,
     "bin_high": 17.5,
-    "density": 0.042978917
+    "density": 0.0431360666
    },
    {
     "years": "1950 to 1969",
     "bin_low": 17.5,
     "bin_high": 18.25,
-    "density": 0.0337651044
+    "density": 0.0336883979
    },
    {
     "years": "1950 to 1969",
     "bin_low": 18.25,
     "bin_high": 19.0,
-    "density": 0.0266788007
+    "density": 0.0266104157
    },
    {
     "years": "1950 to 1969",
     "bin_low": 19.0,
     "bin_high": 19.75,
-    "density": 0.0196572122
+    "density": 0.0195868199
    },
    {
     "years": "1950 to 1969",
     "bin_low": 19.75,
     "bin_high": 20.5,
-    "density": 0.0149410991
+    "density": 0.0149018328
    },
    {
     "years": "1950 to 1969",
     "bin_low": 20.5,
     "bin_high": 21.25,
-    "density": 0.0113817685
+    "density": 0.011374496
    },
    {
     "years": "1950 to 1969",
     "bin_low": 21.25,
     "bin_high": 22.0,
-    "density": 0.0080893877
+    "density": 0.0080647041
    },
    {
     "years": "1950 to 1969",
     "bin_low": 22.0,
     "bin_high": 22.75,
-    "density": 0.0055735881
+    "density": 0.0055007808
    },
    {
     "years": "1950 to 1969",
     "bin_low": 22.75,
     "bin_high": 23.5,
-    "density": 0.0041255877
+    "density": 0.0040556604
    },
    {
     "years": "1950 to 1969",
     "bin_low": 23.5,
     "bin_high": 24.25,
-    "density": 0.0024591739
+    "density": 0.0024318424
    },
    {
     "years": "1950 to 1969",
     "bin_low": 24.25,
     "bin_high": 25.0,
-    "density": 0.0018686486
+    "density": 0.0018491325
    },
    {
     "years": "1950 to 1969",
     "bin_low": 25.0,
     "bin_high": 25.75,
-    "density": 0.0011648718
+    "density": 0.0011498807
    },
    {
     "years": "1950 to 1969",
     "bin_low": 25.75,
     "bin_high": 26.5,
-    "density": 0.0008898327
+    "density": 0.0008934884
    },
    {
     "years": "1950 to 1969",
     "bin_low": 26.5,
     "bin_high": 27.25,
-    "density": 0.0006067041
+    "density": 0.0006293266
    },
    {
     "years": "1950 to 1969",
     "bin_low": 27.25,
     "bin_high": 28.0,
-    "density": 0.0004206482
+    "density": 0.0004040122
    },
    {
     "years": "1950 to 1969",
     "bin_low": 28.0,
     "bin_high": 28.75,
-    "density": 0.0002669498
+    "density": 0.0002874702
    },
    {
     "years": "1950 to 1969",
     "bin_low": 28.75,
     "bin_high": 29.5,
-    "density": 0.0003316649
+    "density": 0.000334087
    },
    {
     "years": "1950 to 1969",
     "bin_low": 29.5,
     "bin_high": 30.25,
-    "density": 0.0003073967
+    "density": 0.000318548
    },
    {
     "years": "1950 to 1969",
     "bin_low": 30.25,
     "bin_high": 31.0,
-    "density": 0.000291218
+    "density": 0.0003263175
    },
    {
     "years": "1950 to 1969",
     "bin_low": 31.0,
     "bin_high": 31.75,
-    "density": 0.0002750392
+    "density": 0.000318548
    },
    {
     "years": "1950 to 1969",
     "bin_low": 31.75,
     "bin_high": 32.5,
-    "density": 0.0001698771
+    "density": 0.0001709282
    },
    {
     "years": "1950 to 1969",
     "bin_low": 32.5,
     "bin_high": 33.25,
-    "density": 0.0001698771
+    "density": 0.0001631588
    },
    {
     "years": "1950 to 1969",
     "bin_low": 33.25,
     "bin_high": 34.0,
-    "density": 0.000145609
+    "density": 0.0001553893
    },
    {
     "years": "1950 to 1969",
     "bin_low": 34.0,
     "bin_high": 34.75,
-    "density": 0.0002750392
+    "density": 0.0002641618
    },
    {
     "years": "1950 to 1969",
     "bin_low": 34.75,
     "bin_high": 35.5,
-    "density": 0.0002345922
+    "density": 0.0002330839
    },
    {
     "years": "1950 to 1969",
     "bin_low": 35.5,
     "bin_high": 36.25,
-    "density": 0.0002345922
+    "density": 0.0002408534
    },
    {
     "years": "1950 to 1969",
     "bin_low": 36.25,
     "bin_high": 37.0,
-    "density": 0.0002588604
+    "density": 0.0002486229
    },
    {
     "years": "1950 to 1969",
     "bin_low": 37.0,
     "bin_high": 37.75,
-    "density": 0.0003640224
+    "density": 0.0003651648
    },
    {
     "years": "1950 to 1969",
     "bin_low": 37.75,
     "bin_high": 38.5,
-    "density": 0.0010354416
+    "density": 0.0010488777
    },
    {
     "years": "1970 to 1989",
     "bin_low": 1.0,
     "bin_high": 1.75,
-    "density": 0.0001156253
+    "density": 0.0001251356
    },
    {
     "years": "1970 to 1989",
     "bin_low": 1.75,
     "bin_high": 2.5,
-    "density": 0.0002630476
+    "density": 0.000278079
    },
    {
     "years": "1970 to 1989",
     "bin_low": 2.5,
     "bin_high": 3.25,
-    "density": 0.0005174233
+    "density": 0.0005283502
    },
    {
     "years": "1970 to 1989",
     "bin_low": 3.25,
     "bin_high": 4.0,
-    "density": 0.0007891428
+    "density": 0.0008314563
    },
    {
     "years": "1970 to 1989",
     "bin_low": 4.0,
     "bin_high": 4.75,
-    "density": 0.0013268005
+    "density": 0.001365368
    },
    {
     "years": "1970 to 1989",
     "bin_low": 4.75,
     "bin_high": 5.5,
-    "density": 0.0033907124
+    "density": 0.0034648647
    },
    {
     "years": "1970 to 1989",
     "bin_low": 5.5,
     "bin_high": 6.25,
-    "density": 0.0074202547
+    "density": 0.0074886683
    },
    {
     "years": "1970 to 1989",
     "bin_low": 6.25,
     "bin_high": 7.0,
-    "density": 0.0137796471
+    "density": 0.0138427741
    },
    {
     "years": "1970 to 1989",
     "bin_low": 7.0,
     "bin_high": 7.75,
-    "density": 0.0218936536
+    "density": 0.0221434332
    },
    {
     "years": "1970 to 1989",
     "bin_low": 7.75,
     "bin_high": 8.5,
-    "density": 0.0322132131
+    "density": 0.0324323573
    },
    {
     "years": "1970 to 1989",
     "bin_low": 8.5,
     "bin_high": 9.25,
-    "density": 0.0454696556
+    "density": 0.0458858208
    },
    {
     "years": "1970 to 1989",
     "bin_low": 9.25,
     "bin_high": 10.0,
-    "density": 0.0601656333
+    "density": 0.0603959845
    },
    {
     "years": "1970 to 1989",
     "bin_low": 10.0,
     "bin_high": 10.75,
-    "density": 0.0781309168
+    "density": 0.0783988209
    },
    {
     "years": "1970 to 1989",
     "bin_low": 10.75,
     "bin_high": 11.5,
-    "density": 0.0921562676
+    "density": 0.0924362504
    },
    {
     "years": "1970 to 1989",
     "bin_low": 11.5,
     "bin_high": 12.25,
-    "density": 0.1020624666
+    "density": 0.1023275215
    },
    {
     "years": "1970 to 1989",
     "bin_low": 12.25,
     "bin_high": 13.0,
-    "density": 0.1071991212
+    "density": 0.1073162593
    },
    {
     "years": "1970 to 1989",
     "bin_low": 13.0,
     "bin_high": 13.75,
-    "density": 0.1084131871
+    "density": 0.1085008759
    },
    {
     "years": "1970 to 1989",
     "bin_low": 13.75,
     "bin_high": 14.5,
-    "density": 0.1028429375
+    "density": 0.1028447485
    },
    {
     "years": "1970 to 1989",
     "bin_low": 14.5,
     "bin_high": 15.25,
-    "density": 0.0946422119
+    "density": 0.0944940352
    },
    {
     "years": "1970 to 1989",
     "bin_low": 15.25,
     "bin_high": 16.0,
-    "density": 0.0854210929
+    "density": 0.0850866216
    },
    {
     "years": "1970 to 1989",
     "bin_low": 16.0,
     "bin_high": 16.75,
-    "density": 0.0742141092
+    "density": 0.0741692389
    },
    {
     "years": "1970 to 1989",
     "bin_low": 16.75,
     "bin_high": 17.5,
-    "density": 0.0646750206
+    "density": 0.0644197881
    },
    {
     "years": "1970 to 1989",
     "bin_low": 17.5,
     "bin_high": 18.25,
-    "density": 0.0529535042
+    "density": 0.0526542643
    },
    {
     "years": "1970 to 1989",
     "bin_low": 18.25,
     "bin_high": 19.0,
-    "density": 0.043489572
+    "density": 0.0432913434
    },
    {
     "years": "1970 to 1989",
     "bin_low": 19.0,
     "bin_high": 19.75,
-    "density": 0.0344361098
+    "density": 0.0341536665
    },
    {
     "years": "1970 to 1989",
     "bin_low": 19.75,
     "bin_high": 20.5,
-    "density": 0.0268886673
+    "density": 0.0267400795
    },
    {
     "years": "1970 to 1989",
     "bin_low": 20.5,
     "bin_high": 21.25,
-    "density": 0.0211276359
+    "density": 0.0209671589
    },
    {
     "years": "1970 to 1989",
     "bin_low": 21.25,
     "bin_high": 22.0,
-    "density": 0.0156469959
+    "density": 0.0154917828
    },
    {
     "years": "1970 to 1989",
     "bin_low": 22.0,
     "bin_high": 22.75,
-    "density": 0.0112705777
+    "density": 0.0111704346
    },
    {
     "years": "1970 to 1989",
     "bin_low": 22.75,
     "bin_high": 23.5,
-    "density": 0.0079983812
+    "density": 0.0079363755
    },
    {
     "years": "1970 to 1989",
     "bin_low": 23.5,
     "bin_high": 24.25,
-    "density": 0.0056598592
+    "density": 0.0055671422
    },
    {
     "years": "1970 to 1989",
     "bin_low": 24.25,
     "bin_high": 25.0,
-    "density": 0.0038329792
+    "density": 0.0037679709
    },
    {
     "years": "1970 to 1989",
     "bin_low": 25.0,
     "bin_high": 25.75,
-    "density": 0.0025813352
+    "density": 0.0025388615
    },
    {
     "years": "1970 to 1989",
     "bin_low": 25.75,
     "bin_high": 26.5,
-    "density": 0.0016650046
+    "density": 0.0016295431
    },
    {
     "years": "1970 to 1989",
     "bin_low": 26.5,
     "bin_high": 27.25,
-    "density": 0.0013210192
+    "density": 0.0013041907
    },
    {
     "years": "1970 to 1989",
     "bin_low": 27.25,
     "bin_high": 28.0,
-    "density": 0.0007371114
+    "density": 0.0007230055
    },
    {
     "years": "1970 to 1989",
     "bin_low": 28.0,
     "bin_high": 28.75,
-    "density": 0.0005752359
+    "density": 0.0005672812
    },
    {
     "years": "1970 to 1989",
     "bin_low": 28.75,
     "bin_high": 29.5,
-    "density": 0.000488517
+    "density": 0.0004866383
    },
    {
     "years": "1970 to 1989",
     "bin_low": 29.5,
     "bin_high": 30.25,
-    "density": 0.0004682825
+    "density": 0.0004699536
    },
    {
     "years": "1970 to 1989",
     "bin_low": 30.25,
     "bin_high": 31.0,
-    "density": 0.0004827357
+    "density": 0.0004782959
    },
    {
     "years": "1970 to 1989",
     "bin_low": 31.0,
     "bin_high": 31.75,
-    "density": 0.000424923
+    "density": 0.0004310225
    },
    {
     "years": "1970 to 1989",
     "bin_low": 31.75,
     "bin_high": 32.5,
-    "density": 0.0003179696
+    "density": 0.0003225717
    },
    {
     "years": "1970 to 1989",
     "bin_low": 32.5,
     "bin_high": 33.25,
-    "density": 0.0002139068
+    "density": 0.0002113401
    },
    {
     "years": "1970 to 1989",
     "bin_low": 33.25,
     "bin_high": 34.0,
-    "density": 0.0002572663
+    "density": 0.0002530519
    },
    {
     "years": "1970 to 1989",
     "bin_low": 34.0,
     "bin_high": 34.75,
-    "density": 0.0003353134
+    "density": 0.0003225717
    },
    {
     "years": "1970 to 1989",
     "bin_low": 34.75,
     "bin_high": 35.5,
-    "density": 0.0003497666
+    "density": 0.000344818
    },
    {
     "years": "1970 to 1989",
     "bin_low": 35.5,
     "bin_high": 36.25,
-    "density": 0.0003728916
+    "density": 0.0003698451
    },
    {
     "years": "1970 to 1989",
     "bin_low": 36.25,
     "bin_high": 37.0,
-    "density": 0.0005405484
+    "density": 0.0005394733
    },
    {
     "years": "1970 to 1989",
     "bin_low": 37.0,
     "bin_high": 37.75,
-    "density": 0.0004075792
+    "density": 0.0004171185
    },
    {
     "years": "1970 to 1989",
     "bin_low": 37.75,
     "bin_high": 38.5,
-    "density": 0.0013875038
+    "density": 0.0014070799
    },
    {
     "years": "1990 to 2009",
     "bin_low": 1.0,
     "bin_high": 1.75,
-    "density": 0.0001311055
+    "density": 0.0001340561
    },
    {
     "years": "1990 to 2009",
     "bin_low": 1.75,
     "bin_high": 2.5,
-    "density": 0.0002278738
+    "density": 0.0002322957
    },
    {
     "years": "1990 to 2009",
     "bin_low": 2.5,
     "bin_high": 3.25,
-    "density": 0.0003631414
+    "density": 0.0003683985
    },
    {
     "years": "1990 to 2009",
     "bin_low": 3.25,
     "bin_high": 4.0,
-    "density": 0.0006680136
+    "density": 0.0006702806
    },
    {
     "years": "1990 to 2009",
     "bin_low": 4.0,
     "bin_high": 4.75,
-    "density": 0.0010779784
+    "density": 0.0010949621
    },
    {
     "years": "1990 to 2009",
     "bin_low": 4.75,
     "bin_high": 5.5,
-    "density": 0.0029342654
+    "density": 0.0029748177
    },
    {
     "years": "1990 to 2009",
     "bin_low": 5.5,
     "bin_high": 6.25,
-    "density": 0.0060183657
+    "density": 0.0060795981
    },
    {
     "years": "1990 to 2009",
     "bin_low": 6.25,
     "bin_high": 7.0,
-    "density": 0.0110784128
+    "density": 0.0111931736
    },
    {
     "years": "1990 to 2009",
     "bin_low": 7.0,
     "bin_high": 7.75,
-    "density": 0.0177419007
+    "density": 0.0178816525
    },
    {
     "years": "1990 to 2009",
     "bin_low": 7.75,
     "bin_high": 8.5,
-    "density": 0.0260754226
+    "density": 0.0262678344
    },
    {
     "years": "1990 to 2009",
     "bin_low": 8.5,
     "bin_high": 9.25,
-    "density": 0.0369727849
+    "density": 0.0371785691
    },
    {
     "years": "1990 to 2009",
     "bin_low": 9.25,
     "bin_high": 10.0,
-    "density": 0.0499834427
+    "density": 0.0502208984
    },
    {
     "years": "1990 to 2009",
     "bin_low": 10.0,
     "bin_high": 10.75,
-    "density": 0.0646651751
+    "density": 0.064769568
    },
    {
     "years": "1990 to 2009",
     "bin_low": 10.75,
     "bin_high": 11.5,
-    "density": 0.0793812446
+    "density": 0.0795699767
    },
    {
     "years": "1990 to 2009",
     "bin_low": 11.5,
     "bin_high": 12.25,
-    "density": 0.0902619586
+    "density": 0.0903589352
    },
    {
     "years": "1990 to 2009",
     "bin_low": 12.25,
     "bin_high": 13.0,
-    "density": 0.0993904376
+    "density": 0.0993867445
    },
    {
     "years": "1990 to 2009",
     "bin_low": 13.0,
     "bin_high": 13.75,
-    "density": 0.1025265638
+    "density": 0.1024567317
    },
    {
     "years": "1990 to 2009",
     "bin_low": 13.75,
     "bin_high": 14.5,
-    "density": 0.1022456235
+    "density": 0.1020883333
    },
    {
     "years": "1990 to 2009",
     "bin_low": 14.5,
     "bin_high": 15.25,
-    "density": 0.0977037552
+    "density": 0.0975181455
    },
    {
     "years": "1990 to 2009",
     "bin_low": 15.25,
     "bin_high": 16.0,
-    "density": 0.0903618485
+    "density": 0.0901491528
    },
    {
     "years": "1990 to 2009",
     "bin_low": 16.0,
     "bin_high": 16.75,
-    "density": 0.0819273962
+    "density": 0.0817926474
    },
    {
     "years": "1990 to 2009",
     "bin_low": 16.75,
     "bin_high": 17.5,
-    "density": 0.0718322745
+    "density": 0.0717865356
    },
    {
     "years": "1990 to 2009",
     "bin_low": 17.5,
     "bin_high": 18.25,
-    "density": 0.0608672783
+    "density": 0.0607570947
    },
    {
     "years": "1990 to 2009",
     "bin_low": 18.25,
     "bin_high": 19.0,
-    "density": 0.0506930771
+    "density": 0.0506087401
    },
    {
     "years": "1990 to 2009",
     "bin_low": 19.0,
     "bin_high": 19.75,
-    "density": 0.0417550133
+    "density": 0.0416883804
    },
    {
     "years": "1990 to 2009",
     "bin_low": 19.75,
     "bin_high": 20.5,
-    "density": 0.0340811808
+    "density": 0.0340052256
    },
    {
     "years": "1990 to 2009",
     "bin_low": 20.5,
     "bin_high": 21.25,
-    "density": 0.0268443666
+    "density": 0.0267559624
    },
    {
     "years": "1990 to 2009",
     "bin_low": 21.25,
     "bin_high": 22.0,
-    "density": 0.0211391973
+    "density": 0.0210795559
    },
    {
     "years": "1990 to 2009",
     "bin_low": 22.0,
     "bin_high": 22.75,
-    "density": 0.0159126671
+    "density": 0.0158892308
    },
    {
     "years": "1990 to 2009",
     "bin_low": 22.75,
     "bin_high": 23.5,
-    "density": 0.0122635647
+    "density": 0.012223666
    },
    {
     "years": "1990 to 2009",
     "bin_low": 23.5,
     "bin_high": 24.25,
-    "density": 0.0089495096
+    "density": 0.0089479896
    },
    {
     "years": "1990 to 2009",
     "bin_low": 24.25,
     "bin_high": 25.0,
-    "density": 0.0065552738
+    "density": 0.0065329329
    },
    {
     "years": "1990 to 2009",
     "bin_low": 25.0,
     "bin_high": 25.75,
-    "density": 0.0046979462
+    "density": 0.0046776373
    },
    {
     "years": "1990 to 2009",
     "bin_low": 25.75,
     "bin_high": 26.5,
-    "density": 0.0032682722
+    "density": 0.0032674898
    },
    {
     "years": "1990 to 2009",
     "bin_low": 26.5,
     "bin_high": 27.25,
-    "density": 0.0022464819
+    "density": 0.002245184
    },
    {
     "years": "1990 to 2009",
     "bin_low": 27.25,
     "bin_high": 28.0,
-    "density": 0.0013953369
+    "density": 0.0013886576
    },
    {
     "years": "1990 to 2009",
     "bin_low": 28.0,
     "bin_high": 28.75,
-    "density": 0.0009780885
+    "density": 0.0009742093
    },
    {
     "years": "1990 to 2009",
     "bin_low": 28.75,
     "bin_high": 29.5,
-    "density": 0.000714837
+    "density": 0.0007142837
    },
    {
     "years": "1990 to 2009",
     "bin_low": 29.5,
     "bin_high": 30.25,
-    "density": 0.0006638515
+    "density": 0.0006600473
    },
    {
     "years": "1990 to 2009",
     "bin_low": 30.25,
     "bin_high": 31.0,
-    "density": 0.0006524058
+    "density": 0.0006569773
    },
    {
     "years": "1990 to 2009",
     "bin_low": 31.0,
     "bin_high": 31.75,
-    "density": 0.0005754074
+    "density": 0.0005802276
    },
    {
     "years": "1990 to 2009",
     "bin_low": 31.75,
     "bin_high": 32.5,
-    "density": 0.0004026811
+    "density": 0.0004052383
    },
    {
     "years": "1990 to 2009",
     "bin_low": 32.5,
     "bin_high": 33.25,
-    "density": 0.0003225611
+    "density": 0.0003243953
    },
    {
     "years": "1990 to 2009",
     "bin_low": 33.25,
     "bin_high": 34.0,
-    "density": 0.0003246421
+    "density": 0.000323372
    },
    {
     "years": "1990 to 2009",
     "bin_low": 34.0,
     "bin_high": 34.75,
-    "density": 0.0003829112
+    "density": 0.0003786318
    },
    {
     "years": "1990 to 2009",
     "bin_low": 34.75,
     "bin_high": 35.5,
-    "density": 0.0005275435
+    "density": 0.0005270145
    },
    {
     "years": "1990 to 2009",
     "bin_low": 35.5,
     "bin_high": 36.25,
-    "density": 0.0005171383
+    "density": 0.0005126879
    },
    {
     "years": "1990 to 2009",
     "bin_low": 36.25,
     "bin_high": 37.0,
-    "density": 0.0005878936
+    "density": 0.0005904609
    },
    {
     "years": "1990 to 2009",
     "bin_low": 37.0,
     "bin_high": 37.75,
-    "density": 0.0006180687
+    "density": 0.0006139975
    },
    {
     "years": "1990 to 2009",
     "bin_low": 37.75,
     "bin_high": 38.5,
-    "density": 0.0018271525
+    "density": 0.0018307357
    },
    {
     "years": "2010 to 2019",
     "bin_low": 1.0,
     "bin_high": 1.75,
-    "density": 0.0001071301
+    "density": 0.0001084804
    },
    {
     "years": "2010 to 2019",
     "bin_low": 1.75,
     "bin_high": 2.5,
-    "density": 0.0001626312
+    "density": 0.0001646349
    },
    {
     "years": "2010 to 2019",
     "bin_low": 2.5,
     "bin_high": 3.25,
-    "density": 0.0002439468
+    "density": 0.0002501429
    },
    {
     "years": "2010 to 2019",
     "bin_low": 3.25,
     "bin_high": 4.0,
-    "density": 0.0005137081
+    "density": 0.0005207057
    },
    {
     "years": "2010 to 2019",
     "bin_low": 4.0,
     "bin_high": 4.75,
-    "density": 0.000795086
+    "density": 0.0007989259
    },
    {
     "years": "2010 to 2019",
     "bin_low": 4.75,
     "bin_high": 5.5,
-    "density": 0.0021722884
+    "density": 0.0021874745
    },
    {
     "years": "2010 to 2019",
     "bin_low": 5.5,
     "bin_high": 6.25,
-    "density": 0.0042297024
+    "density": 0.0042332864
    },
    {
     "years": "2010 to 2019",
     "bin_low": 6.25,
     "bin_high": 7.0,
-    "density": 0.0077236921
+    "density": 0.00773784
    },
    {
     "years": "2010 to 2019",
     "bin_low": 7.0,
     "bin_high": 7.75,
-    "density": 0.0121999228
+    "density": 0.0122008495
    },
    {
     "years": "2010 to 2019",
     "bin_low": 7.75,
     "bin_high": 8.5,
-    "density": 0.0185012372
+    "density": 0.0185501409
    },
    {
     "years": "2010 to 2019",
     "bin_low": 8.5,
     "bin_high": 9.25,
-    "density": 0.0273026838
+    "density": 0.0273421547
    },
    {
     "years": "2010 to 2019",
     "bin_low": 9.25,
     "bin_high": 10.0,
-    "density": 0.0375962073
+    "density": 0.0375788716
    },
    {
     "years": "2010 to 2019",
     "bin_low": 10.0,
     "bin_high": 10.75,
-    "density": 0.0497806415
+    "density": 0.0497924835
    },
    {
     "years": "2010 to 2019",
     "bin_low": 10.75,
     "bin_high": 11.5,
-    "density": 0.0638250088
+    "density": 0.0638655762
    },
    {
     "years": "2010 to 2019",
     "bin_low": 11.5,
     "bin_high": 12.25,
-    "density": 0.0771956183
+    "density": 0.0771716491
    },
    {
     "years": "2010 to 2019",
     "bin_low": 12.25,
     "bin_high": 13.0,
-    "density": 0.0893271327
+    "density": 0.0893584599
    },
    {
     "years": "2010 to 2019",
     "bin_low": 13.0,
     "bin_high": 13.75,
-    "density": 0.0973812502
+    "density": 0.0973860063
    },
    {
     "years": "2010 to 2019",
     "bin_low": 13.75,
     "bin_high": 14.5,
-    "density": 0.1009023451
+    "density": 0.1008331291
    },
    {
     "years": "2010 to 2019",
     "bin_low": 14.5,
     "bin_high": 15.25,
-    "density": 0.1010352897
+    "density": 0.1010551948
    },
    {
     "years": "2010 to 2019",
     "bin_low": 15.25,
     "bin_high": 16.0,
-    "density": 0.0966145601
+    "density": 0.0966049477
    },
    {
     "years": "2010 to 2019",
     "bin_low": 16.0,
     "bin_high": 16.75,
-    "density": 0.0894407164
+    "density": 0.0894988463
    },
    {
     "years": "2010 to 2019",
     "bin_low": 16.75,
     "bin_high": 17.5,
-    "density": 0.0802236566
+    "density": 0.0801542208
    },
    {
     "years": "2010 to 2019",
     "bin_low": 17.5,
     "bin_high": 18.25,
-    "density": 0.0706903695
+    "density": 0.0706334742
    },
    {
     "years": "2010 to 2019",
     "bin_low": 18.25,
     "bin_high": 19.0,
-    "density": 0.0599592906
+    "density": 0.0599168913
    },
    {
     "years": "2010 to 2019",
     "bin_low": 19.0,
     "bin_high": 19.75,
-    "density": 0.0510520046
+    "density": 0.0510112922
    },
    {
     "years": "2010 to 2019",
     "bin_low": 19.75,
     "bin_high": 20.5,
-    "density": 0.0422905704
+    "density": 0.0422805379
    },
    {
     "years": "2010 to 2019",
     "bin_low": 20.5,
     "bin_high": 21.25,
-    "density": 0.0347049857
+    "density": 0.034708609
    },
    {
     "years": "2010 to 2019",
     "bin_low": 21.25,
     "bin_high": 22.0,
-    "density": 0.0281429451
+    "density": 0.0281398044
    },
    {
     "years": "2010 to 2019",
     "bin_low": 22.0,
     "bin_high": 22.75,
-    "density": 0.0222778954
+    "density": 0.0222882463
    },
    {
     "years": "2010 to 2019",
     "bin_low": 22.75,
     "bin_high": 23.5,
-    "density": 0.0168929951
+    "density": 0.0169050682
    },
    {
     "years": "2010 to 2019",
     "bin_low": 23.5,
     "bin_high": 24.25,
-    "density": 0.0129640314
+    "density": 0.0129448971
    },
    {
     "years": "2010 to 2019",
     "bin_low": 24.25,
     "bin_high": 25.0,
-    "density": 0.0097991763
+    "density": 0.0098142816
    },
    {
     "years": "2010 to 2019",
     "bin_low": 25.0,
     "bin_high": 25.75,
-    "density": 0.0069208618
+    "density": 0.0069184942
    },
    {
     "years": "2010 to 2019",
     "bin_low": 25.75,
     "bin_high": 26.5,
-    "density": 0.0047511549
+    "density": 0.004737401
    },
    {
     "years": "2010 to 2019",
     "bin_low": 26.5,
     "bin_high": 27.25,
-    "density": 0.0034488144
+    "density": 0.0034432941
    },
    {
     "years": "2010 to 2019",
     "bin_low": 27.25,
     "bin_high": 28.0,
-    "density": 0.0021503461
+    "density": 0.0021593972
    },
    {
     "years": "2010 to 2019",
     "bin_low": 28.0,
     "bin_high": 28.75,
-    "density": 0.0013759117
+    "density": 0.0013745099
    },
    {
     "years": "2010 to 2019",
     "bin_low": 28.75,
     "bin_high": 29.5,
-    "density": 0.0009951482
+    "density": 0.0009929143
    },
    {
     "years": "2010 to 2019",
     "bin_low": 29.5,
     "bin_high": 30.25,
-    "density": 0.0007912138
+    "density": 0.0007925447
    },
    {
     "years": "2010 to 2019",
     "bin_low": 30.25,
     "bin_high": 31.0,
-    "density": 0.0006673043
+    "density": 0.000666197
    },
    {
     "years": "2010 to 2019",
     "bin_low": 31.0,
     "bin_high": 31.75,
-    "density": 0.000645362
+    "density": 0.0006419485
    },
    {
     "years": "2010 to 2019",
     "bin_low": 31.75,
     "bin_high": 32.5,
-    "density": 0.0003652749
+    "density": 0.0003650045
    },
    {
     "years": "2010 to 2019",
     "bin_low": 32.5,
     "bin_high": 33.25,
-    "density": 0.0003033201
+    "density": 0.0003050212
    },
    {
     "years": "2010 to 2019",
     "bin_low": 33.25,
     "bin_high": 34.0,
-    "density": 0.0002813778
+    "density": 0.0002807727
    },
    {
     "years": "2010 to 2019",
     "bin_low": 34.0,
     "bin_high": 34.75,
-    "density": 0.0003575305
+    "density": 0.0003573471
    },
    {
     "years": "2010 to 2019",
     "bin_low": 34.75,
     "bin_high": 35.5,
-    "density": 0.0004362647
+    "density": 0.0004339214
    },
    {
     "years": "2010 to 2019",
     "bin_low": 35.5,
     "bin_high": 36.25,
-    "density": 0.0004801493
+    "density": 0.0004836948
    },
    {
     "years": "2010 to 2019",
     "bin_low": 36.25,
     "bin_high": 37.0,
-    "density": 0.0006260011
+    "density": 0.0006304623
    },
    {
     "years": "2010 to 2019",
     "bin_low": 37.0,
     "bin_high": 37.75,
-    "density": 0.0007499106
+    "density": 0.0007478763
    },
    {
     "years": "2010 to 2019",
     "bin_low": 37.75,
     "bin_high": 38.5,
-    "density": 0.0019386674
+    "density": 0.0019654088
    }
   ],
   "eras": [
    {
     "years": "1950 to 1969",
-    "songs": 164825,
-    "p10": 8.616010569211998,
-    "median": 12.488053201462105,
-    "p90": 17.55200961787919
+    "songs": 171612,
+    "p10": 8.601700594008502,
+    "median": 12.476274370734533,
+    "p90": 17.545947690437263
    },
    {
     "years": "1970 to 1989",
-    "songs": 461260,
-    "p10": 9.336363889398887,
-    "median": 13.688372954187411,
-    "p90": 19.125899542069615
+    "songs": 479480,
+    "p10": 9.318502942602928,
+    "median": 13.671439200288047,
+    "p90": 19.103533269393882
    },
    {
     "years": "1990 to 2009",
-    "songs": 1281411,
-    "p10": 9.723569838575926,
-    "median": 14.314431090796676,
-    "p90": 20.023537538956976
+    "songs": 1302937,
+    "p10": 9.709756113427579,
+    "median": 14.305435384642246,
+    "p90": 20.0167572952221
    },
    {
     "years": "2010 to 2019",
-    "songs": 1033012,
-    "p10": 10.351298411690932,
-    "median": 15.067850936260744,
-    "p90": 20.88805033250587
+    "songs": 1044736,
+    "p10": 10.349377802708013,
+    "median": 15.067161488703519,
+    "p90": 20.888340990182684
    }
   ]
  }
