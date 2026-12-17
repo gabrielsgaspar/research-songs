@@ -1,6 +1,6 @@
 """Old Song Home collection and dump tests use invented pages only."""
 
-from urllib.parse import quote
+from urllib.parse import quote, unquote_to_bytes, urlsplit
 
 import pytest
 
@@ -68,6 +68,22 @@ def test_only_the_sheet_music_sitemaps_and_distinct_song_urls_enter_the_queue():
     assert oldsonghome.canonicalize(legacy) == quote(legacy, safe=":/")
 
 
+@pytest.mark.parametrize("tail", ["%", "%e", "%e0", "%e0%b8", "%e0%b8%", "%e0%b8%b"])
+def test_a_truncated_slug_keeps_its_bytes_in_the_queue_and_the_request(tail):
+    slug = quote("ก" * 21).ljust(200 - len(tail), "x") + tail
+    link = BASE + "/lyrics/" + slug + "/"
+    [url] = oldsonghome.crawl_urls(_xml(link), FIRST)
+    assert oldsonghome.canonicalize(url) == url
+    assert site_crawl.request_url(url) == url
+    assert unquote_to_bytes(urlsplit(url).path) == unquote_to_bytes(urlsplit(link).path)
+    assert "%EF%BF%BD" not in url
+
+
+def test_a_trailing_nonbreaking_space_is_part_of_the_url():
+    other = URL.rstrip("/") + "%C2%A0/"
+    assert oldsonghome.crawl_urls(_xml(URL, other), FIRST) == [URL, other]
+
+
 @pytest.mark.parametrize(
     "link",
     [
@@ -76,6 +92,9 @@ def test_only_the_sheet_music_sitemaps_and_distinct_song_urls_enter_the_queue():
         BASE + "/tag/singer/",
         BASE + "/lyrics/a%2Fb/",
         BASE + "/lyrics/%FF/",
+        BASE + "/lyrics/short%e0%b8/",
+        BASE + "/lyrics/short%/",
+        BASE + "/lyrics/unsafe%252fpath/",
         URL + "?page=2",
         FIRST,
     ],

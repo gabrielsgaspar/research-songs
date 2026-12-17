@@ -6,7 +6,7 @@ recording in the dump. Only explicit singing credits identify performers.
 
 import re
 import sys
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote_from_bytes, unquote_to_bytes, urlsplit
 from xml.etree import ElementTree
 
 from songs.stage_00_ingest.site_pages import page_tree, song_row, verse_text
@@ -33,7 +33,8 @@ COLUMNS = (
 INSTRUMENTAL = frozenset({"instrumental", "บรรเลง"})
 TITLE_KINDS = ()
 _SHEET = re.compile(re.escape(BASE) + r"/crd_sheet_music-sitemap[0-9]*\.xml")
-_PATH = re.compile(r"/(lyrics|เนื้อเพลง)/([^/\\?#%\s\x00-\x1f]+)/?")
+_SLUG = re.compile(r"[^/\\?#%.\s\x00-\x1f]+")
+_CUT_ESCAPE = re.compile(rb"%[0-9a-fA-F]?$")
 _BREAK = re.compile(r"<br\s*/?>[ \t]*(?:\r\n?|\n)", re.I)
 _SINGER = re.compile(r"(?:ขับร้อง(?:โดย)?|ร้องโดย|ศิลปิน)[\s:：–—-]+(.+)")
 _SUFFIX = re.compile(r"(.+?)[\s:：–—-]+(?:ขับร้อง|ร้อง)")
@@ -41,26 +42,42 @@ _WRITER = re.compile(r"^(?:คำร้อง|ทำนอง|เรียบเ
 _TRANSLATION = re.compile(r"^(?:แปลเพลง|คำแปล|เนื้อเพลงแปล|translation\b)", re.I)
 
 
+def _valid_slug(raw: bytes) -> bool:
+    """Some WordPress slugs end inside a percent escape or a Thai character at 200 bytes."""
+    tail = _CUT_ESCAPE.search(raw)
+    encoded_length = len(quote_from_bytes(raw)) - (2 if tail else 0)
+    if tail and encoded_length != 200:
+        return False
+    prefix = raw[: tail.start()] if tail else raw
+    try:
+        text = prefix.decode("utf-8")
+    except UnicodeDecodeError as error:
+        if encoded_length != 200 or error.reason != "unexpected end of data":
+            return False
+        text = prefix[: error.start].decode("utf-8")
+    return bool(_SLUG.fullmatch(text.removesuffix("\u00a0")))
+
+
 def song_id(url: str) -> str | None:
-    """Keep both the section and the slug, including Thai combining marks."""
+    """Return the encoded section and slug without replacing incomplete characters."""
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.netloc != "oldsonghome.com" or parts.query:
         return None
-    try:
-        path = unquote(parts.path, errors="strict")
-    except UnicodeDecodeError:
+    path = parts.path.removesuffix("/").split("/")
+    if len(path) != 3 or path[0]:
         return None
-    match = _PATH.fullmatch(path)
-    if not match or "." in match[2] or "%2f" in parts.path.lower():
+    section = unquote_to_bytes(path[1])
+    slug = unquote_to_bytes(path[2])
+    if section not in (b"lyrics", "เนื้อเพลง".encode()) or not _valid_slug(slug):
         return None
-    return f"{match[1]}/{match[2]}"
+    return quote_from_bytes(section + b"/" + slug)
 
 
 def canonicalize(url: str) -> str | None:
     if url == INDEX or _SHEET.fullmatch(url):
         return url
     key = song_id(url)
-    return f"{BASE}/{quote(key)}/" if key else None
+    return f"{BASE}/{key}/" if key else None
 
 
 def is_artist_page(url: str) -> bool:
@@ -91,7 +108,7 @@ def crawl_urls(html: str, page_url: str) -> list[str]:
         key = song_id(link)
         if not key:
             raise ValueError("Unexpected song URL in the Old Song Home sitemap")
-        urls.append(f"{BASE}/{quote(key)}/")
+        urls.append(f"{BASE}/{key}/")
     if not urls:
         raise ValueError("No Old Song Home sitemap entries")
     return list(dict.fromkeys(urls))

@@ -30,7 +30,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
-from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote_from_bytes, unquote_to_bytes, urljoin, urlsplit, urlunsplit
 
 from songs.common import lyric_sources, manifests, paths, run_records, tar_parts
 from songs.stage_00_ingest.site_pages import page_links, site_module, site_path
@@ -90,7 +90,7 @@ class _RequestLimit(_Stop):
 def request_url(url: str) -> str:
     """Return `url` with its path percent-encoded. Slashes stay slashes."""
     parts = urlsplit(url)
-    path = quote(unquote(parts.path), safe="/")
+    path = quote_from_bytes(unquote_to_bytes(parts.path), safe="/")
     return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
 
