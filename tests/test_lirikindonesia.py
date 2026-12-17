@@ -463,3 +463,23 @@ def test_guest_can_follow_a_title_between_two_performers():
         site.parse_song(page.replace("Second Singer</h1>", "Other</h1>"), URL)[2]
         == "artist_mismatch"
     )
+
+
+@pytest.mark.parametrize("prefix", ["[First/Second] ", "Chorus: "])
+def test_performer_cues_leave_words_in_place(prefix):
+    row, _, reason = site.parse_song(PAGE.replace(VERSE, prefix + VERSE), URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+
+
+@pytest.mark.parametrize(
+    ("fragment", "reason"),
+    [
+        ("Repeat 1 to 3", "excerpt"),
+        ("CHORUS x3", "excerpt"),
+        ("Arti dari Lirik Invented Title", "translation"),
+        ("(Catatan untuk lirik Anda)", "commentary"),
+        ("[Unresolved annotation] More text", "unclear_annotation"),
+    ],
+)
+def test_review_signals_keep_ambiguous_posts_out(fragment, reason):
+    assert site.parse_song(PAGE.replace(VERSE, VERSE + "<br>" + fragment), URL)[2] == reason

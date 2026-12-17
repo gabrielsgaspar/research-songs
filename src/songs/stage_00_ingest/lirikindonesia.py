@@ -296,6 +296,15 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             if lines and lines[-1]:
                 lines.append("")
             continue
+        if re.match(
+            r"^(?:repeat\b|chorus\s+(?:x\d|\()|(?:verse|chorus|reff)\s+\d+\s*x)", line, re.I
+        ):
+            return [], "excerpt"
+        if re.search(r"\blirik anda\b", line, re.I):
+            return [], "commentary"
+        line = re.sub(r"^\[[A-Z][a-z]+/[A-Z][a-z]+\]\s+(?=\S)", "", line)
+        line = re.sub(r"^Chorus:\s+(?=\S)", "", line, flags=re.I)
+        line = re.sub(r"\s*[\[(]?\b\d+\s*x[\])]?\s*$", "", line, flags=re.I)
         if score:
             line = re.sub(
                 r"^[\[(](?:intro|outro|ending|coda|interlude)[\])]\s*:?[ ]*", "", line, flags=re.I
@@ -310,13 +319,9 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             "wanita",
         }:
             continue
-        if re.fullmatch(r"\[[^]]+\]", line) and not (
-            _INLINE.fullmatch(line) or _OMISSION.fullmatch(line)
-        ):
-            return [], "unclear_annotation"
         if _REPEAT.search(line) or _OMISSION.fullmatch(line) or line.endswith("[...]"):
             return [], "excerpt"
-        if re.match(r"^(?:Berikut\s+)?(?:Cuplikan\s*:\s*)?Lirik Lagu\b", line, re.I):
+        if re.match(r"^(?:Berikut\s*:?\s*)?(?:Cuplikan\s*:\s*)?Lirik Lagu\b", line, re.I):
             if not lines and _key(title) in _key(line) and _key(singer) in _key(line):
                 continue
             return [], "commentary"
@@ -326,6 +331,8 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             and any(_TRANSLATION.match(x.text()) and x.text() == line for x in block.find_all("h2"))
         ):
             break
+        if re.match(r"^(?:arti (?:dari )?lirik|arti lagu)\b", line, re.I):
+            return [], "translation"
         if _TRANSLATION.search(line) or re.match(
             r"^(?:versi arab|hangul|transliterasi|terjemah)\b", line, re.I
         ):
@@ -352,7 +359,14 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             return [], "commentary"
         if _UNRELATED.search(line) or len(line) > 160 or re.fullmatch(r"[\w .'-]{1,35}:", line):
             return [], "commentary"
-        line = re.sub(r"\s*[\[(]?\b\d+\s*x[\])]?\s*$", "", line, flags=re.I)
+        if line.startswith("[") or re.match(r"^(?:intro|outro|chorus|hook|bridge)\b", line, re.I):
+            return [], "unclear_annotation"
+        if (
+            re.search(r"\blirik\b", line, re.I)
+            and _key(title) in _key(line)
+            and _key(singer) in _key(line)
+        ):
+            return [], "commentary"
         if line:
             lines.append(line)
     if (
