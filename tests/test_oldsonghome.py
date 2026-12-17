@@ -167,7 +167,7 @@ def test_a_selected_song_uses_one_request_after_robots_and_no_other_links(tmp_pa
         seed_urls=[THAI, URL, URL.lower()],
     )
     assert asked == [ROBOTS, URL]
-    assert waits == [10]
+    assert waits == [2]
     assert result["songs_written"] == 1
 
 
