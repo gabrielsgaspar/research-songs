@@ -1,7 +1,7 @@
 """Read Old Song Home sheet music sitemaps and Thai lyric posts.
 
 The sitemap URL identifies a request. The WordPress post ID identifies the
-recording in the dump. Only explicit singing credits identify performers.
+recording in the dump. Match a separate performer heading to the post metadata.
 """
 
 import re
@@ -39,14 +39,18 @@ _SLUG = re.compile(r"[^/\\?#%.\s\x00-\x1f]+")
 _CUT_ESCAPE = re.compile(rb"%[0-9a-fA-F]?$")
 _BREAK = re.compile(r"<br\s*/?>[ \t]*(?:\r\n?|\n)", re.I)
 _SINGER = re.compile(r"(?:(?:ขับร้อง(?:โดย)?|ร้องโดย|ศิลปิน)[\s:：–—-]+|artist\s*[:：]\s*)(.+)", re.I)
-_SUFFIX = re.compile(r"(.+?)[\s:：–—-]+(?:ขับร้อง|ร้อง)")
+_SINGER_LIST = re.compile(r"ขับร้องโดย\s*[:：]")
+_SUFFIX = re.compile(r"(.+?)[\s:：–—-]+(?:ขับร้อง|ร้อง|ร้องนำ)")
 _METADATA = re.compile(
-    r"^(?:(?:คําร้อง|ทํานอง|เรียบเรียง|ผู้แต่ง|แต่งโดย|อัลบั้ม|ผลงาน|จังหวะ)(?:[\s:./–—-]|$)"
-    r"|album\s*:)",
+    r"^(?:(?:คําร้อง|เนื้อร้อง|ทํานอง(?:เพลง|โดย)?|เรียบเรียง(?:เสียงประสาน)?|ผู้แต่ง|แต่งโดย"
+    r"|อัลบั้ม|ผลงาน(?:เพลง)?|จังหวะ|ค่าย|สังกัด|บทประพันธ์)(?:[\s:./–—-]|$)"
+    r"|เพลงประกอบ|จากภาพยนตร์เรื่อง|\(บันทึกเสียงครั้งแรก"
+    r"|(?:album|ablum|ประเภท)\s*:)",
     re.I,
 )
 _TITLE_FIELD = re.compile(r"title\s*[:：]\s*(.+)", re.I)
 _TRANSLATION = re.compile(r"^(?:แปลเพลง|คำแปล|เนื้อเพลงแปล|translation\b)", re.I)
+_THANKS = re.compile(r"^[(<]ขอบคุณ\s*(?:\.{2,}|…|คุณ)")
 
 
 def _valid_slug(raw: bytes) -> bool:
@@ -121,13 +125,17 @@ def crawl_urls(html: str, page_url: str) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
+def _names(text: str) -> list[str]:
+    return [
+        name.strip()
+        for name in re.split(r"[,、]|\s+(?:และ|คู่กับ|กับ|&|ขับร้องโดย)\s+", text)
+        if any(char.isalpha() for char in name)
+    ]
+
+
 def _performers(line: str) -> list[str]:
     match = _SINGER.fullmatch(line) or _SUFFIX.fullmatch(line)
-    if not match:
-        return []
-    return [
-        name.strip() for name in re.split(r"[,、]|\s+(?:และ|คู่กับ|กับ|&)\s+", match[1]) if name.strip()
-    ]
+    return _names(match[1]) if match else []
 
 
 def _title(text: str) -> str:
@@ -136,6 +144,35 @@ def _title(text: str) -> str:
 
 def _title_key(text: str) -> str:
     return unicodedata.normalize("NFKC", _title(text)).replace("“", "").replace("”", "")
+
+
+def _metadata(line: str) -> bool:
+    return bool(_METADATA.match(unicodedata.normalize("NFKC", line)))
+
+
+def _bold(paragraph: Element, line: str) -> bool:
+    return any(line in node.text() for node in paragraph.find_all("strong"))
+
+
+def _separate_credit(
+    article: Element, entry: Element, title: str, paragraph: Element, line: str
+) -> bool:
+    """Check a separate name against the post title, artist field or tags."""
+    heading = entry.find("h1")
+    if not heading or line.startswith("เพลง") or _title_key(line) == _title_key(heading.text()):
+        return False
+    inner = _title_key(heading.text())
+    outer = _title_key(title)
+    if outer == inner + " " + unicodedata.normalize("NFKC", line):
+        return True
+    if inner != outer:
+        return False
+    directive = entry.find("p", "directive")
+    if directive and _performers(directive.text()) == _names(line):
+        return True
+    return _bold(paragraph, line) and any(
+        tag.attrs.get("rel") == "tag" and tag.text() == line for tag in article.find_all("a")
+    )
 
 
 def _blocks(entry: Element) -> Iterator[tuple[Element, str]]:
@@ -156,27 +193,67 @@ def _blocks(entry: Element) -> Iterator[tuple[Element, str]]:
         yield entry, verse_text(block)
 
 
+def _confirmed_url(root: Element, key: str, post_id: str) -> bool:
+    """Accept a change to the Thai section only with matching post and sharing links."""
+    body = root.find("body")
+    if body and f"postid-{post_id}" not in body.classes():
+        return False
+    links = root.find_all("link")
+    canonical = [n.attrs.get("href", "") for n in links if n.attrs.get("rel") == "canonical"]
+    if len(canonical) != 1:
+        return False
+    target = song_id(canonical[0])
+    if target == key:
+        return True
+    section, _, slug = key.partition("/")
+    thai = quote_from_bytes("เนื้อเพลง/".encode())
+    if not body or section != "lyrics" or target != thai + slug:
+        return False
+    short = [n.attrs.get("href") for n in links if n.attrs.get("rel") == "shortlink"]
+    shared = [
+        n.attrs.get("content") for n in root.find_all("meta") if n.attrs.get("property") == "og:url"
+    ]
+    return short == [f"{BASE}/?p={post_id}"] and shared == canonical
+
+
+def _unsupported_layout(entry: Element) -> bool:
+    """Hold pages where a paragraph reader would omit part of the song."""
+    if entry.find("pre"):
+        return True
+    return any(
+        child.text(lambda node: node.tag in {"p", "h1", "a", "td", "iframe"})
+        for child in entry.children
+        if isinstance(child, Element)
+        and child.tag == "div"
+        and "post-thumbnail" not in child.classes()
+    )
+
+
+def _content(blocks: list[tuple[Element, list[str]]]) -> Iterator[tuple[Element, list[str]]]:
+    """Stop before the contributor note and the links and credits that follow it."""
+    for paragraph, block in blocks:
+        if "comment" in paragraph.classes():
+            continue
+        for index, line in enumerate(block):
+            if _THANKS.match(line):
+                yield paragraph, block[:index]
+                return
+        yield paragraph, block
+
+
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
     """Separate the title and performer lines from the verses in the article."""
     key = song_id(url)
     if not key:
         return None, [], "not_song_page"
     root = page_tree(_BREAK.sub("<br>", html))
-    canonical = [
-        link.attrs.get("href", "")
-        for link in root.find_all("link")
-        if link.attrs.get("rel") == "canonical"
-    ]
-    if len(canonical) != 1 or song_id(canonical[0]) != key:
-        return None, [], "unconfirmed_version"
     article = root.find("article", "type-crd_sheet_music")
     if not article:
         return None, [], "no_song_article"
     post = re.fullmatch(r"post-([1-9][0-9]*)", article.attrs.get("id", ""))
     if not post:
         return None, [], "no_post_id"
-    body = root.find("body")
-    if body and f"postid-{post[1]}" not in body.classes():
+    if not _confirmed_url(root, key, post[1]):
         return None, [], "unconfirmed_version"
     heading = article.find("h1", "oso-title")
     title = _title(heading.text()) if heading else ""
@@ -185,25 +262,49 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
     entry = article.find("div", "oso-entry")
     if not entry:
         return None, [], "no_lyric_block"
-    if _TRANSLATION.match(title) or any(
-        _TRANSLATION.match(node.text()) for node in entry.find_all() if node.tag in {"h1", "h2"}
-    ):
+    headings = [title, *(node.text() for node in entry.elements() if node.tag in {"h1", "h2"})]
+    if any(_TRANSLATION.match(h) or re.search(r"\sแปล(?:เพลง|ไทย|ภาษาไทย)", h) for h in headings):
         return None, [], "translation_label"
+    if entry.find("table", "verse-line") or any(_title(h).startswith("คอร์ดเพลง") for h in headings):
+        return None, [], "chord_sheet"
+    if _unsupported_layout(entry):
+        return None, [], "unsupported_layout"
 
+    blocks = [(p, [" ".join(s.split()) for s in t.strip().splitlines()]) for p, t in _blocks(entry)]
+    if any(_TRANSLATION.match(line) for _, block in blocks for line in block):
+        return None, [], "translation_label"
     artists: list[str] = []
+    directive: list[str] = []
     lines: list[str] = []
-    for paragraph, text in _blocks(entry):
+    for paragraph, block in _content(blocks):
+        if "directive" in paragraph.classes():
+            if not lines:
+                directive = _performers(paragraph.text())
+            continue
         verse = []
-        for raw in text.strip().splitlines():
-            line = " ".join(raw.split())
-            if _TRANSLATION.match(line):
-                return None, [], "translation_label"
+        for index, line in enumerate(block):
+            if _title(line).startswith("คอร์ดเพลง"):
+                return None, [], "chord_sheet"
             if not lines and not verse:
-                if not line or _METADATA.match(unicodedata.normalize("NFKC", line)):
+                if (
+                    not line
+                    or _metadata(line)
+                    or (line.endswith(" กีตาร์") and _bold(paragraph, line))
+                ):
                     continue
-                if names := _performers(line):
-                    if any(name.startswith("เพลงประกอบ") for name in names):
+                if _SINGER_LIST.fullmatch(line):
+                    names = [name for name in block[index + 1 :] if name]
+                    if not names or any(
+                        not _bold(paragraph, name)
+                        or _metadata(name)
+                        or _performers(name)
+                        or not _names(name)
+                        for name in names
+                    ):
                         return None, [], "no_artist"
+                    artists.extend(names)
+                    break
+                if names := _performers(line):
                     artists.extend(names)
                     continue
                 if field := _TITLE_FIELD.fullmatch(line):
@@ -212,7 +313,26 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
                         return None, [], "title_mismatch"
                     title = field[1]
                     continue
+                if (
+                    index
+                    and block[index - 1].startswith("ขับร้อง")
+                    and _performers(block[index - 1])
+                    and _bold(paragraph, line)
+                ):
+                    artists.extend(_names(line))
+                    continue
                 if not artists and _title_key(line) == _title_key(title):
+                    continue
+                if (
+                    not artists
+                    and all(
+                        not rest or _metadata(rest) or _performers(rest)
+                        for rest in block[index + 1 :]
+                    )
+                    and _separate_credit(article, entry, title, paragraph, line)
+                ):
+                    artists.extend(_names(line))
+                    title = title.removesuffix(" " + line)
                     continue
                 if (
                     not artists
@@ -221,12 +341,15 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
                 ):
                     title = _title(line)
                     continue
+                if directive and not artists and paragraph.find("strong"):
+                    return None, [], "unconfirmed_artist"
             verse.append(line)
         if verse:
             if lines:
                 lines.append("")
             lines.extend(verse)
-    if not artists:
+    artists = list(dict.fromkeys(artists or directive))
+    if not artists or any("เพลงประกอบ" in name for name in artists):
         return None, [], "no_artist"
     for separator in (" - ", " – ", " "):
         suffix = separator + " ".join(artists)

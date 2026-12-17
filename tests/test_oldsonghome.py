@@ -292,3 +292,118 @@ def test_nested_paragraphs_keep_each_line_once_in_order_and_preserve_repeated_ve
     row, _, reason = oldsonghome.parse_song(page, URL)
     assert row is not None and not reason
     assert row["lyrics"] == "First\n\nRepeat\n\nRepeat\n\nLast"
+
+
+def _legacy_page():
+    canonical = THAI.replace("/lyrics/", "/เนื้อเพลง/")
+    return (
+        f'<link rel="shortlink" href="{BASE}/?p=123">'
+        f'<meta property="og:url" content="{canonical}">' + PAGE.replace(THAI, canonical)
+    )
+
+
+def test_the_thai_section_alias_keeps_the_request_url_and_post_id():
+    row, _, reason = oldsonghome.parse_song(_legacy_page(), URL)
+    assert row and not reason
+    assert row["song_url"] == URL and row["provider_song_id"] == "123"
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("?p=123", "?p=124"),
+        ("og:url", "other"),
+        ("ชื่อสมมุติ", "ชื่ออื่น"),
+        ("postid-123", "postid-124"),
+        ("<body", "<section"),
+        ("shortlink", "canonical"),
+    ],
+)
+def test_only_the_section_can_change_and_all_links_must_confirm_it(before, after):
+    page = _legacy_page().replace(before, after)
+    assert oldsonghome.parse_song(page, URL) == (None, [], "unconfirmed_version")
+
+
+@pytest.mark.parametrize("evidence", ["heading", "tag", "directive"])
+def test_a_separate_name_needs_confirmation_and_stays_out_of_the_text(evidence):
+    page = _article(
+        "<h1>เนื้อเพลง Invented Title</h1>"
+        "<p><strong>อัลบั้ม Example Album<br>Example Singer</strong></p>"
+        "<p>Invented verse</p>"
+    )
+    if evidence == "heading":
+        page = page.replace("Title</h1>", "Title Example Singer</h1>", 1)
+    elif evidence == "tag":
+        page = page.replace("</article>", '<a rel="tag">Example Singer</a></article>')
+    else:
+        page = page.replace("</div>", '<p class="directive">Artist: Example Singer</p></div>')
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and artists == [(None, "Example Singer")]
+    assert row["song_name"] == "Invented Title" and row["lyrics"] == "Invented verse"
+
+
+@pytest.mark.parametrize(
+    "credit",
+    [
+        "Example Singer",
+        "<strong>Different Name</strong>",
+        "<strong>เนื้อร้อง Example Singer</strong>",
+        "<strong>Example Singer</strong><br>Unverified",
+        "Artist : -.",
+        "ขับร้องโดย :<br>Unmarked line",
+    ],
+)
+def test_a_tag_or_an_incomplete_field_alone_cannot_identify_the_singer(credit):
+    page = _article(f"<h1>Invented Title</h1><p>{credit}</p><p>Invented verse</p>")
+    page = page.replace("</article>", '<a rel="tag">Example Singer</a></article>')
+    assert oldsonghome.parse_song(page, URL) == (None, [], "no_artist")
+
+
+@pytest.mark.parametrize("label", ["ขับร้องโดย :<br>", "ขับร้องโดย : "])
+def test_each_bold_singer_after_the_label_gets_one_credit(label):
+    page = _article(
+        f"<p><strong>อัลบั้ม Example<br>{label}Singer One<br>Singer Two</strong></p>"
+        "<p>Invented verse</p>"
+    )
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and artists == [(None, "Singer One"), (None, "Singer Two")]
+    assert row["lyrics"] == "Invented verse"
+
+
+def test_only_the_credit_header_and_footer_lose_their_metadata():
+    page = _article(
+        "<p>เพลงประกอบละคร Example Series<br>ศิลปิน: Example Singer<br>"
+        "ประเภท : Example<br>เนื้อร้อง/ทำนอง Example Writer</p>"
+        "<p>Invented verse<br>ขอบคุณ Example<br>(ขอบคุณ .. Example)</p>"
+        '<p class="comment">Example Album</p><p class="directive">Artist: Example Singer</p>'
+        "<p>คอร์ดเพลง Invented Title</p>"
+    )
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and artists == [(None, "Example Singer")]
+    assert row["lyrics"] == "Invented verse\nขอบคุณ Example"
+
+
+def test_the_directive_can_follow_an_album_comment():
+    page = _article(
+        '<h1 class="song-title">Invented Title</h1><p class="comment">Example Album</p>'
+        '<p class="directive">Artist: Example Singer</p><p>Invented verse</p>'
+    )
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and artists == [(None, "Example Singer")]
+    assert row["lyrics"] == "Invented verse"
+
+
+@pytest.mark.parametrize(
+    ("extra", "reason"),
+    [
+        ("<h1>Invented Title แปลไทย</h1>", "translation_label"),
+        ("<h1>คอร์ดเพลง Invented Title</h1>", "chord_sheet"),
+        ('<table class="verse-line"><tr><td>Example</td></tr></table>', "chord_sheet"),
+        ("<pre>Example</pre>", "unsupported_layout"),
+        ("<div>Example<p>Invented verse</p></div>", "unsupported_layout"),
+        ("<p><strong>Unknown Name</strong></p>", "unconfirmed_artist"),
+    ],
+)
+def test_partial_or_ambiguous_pages_do_not_enter_the_dump(extra, reason):
+    page = _article(f'<p class="directive">Artist: Example Singer</p>{extra}<p>Invented verse</p>')
+    assert oldsonghome.parse_song(page, URL) == (None, [], reason)
