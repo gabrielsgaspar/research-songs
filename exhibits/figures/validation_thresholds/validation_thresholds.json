@@ -204,6 +204,39 @@
      "ivs_attend_services": 0.5033838837274294,
      "ivs_religious_person": 0.4630490839367087
     }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   },
+   "loneliness": {
+    "countries": 60,
+    "variance_share": 0.6581733389232889,
+    "loadings": {
+     "whr_negative_affect": 0.5072797692039468,
+     "whr_positive_affect": -0.613845471384538,
+     "whr_life_evaluation": -0.6048644253194969
+    }
+   },
+   "isolation": {
+    "countries": 59,
+    "variance_share": 0.8765855675402525,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 61,
+    "variance_share": 0.948430591136795,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
+    }
    }
   },
   "estimates": [
@@ -352,6 +385,42 @@
     "songs": 3079032
    },
    {
+    "topic": "T38|substance",
+    "series": "1,000 songs or more",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.2570406103,
+    "standard_error": 0.1010315669,
+    "ci90_low": 0.0885968871,
+    "ci90_high": 0.4254843335,
+    "ci95_low": 0.0554881488,
+    "ci95_high": 0.4585930718,
+    "n": 76,
+    "clusters": null,
+    "r_squared": 0.2298236914,
+    "countries": 76,
+    "songs": 3064506
+   },
+   {
+    "topic": "T38|substance",
+    "series": "5,000 songs or more",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.4518311118,
+    "standard_error": 0.0716229186,
+    "ci90_low": 0.3315456201,
+    "ci90_high": 0.5721166035,
+    "ci95_low": 0.3075751485,
+    "ci95_high": 0.5960870751,
+    "n": 52,
+    "clusters": null,
+    "r_squared": 0.6536008847,
+    "countries": 52,
+    "songs": 3012624
+   },
+   {
     "topic": "T08|whr_negative_affect",
     "series": "1,000 songs or more",
     "outcome": "T08",
@@ -460,6 +529,42 @@
     "songs": 3500135
    },
    {
+    "topic": "T08|loneliness",
+    "series": "1,000 songs or more",
+    "outcome": "T08",
+    "measure": "loneliness",
+    "specification": "(2)",
+    "estimate": 0.2759013431,
+    "standard_error": 0.0821003798,
+    "ci90_low": 0.1393151129,
+    "ci90_high": 0.4124875733,
+    "ci95_low": 0.1125775337,
+    "ci95_high": 0.4392251525,
+    "n": 90,
+    "clusters": null,
+    "r_squared": 0.5051170659,
+    "countries": 90,
+    "songs": 3547797
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "5,000 songs or more",
+    "outcome": "T08",
+    "measure": "loneliness",
+    "specification": "(2)",
+    "estimate": 0.2932403437,
+    "standard_error": 0.1122828752,
+    "ci90_low": 0.1052014301,
+    "ci90_high": 0.4812792572,
+    "ci95_low": 0.0679282704,
+    "ci95_high": 0.518552417,
+    "n": 60,
+    "clusters": null,
+    "r_squared": 0.4517314711,
+    "countries": 60,
+    "songs": 3484953
+   },
+   {
     "topic": "love|divorce_rate_per_1000",
     "series": "1,000 songs or more",
     "outcome": "love",
@@ -564,6 +669,42 @@
     "n": 61,
     "clusters": null,
     "r_squared": 0.38074401,
+    "countries": 61,
+    "songs": 3500135
+   },
+   {
+    "topic": "love|marriage",
+    "series": "1,000 songs or more",
+    "outcome": "love",
+    "measure": "marriage",
+    "specification": "(2)",
+    "estimate": 0.3702949972,
+    "standard_error": 0.1013595192,
+    "ci90_low": 0.2016915279,
+    "ci90_high": 0.5388984666,
+    "ci95_low": 0.1686949899,
+    "ci95_high": 0.5718950046,
+    "n": 91,
+    "clusters": null,
+    "r_squared": 0.3934451127,
+    "countries": 91,
+    "songs": 3562979
+   },
+   {
+    "topic": "love|marriage",
+    "series": "5,000 songs or more",
+    "outcome": "love",
+    "measure": "marriage",
+    "specification": "(2)",
+    "estimate": 0.267849795,
+    "standard_error": 0.1305466089,
+    "ci90_low": 0.0492995971,
+    "ci90_high": 0.4863999929,
+    "ci95_low": 0.0060064565,
+    "ci95_high": 0.5296931334,
+    "n": 61,
+    "clusters": null,
+    "r_squared": 0.3733349183,
     "countries": 61,
     "songs": 3500135
    },

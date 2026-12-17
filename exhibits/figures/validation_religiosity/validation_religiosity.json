@@ -569,6 +569,39 @@
      "ivs_attend_services": 0.5033838837274294,
      "ivs_religious_person": 0.4630490839367087
     }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   },
+   "loneliness": {
+    "countries": 60,
+    "variance_share": 0.6581733389232889,
+    "loadings": {
+     "whr_negative_affect": 0.5072797692039468,
+     "whr_positive_affect": -0.613845471384538,
+     "whr_life_evaluation": -0.6048644253194969
+    }
+   },
+   "isolation": {
+    "countries": 59,
+    "variance_share": 0.8765855675402525,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 61,
+    "variance_share": 0.948430591136795,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
+    }
    }
   }
  }

@@ -204,6 +204,39 @@
      "ivs_attend_services": 0.5033838837274294,
      "ivs_religious_person": 0.4630490839367087
     }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   },
+   "loneliness": {
+    "countries": 60,
+    "variance_share": 0.6581733389232889,
+    "loadings": {
+     "whr_negative_affect": 0.5072797692039468,
+     "whr_positive_affect": -0.613845471384538,
+     "whr_life_evaluation": -0.6048644253194969
+    }
+   },
+   "isolation": {
+    "countries": 59,
+    "variance_share": 0.8765855675402525,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 61,
+    "variance_share": 0.948430591136795,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
+    }
    }
   },
   "estimates": [
@@ -424,6 +457,60 @@
     "songs": 2585754
    },
    {
+    "topic": "T38|substance",
+    "series": "1950 to 2019",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.4567719036,
+    "standard_error": 0.0696871269,
+    "ci90_low": 0.339790882,
+    "ci90_high": 0.5737529251,
+    "ci95_low": 0.3164989923,
+    "ci95_high": 0.5970448148,
+    "n": 53,
+    "clusters": null,
+    "r_squared": 0.6477836414,
+    "countries": 53,
+    "songs": 3172638
+   },
+   {
+    "topic": "T38|substance",
+    "series": "1970 to 2019",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.4518311118,
+    "standard_error": 0.0716229186,
+    "ci90_low": 0.3315456201,
+    "ci90_high": 0.5721166035,
+    "ci95_low": 0.3075751485,
+    "ci95_high": 0.5960870751,
+    "n": 52,
+    "clusters": null,
+    "r_squared": 0.6536008847,
+    "countries": 52,
+    "songs": 3012624
+   },
+   {
+    "topic": "T38|substance",
+    "series": "1990 to 2019",
+    "outcome": "T38",
+    "measure": "substance",
+    "specification": "(2)",
+    "estimate": 0.4588669608,
+    "standard_error": 0.08121245,
+    "ci90_low": 0.3223430902,
+    "ci90_high": 0.5953908314,
+    "ci95_low": 0.2950864463,
+    "ci95_high": 0.6226474753,
+    "n": 50,
+    "clusters": null,
+    "r_squared": 0.6177480722,
+    "countries": 50,
+    "songs": 2531706
+   },
+   {
     "topic": "T08|whr_negative_affect",
     "series": "1950 to 2019",
     "outcome": "T08",
@@ -586,6 +673,60 @@
     "songs": 2913786
    },
    {
+    "topic": "T08|loneliness",
+    "series": "1950 to 2019",
+    "outcome": "T08",
+    "measure": "loneliness",
+    "specification": "(2)",
+    "estimate": 0.3056807173,
+    "standard_error": 0.1098712531,
+    "ci90_low": 0.1217434683,
+    "ci90_high": 0.4896179663,
+    "ci95_low": 0.085306891,
+    "ci95_high": 0.5260545436,
+    "n": 61,
+    "clusters": null,
+    "r_squared": 0.4505885746,
+    "countries": 61,
+    "songs": 3671708
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "1970 to 2019",
+    "outcome": "T08",
+    "measure": "loneliness",
+    "specification": "(2)",
+    "estimate": 0.2932403437,
+    "standard_error": 0.1122828752,
+    "ci90_low": 0.1052014301,
+    "ci90_high": 0.4812792572,
+    "ci95_low": 0.0679282704,
+    "ci95_high": 0.518552417,
+    "n": 60,
+    "clusters": null,
+    "r_squared": 0.4517314711,
+    "countries": 60,
+    "songs": 3484953
+   },
+   {
+    "topic": "T08|loneliness",
+    "series": "1990 to 2019",
+    "outcome": "T08",
+    "measure": "loneliness",
+    "specification": "(2)",
+    "estimate": 0.2682092709,
+    "standard_error": 0.1166533582,
+    "ci90_low": 0.0726339787,
+    "ci90_high": 0.463784563,
+    "ci95_low": 0.0337855706,
+    "ci95_high": 0.5026329711,
+    "n": 57,
+    "clusters": null,
+    "r_squared": 0.4413424859,
+    "countries": 57,
+    "songs": 2901521
+   },
+   {
     "topic": "love|divorce_rate_per_1000",
     "series": "1950 to 2019",
     "outcome": "love",
@@ -744,6 +885,60 @@
     "n": 58,
     "clusters": null,
     "r_squared": 0.3748815206,
+    "countries": 58,
+    "songs": 2913786
+   },
+   {
+    "topic": "love|marriage",
+    "series": "1950 to 2019",
+    "outcome": "love",
+    "measure": "marriage",
+    "specification": "(2)",
+    "estimate": 0.2743065546,
+    "standard_error": 0.130385047,
+    "ci90_low": 0.0560987151,
+    "ci90_high": 0.492514394,
+    "ci95_low": 0.0129002739,
+    "ci95_high": 0.5357128352,
+    "n": 62,
+    "clusters": null,
+    "r_squared": 0.3783435204,
+    "countries": 62,
+    "songs": 3687590
+   },
+   {
+    "topic": "love|marriage",
+    "series": "1970 to 2019",
+    "outcome": "love",
+    "measure": "marriage",
+    "specification": "(2)",
+    "estimate": 0.267849795,
+    "standard_error": 0.1305466089,
+    "ci90_low": 0.0492995971,
+    "ci90_high": 0.4863999929,
+    "ci95_low": 0.0060064565,
+    "ci95_high": 0.5296931334,
+    "n": 61,
+    "clusters": null,
+    "r_squared": 0.3733349183,
+    "countries": 61,
+    "songs": 3500135
+   },
+   {
+    "topic": "love|marriage",
+    "series": "1990 to 2019",
+    "outcome": "love",
+    "measure": "marriage",
+    "specification": "(2)",
+    "estimate": 0.3830545685,
+    "standard_error": 0.1537547424,
+    "ci90_low": 0.1253762229,
+    "ci90_high": 0.6407329142,
+    "ci95_low": 0.0742290792,
+    "ci95_high": 0.6918800579,
+    "n": 58,
+    "clusters": null,
+    "r_squared": 0.3730428745,
     "countries": 58,
     "songs": 2913786
    },

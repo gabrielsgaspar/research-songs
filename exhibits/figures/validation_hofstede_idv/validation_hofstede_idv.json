@@ -1,0 +1,1226 @@
+{
+ "figure": "validation_hofstede_idv",
+ "note": "Notes: Each point is one country, in the color of its World Bank region, with its ISO3 code. The line is the least-squares fit, and each panel gives the number of countries (N) and the correlation (r). Self component is the first principal component of the percent of songs with a score of 20 or more from 1970 to 2019 on the 7 topics of family C (Selfhood, agency & aspiration), across the 61 countries with at least 5,000 scored songs and all inputs. It holds 66% of their variance, it is in standard deviations, and a higher value means more songs on the self. Individualism: Individualism: a preference for a loose society in which people look after themselves and their close family, against a society of tight groups. From IBM employee surveys and later replications. Rebellion & defiance (%) is the percent of the scored songs of a country from 1970 to 2019 with a score of 20 or more on the topic. Love component is the first principal component of the percent of songs with a score of 20 or more from 1970 to 2019 on the 6 topics of family A (Romantic love, desire & conflict), across the 61 countries with at least 5,000 scored songs and all inputs. It holds 67% of their variance, it is in standard deviations, and a higher value means more songs on romantic love. All panels use the same 52 countries. Source: analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); Hofstede, Hofstede and Minkov, six dimensions of national culture, dimension data matrix (2015-12-08, scale 0 to 100). Sample: 52 countries, 1970 to 2019, 3,413,515 songs, of which 432 entered by exception. Left out, under 5,000 scored songs from 1970 to 2019: 151 countries; the data file of the figure names them. Left out, no value of individualism (9): BIH, CUB, DOM, EGY, LBN, NGA, PRI, UKR, ZAF.",
+ "source": "analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); Hofstede, Hofstede and Minkov, six dimensions of national culture, dimension data matrix (2015-12-08, scale 0 to 100)",
+ "sample": {
+  "countries": 52,
+  "first_year": 1970,
+  "last_year": 2019,
+  "songs": 3413515,
+  "by_exception": 432,
+  "left_out": {
+   "under 5,000 scored songs from 1970 to 2019": [
+    "ABW",
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "AND",
+    "ARE",
+    "ARM",
+    "ATG",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BGD",
+    "BHR",
+    "BHS",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRB",
+    "BTN",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "CRI",
+    "CSK",
+    "CUW",
+    "CYM",
+    "CYP",
+    "DDR",
+    "DMA",
+    "DZA",
+    "ECU",
+    "ERI",
+    "ESH",
+    "EST",
+    "ETH",
+    "FJI",
+    "FRO",
+    "GAB",
+    "GEO",
+    "GGY",
+    "GHA",
+    "GIB",
+    "GIN",
+    "GLP",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "GRD",
+    "GRL",
+    "GTM",
+    "GUF",
+    "GUY",
+    "HND",
+    "HTI",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "JEY",
+    "JOR",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KWT",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LIE",
+    "LKA",
+    "LSO",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAF",
+    "MAR",
+    "MCO",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MTQ",
+    "MUS",
+    "MWI",
+    "MYT",
+    "NAM",
+    "NCL",
+    "NER",
+    "NIC",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PNG",
+    "PRK",
+    "PRY",
+    "PSE",
+    "PYF",
+    "QAT",
+    "REU",
+    "RWA",
+    "SAU",
+    "SDN",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SLV",
+    "SMR",
+    "SOM",
+    "SSD",
+    "STP",
+    "SUN",
+    "SUR",
+    "SWZ",
+    "SYC",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TON",
+    "TTO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "UZB",
+    "VCT",
+    "VGB",
+    "VIR",
+    "XKX",
+    "YEM",
+    "YUG",
+    "ZMB",
+    "ZWE"
+   ],
+   "no region": [],
+   "no GDP per capita in the window": [],
+   "no population in the window": [],
+   "no value of self component": [],
+   "no value of individualism": [
+    "BIH",
+    "CUB",
+    "DOM",
+    "EGY",
+    "LBN",
+    "NGA",
+    "PRI",
+    "UKR",
+    "ZAF"
+   ],
+   "no value of love component": []
+  }
+ },
+ "values": {
+  "panels": [
+   {
+    "panel": 1,
+    "x": "Individualism",
+    "y": "Self component",
+    "n": 52,
+    "correlation": 0.4814221620719761,
+    "slope": 0.019599789645428838,
+    "intercept": -0.8305312585600906,
+    "points": [
+     {
+      "country_iso3": "ARG",
+      "region_name": "Latin America & Caribbean",
+      "x": 46.0,
+      "y": -0.0764862664
+     },
+     {
+      "country_iso3": "AUS",
+      "region_name": "East Asia & Pacific",
+      "x": 90.0,
+      "y": 0.246293966
+     },
+     {
+      "country_iso3": "AUT",
+      "region_name": "Europe & Central Asia",
+      "x": 55.0,
+      "y": 0.3648518356
+     },
+     {
+      "country_iso3": "BEL",
+      "region_name": "Europe & Central Asia",
+      "x": 75.0,
+      "y": 0.017924779
+     },
+     {
+      "country_iso3": "BGR",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": -0.917919084
+     },
+     {
+      "country_iso3": "BRA",
+      "region_name": "Latin America & Caribbean",
+      "x": 38.0,
+      "y": -0.2941384219
+     },
+     {
+      "country_iso3": "CAN",
+      "region_name": "North America",
+      "x": 80.0,
+      "y": 0.4104634589
+     },
+     {
+      "country_iso3": "CHE",
+      "region_name": "Europe & Central Asia",
+      "x": 68.0,
+      "y": 0.8358287624
+     },
+     {
+      "country_iso3": "CHL",
+      "region_name": "Latin America & Caribbean",
+      "x": 23.0,
+      "y": 0.4215530775
+     },
+     {
+      "country_iso3": "CHN",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 0.6877237466
+     },
+     {
+      "country_iso3": "COL",
+      "region_name": "Latin America & Caribbean",
+      "x": 13.0,
+      "y": -0.7583491129
+     },
+     {
+      "country_iso3": "CZE",
+      "region_name": "Europe & Central Asia",
+      "x": 58.0,
+      "y": 0.1090460331
+     },
+     {
+      "country_iso3": "DEU",
+      "region_name": "Europe & Central Asia",
+      "x": 67.0,
+      "y": 1.3123982977
+     },
+     {
+      "country_iso3": "DNK",
+      "region_name": "Europe & Central Asia",
+      "x": 74.0,
+      "y": 0.4663164823
+     },
+     {
+      "country_iso3": "ESP",
+      "region_name": "Europe & Central Asia",
+      "x": 51.0,
+      "y": 1.0188205154
+     },
+     {
+      "country_iso3": "FIN",
+      "region_name": "Europe & Central Asia",
+      "x": 63.0,
+      "y": 0.3672732657
+     },
+     {
+      "country_iso3": "FRA",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": 1.7851505899
+     },
+     {
+      "country_iso3": "GBR",
+      "region_name": "Europe & Central Asia",
+      "x": 89.0,
+      "y": 0.0269657018
+     },
+     {
+      "country_iso3": "GRC",
+      "region_name": "Europe & Central Asia",
+      "x": 35.0,
+      "y": -0.7814009189
+     },
+     {
+      "country_iso3": "HKG",
+      "region_name": "East Asia & Pacific",
+      "x": 25.0,
+      "y": 0.0565384226
+     },
+     {
+      "country_iso3": "HRV",
+      "region_name": "Europe & Central Asia",
+      "x": 33.0,
+      "y": -1.2053635309
+     },
+     {
+      "country_iso3": "HUN",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": 1.2192454411
+     },
+     {
+      "country_iso3": "IDN",
+      "region_name": "East Asia & Pacific",
+      "x": 14.0,
+      "y": -0.9021438377
+     },
+     {
+      "country_iso3": "IND",
+      "region_name": "South Asia",
+      "x": 48.0,
+      "y": -1.7762147523
+     },
+     {
+      "country_iso3": "IRL",
+      "region_name": "Europe & Central Asia",
+      "x": 70.0,
+      "y": -0.3207585427
+     },
+     {
+      "country_iso3": "ISR",
+      "region_name": "Middle East & North Africa",
+      "x": 54.0,
+      "y": -0.2612641097
+     },
+     {
+      "country_iso3": "ITA",
+      "region_name": "Europe & Central Asia",
+      "x": 76.0,
+      "y": 1.4943973179
+     },
+     {
+      "country_iso3": "JAM",
+      "region_name": "Latin America & Caribbean",
+      "x": 39.0,
+      "y": 0.7182971264
+     },
+     {
+      "country_iso3": "JPN",
+      "region_name": "East Asia & Pacific",
+      "x": 46.0,
+      "y": 2.0548694198
+     },
+     {
+      "country_iso3": "KOR",
+      "region_name": "East Asia & Pacific",
+      "x": 18.0,
+      "y": 0.1610136124
+     },
+     {
+      "country_iso3": "MEX",
+      "region_name": "Latin America & Caribbean",
+      "x": 30.0,
+      "y": -0.9064917097
+     },
+     {
+      "country_iso3": "MYS",
+      "region_name": "East Asia & Pacific",
+      "x": 26.0,
+      "y": -0.4115636601
+     },
+     {
+      "country_iso3": "NLD",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": 0.1748910238
+     },
+     {
+      "country_iso3": "NOR",
+      "region_name": "Europe & Central Asia",
+      "x": 69.0,
+      "y": 0.1051348736
+     },
+     {
+      "country_iso3": "NZL",
+      "region_name": "East Asia & Pacific",
+      "x": 79.0,
+      "y": 0.154044053
+     },
+     {
+      "country_iso3": "PER",
+      "region_name": "Latin America & Caribbean",
+      "x": 16.0,
+      "y": -0.8304212171
+     },
+     {
+      "country_iso3": "PHL",
+      "region_name": "East Asia & Pacific",
+      "x": 32.0,
+      "y": -0.9583310546
+     },
+     {
+      "country_iso3": "POL",
+      "region_name": "Europe & Central Asia",
+      "x": 60.0,
+      "y": 3.0243712603
+     },
+     {
+      "country_iso3": "PRT",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": 0.6999767942
+     },
+     {
+      "country_iso3": "ROU",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": 0.6939148801
+     },
+     {
+      "country_iso3": "RUS",
+      "region_name": "Europe & Central Asia",
+      "x": 39.0,
+      "y": 0.5237641172
+     },
+     {
+      "country_iso3": "SRB",
+      "region_name": "Europe & Central Asia",
+      "x": 25.0,
+      "y": -1.3587614109
+     },
+     {
+      "country_iso3": "SVK",
+      "region_name": "Europe & Central Asia",
+      "x": 52.0,
+      "y": 1.3924693294
+     },
+     {
+      "country_iso3": "SVN",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": -0.4824415937
+     },
+     {
+      "country_iso3": "SWE",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": 0.44451243
+     },
+     {
+      "country_iso3": "THA",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": -0.9609547662
+     },
+     {
+      "country_iso3": "TUR",
+      "region_name": "Europe & Central Asia",
+      "x": 37.0,
+      "y": -1.0437709282
+     },
+     {
+      "country_iso3": "TWN",
+      "region_name": "East Asia & Pacific",
+      "x": 17.0,
+      "y": -0.3489683828
+     },
+     {
+      "country_iso3": "URY",
+      "region_name": "Latin America & Caribbean",
+      "x": 36.0,
+      "y": 0.2519442954
+     },
+     {
+      "country_iso3": "USA",
+      "region_name": "North America",
+      "x": 91.0,
+      "y": 0.7306779603
+     },
+     {
+      "country_iso3": "VEN",
+      "region_name": "Latin America & Caribbean",
+      "x": 12.0,
+      "y": -0.7592118103
+     },
+     {
+      "country_iso3": "VNM",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": -1.8818575205
+     }
+    ]
+   },
+   {
+    "panel": 2,
+    "x": "Individualism",
+    "y": "Rebellion & defiance (%)",
+    "n": 52,
+    "correlation": 0.5311036997849304,
+    "slope": 0.10849673174931186,
+    "intercept": 5.4250940596906165,
+    "points": [
+     {
+      "country_iso3": "ARG",
+      "region_name": "Latin America & Caribbean",
+      "x": 46.0,
+      "y": 10.5199207009
+     },
+     {
+      "country_iso3": "AUS",
+      "region_name": "East Asia & Pacific",
+      "x": 90.0,
+      "y": 10.8529466604
+     },
+     {
+      "country_iso3": "AUT",
+      "region_name": "Europe & Central Asia",
+      "x": 55.0,
+      "y": 12.928891099
+     },
+     {
+      "country_iso3": "BEL",
+      "region_name": "Europe & Central Asia",
+      "x": 75.0,
+      "y": 11.3519242718
+     },
+     {
+      "country_iso3": "BGR",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": 6.2264150943
+     },
+     {
+      "country_iso3": "BRA",
+      "region_name": "Latin America & Caribbean",
+      "x": 38.0,
+      "y": 8.2529944493
+     },
+     {
+      "country_iso3": "CAN",
+      "region_name": "North America",
+      "x": 80.0,
+      "y": 11.3727732252
+     },
+     {
+      "country_iso3": "CHE",
+      "region_name": "Europe & Central Asia",
+      "x": 68.0,
+      "y": 14.030261348
+     },
+     {
+      "country_iso3": "CHL",
+      "region_name": "Latin America & Caribbean",
+      "x": 23.0,
+      "y": 15.7060007101
+     },
+     {
+      "country_iso3": "CHN",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 6.90399137
+     },
+     {
+      "country_iso3": "COL",
+      "region_name": "Latin America & Caribbean",
+      "x": 13.0,
+      "y": 6.4062026249
+     },
+     {
+      "country_iso3": "CZE",
+      "region_name": "Europe & Central Asia",
+      "x": 58.0,
+      "y": 11.8858751279
+     },
+     {
+      "country_iso3": "DEU",
+      "region_name": "Europe & Central Asia",
+      "x": 67.0,
+      "y": 18.6526702446
+     },
+     {
+      "country_iso3": "DNK",
+      "region_name": "Europe & Central Asia",
+      "x": 74.0,
+      "y": 12.4702239162
+     },
+     {
+      "country_iso3": "ESP",
+      "region_name": "Europe & Central Asia",
+      "x": 51.0,
+      "y": 17.4407608071
+     },
+     {
+      "country_iso3": "FIN",
+      "region_name": "Europe & Central Asia",
+      "x": 63.0,
+      "y": 13.1899864502
+     },
+     {
+      "country_iso3": "FRA",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": 20.4645061268
+     },
+     {
+      "country_iso3": "GBR",
+      "region_name": "Europe & Central Asia",
+      "x": 89.0,
+      "y": 10.7654938063
+     },
+     {
+      "country_iso3": "GRC",
+      "region_name": "Europe & Central Asia",
+      "x": 35.0,
+      "y": 8.2655843744
+     },
+     {
+      "country_iso3": "HKG",
+      "region_name": "East Asia & Pacific",
+      "x": 25.0,
+      "y": 5.0022991526
+     },
+     {
+      "country_iso3": "HRV",
+      "region_name": "Europe & Central Asia",
+      "x": 33.0,
+      "y": 5.951066961
+     },
+     {
+      "country_iso3": "HUN",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": 15.535160761
+     },
+     {
+      "country_iso3": "IDN",
+      "region_name": "East Asia & Pacific",
+      "x": 14.0,
+      "y": 5.8766066838
+     },
+     {
+      "country_iso3": "IND",
+      "region_name": "South Asia",
+      "x": 48.0,
+      "y": 4.7494873288
+     },
+     {
+      "country_iso3": "IRL",
+      "region_name": "Europe & Central Asia",
+      "x": 70.0,
+      "y": 10.5140594982
+     },
+     {
+      "country_iso3": "ISR",
+      "region_name": "Middle East & North Africa",
+      "x": 54.0,
+      "y": 5.7709269604
+     },
+     {
+      "country_iso3": "ITA",
+      "region_name": "Europe & Central Asia",
+      "x": 76.0,
+      "y": 16.6759101887
+     },
+     {
+      "country_iso3": "JAM",
+      "region_name": "Latin America & Caribbean",
+      "x": 39.0,
+      "y": 18.018018018
+     },
+     {
+      "country_iso3": "JPN",
+      "region_name": "East Asia & Pacific",
+      "x": 46.0,
+      "y": 9.6246482266
+     },
+     {
+      "country_iso3": "KOR",
+      "region_name": "East Asia & Pacific",
+      "x": 18.0,
+      "y": 7.6618466098
+     },
+     {
+      "country_iso3": "MEX",
+      "region_name": "Latin America & Caribbean",
+      "x": 30.0,
+      "y": 6.6958079541
+     },
+     {
+      "country_iso3": "MYS",
+      "region_name": "East Asia & Pacific",
+      "x": 26.0,
+      "y": 4.5471036401
+     },
+     {
+      "country_iso3": "NLD",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": 9.9731663685
+     },
+     {
+      "country_iso3": "NOR",
+      "region_name": "Europe & Central Asia",
+      "x": 69.0,
+      "y": 11.9855529926
+     },
+     {
+      "country_iso3": "NZL",
+      "region_name": "East Asia & Pacific",
+      "x": 79.0,
+      "y": 9.8369063494
+     },
+     {
+      "country_iso3": "PER",
+      "region_name": "Latin America & Caribbean",
+      "x": 16.0,
+      "y": 8.013322884
+     },
+     {
+      "country_iso3": "PHL",
+      "region_name": "East Asia & Pacific",
+      "x": 32.0,
+      "y": 4.4652908068
+     },
+     {
+      "country_iso3": "POL",
+      "region_name": "Europe & Central Asia",
+      "x": 60.0,
+      "y": 24.0783337202
+     },
+     {
+      "country_iso3": "PRT",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": 12.0334979601
+     },
+     {
+      "country_iso3": "ROU",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": 13.1235378462
+     },
+     {
+      "country_iso3": "RUS",
+      "region_name": "Europe & Central Asia",
+      "x": 39.0,
+      "y": 13.5882515932
+     },
+     {
+      "country_iso3": "SRB",
+      "region_name": "Europe & Central Asia",
+      "x": 25.0,
+      "y": 5.2285985619
+     },
+     {
+      "country_iso3": "SVK",
+      "region_name": "Europe & Central Asia",
+      "x": 52.0,
+      "y": 18.0483356133
+     },
+     {
+      "country_iso3": "SVN",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": 9.1645489199
+     },
+     {
+      "country_iso3": "SWE",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": 15.1325469764
+     },
+     {
+      "country_iso3": "THA",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 2.7794117647
+     },
+     {
+      "country_iso3": "TUR",
+      "region_name": "Europe & Central Asia",
+      "x": 37.0,
+      "y": 9.0214965347
+     },
+     {
+      "country_iso3": "TWN",
+      "region_name": "East Asia & Pacific",
+      "x": 17.0,
+      "y": 3.0785148167
+     },
+     {
+      "country_iso3": "URY",
+      "region_name": "Latin America & Caribbean",
+      "x": 36.0,
+      "y": 12.8819157721
+     },
+     {
+      "country_iso3": "USA",
+      "region_name": "North America",
+      "x": 91.0,
+      "y": 11.4658547724
+     },
+     {
+      "country_iso3": "VEN",
+      "region_name": "Latin America & Caribbean",
+      "x": 12.0,
+      "y": 7.565396722
+     },
+     {
+      "country_iso3": "VNM",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 1.6045548654
+     }
+    ]
+   },
+   {
+    "panel": 3,
+    "x": "Individualism",
+    "y": "Love component",
+    "n": 52,
+    "correlation": -0.7133638277882541,
+    "slope": -0.02869196665700149,
+    "intercept": 1.274432205615791,
+    "points": [
+     {
+      "country_iso3": "ARG",
+      "region_name": "Latin America & Caribbean",
+      "x": 46.0,
+      "y": -0.0434123382
+     },
+     {
+      "country_iso3": "AUS",
+      "region_name": "East Asia & Pacific",
+      "x": 90.0,
+      "y": -0.6623619671
+     },
+     {
+      "country_iso3": "AUT",
+      "region_name": "Europe & Central Asia",
+      "x": 55.0,
+      "y": -1.0596527207
+     },
+     {
+      "country_iso3": "BEL",
+      "region_name": "Europe & Central Asia",
+      "x": 75.0,
+      "y": -0.7558788416
+     },
+     {
+      "country_iso3": "BGR",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": 0.6280358499
+     },
+     {
+      "country_iso3": "BRA",
+      "region_name": "Latin America & Caribbean",
+      "x": 38.0,
+      "y": -0.4574989676
+     },
+     {
+      "country_iso3": "CAN",
+      "region_name": "North America",
+      "x": 80.0,
+      "y": -0.6172209992
+     },
+     {
+      "country_iso3": "CHE",
+      "region_name": "Europe & Central Asia",
+      "x": 68.0,
+      "y": -1.0117403633
+     },
+     {
+      "country_iso3": "CHL",
+      "region_name": "Latin America & Caribbean",
+      "x": 23.0,
+      "y": -0.5745396492
+     },
+     {
+      "country_iso3": "CHN",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 0.3438321661
+     },
+     {
+      "country_iso3": "COL",
+      "region_name": "Latin America & Caribbean",
+      "x": 13.0,
+      "y": 0.9638312396
+     },
+     {
+      "country_iso3": "CZE",
+      "region_name": "Europe & Central Asia",
+      "x": 58.0,
+      "y": -1.042791403
+     },
+     {
+      "country_iso3": "DEU",
+      "region_name": "Europe & Central Asia",
+      "x": 67.0,
+      "y": -1.1966182833
+     },
+     {
+      "country_iso3": "DNK",
+      "region_name": "Europe & Central Asia",
+      "x": 74.0,
+      "y": -0.8406476078
+     },
+     {
+      "country_iso3": "ESP",
+      "region_name": "Europe & Central Asia",
+      "x": 51.0,
+      "y": -0.3647652475
+     },
+     {
+      "country_iso3": "FIN",
+      "region_name": "Europe & Central Asia",
+      "x": 63.0,
+      "y": -1.0260261356
+     },
+     {
+      "country_iso3": "FRA",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": -0.9665978102
+     },
+     {
+      "country_iso3": "GBR",
+      "region_name": "Europe & Central Asia",
+      "x": 89.0,
+      "y": -0.5560470325
+     },
+     {
+      "country_iso3": "GRC",
+      "region_name": "Europe & Central Asia",
+      "x": 35.0,
+      "y": 1.0296761007
+     },
+     {
+      "country_iso3": "HKG",
+      "region_name": "East Asia & Pacific",
+      "x": 25.0,
+      "y": 1.7674389175
+     },
+     {
+      "country_iso3": "HRV",
+      "region_name": "Europe & Central Asia",
+      "x": 33.0,
+      "y": 0.8287746028
+     },
+     {
+      "country_iso3": "HUN",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": -0.8383659893
+     },
+     {
+      "country_iso3": "IDN",
+      "region_name": "East Asia & Pacific",
+      "x": 14.0,
+      "y": 0.5602453978
+     },
+     {
+      "country_iso3": "IND",
+      "region_name": "South Asia",
+      "x": 48.0,
+      "y": -0.0703507613
+     },
+     {
+      "country_iso3": "IRL",
+      "region_name": "Europe & Central Asia",
+      "x": 70.0,
+      "y": -0.3712906241
+     },
+     {
+      "country_iso3": "ISR",
+      "region_name": "Middle East & North Africa",
+      "x": 54.0,
+      "y": -0.3214646876
+     },
+     {
+      "country_iso3": "ITA",
+      "region_name": "Europe & Central Asia",
+      "x": 76.0,
+      "y": -0.6169134004
+     },
+     {
+      "country_iso3": "JAM",
+      "region_name": "Latin America & Caribbean",
+      "x": 39.0,
+      "y": -1.2630627792
+     },
+     {
+      "country_iso3": "JPN",
+      "region_name": "East Asia & Pacific",
+      "x": 46.0,
+      "y": 0.242880343
+     },
+     {
+      "country_iso3": "KOR",
+      "region_name": "East Asia & Pacific",
+      "x": 18.0,
+      "y": 0.8650560947
+     },
+     {
+      "country_iso3": "MEX",
+      "region_name": "Latin America & Caribbean",
+      "x": 30.0,
+      "y": 0.9381648559
+     },
+     {
+      "country_iso3": "MYS",
+      "region_name": "East Asia & Pacific",
+      "x": 26.0,
+      "y": 1.2411036494
+     },
+     {
+      "country_iso3": "NLD",
+      "region_name": "Europe & Central Asia",
+      "x": 80.0,
+      "y": -0.816301887
+     },
+     {
+      "country_iso3": "NOR",
+      "region_name": "Europe & Central Asia",
+      "x": 69.0,
+      "y": -1.113832995
+     },
+     {
+      "country_iso3": "NZL",
+      "region_name": "East Asia & Pacific",
+      "x": 79.0,
+      "y": -0.6189385191
+     },
+     {
+      "country_iso3": "PER",
+      "region_name": "Latin America & Caribbean",
+      "x": 16.0,
+      "y": 0.625689841
+     },
+     {
+      "country_iso3": "PHL",
+      "region_name": "East Asia & Pacific",
+      "x": 32.0,
+      "y": 0.9414100727
+     },
+     {
+      "country_iso3": "POL",
+      "region_name": "Europe & Central Asia",
+      "x": 60.0,
+      "y": -1.359393406
+     },
+     {
+      "country_iso3": "PRT",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": -0.5322840985
+     },
+     {
+      "country_iso3": "ROU",
+      "region_name": "Europe & Central Asia",
+      "x": 30.0,
+      "y": -0.2119045184
+     },
+     {
+      "country_iso3": "RUS",
+      "region_name": "Europe & Central Asia",
+      "x": 39.0,
+      "y": -0.6129171858
+     },
+     {
+      "country_iso3": "SRB",
+      "region_name": "Europe & Central Asia",
+      "x": 25.0,
+      "y": 1.5401068758
+     },
+     {
+      "country_iso3": "SVK",
+      "region_name": "Europe & Central Asia",
+      "x": 52.0,
+      "y": -1.2529316735
+     },
+     {
+      "country_iso3": "SVN",
+      "region_name": "Europe & Central Asia",
+      "x": 27.0,
+      "y": -0.1230310716
+     },
+     {
+      "country_iso3": "SWE",
+      "region_name": "Europe & Central Asia",
+      "x": 71.0,
+      "y": -0.9746144214
+     },
+     {
+      "country_iso3": "THA",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 1.8366393592
+     },
+     {
+      "country_iso3": "TUR",
+      "region_name": "Europe & Central Asia",
+      "x": 37.0,
+      "y": 1.0675200468
+     },
+     {
+      "country_iso3": "TWN",
+      "region_name": "East Asia & Pacific",
+      "x": 17.0,
+      "y": 1.9982686823
+     },
+     {
+      "country_iso3": "URY",
+      "region_name": "Latin America & Caribbean",
+      "x": 36.0,
+      "y": -0.7359933254
+     },
+     {
+      "country_iso3": "USA",
+      "region_name": "North America",
+      "x": 91.0,
+      "y": -0.7163192574
+     },
+     {
+      "country_iso3": "VEN",
+      "region_name": "Latin America & Caribbean",
+      "x": 12.0,
+      "y": 0.500945705
+     },
+     {
+      "country_iso3": "VNM",
+      "region_name": "East Asia & Pacific",
+      "x": 20.0,
+      "y": 1.9247063834
+     }
+    ]
+   }
+  ],
+  "components": {
+   "love": {
+    "countries": 61,
+    "variance_share": 0.6701236789322819,
+    "loadings": {
+     "T01": 0.4449824183578079,
+     "T02": 0.46646583196875185,
+     "T03": 0.4773840004808392,
+     "T04": 0.4697481433818091,
+     "T05": -0.10033765866507678,
+     "T06": 0.35464605888970635
+    }
+   },
+   "self": {
+    "countries": 61,
+    "variance_share": 0.6572986867008763,
+    "loadings": {
+     "T14": 0.23527753024475329,
+     "T15": 0.40371586241334706,
+     "T16": 0.4449610290326013,
+     "T17": 0.4330292667983807,
+     "T18": 0.3176131157036054,
+     "T19": 0.38139761502452924,
+     "T20": 0.38705437721686003
+    }
+   },
+   "religiosity": {
+    "countries": 58,
+    "variance_share": 0.8741872796663117,
+    "loadings": {
+     "ivs_religion_important": 0.5162650601826142,
+     "ivs_god_important": 0.515422738248427,
+     "ivs_attend_services": 0.5033838837274294,
+     "ivs_religious_person": 0.4630490839367087
+    }
+   },
+   "substance": {
+    "countries": 52,
+    "variance_share": 0.533912118537471,
+    "loadings": {
+     "alcohol_litres_per_capita": 0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   },
+   "loneliness": {
+    "countries": 60,
+    "variance_share": 0.6581733389232889,
+    "loadings": {
+     "whr_negative_affect": 0.5072797692039468,
+     "whr_positive_affect": -0.613845471384538,
+     "whr_life_evaluation": -0.6048644253194969
+    }
+   },
+   "isolation": {
+    "countries": 59,
+    "variance_share": 0.8765855675402525,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 61,
+    "variance_share": 0.948430591136795,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
+    }
+   }
+  }
+ }
+}

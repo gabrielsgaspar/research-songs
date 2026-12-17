@@ -1,6 +1,6 @@
 {
  "figure": "validation_social_connection",
- "note": "Notes: Each point is one country, in the color of its World Bank region, with its ISO3 code. The line is the least-squares fit, and each panel gives the number of countries (N) and the correlation (r). Loneliness & isolation (%) is the percent of the scored songs of a country from 2010 to 2019 with a score of 20 or more on the topic. Feel connected (%) (percent of people) is from the Meta-Gallup survey of 2022 and 2023, one value per country. Feel not at all connected (%) (percent of people) is from the Meta-Gallup survey of 2022 and 2023, one value per country. All panels use the same 43 countries. Source: analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); Meta-Gallup, Global State of Social Connections (2023) (survey of 2022 and 2023, 142 countries). Sample: 43 countries, 2010 to 2019, 1,248,742 songs, of which 808 entered by exception. Left out, under 5,000 scored songs from 2010 to 2019: 168 countries; the data file of the figure names them. Left out, no value of feel connected (%) (1): CHN.",
+ "note": "Notes: Each point is one country, in the color of its World Bank region, with its ISO3 code. The line is the least-squares fit, and each panel gives the number of countries (N) and the correlation (r). Loneliness & isolation (%) is the percent of the scored songs of a country from 2010 to 2019 with a score of 20 or more on the topic. Feel connected (%): Percent of people who feel very or fairly connected to other people (Meta-Gallup, Global State of Social Connections, survey of 2022 and 2023). One value per country. Feel not at all connected (%): Percent of people who feel not at all connected to other people (Meta-Gallup, Global State of Social Connections, survey of 2022 and 2023). One value per country. All panels use the same 43 countries. Source: analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); Meta-Gallup, Global State of Social Connections (2023) (survey of 2022 and 2023, 142 countries). Sample: 43 countries, 2010 to 2019, 1,248,742 songs, of which 808 entered by exception. Left out, under 5,000 scored songs from 2010 to 2019: 168 countries; the data file of the figure names them. Left out, no value of feel connected (%) (1): CHN.",
  "source": "analysis release 20261219; Maddison Project Database, through Our World in Data (2023); United Nations, World Population Prospects (2024, medium variant); World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-11-25 (296 records)); Meta-Gallup, Global State of Social Connections (2023) (survey of 2022 and 2023, 142 countries)",
  "sample": {
   "countries": 43,
@@ -763,6 +763,39 @@
      "ivs_god_important": 0.5138370605719098,
      "ivs_attend_services": 0.5002496016139996,
      "ivs_religious_person": 0.4699955912304017
+    }
+   },
+   "substance": {
+    "countries": 36,
+    "variance_share": 0.5318676249142733,
+    "loadings": {
+     "alcohol_litres_per_capita": -0.7071067811865475,
+     "cannabis_use_prevalence": 0.7071067811865475
+    }
+   },
+   "loneliness": {
+    "countries": 43,
+    "variance_share": 0.6668395698841787,
+    "loadings": {
+     "whr_negative_affect": 0.5000913315897254,
+     "whr_positive_affect": -0.6303360873714655,
+     "whr_life_evaluation": -0.5937887478102355
+    }
+   },
+   "isolation": {
+    "countries": 43,
+    "variance_share": 0.8260933853487007,
+    "loadings": {
+     "gallup_connected": -0.7071067811865475,
+     "gallup_not_connected": 0.7071067811865475
+    }
+   },
+   "marriage": {
+    "countries": 43,
+    "variance_share": 0.9667655378316249,
+    "loadings": {
+     "singulate_mean_age_at_marriage_women": -0.7071067811865475,
+     "currently_married_women_25_29": 0.7071067811865475
     }
    }
   }
