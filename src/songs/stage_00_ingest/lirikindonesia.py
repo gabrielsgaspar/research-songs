@@ -27,7 +27,7 @@ COLUMNS = (
 )
 INSTRUMENTAL = frozenset({"instrumental"})
 TITLE_KINDS = ()
-_POST = re.compile(re.escape(BASE) + r"/([0-9]{4}/(?:0[1-9]|1[0-2])/[a-zA-Z0-9_-]+\.html)")
+_POST = re.compile(re.escape(BASE) + r"/([0-9]{4}/(?:0[1-9]|1[0-2])/[a-zA-Z0-9_-]+(?:\.html){1,2})")
 _MAP = re.compile(re.escape(INDEX) + r"\?page=([1-9][0-9]*)")
 
 

@@ -179,3 +179,9 @@ def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, mo
     )
     assert built["rows_in"] == built["songs_out"] == 1
     assert built["rows_out"] == 2 and built["dropped"] == {}
+
+
+def test_blogger_can_repeat_the_html_suffix():
+    link = URL + ".html"
+    assert site.crawl_urls(_xml(URL, link), FIRST) == [URL, link]
+    assert site.song_id(link) != site.song_id(URL)
