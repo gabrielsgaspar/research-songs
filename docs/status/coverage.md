@@ -139,7 +139,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [MKD](../../countries/MKD/) | 34 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, pevcheskipodsetnik, tekstomanija, tekstovi, tekstovipesama, tekstovipjesama, text_copies, textovenapesni | 2121 |
 | [MLI](../../countries/MLI/) | 21 | 2026-12-10 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, kasilyrics, lacoccinelle, letras, lrclib, old_pipeline, paroles2chansons, parolesnet, review_workbook, text_copies, zoznam_hudba | 1307 |
 | [MLT](../../countries/MLT/) | 10 | 2026-12-15 | dump_name, old_layout | genius, lrclib, old_pipeline | 515 |
-| [MMR](../../countries/MMR/) | 14 | 2026-12-17 | dump_name, held_title, live, old_layout | chordmyanmar, genius, held_songs, lrclib, musiburma, old_pipeline | 137 |
+| [MMR](../../countries/MMR/) | 15 | 2026-12-17 | dump_name, held_title, live, old_layout | chordmyanmar, genius, held_songs, lrclib, musiburma, old_pipeline | 137 |
 | [MNE](../../countries/MNE/) | 23 | 2026-12-15 | drop_confirmed, drop_copies, dump_name, held_title, old_layout | confirmed_credit_songs, cuspajz, genius, held_songs, lrclib, old_pipeline, pesmarica, tekstomanija, tekstovi, tekstovipesama, text_copies | 1454 |
 | [MNG](../../countries/MNG/) | 4 | 2026-12-15 | dump_name, held_title, old_layout | held_songs, lrclib, old_pipeline | 216 |
 | [MOZ](../../countries/MOZ/) | 11 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, letras, lrclib, old_pipeline, text_copies | 286 |

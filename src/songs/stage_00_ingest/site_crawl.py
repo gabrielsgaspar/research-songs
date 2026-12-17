@@ -288,7 +288,16 @@ class _Session:
             if self.request_limit is not None:
                 if 300 <= status < 400:
                     raise _Stop(f"the site redirected the request with HTTP {status}")
-                if b"challenge-form" in body or b"cf-chl-" in body:
+                lower = body.lower()
+                if any(
+                    marker in lower
+                    for marker in (
+                        b"challenge-form",
+                        b"cf-chl-",
+                        b"<title>just a moment",
+                        b"<title>captcha",
+                    )
+                ):
                     raise _Stop("the site returned an access challenge")
             if headers.get("X-Timeout"):
                 return status, headers, body
@@ -361,11 +370,16 @@ def _unlock(staging: Path) -> None:
         path.unlink()
 
 
-def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[str]) -> None:
-    """Add links from listing pages already saved, so a later run can continue."""
+def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[str]) -> int:
+    """Replay saved links and count earlier song attempts without a saved response."""
     folder = staging / "receipts"
     if not folder.is_dir():
-        return
+        return 0
+    missing = (
+        {u for u in _load_seen(staging) if site.song_id(u)}
+        if getattr(site, "REQUIRE_REQUEST_LIMIT", False)
+        else set()
+    )
     for path in sorted(folder.glob("*.json")):
         receipt = json.loads(path.read_text(encoding="utf-8"))
         url = receipt.get("url") or ""
@@ -373,6 +387,9 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
             continue
         body = staging / "responses" / f"{receipt.get('receipt_id', '')}.body.gz"
         if not body.is_file():
+            continue
+        missing.discard(url)
+        if getattr(site, "LISTINGS_FIRST", False) and site.song_id(url):
             continue
         html = _text(gzip.decompress(body.read_bytes()))
         for link in _linked(site, html, url, queued):
@@ -386,6 +403,7 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
         ordered = sorted(queue, key=lambda u: (bool(site.song_id(u)), site.is_artist_page(u)))
         queue.clear()
         queue.extend(ordered)
+    return len(missing)
 
 
 def _load_seen(staging: Path) -> set[str]:
@@ -605,6 +623,8 @@ def collect(
         raise CollectError(f"--request-limit is not available for {source}")
     if bounded and (request_limit is None or request_limit < 1):
         raise CollectError(f"give a positive --request-limit for {source}")
+    if bounded and song_limit is not None and song_limit < 0:
+        raise CollectError("give a nonnegative --song-limit")
     if seed_urls:
         seeds = []
         for url in seed_urls:
@@ -658,8 +678,13 @@ def collect(
             if bounded:
                 record.notes = (record.notes + f" Limit of {request_limit} requests.").strip()
             try:
+                previous_missing = 0
                 if not seed_urls:
-                    _replay(staging, site, seen, queue, queued)
+                    previous_missing = _replay(staging, site, seen, queue, queued)
+                    if previous_missing:
+                        record.known_gaps.append(
+                            f"{previous_missing} earlier song requests had no saved response."
+                        )
                     if bounded and not queue:
                         raise _Stop("no pending URLs found in staging")
                 saved_robots = {"done": False}
@@ -726,6 +751,11 @@ def collect(
                         continue
                     if problem:
                         counts["http_error"] += 1
+                        if bounded and status in (404, 410):
+                            with (staging / "missing.tsv").open(
+                                "a", encoding="utf-8", newline="\n"
+                            ) as handle:
+                                handle.write(f"{status}\t{url}\n")
                         if bounded and not site.song_id(url):
                             raise _Stop(f"a listing request failed with HTTP {status}")
                         if bounded and status not in (404, 410):
@@ -777,9 +807,14 @@ def collect(
                 if (
                     bounded
                     and not stopped
-                    and (counts["http_error"] or counts["robots_disallowed"])
+                    and (
+                        previous_missing
+                        or counts["http_error"]
+                        or counts["robots_disallowed"]
+                        or limits
+                    )
                 ):
-                    stopped = "Some songs were missing or robots.txt blocked them."
+                    stopped = "Some songs or lists were missing or blocked."
                     record.state = "partial"
                 if bounded and seed_urls and not stopped:
                     stopped = "The run was limited to selected songs."
@@ -812,8 +847,9 @@ def collect(
                 record.request_delay_seconds = session.delay
                 record.requests_sent = session.requests
                 record.artists_attempted = artists
+                extra = "timeout" if bounded else "parse_error"
                 record.songs_attempted = counts["songs_fetched"] + sum(
-                    counts[name] for name in ("http_error", "robots_disallowed", "parse_error")
+                    counts[name] for name in ("http_error", "robots_disallowed", extra)
                 )
                 record.songs_accepted = counts["songs_parsed"]
                 record.songs_rejected = left

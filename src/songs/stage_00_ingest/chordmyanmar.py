@@ -1,10 +1,13 @@
 """Read the public song list and chord sheets on ChordMyanmar."""
 
+import hashlib
 import re
+import sys
 from collections import Counter
 from collections.abc import Set
 
-from songs.stage_00_ingest.site_pages import page_tree
+from songs.stage_00_ingest.pesmarica import is_chord_line
+from songs.stage_00_ingest.site_pages import Element, page_tree, song_row, verse_text
 
 SOURCE = "chordmyanmar"
 BASE = "https://chordmyanmar.com"
@@ -105,6 +108,76 @@ def _next(main, base, number, more):
     return following
 
 
+ARTIST_URL = DIRECTORY + "/{}"
+COLUMNS = (
+    "provider_song_id",
+    "song_url",
+    "song_name",
+    "artist_name",
+    "artist_url",
+    "lyrics",
+    "text_kind",
+    "language_label",
+    "release_year_raw",
+    "retrieved_at_utc",
+)
+INSTRUMENTAL = frozenset({"instrumental"})
+TITLE_KINDS = ()
+_NOTE = re.compile(r"^(?:(?:original\s+)?key\b\s*[:=-]|capo\b|tempo\b|tuning\b|bpm\b)", re.I)
+
+
+def _lines(sheet: Element) -> list[str]:
+    """Join syllables without inserting spaces. A section separates two stanzas."""
+    lines = []
+    for section in sheet.find_all("section") or [sheet]:
+        if lines:
+            lines.append("")
+        for p in section.find_all("p", "sheet-line"):
+            parts = p.find_all("span", "sheet-lyric")
+            line = "".join(verse_text(t) for t in parts).strip()
+            if not line or _NOTE.match(line) or is_chord_line(line):
+                continue
+            lines.append(line)
+    return lines
+
+
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]], str]:
-    """Hold the first sheets until their structure has been checked."""
-    return None, [], "pending_sheet_review"
+    """Check the song URL against the transpose links. Ignore the related songs."""
+    main = page_tree(html).find("main")
+    if main is None or not song_id(url):
+        return None, [], "no_song_page"
+    versions = {
+        link.split("?")[0] for a in main.find_all("a") if "?t=" in (link := a.attrs.get("href", ""))
+    }
+    if versions != {url}:
+        return None, [], "unconfirmed_version"
+    header = main.find("header")
+    if header is None or (heading := header.find("h1")) is None or not heading.text():
+        return None, [], "no_title"
+    artists = []
+    for a in header.find_all("a"):
+        match = _ARTIST.fullmatch(a.attrs.get("href", ""))
+        if match and a.text():
+            if a.text().casefold() == "unknown" or match[1] == "unknown":
+                return None, [], "unknown_artist"
+            artists.append((match[1], a.text()))
+    if not artists:
+        return None, [], "no_artist"
+    if not any(url.startswith(ARTIST_URL.format(key) + "/") for key, _ in artists):
+        return None, [], "artist_mismatch"
+    sheets = [e for e in main.find_all("div", "sheet") if e.attrs.get("id") == "sheet"]
+    if len(sheets) != 1:
+        return None, [], "no_lyric_block"
+    if any(re.search(r"\btranslation\b", p.text(), re.I) for p in sheets[0].find_all("p", "mb-1")):
+        return None, [], "translation"
+    lines = _lines(sheets[0])
+    if not lines:
+        return None, [], "no_lyric_lines"
+    return song_row(
+        sys.modules[__name__],
+        url,
+        heading.text(),
+        artists,
+        lines,
+        provider_song_id=hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
+    )

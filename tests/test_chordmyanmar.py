@@ -1,10 +1,12 @@
 """Use invented ChordMyanmar pages."""
 
+import hashlib
+
 import pytest
 
 from songs.common import run_records
 from songs.stage_00_ingest import chordmyanmar as site
-from songs.stage_00_ingest import site_crawl
+from songs.stage_00_ingest import dumps, site_crawl, site_pages
 
 BASE = site.BASE
 ROBOTS = BASE + "/robots.txt"
@@ -145,3 +147,122 @@ def test_singer_pages_only_link_to_songs_and_the_next_page():
         site.crawl_urls(html.replace(following, OTHER), singer)
     with pytest.raises(ValueError):
         site.crawl_urls(html.replace(URL, "https://other.invalid/song"), singer)
+
+
+def _line(*parts):
+    pairs = "".join(
+        f"""<span class="sheet-pair"><span class="sheet-chord">Am</span>
+        <span class="sheet-lyric">{text}</span></span>"""
+        for text in parts
+    )
+    return f'<p class="sheet-line">{pairs}</p>'
+
+
+VERSE = _line("ဖန်", "တီး") + _line("Invented ", "words")
+PAGE = f"""<main><header><h1>Invented Title</h1><p>Other title</p>
+<a href="{BASE}/artists/first">First Artist</a>
+<a href="{BASE}/artists/second">Second Artist</a></header>
+<a href="{URL}?t=-1"></a>
+<div class="sheet" id="sheet"><section><p class="mb-1">Verse</p>
+{_line("Original Key - Db")}{_line("C Am Dm G")}{VERSE}</section>
+<section>{_line("", "")}{_line(":||___")}</section>
+<section>{VERSE}</section></div><a href="{OTHER}">Related</a></main>"""
+
+
+def test_syllables_chords_and_stanzas():
+    row, artists, reason = site.parse_song(PAGE, URL)
+    assert row and not reason
+    assert artists == [("first", "First Artist"), ("second", "Second Artist")]
+    assert row["song_name"] == "Invented Title"
+    assert row["lyrics"] == "ဖန်တီး\nInvented words\n\nဖန်တီး\nInvented words"
+    assert row["release_year_raw"] is None
+    assert row["provider_song_id"] == hashlib.sha256(URL.encode()).hexdigest()[:20]
+    assert site.parse_song(PAGE, OTHER)[2] == "unconfirmed_version"
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "reason"),
+    [
+        ("<h1>", "<strong>", "no_title"),
+        ("<header>", "<header></header>", "no_title"),
+        ('/artists/first"', '/artists/third"', "artist_mismatch"),
+        ("First Artist", "Unknown", "unknown_artist"),
+        ('id="sheet"', 'id="other"', "no_lyric_block"),
+        (VERSE, "", "no_lyric_lines"),
+        ("Verse", "Translation", "translation"),
+        ("?t=-1", "?q=1", "unconfirmed_version"),
+    ],
+)
+def test_missing_or_unconfirmed_songs(old, new, reason):
+    assert site.parse_song(PAGE.replace(old, new), URL) == (None, [], reason)
+
+
+def test_saved_lists_and_sheets_resume_to_a_dump(tmp_path, monkeypatch):
+    ids = iter(f"20261201T00000{i}Z" for i in range(3))
+    monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
+    asked = []
+    responses = {
+        ROBOTS: RULES,
+        INDEX: _listing(URL, OTHER),
+        DIRECTORY: _listing(BASE + "/artists/first").replace("</a>", "2 songs</a>"),
+        BASE + "/artists/first": _listing(URL).replace("<main>", "<main><p>1 song</p>"),
+        URL: PAGE,
+        OTHER: PAGE.replace(URL, OTHER),
+    }
+    first = _collect(tmp_path, responses, asked, request_limit=4, song_limit=0)
+    assert asked == [ROBOTS, INDEX, DIRECTORY, BASE + "/artists/first"]
+    assert first["state"] == "partial"
+    asked.clear()
+    pilot = _collect(tmp_path, responses, asked, request_limit=2, seed_urls=[URL, URL])
+    assert asked == [ROBOTS, URL] and pilot["state"] == "partial"
+    asked.clear()
+    last = _collect(tmp_path, responses, asked, request_limit=2)
+    assert asked == [ROBOTS, OTHER] and last["state"] == "complete"
+    data = tmp_path / "data"
+    parsed = site_pages.parse_folder(data, site.SOURCE, last["path"], day="20270101")
+    assert parsed["pages_in"] == 8 and parsed["left_out_not_song_page"] == 6
+    assert parsed["songs_out"] == 2 and parsed["credits_out"] == 4
+    built = dumps.build_dump(
+        site.SOURCE, data / parsed["path"], parsed["path"], data, day="20270102"
+    )
+    assert built["songs_out"] == 2 and built["rows_out"] == 4 and built["dropped"] == {}
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_previous_missing_song_stays_partial(tmp_path, monkeypatch, status):
+    ids = iter(["20261201T010000Z", "20261201T010001Z"])
+    monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
+    asked = []
+    responses = {
+        ROBOTS: RULES,
+        INDEX: _listing(URL, OTHER),
+        DIRECTORY: _listing(BASE + "/artists/first").replace("</a>", "1 song</a>"),
+        URL: status,
+        OTHER: PAGE.replace(URL, OTHER),
+    }
+    first = _collect(tmp_path, responses, asked, request_limit=4)
+    assert first["state"] == "partial"
+    assert first["songs_left_out"] == {"http_error": 1}
+    asked.clear()
+    last = _collect(tmp_path, responses, asked, request_limit=2)
+    assert asked == [ROBOTS, OTHER]
+    assert last["state"] == "partial" and last["songs_written"] == 1
+    assert "1 earlier song" in last["known_gaps"][0]
+
+
+def test_robots_blocks_a_song_before_a_request(tmp_path):
+    asked = []
+    result = _collect(
+        tmp_path,
+        {ROBOTS: RULES + "Disallow: /artists/first/\n"},
+        asked,
+        seed_urls=[URL],
+        request_limit=2,
+    )
+    assert asked == [ROBOTS] and result["state"] == "partial"
+    assert result["songs_left_out"] == {"robots_disallowed": 1}
+
+
+def test_missing_artist_and_translation():
+    assert site.parse_song(PAGE.replace("<a href=", "<em href=", 2), URL)[2] == "no_artist"
+    assert site.parse_song(PAGE.replace("Verse", "Translation"), URL)[2] == "translation"
