@@ -131,3 +131,17 @@ def test_singers_are_requested_only_for_gaps():
     assert site.crawl_urls(page, DIRECTORY, {OTHER}) == [singer]
     with pytest.raises(ValueError):
         site.crawl_urls(_listing(singer), DIRECTORY)
+
+
+def test_singer_pages_only_link_to_songs_and_the_next_page():
+    singer = URL.rsplit("/", 1)[0]
+    following = singer + "?page=2"
+    html = _listing(*([URL] * 50), total=51, following=following).replace(
+        "<main>", "<main><p>51 songs</p>"
+    )
+    assert site.crawl_urls(html, singer) == [following, URL]
+    assert site.crawl_urls("<main><p>0 songs</p>No songs here yet.</main>", singer) == []
+    with pytest.raises(ValueError):
+        site.crawl_urls(html.replace(following, OTHER), singer)
+    with pytest.raises(ValueError):
+        site.crawl_urls(html.replace(URL, "https://other.invalid/song"), singer)
