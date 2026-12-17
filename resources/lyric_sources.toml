@@ -1446,7 +1446,7 @@ routes = ["live"]
 access = "allowed"
 request_delay_seconds = 2
 checked = true
-notes = "Checked 2026-12-17. https://oldsonghome.com/robots.txt lists no restricted paths. Use public song pages and the sheet music sitemaps with a request limit. The site shows a copyright notice. We found no license for bulk collection or redistribution."
+notes = "Checked 2026-12-17. https://oldsonghome.com/robots.txt lists no restricted paths. Use a request limit for public song pages, sheet music sitemaps and public WordPress metadata. The site shows a copyright notice. We found no license for bulk collection or redistribution."
 
 [[source]]
 id = "kapanlagi"
