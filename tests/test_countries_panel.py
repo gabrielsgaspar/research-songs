@@ -44,9 +44,9 @@ def rows(relation: duckdb.DuckDBPyRelation, where: str, columns: str) -> list[tu
 def test_gdp_keeps_country_rows_with_a_value():
     clean = gdp.clean_gdp(pd.read_csv(FIXTURES / "maddison.csv", encoding="utf-8"))
     assert clean.values.tolist() == [
-        ["BRA", 1990, 5000.5],
-        ["BRA", 1991, 5100.0],
-        ["PRT", 1990, 9000.0],
+        ["BRA", 1990, 5000.5, False],
+        ["BRA", 1991, 5100.0, False],
+        ["PRT", 1990, 9000.0, False],
     ]
     with pytest.raises(ValueError, match="duplicate"):
         gdp.clean_gdp(
@@ -54,6 +54,53 @@ def test_gdp_keeps_country_rows_with_a_value():
         )
     with pytest.raises(ValueError, match="at least"):
         gdp.load_gdp(FIXTURES / "maddison.csv")  # far fewer countries than the real file
+
+
+def test_gdp_grows_past_its_last_year_until_the_growth_rates_stop(tmp_path):
+    records = [
+        ("BRA", 1990, 99.0),  # a year that GDP has: not used
+        ("BRA", 1991, 10.0),
+        ("BRA", 1992, -50.0),
+        ("BRA", 1993, None),  # the chain stops here
+        ("BRA", 1994, 5.0),
+        ("WLD", 1991, 1.0),
+        ("", 1991, 1.0),
+    ]
+    answer = [
+        {"page": 1, "pages": 1},
+        [
+            {
+                "indicator": {"id": gdp.GROWTH_INDICATOR},
+                "countryiso3code": code,
+                "date": str(year),
+                "value": value,
+            }
+            for code, year, value in records
+        ],
+    ]
+    path = tmp_path / gdp.GROWTH_FILE_NAME
+    path.write_text(json.dumps(answer), encoding="utf-8")
+    levels = pd.DataFrame(
+        {
+            "country_iso3": ["BRA"],
+            "year": [1990],
+            "gdp_per_capita": [1000.0],
+            "gdp_is_extended": [False],
+        }
+    )
+    extended = gdp.extend_gdp(levels, gdp.load_growth(path))
+    assert extended["year"].tolist() == [1990, 1991, 1992]
+    assert extended["gdp_per_capita"].tolist() == pytest.approx([1000.0, 1100.0, 550.0])
+    assert extended["gdp_is_extended"].tolist() == [False, True, True]
+    result = panel.join_panel({"registry": REGISTRY, "gdp": extended}, "Levels", "Levels, grown")
+    assert rows(
+        result, "country_iso3 = 'BRA' AND year BETWEEN 1990 AND 1993", "gdp_source_name"
+    ) == [
+        ("Levels",),
+        ("Levels, grown",),
+        ("Levels, grown",),
+        (None,),
+    ]
 
 
 def test_population_is_in_persons_and_marks_projections():
