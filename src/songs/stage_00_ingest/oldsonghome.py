@@ -6,10 +6,12 @@ recording in the dump. Only explicit singing credits identify performers.
 
 import re
 import sys
+import unicodedata
+from collections.abc import Iterator
 from urllib.parse import quote_from_bytes, unquote_to_bytes, urlsplit
 from xml.etree import ElementTree
 
-from songs.stage_00_ingest.site_pages import page_tree, song_row, verse_text
+from songs.stage_00_ingest.site_pages import Element, page_tree, song_row, verse_text
 
 SOURCE = "oldsonghome"
 BASE = "https://oldsonghome.com"
@@ -36,9 +38,14 @@ _SHEET = re.compile(re.escape(BASE) + r"/crd_sheet_music-sitemap[0-9]*\.xml")
 _SLUG = re.compile(r"[^/\\?#%.\s\x00-\x1f]+")
 _CUT_ESCAPE = re.compile(rb"%[0-9a-fA-F]?$")
 _BREAK = re.compile(r"<br\s*/?>[ \t]*(?:\r\n?|\n)", re.I)
-_SINGER = re.compile(r"(?:ขับร้อง(?:โดย)?|ร้องโดย|ศิลปิน)[\s:：–—-]+(.+)")
+_SINGER = re.compile(r"(?:(?:ขับร้อง(?:โดย)?|ร้องโดย|ศิลปิน)[\s:：–—-]+|artist\s*[:：]\s*)(.+)", re.I)
 _SUFFIX = re.compile(r"(.+?)[\s:：–—-]+(?:ขับร้อง|ร้อง)")
-_WRITER = re.compile(r"^(?:คำร้อง|ทำนอง|เรียบเรียง|ผู้แต่ง|แต่งโดย|อัลบั้ม)(?:[\s:：/–—-]|$)")
+_METADATA = re.compile(
+    r"^(?:(?:คําร้อง|ทํานอง|เรียบเรียง|ผู้แต่ง|แต่งโดย|อัลบั้ม|ผลงาน|จังหวะ)(?:[\s:./–—-]|$)"
+    r"|album\s*:)",
+    re.I,
+)
+_TITLE_FIELD = re.compile(r"title\s*[:：]\s*(.+)", re.I)
 _TRANSLATION = re.compile(r"^(?:แปลเพลง|คำแปล|เนื้อเพลงแปล|translation\b)", re.I)
 
 
@@ -119,12 +126,34 @@ def _performers(line: str) -> list[str]:
     if not match:
         return []
     return [
-        name.strip() for name in re.split(r"[,、]|\s+(?:และ|คู่กับ|&)\s+", match[1]) if name.strip()
+        name.strip() for name in re.split(r"[,、]|\s+(?:และ|คู่กับ|กับ|&)\s+", match[1]) if name.strip()
     ]
 
 
 def _title(text: str) -> str:
     return re.sub(r"^เนื้อเพลง[\s:：-]+", "", text).strip()
+
+
+def _title_key(text: str) -> str:
+    return unicodedata.normalize("NFKC", _title(text)).replace("“", "").replace("”", "")
+
+
+def _blocks(entry: Element) -> Iterator[tuple[Element, str]]:
+    """Read table headers and paragraphs once, even when a paragraph contains others."""
+    block = Element("p", {}, None)
+    for child in entry.children:
+        if isinstance(child, Element) and (
+            child.tag in {"p", "td"} or child.find("p") or child.find("td")
+        ):
+            if entry.tag == "p" or (entry.tag == "td" and _SINGER.match(block.text())):
+                yield entry, verse_text(block)
+            block.children.clear()
+            if "oso-meta" not in child.classes():
+                yield from _blocks(child)
+            continue
+        block.children.append(child)
+    if entry.tag == "p" or (entry.tag == "td" and _SINGER.match(block.text())):
+        yield entry, verse_text(block)
 
 
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
@@ -163,21 +192,27 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
 
     artists: list[str] = []
     lines: list[str] = []
-    for paragraph in entry.find_all("p"):
-        if "oso-meta" in paragraph.classes():
-            continue
+    for paragraph, text in _blocks(entry):
         verse = []
-        for raw in verse_text(paragraph).strip().splitlines():
+        for raw in text.strip().splitlines():
             line = " ".join(raw.split())
             if _TRANSLATION.match(line):
                 return None, [], "translation_label"
             if not lines and not verse:
-                if not line or _WRITER.match(line):
+                if not line or _METADATA.match(unicodedata.normalize("NFKC", line)):
                     continue
                 if names := _performers(line):
+                    if any(name.startswith("เพลงประกอบ") for name in names):
+                        return None, [], "no_artist"
                     artists.extend(names)
                     continue
-                if not artists and _title(line) == title:
+                if field := _TITLE_FIELD.fullmatch(line):
+                    expected, given = _title_key(title), _title_key(field[1])
+                    if expected != given and not expected.startswith(given + " เพลงประกอบ"):
+                        return None, [], "title_mismatch"
+                    title = field[1]
+                    continue
+                if not artists and _title_key(line) == _title_key(title):
                     continue
                 if (
                     not artists

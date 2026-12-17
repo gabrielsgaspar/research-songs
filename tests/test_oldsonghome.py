@@ -242,3 +242,53 @@ def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, mo
     )
     assert built["rows_in"] == built["songs_out"] == 1
     assert built["rows_out"] == 2 and built["dropped"] == {}
+
+
+def _article(content: str) -> str:
+    start = PAGE.split('<div class="oso-entry">')[0]
+    return start + '<div class="oso-entry">' + content + "</div></article></body>"
+
+
+@pytest.mark.parametrize("in_table", [True, False])
+def test_soundtrack_fields_supply_the_title_and_singers(in_table):
+    fields = ["Artist : Singer A กับ Singer B", "Album : Example Series", "Title : Invented Title"]
+    text = "<p>Invented opening<br>Invented ending</p>"
+    if in_table:
+        body = "<table><tr><td>" + "<br>".join(fields) + text + "</td></tr></table>"
+    else:
+        body = "".join(f"<p>{field}</p>" for field in fields) + text
+    page = _article(body).replace("Title</h1>", "Title เพลงประกอบละคร Example Series</h1>")
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row is not None and not reason
+    assert artists == [(None, "Singer A"), (None, "Singer B")]
+    assert row["song_name"] == "Invented Title"
+    assert row["lyrics"] == "Invented opening\nInvented ending"
+
+
+def test_a_soundtrack_label_is_not_a_singer():
+    page = _article("<p>Artist: เพลงประกอบ Example Series</p><p>Invented line</p>")
+    assert oldsonghome.parse_song(page, URL) == (None, [], "no_artist")
+
+
+def test_a_conflicting_title_field_holds_the_song():
+    page = _article("<p>Artist: Invented Singer<br>Title: Other Song</p><p>Invented line</p>")
+    assert oldsonghome.parse_song(page, URL) == (None, [], "title_mismatch")
+
+
+def test_writer_and_rhythm_fields_do_not_hide_the_performer_or_enter_the_text():
+    page = _article(
+        "<p>“Invented Title”<br>ผลงาน : Example<br>จังหวะ Example<br>"
+        "Example Singer ขับร้อง<br>คําร้อง..Example Writer<br>ทำนอง-Example Composer</p>"
+        "<p>Invented line</p>"
+    )
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row is not None and not reason
+    assert artists == [(None, "Example Singer")]
+    assert row["lyrics"] == "Invented line"
+
+
+def test_nested_paragraphs_keep_each_line_once_in_order_and_preserve_repeated_verses():
+    page = _article("<p>ขับร้อง Example Singer</p><p>First<p>Repeat</p><p>Repeat</p>Last</p>")
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row is not None and not reason
+    assert row["lyrics"] == "First\n\nRepeat\n\nRepeat\n\nLast"
