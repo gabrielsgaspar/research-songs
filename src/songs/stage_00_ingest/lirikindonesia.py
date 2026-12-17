@@ -83,6 +83,7 @@ _CUE = re.compile(
     r"[\[(#]?\s*(?:pre[- ]?|post[- ]?)?(?:ref{1,2}(?:rain)?|chorus|verse|bait|intro|outro|bridge|"
     r"hook|interlude|instrumental|drop|break|ending|coda|musik|solo|penutup|pria|wanita|duet|choir|all|jembatan)"
     r"(?:\s*\d+)?(?:\s*/\s*\w+)?\s*:?\s*[\])]?\s*:?|\*+|"
+    r"[*#]+(?:wanita|pria|duet)?|\(Reff Lanjutan\)|\[Bait \d+ - [^\]]+\]|"
     r"\[(?:(?:rap |double |pre-|post-)?(?:verse|hook|chorus|bridge|intro|outro|"
     r"reff?|refrain|drop|vokal|breakdown)\b[^]]{0,70}|"
     r"[IVX*]+|[^\]]{1,45}:)\]",
@@ -91,6 +92,7 @@ _CUE = re.compile(
 _REPEAT = re.compile(
     r"^[\[(]?\s*(?:(?:back to|kemb?ali ke|ulang(?:i)?|repeat)\s*:?\s*"
     r"(?:reff?|chorus|verse|[＊*#])|"
+    r"(?:back to|kemb?ali ke|ulang(?:i)?(?: dari| ke)?)\s*:?\s+(?:\[?[IVX]+|atas)\b|"
     r"(?:lirik|teks)\s+(?:seterusnya|selanjutnya|resmi dilanjutkan)|(?:re[f]+|chorus)\s+\d+\s*x)\b",
     re.I,
 )
@@ -102,7 +104,8 @@ _UNRELATED = re.compile(
     r"blogspot\.|courtesy of|(?:lirik|lyrics)\S*\.(?:com|asia|id|net)|"
     r"https?://|www\.|lirikindonesia|baca juga|silah?kan|berikut ini|"
     r"spotify|youtube|google|itunes|joox|deezer|hak cipta|"
-    r"^(?:makna|keterangan|pencipta|penyanyi|judul lagu|lirik lagu|artikel|catatan)\b",
+    r"^(?:makna|keterangan|pencipta|penyanyi|judul lagu|lirik lagu|artikel)\b"
+    r"|^catatan\b(?:\s*[:\-]|\s+(?:untuk|dari|penulis|editor|penting|lagu|lirik)\b|$)",
     re.I,
 )
 
@@ -133,7 +136,17 @@ def _credits(body: Element, heading: str) -> tuple[str, str]:
     def field(*names: str) -> str:
         return next((fields[k] for k in names if fields.get(k)), "")
 
-    title = field("judul lagu", "judul lirik", "judul lirik lagu", "judul lagu / lirik")
+    title = field(
+        "judul lagu",
+        "judul lirik",
+        "judul lirik lagu",
+        "judul lagu / lirik",
+        "judul",
+        "lirik judul lagu",
+        "judul lagu / sholawat",
+        "judul sholawat",
+        "judul tembang",
+    )
     artist = field(
         "nama artis",
         "penyanyi",
@@ -147,20 +160,46 @@ def _credits(body: Element, heading: str) -> tuple[str, str]:
         "nama penyanyi / artis",
         "nama artis / pelantun",
         "nama artis / vokalis",
+        "nama penyanyi / vokalis",
+        "nama artis / band",
+        "artis / band",
+        "nama penyanyi / trio",
+        "nama penyanyi / grup",
+        "nama artis / grup",
+        "nama penyanyi / duet",
+        "nama artis / duet",
+        "penyanyi / artis",
+        "nama penyanyi / komponis",
+        "penyanyi original",
     )
     combined = field(
         "judul lagu dan pencipta",
         "judul lagu & pencipta",
         "judul lagu dan informasi",
         "judul lagu dan album",
+        "judul lagu dan tema",
+        "judul lagu & genre",
+        "judul resmi dan pencipta",
     )
     if not title and combined:
         candidate = _confirmed(combined, heading)
         if _key(candidate) in _key(heading):
             title = candidate
+    if not title:
+        title = field("lirik lagu")
+        if title and artist:
+            pair = _key(re.sub(r"^Lirik Lagu\s+", "", heading, flags=re.I))
+            if pair.startswith(_key(title)) and pair.endswith(_key(artist)):
+                gap = pair[len(_key(title)) : -len(_key(artist))]
+                if gap not in ("", "vocal", "vokal", "oleh", "dari", "lirik"):
+                    return "", artist
     title = re.sub(r"^Lirik Lagu\s+", "", title, flags=re.I)
     title = re.sub(r"\s+dan terjema+han$", "", title, flags=re.I)
-    return _confirmed(title, heading), _confirmed(artist, heading)
+    artist = re.sub(r"^(?:oleh|vocal|vokal)\s+", "", artist, flags=re.I)
+    artist = _confirmed(artist, heading)
+    if " / " in artist and artist.replace(" / ", " & ").casefold() in heading.casefold():
+        artist = artist.replace(" / ", " & ")
+    return _confirmed(title, heading), artist
 
 
 def _confirmed(value: str, heading: str) -> str:
@@ -183,8 +222,10 @@ def _confirmed(value: str, heading: str) -> str:
 def _tail(body: Element, title: str, singer: str) -> list[Element]:
     """Find a second heading after the credits, before any separate translation."""
     blocks = []
+    variants = {_key(singer + title)}
+    variants.update(_key(title + link + singer) for link in ("", "oleh", "vokal", "vocal"))
     for i, child in enumerate(body.children):
-        if not isinstance(child, Element) or child.tag not in ("b", "strong", "h2"):
+        if not isinstance(child, Element) or child.tag not in ("b", "strong", "h2", "h3", "h4"):
             continue
         label = child.text()
         if _TRANSLATION.search(label):
@@ -194,14 +235,14 @@ def _tail(body: Element, title: str, singer: str) -> list[Element]:
                 r"^(?:Berikut\s*(?:Cuplikan)?\s*:?\s*)?(?:Lirik Lagu\s+)?", "", label, flags=re.I
             )
         )
-        if key not in {_key(title + singer), _key(singer + title)}:
+        if key not in variants:
             continue
         tail = Element("div", {}, None)
         for x in body.children[i + 1 :]:
             if isinstance(x, Element):
                 if (
                     "abottom" in x.classes()
-                    or x.tag in ("b", "strong", "h2")
+                    or x.tag in ("b", "strong", "h2", "h3", "h4")
                     and _TRANSLATION.match(x.text())
                 ):
                     break
@@ -221,6 +262,47 @@ def _original(label: str) -> bool:
     )
 
 
+def _split_verses(body: Element, title: str, singer: str) -> list[Element]:
+    """Join only paired opening and closing columns under the complete lyrics heading."""
+    label = _key(f"Teks Lirik Lengkap {title} {singer}")
+    blocks = []
+    for heading in body.find_all("h2"):
+        if not heading.parent or _key(heading.text()) != label:
+            continue
+        siblings = heading.parent.children
+        group = next(
+            (x for x in siblings[siblings.index(heading) + 1 :] if isinstance(x, Element)), None
+        )
+        if not group or group.tag != "div":
+            continue
+        columns = [x for x in group.children if isinstance(x, Element)]
+        if len(columns) != 2:
+            continue
+        block = Element("div", {}, None)
+        for column, pattern in zip(
+            columns,
+            (
+                r"Kolom 1: Bait (?:Awal|Utama) & .+",
+                r"Kolom 2: (?:Refrein & Bait Penutup|(?:Bait Lanjutan|Bait Refrein|"
+                r"Pengulangan Bait) & Penutup|Reff Lanjutan & Outro)",
+            ),
+            strict=True,
+        ):
+            cells = [x for x in column.children if isinstance(x, Element)]
+            if (
+                len(cells) < 2
+                or cells[1].tag != "div"
+                or not cells[1].text()
+                or _TRANSLATION.search(cells[0].text())
+                or not re.fullmatch(pattern, cells[0].text(), re.I)
+            ):
+                break
+            block.children.append(cells[1])
+        else:
+            blocks.append(block)
+    return blocks
+
+
 def _blocks(body: Element, title: str, singer: str) -> list[Element]:
     """Select the labeled original column, or an isolated verse block in older posts."""
     blocks = []
@@ -231,6 +313,20 @@ def _blocks(body: Element, title: str, singer: str) -> list[Element]:
             block = next((x for x in following if isinstance(x, Element)), None)
             if block and block.tag == "div":
                 blocks.append(block)
+    for heading in body.find_all("h4"):
+        if not heading.parent or not re.fullmatch(
+            r"Lirik Asli (?:Polos|Tanpa Chord|Sesuai Panggung|Jawa):?", heading.text(), re.I
+        ):
+            continue
+        siblings = heading.parent.children
+        rest = [
+            x
+            for x in siblings[siblings.index(heading) + 1 :]
+            if not isinstance(x, str) or x.strip()
+        ]
+        if len(rest) == 1 and isinstance(rest[0], Element) and rest[0].tag == "p":
+            blocks.append(rest[0])
+    blocks.extend(_split_verses(body, title, singer))
     for table in body.find_all("table"):
         for i, cell in enumerate(table.find_all("th")):
             if _original(cell.text()):
@@ -240,9 +336,13 @@ def _blocks(body: Element, title: str, singer: str) -> list[Element]:
                         blocks.append(cells[i])
     if blocks:
         return blocks
-    if body.find("table"):
-        return _scores(body)
     quotes = [q for q in body.find_all("blockquote") if q.find("br") and not q.find("a")]
+    tables = body.find_all("table")
+    if tables:
+        if any(table.find("th") for table in tables):
+            return _scores(body)
+        inside = {q for table in tables for q in table.find_all("blockquote")}
+        return _scores(body) + [q for q in quotes if q not in inside and not q.find("table")]
     if quotes:
         return quotes
     return _tail(body, title, singer)
@@ -285,6 +385,36 @@ def _lines(node: Element) -> list[str]:
     return [" ".join(line.split()) for line in "".join(chunks).splitlines()]
 
 
+def _echoes(block: Element, lines: list[str]) -> bool:
+    """Distinguish repeated vocals from glosses when the translation has its own column."""
+    if block.tag != "div" or not block.parent or not block.parent.parent:
+        return False
+    if not any(
+        isinstance(x, Element) and x.tag == "div" and _original(x.text())
+        for x in block.parent.children
+    ):
+        return False
+    if not any(
+        re.match(r"Kolom 2:\s*Terjemahan\b", label.text(), re.I)
+        for label in block.parent.parent.find_all("div")
+    ):
+        return False
+    exact = 0
+    for i, line in enumerate(lines):
+        if not (line.startswith("(") and line.endswith(")")):
+            continue
+        if not i or not _key(line):
+            return False
+        prev = _key(lines[i - 1])
+        if _key(line) in prev:
+            exact += 1
+            continue
+        words = [w for word in line[1:-1].split() if (w := _key(word))]
+        if not any("".join(words[j : j + 3]) in prev for j in range(len(words) - 2)):
+            return False
+    return exact >= 4
+
+
 def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
     """Separate section labels from verses. Only strip chords in a consistent score."""
     raw = _lines(block)
@@ -311,6 +441,13 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             )
             if not line:
                 continue
+        if (
+            line.startswith("[")
+            and line.endswith("]")
+            and _key(line)
+            and any(_key(name) == _key(line) for _, name in _performers(singer))
+        ):
+            continue
         if _CUE.fullmatch(line) and line.casefold() not in {
             "all",
             "solo",
@@ -357,6 +494,8 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             return [], "excerpt"
         if re.match(r"^(?:lirik|lyrics|terjem|verse |intro |outro |reff\b)", line, re.I):
             return [], "commentary"
+        if re.fullmatch(r"Courtesy of (?:www\.)?liriklagu\.asia", line, re.I):
+            continue
         if _UNRELATED.search(line) or len(line) > 160 or re.fullmatch(r"[\w .'-]{1,35}:", line):
             return [], "commentary"
         if line.startswith("[") or re.match(r"^(?:intro|outro|chorus|hook|bridge)\b", line, re.I):
@@ -376,6 +515,7 @@ def _verses(block: Element, title: str, singer: str) -> tuple[list[str], str]:
             for a, b in zip(lines, lines[1:], strict=False)
         )
         >= 4
+        and not _echoes(block, lines)
     ):
         return [], "translation"
     if block.find("a"):
@@ -459,9 +599,13 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
     ):
         return None, [], "excerpt"
     title, singer = _credits(body, heading)
-    if not _key(title):
+    if not _key(title) or re.search(r"\s+penyanyi$", title, re.I):
         return None, [], "no_title"
-    if not _key(singer) or re.match(r"^lirik lagu\b", singer, re.I):
+    if (
+        not _key(singer)
+        or re.match(r"^(?:lirik lagu\b|asli budaya\b|campursari$|religi$)", singer, re.I)
+        or " / " in singer
+    ):
         return None, [], "no_artist"
     if _key(title) not in _key(heading):
         return None, [], "title_mismatch"

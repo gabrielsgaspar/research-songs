@@ -483,3 +483,147 @@ def test_performer_cues_leave_words_in_place(prefix):
 )
 def test_review_signals_keep_ambiguous_posts_out(fragment, reason):
     assert site.parse_song(PAGE.replace(VERSE, VERSE + "<br>" + fragment), URL)[2] == reason
+
+
+@pytest.mark.parametrize("label", ["Judul Lagu dan Tema", "Judul Lagu & Genre"])
+def test_title_and_theme_need_heading_confirmation(label):
+    page = PAGE.replace("Judul Lagu", label).replace(
+        f">{TITLE}</td>", f">{TITLE} (Invented theme)</td>"
+    )
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["song_name"] == TITLE
+    assert site.parse_song(page.replace("Invented theme", "Live Version"), URL)[2] == "no_title"
+
+
+@pytest.mark.parametrize(
+    "label", ["Nama Artis / Band", "Nama Penyanyi / Trio", "Nama Penyanyi / Komponis"]
+)
+def test_singer_field_variants_still_need_the_performers_in_order(label):
+    page = PAGE.replace("Nama Artis", label)
+    _, artists, reason = site.parse_song(page, URL)
+    assert not reason and artists == [(None, "First Singer"), (None, "Second Singer")]
+    assert (
+        site.parse_song(page.replace(f">{ARTIST}</td>", ">Another Singer</td>"), URL)[2]
+        == "artist_mismatch"
+    )
+
+
+@pytest.mark.parametrize("name", ["Campursari", "Asli Budaya Sunda", "Religi", "/"])
+def test_genre_and_placeholders_do_not_identify_a_performer(name):
+    assert site.parse_song(PAGE.replace(ARTIST, name), URL)[2] == "no_artist"
+
+
+def test_an_author_or_an_unlabeled_pair_is_insufficient():
+    page = PAGE.replace("Nama Artis", "Nama Pencipta")
+    assert site.parse_song(page, URL)[2] == "no_artist"
+    page = HEADER + f"<b>Lirik Lagu {ARTIST} - {TITLE}</b><blockquote>{VERSE}</blockquote></div>"
+    assert site.parse_song(page, URL)[2] == "no_title"
+
+
+def test_slash_credits_require_a_clear_join_in_the_heading():
+    page = PAGE.replace(" feat. ", " / ")
+    assert site.parse_song(page, URL)[2] == "no_artist"
+    _, artists, reason = site.parse_song(page.replace(" / ", " & ", 1), URL)
+    assert not reason and artists == [(None, "First Singer"), (None, "Second Singer")]
+
+
+def test_legacy_title_and_band_fields_and_a_separate_heading():
+    page = HEADER + f"Lirik lagu: {TITLE}<br>Artis / Band: {ARTIST}<br>"
+    page += f"<h2>Berikut : Lirik Lagu {TITLE} oleh {ARTIST}</h2>{VERSE}</div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    assert site.parse_song(page.replace(f"{TITLE} -", f"{TITLE} More -"), URL)[2] == "no_title"
+
+
+@pytest.mark.parametrize("label", ["Lirik Asli Polos:", "Lirik Asli Tanpa Chord:"])
+def test_use_the_full_paragraph_above_the_analysis_table(label):
+    analysis = (
+        "<table><tr><th>Bait Lirik Lagu Asli</th><th>Arti</th></tr>"
+        "<tr><td>Fragment</td><td>Analysis</td></tr></table>"
+    )
+    original = f"<div><h4>{label}</h4><p>{VERSE}</p></div>"
+    page = HEADER + FIELDS + original + analysis + "</div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    assert site.parse_song(page.replace(original, ""), URL)[2] == "no_lyric_block"
+    assert site.parse_song(page.replace(original, original * 2), URL)[2] == "ambiguous_blocks"
+    assert site.parse_song(page.replace("</p>", "</p><p>More text</p>"), URL)[0] is None
+
+
+def test_only_a_standalone_lyric_quote_can_follow_an_information_table():
+    quote = f"<blockquote>{VERSE}</blockquote>"
+    page = HEADER + FIELDS + "<blockquote><a href='/'>Related</a></blockquote>" + quote + "</div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    nested = page.replace(quote, f"<table><tr><td>{quote}</td></tr></table>")
+    assert site.parse_song(nested, URL)[2] == "no_lyric_block"
+    assert site.parse_song(page.replace(quote, quote * 2), URL)[2] == "ambiguous_blocks"
+
+
+def test_only_join_an_explicit_opening_and_ending_in_the_same_group():
+    first, second = VERSE.split("<br><br>")
+    page = HEADER + FIELDS + f"<h2>Teks Lirik Lengkap {TITLE} - {ARTIST}</h2>"
+    page += "<div><div><div>Kolom 1: Bait Awal & Pengantar</div>"
+    page += f"<div>{first}</div><div>Aside</div></div>"
+    page += f"<div><div>Kolom 2: Bait Lanjutan & Penutup</div><div>{second}</div></div></div></div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    assert (
+        site.parse_song(page.replace("Bait Lanjutan & Penutup", "Terjemahan"), URL)[2]
+        == "no_lyric_block"
+    )
+    assert site.parse_song(page.replace("Lengkap", "Pilihan"), URL)[2] == "no_lyric_block"
+    assert site.parse_song(page.replace(second, ""), URL)[2] == "no_lyric_block"
+    assert site.parse_song(page.replace("Pengantar", "Terjemahan"), URL)[2] == "no_lyric_block"
+
+
+def test_echoes_in_the_original_need_a_separate_translation_and_repeated_words():
+    text = "<br>".join(
+        f"Invented example wording {n}<br>(Invented example wording)" for n in range(8)
+    )
+    page = PAGE.replace(VERSE, text)
+    assert site.parse_song(page, URL)[2] == "translation"
+    page = page.replace("Commentary", "Kolom 2: Terjemahan")
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == text.replace("<br>", "\n")
+    assert (
+        site.parse_song(page.replace("(Invented example wording)", "(Different words)", 1), URL)[2]
+        == "translation"
+    )
+
+
+@pytest.mark.parametrize(
+    "cue",
+    [
+        "Kembali ke II",
+        "Kembali ke atas**",
+        "(Ulangi Dari I, II, I)",
+        "Back to III, I",
+        "Kembali ke [II:]",
+    ],
+)
+def test_explicit_verse_references_mean_the_post_omits_words(cue):
+    assert site.parse_song(PAGE.replace(VERSE, VERSE + "<br>" + cue), URL)[2] == "excerpt"
+
+
+def test_the_start_of_a_regular_sentence_is_not_an_editorial_note_or_instruction():
+    words = "Ulangi invented example<br>Catatan invented example"
+    row, _, reason = site.parse_song(PAGE.replace(VERSE, words + "<br>" + VERSE), URL)
+    assert row and not reason and row["lyrics"].startswith(words.replace("<br>", "\n"))
+    assert (
+        site.parse_song(PAGE.replace(VERSE, "Catatan: example<br>" + VERSE), URL)[2] == "commentary"
+    )
+
+
+def test_only_strip_recognized_standalone_cues_and_credit_lines():
+    markers = "[Bait 1 - Example]<br>[First Singer]<br>*Wanita<br>Courtesy of liriklagu.asia<br>"
+    row, _, reason = site.parse_song(PAGE.replace(VERSE, markers + VERSE), URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    assert (
+        site.parse_song(PAGE.replace(VERSE, "[Other Singer]<br>" + VERSE), URL)[2]
+        == "unclear_annotation"
+    )
+    assert (
+        site.parse_song(PAGE.replace(VERSE, "Courtesy of other<br>" + VERSE), URL)[2]
+        == "commentary"
+    )
