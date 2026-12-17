@@ -8,7 +8,8 @@ import re
 import sys
 import unicodedata
 from collections.abc import Iterator
-from urllib.parse import quote_from_bytes, unquote_to_bytes, urlsplit
+from dataclasses import dataclass, field
+from urllib.parse import quote_from_bytes, unquote, unquote_to_bytes, urlsplit
 from xml.etree import ElementTree
 
 from songs.stage_00_ingest.site_pages import Element, page_tree, song_row, verse_text
@@ -38,19 +39,23 @@ _SHEET = re.compile(re.escape(BASE) + r"/crd_sheet_music-sitemap[0-9]*\.xml")
 _SLUG = re.compile(r"[^/\\?#%.\s\x00-\x1f]+")
 _CUT_ESCAPE = re.compile(rb"%[0-9a-fA-F]?$")
 _BREAK = re.compile(r"<br\s*/?>[ \t]*(?:\r\n?|\n)", re.I)
-_SINGER = re.compile(r"(?:(?:ขับร้อง(?:โดย)?|ร้องโดย|ศิลปิน)[\s:：–—-]+|artist\s*[:：]\s*)(.+)", re.I)
+_SINGER = re.compile(
+    r"(?:(?:ขับร้อง(?:\s*โดย)?|ร้องโดย|ศิลปิน)[\s:：.–—-]+|artist\s*[:：]\s*)(.+)", re.I
+)
 _SINGER_LIST = re.compile(r"ขับร้องโดย\s*[:：]")
 _SUFFIX = re.compile(r"(.+?)[\s:：–—-]+(?:ขับร้อง|ร้อง|ร้องนำ)")
 _METADATA = re.compile(
-    r"^(?:(?:คําร้อง|เนื้อร้อง|ทํานอง(?:เพลง|โดย)?|เรียบเรียง(?:เสียงประสาน)?|ผู้แต่ง|แต่งโดย"
-    r"|อัลบั้ม|ผลงาน(?:เพลง)?|จังหวะ|ค่าย|สังกัด|บทประพันธ์)(?:[\s:./–—-]|$)"
-    r"|เพลงประกอบ|จากภาพยนตร์เรื่อง|\(บันทึกเสียงครั้งแรก"
+    r"^(?:(?:คําร้อง|เนื้อร้อง(?:โดย)?|ทํานอง(?:เพลง|โดย)?|เรียบเรียง(?:เสียงประสาน)?|ผู้แต่ง|แต่งโดย"
+    r"|อัลบั้ม|ผลงาน(?:เพลง(?:ของ)?)?|จังหวะ|ค่าย|สังกัด|บทประพันธ์)(?:[\s:./–—-]|$)"
+    r"|เพลงประกอบ|ผู้แต่งเนื้อเพลง|\(บันทึกเสียงครั้งแรก|ทํานองเพลง(?:จีน|ต่างประเทศ)"
     r"|(?:album|ablum|ประเภท)\s*:)",
     re.I,
 )
 _TITLE_FIELD = re.compile(r"title\s*[:：]\s*(.+)", re.I)
 _TRANSLATION = re.compile(r"^(?:แปลเพลง|คำแปล|เนื้อเพลงแปล|translation\b)", re.I)
-_THANKS = re.compile(r"^[(<]ขอบคุณ\s*(?:\.{2,}|…|คุณ)")
+_THANKS = re.compile(r"^(?:[(<]ขอบคุณ\s*(?:\.{2,}|…|คุณ)|ขอบคุณ\s*\.{2,}\s*คุณ)")
+_CHORD_LABEL = re.compile(r"^(?:เนื้อเพลง[\s/:：-]*)?คอร์ดเพลง")
+_CHORD_LINE = re.compile(r"(?:[A-G][#b]?(?:maj|sus|dim|add)?m?\d*(?:/[A-G][#b]?)?\s*)+")
 
 
 def _valid_slug(raw: bytes) -> bool:
@@ -134,6 +139,8 @@ def _names(text: str) -> list[str]:
 
 
 def _performers(line: str) -> list[str]:
+    if line.startswith("นักร้องรับเชิญ "):
+        return _names(line.removeprefix("นักร้องรับเชิญ "))
     match = _SINGER.fullmatch(line) or _SUFFIX.fullmatch(line)
     return _names(match[1]) if match else []
 
@@ -147,49 +154,108 @@ def _title_key(text: str) -> str:
 
 
 def _metadata(line: str) -> bool:
-    return bool(_METADATA.match(unicodedata.normalize("NFKC", line)))
+    return (
+        bool(_METADATA.match(unicodedata.normalize("NFKC", line)))
+        or line.endswith(
+            (" เรียบเรียง", " เรียบเรียงเสียงประสาน", " เรียบเรียง คำร้อง ทำนอง", " เนื้อร้อง-ทำนอง")
+        )
+        or line.startswith(
+            ("ดนตรี:", "ดนตรี โดย ", "จากภาพยนตร์", "เพลงไตเติ้ล ", "รางวัลตุ๊กตาทอง ", "เพลงโฆษณา", "ชุด ")
+        )
+    )
 
 
 def _bold(paragraph: Element, line: str) -> bool:
     return any(line in node.text() for node in paragraph.find_all("strong"))
 
 
+def _name_key(name: str) -> str:
+    """Compare band names with and without the Thai word for band."""
+    name = re.sub(r"^วง(?:ดนตรี)?\s*", "", name)
+    name = re.sub(r"\s+\([A-Za-z][^()]*\)$", "", name)
+    return re.sub(r"[\s.–—-]", "", unicodedata.normalize("NFKC", name)).casefold()
+
+
+def _artist_link(paragraph: Element, line: str) -> bool:
+    for link in paragraph.find_all("a"):
+        href = unquote(link.attrs.get("href", "").removeprefix(BASE))
+        if link.text() == line and re.fullmatch(r"/(?:artist|ศิลปิน)/[^/?#]+/?", href):
+            return True
+        if (
+            link.text() == line
+            and _bold(paragraph, line)
+            and re.fullmatch(r"/[^/?#]+/?", href)
+            and _name_key(href.strip("/")) == _name_key(line)
+            and _name_key(line)
+        ):
+            return True
+    return False
+
+
 def _separate_credit(
-    article: Element, entry: Element, title: str, paragraph: Element, line: str
+    article: Element, entry: Element, title: str, inner: str, paragraph: Element, line: str
 ) -> bool:
-    """Check a separate name against the post title, artist field or tags."""
-    heading = entry.find("h1")
-    if not heading or line.startswith("เพลง") or _title_key(line) == _title_key(heading.text()):
+    """Check a separate name against the post title, artist field, artist link or tags."""
+    if (
+        not inner
+        or not _names(line)
+        or line.startswith("เพลง")
+        or _title_key(line) == _title_key(inner)
+    ):
         return False
-    inner = _title_key(heading.text())
     outer = _title_key(title)
-    if outer == inner + " " + unicodedata.normalize("NFKC", line):
-        return True
-    if inner != outer:
+    base = _title_key(inner)
+    if not base or not (outer == base or outer.startswith(base + " ")):
         return False
-    directive = entry.find("p", "directive")
-    if directive and _performers(directive.text()) == _names(line):
+    suffix = outer[len(base) :].strip()
+    if suffix and _name_key(suffix) and _name_key(suffix) == _name_key(line):
         return True
-    return _bold(paragraph, line) and any(
-        tag.attrs.get("rel") == "tag" and tag.text() == line for tag in article.find_all("a")
+    if _artist_link(paragraph, line):
+        return True
+    directive = entry.find("p", "directive")
+    if directive and (names := _performers(directive.text())):
+        if names == _names(line) or (
+            len(names) == 1 and _bold(paragraph, line) and line.endswith(" " + names[0])
+        ):
+            return True
+    marked = _bold(paragraph, line) or any(
+        _name_key(node.text()) == _name_key(line)
+        for node in paragraph.elements()
+        if node.tag in {"a", "b", "span"}
     )
+    if not marked or (suffix and not line.startswith(suffix + " ")):
+        return False
+    tags = {_name_key(tag.text()) for tag in article.find_all("a") if tag.attrs.get("rel") == "tag"}
+    return all(_name_key(name) in tags for name in _names(line))
 
 
-def _blocks(entry: Element) -> Iterator[tuple[Element, str]]:
+def _blocks(entry: Element, *, divisions: bool = False) -> Iterator[tuple[Element, str]]:
     """Read table headers and paragraphs once, even when a paragraph contains others."""
     block = Element("p", {}, None)
+    containers = {"p", "td", "pre", "div"} if divisions else {"p", "td"}
+    is_text = entry.tag == "p" or (
+        divisions and entry.tag in {"div", "pre"} and "oso-entry" not in entry.classes()
+    )
     for child in entry.children:
+        if isinstance(child, Element) and child.tag in {"h1", "h2", "h3"}:
+            if child.tag == "h3" and _performers(child.text()):
+                yield child, child.text()
+            elif child.tag == "h1" and child.find("br"):
+                header = verse_text(child).splitlines()
+                if any(_performers(line.strip()) for line in header[1:]):
+                    yield child, "\n".join(header[1:])
+            continue
         if isinstance(child, Element) and (
-            child.tag in {"p", "td"} or child.find("p") or child.find("td")
+            child.tag in containers or child.find("p") or child.find("td")
         ):
-            if entry.tag == "p" or (entry.tag == "td" and _SINGER.match(block.text())):
+            if is_text or (entry.tag == "td" and _SINGER.match(block.text())):
                 yield entry, verse_text(block)
             block.children.clear()
-            if "oso-meta" not in child.classes():
-                yield from _blocks(child)
+            if not {"oso-meta", "post-thumbnail"}.intersection(child.classes()):
+                yield from _blocks(child, divisions=divisions)
             continue
         block.children.append(child)
-    if entry.tag == "p" or (entry.tag == "td" and _SINGER.match(block.text())):
+    if is_text or (entry.tag == "td" and _SINGER.match(block.text())):
         yield entry, verse_text(block)
 
 
@@ -216,17 +282,33 @@ def _confirmed_url(root: Element, key: str, post_id: str) -> bool:
     return short == [f"{BASE}/?p={post_id}"] and shared == canonical
 
 
-def _unsupported_layout(entry: Element) -> bool:
-    """Hold pages where a paragraph reader would omit part of the song."""
-    if entry.find("pre"):
-        return True
-    return any(
-        child.text(lambda node: node.tag in {"p", "h1", "a", "td", "iframe"})
+def _layout(entry: Element) -> str:
+    """Recognize verse divisions and plain Thai text. Hold mixed columns and chord notation."""
+    if entry.find("div", "cols") or entry.find("hr"):
+        return "unsupported"
+    pre = entry.find_all("pre")
+    if pre:
+        if (
+            len(pre) != 1
+            or not re.search(r"[ก-ฮ]", pre[0].text())
+            or re.search(r"[a-zA-Z]", pre[0].text())
+            or len(verse_text(pre[0]).splitlines()) < 2
+        ):
+            return "unsupported"
+        return "divisions"
+    extra = [
+        child
         for child in entry.children
         if isinstance(child, Element)
         and child.tag == "div"
         and "post-thumbnail" not in child.classes()
-    )
+        and child.text(lambda node: node.tag in {"p", "h1", "a", "td", "iframe"})
+    ]
+    if not extra:
+        return "paragraphs"
+    if not (len(extra) > 1 or extra[0].find("br")):
+        return "unsupported"
+    return "divisions"
 
 
 def _content(blocks: list[tuple[Element, list[str]]]) -> Iterator[tuple[Element, list[str]]]:
@@ -239,6 +321,140 @@ def _content(blocks: list[tuple[Element, list[str]]]) -> Iterator[tuple[Element,
                 yield paragraph, block[:index]
                 return
         yield paragraph, block
+
+
+@dataclass
+class _Header:
+    """Read the credits until the first line of the song."""
+
+    article: Element
+    entry: Element
+    title: str
+    inner: str = ""
+    artists: list[str] = field(default_factory=list)
+    directive: list[str] = field(default_factory=list)
+
+    def read_heading(self, first_block: Element | None) -> None:
+        heading = self.entry.find("h1")
+        if not heading:
+            return
+        self.inner = _title(verse_text(heading).strip().partition("\n")[0])
+        if _title_key(self.inner) != _title_key(self.title):
+            return
+        directive = self.entry.find("p", "directive")
+        if directive:
+            self.directive = _performers(directive.text())
+        elif (
+            first_block
+            and "song-title" in heading.classes()
+            and "comment" in first_block.classes()
+            and any(
+                tag.attrs.get("rel") == "tag" and tag.text() == first_block.text()
+                for tag in self.article.find_all("a")
+            )
+        ):
+            self.directive = _names(first_block.text())
+
+    def paired_names(self, paragraph: Element, names: list[str]) -> bool:
+        if len(names) != 2 or not self.inner or not self.title.startswith(self.inner + " "):
+            return False
+        tags = {tag.text() for tag in self.article.find_all("a") if tag.attrs.get("rel") == "tag"}
+        if not all(name and name in tags and _bold(paragraph, name) for name in names):
+            return False
+        suffix = self.title.removeprefix(self.inner + " ")
+        return suffix in (" ".join(names), " ".join(name.split()[0] for name in names))
+
+    def read_block(self, paragraph: Element, block: list[str]) -> tuple[list[str], str]:
+        """Return the part of the paragraph after the credits or a reason to hold the page."""
+        for index, line in enumerate(block):
+            if (
+                not line
+                or _metadata(line)
+                or (self.directive and line == "ขับร้องโดย")
+                or (line.endswith(" กีตาร์") and _bold(paragraph, line))
+            ):
+                continue
+            if _SINGER_LIST.fullmatch(line):
+                names = [name for name in block[index + 1 :] if name]
+                if not names or any(
+                    not _bold(paragraph, name)
+                    or _metadata(name)
+                    or _performers(name)
+                    or not _names(name)
+                    for name in names
+                ):
+                    return [], "no_artist"
+                self.artists.extend(names)
+                break
+            if names := _performers(line):
+                if len(self.artists) == len(names) == 1 and _name_key(self.artists[0]) == _name_key(
+                    names[0]
+                ):
+                    self.artists.clear()
+                self.artists.extend(names)
+                continue
+            if label := _TITLE_FIELD.fullmatch(line):
+                expected, given = _title_key(self.title), _title_key(label[1])
+                if expected != given and not expected.startswith(given + " เพลงประกอบ"):
+                    return [], "title_mismatch"
+                self.title = label[1]
+                continue
+            if (
+                self.artists
+                and index
+                and _bold(paragraph, line)
+                and (
+                    (block[index - 1].startswith("ขับร้อง") and _performers(block[index - 1]))
+                    or (
+                        block[0].startswith("ศิลปิน")
+                        and any(link.text() == line for link in paragraph.find_all("a"))
+                    )
+                )
+            ):
+                self.artists.extend(_names(line))
+                continue
+            given = re.sub(r"^เพลง[\s:：.–—-]+", "", _title(line))
+            if self.artists:
+                if self.inner and given == self.inner and len(block) > 1 and _metadata(block[1]):
+                    continue
+                if (
+                    line.startswith("วง")
+                    and "lyrics" in paragraph.classes()
+                    and " vs " in self.title
+                ):
+                    self.artists.extend(_names(line))
+                    continue
+                return block[index:], ""
+            if _title_key(self.title) in {_title_key(line), _title_key(given)}:
+                self.inner = given
+                continue
+            if not self.inner and given and self.title.startswith((given + " ", given + "-")):
+                self.inner = given
+                continue
+            if self.paired_names(paragraph, block[index:]):
+                self.artists.extend(block[index:])
+                self.title = self.inner
+                break
+            if all(
+                not rest or _metadata(rest) or _performers(rest) for rest in block[index + 1 :]
+            ) and _separate_credit(
+                self.article, self.entry, self.title, self.inner, paragraph, line
+            ):
+                names = line.split(" – ")
+                self.artists.extend(
+                    names
+                    if len(names) == 2 and self.title == self.inner + " " + " ".join(names)
+                    else _names(line)
+                )
+                self.title = self.inner
+                continue
+            if self.title.startswith(_title(line) + " ") and paragraph.find("strong"):
+                self.title = _title(line)
+                continue
+            if self.directive and paragraph.find("strong"):
+                return [], "unconfirmed_artist"
+            return block[index:], ""
+        return [], ""
 
 
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
@@ -263,92 +479,61 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
     if not entry:
         return None, [], "no_lyric_block"
     headings = [title, *(node.text() for node in entry.elements() if node.tag in {"h1", "h2"})]
-    if any(_TRANSLATION.match(h) or re.search(r"\sแปล(?:เพลง|ไทย|ภาษาไทย)", h) for h in headings):
+    if any(
+        _TRANSLATION.match(h)
+        or re.search(r"\sแปล(?:เพลง|ไทย|ภาษาไทย|เป็น|$)|คำแปลภาษา|เนื้อเพลงแปล", h)
+        for h in headings
+    ):
         return None, [], "translation_label"
-    if entry.find("table", "verse-line") or any(_title(h).startswith("คอร์ดเพลง") for h in headings):
+    if entry.find("table", "verse-line") or any(_CHORD_LABEL.match(h) for h in headings):
         return None, [], "chord_sheet"
-    if _unsupported_layout(entry):
-        return None, [], "unsupported_layout"
-
-    blocks = [(p, [" ".join(s.split()) for s in t.strip().splitlines()]) for p, t in _blocks(entry)]
+    layout = _layout(entry)
+    blocks = [
+        (p, [" ".join(s.split()) for s in t.strip().splitlines()])
+        for p, t in _blocks(entry, divisions=layout != "paragraphs")
+        if t.strip()
+    ]
     if any(_TRANSLATION.match(line) for _, block in blocks for line in block):
         return None, [], "translation_label"
-    artists: list[str] = []
-    directive: list[str] = []
+    if (blocks and blocks[0][1] and _CHORD_LABEL.match(blocks[0][1][0])) or sum(
+        bool(_CHORD_LINE.fullmatch(line)) for _, block in blocks for line in block
+    ) >= 2:
+        return None, [], "chord_sheet"
+    if layout == "unsupported":
+        return None, [], "unsupported_layout"
+    header = _Header(article, entry, title)
+    header.read_heading(blocks[0][0] if blocks else None)
     lines: list[str] = []
+    previous = None
     for paragraph, block in _content(blocks):
         if "directive" in paragraph.classes():
             if not lines:
-                directive = _performers(paragraph.text())
+                header.directive = _performers(paragraph.text())
             continue
-        verse = []
-        for index, line in enumerate(block):
-            if _title(line).startswith("คอร์ดเพลง"):
-                return None, [], "chord_sheet"
-            if not lines and not verse:
-                if (
-                    not line
-                    or _metadata(line)
-                    or (line.endswith(" กีตาร์") and _bold(paragraph, line))
-                ):
-                    continue
-                if _SINGER_LIST.fullmatch(line):
-                    names = [name for name in block[index + 1 :] if name]
-                    if not names or any(
-                        not _bold(paragraph, name)
-                        or _metadata(name)
-                        or _performers(name)
-                        or not _names(name)
-                        for name in names
-                    ):
-                        return None, [], "no_artist"
-                    artists.extend(names)
-                    break
-                if names := _performers(line):
-                    artists.extend(names)
-                    continue
-                if field := _TITLE_FIELD.fullmatch(line):
-                    expected, given = _title_key(title), _title_key(field[1])
-                    if expected != given and not expected.startswith(given + " เพลงประกอบ"):
-                        return None, [], "title_mismatch"
-                    title = field[1]
-                    continue
-                if (
-                    index
-                    and block[index - 1].startswith("ขับร้อง")
-                    and _performers(block[index - 1])
-                    and _bold(paragraph, line)
-                ):
-                    artists.extend(_names(line))
-                    continue
-                if not artists and _title_key(line) == _title_key(title):
-                    continue
-                if (
-                    not artists
-                    and all(
-                        not rest or _metadata(rest) or _performers(rest)
-                        for rest in block[index + 1 :]
-                    )
-                    and _separate_credit(article, entry, title, paragraph, line)
-                ):
-                    artists.extend(_names(line))
-                    title = title.removesuffix(" " + line)
-                    continue
-                if (
-                    not artists
-                    and title.startswith(_title(line) + " ")
-                    and paragraph.find("strong")
-                ):
-                    title = _title(line)
-                    continue
-                if directive and not artists and paragraph.find("strong"):
-                    return None, [], "unconfirmed_artist"
-            verse.append(line)
-        if verse:
-            if lines:
-                lines.append("")
-            lines.extend(verse)
-    artists = list(dict.fromkeys(artists or directive))
+        if (
+            previous
+            and previous.tag == "pre"
+            and "lyrics" in paragraph.classes()
+            and block == ["เพลง " + header.title]
+        ):
+            break
+        if any(_CHORD_LABEL.match(line) for line in block):
+            return None, [], "chord_sheet"
+        verse = block
+        if not lines:
+            verse, reason = header.read_block(paragraph, block)
+            if reason:
+                return None, [], reason
+        if not verse:
+            continue
+        if previous and not (
+            previous.tag == paragraph.tag == "div" and len(verse) == 1 and not previous.find("br")
+        ):
+            lines.append("")
+        lines.extend(verse)
+        previous = paragraph
+    title = header.title
+    artists = list(dict.fromkeys(header.artists or header.directive))
     if not artists or any("เพลงประกอบ" in name for name in artists):
         return None, [], "no_artist"
     for separator in (" - ", " – ", " "):
