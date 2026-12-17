@@ -186,10 +186,12 @@ def _accept(site, url: str) -> str | None:
     return None
 
 
-def _linked(site, html: str, page_url: str) -> list[str]:
+def _linked(site, html: str, page_url: str, queued: set[str] | None = None) -> list[str]:
     """Return the song and listing URLs a page links to."""
     if hasattr(site, "crawl_urls"):
         try:
+            if getattr(site, "LISTINGS_FIRST", False):
+                return site.crawl_urls(html, page_url, queued or set())
             return [url for url in site.crawl_urls(html, page_url) if url]
         except ValueError as error:
             if getattr(site, "REQUIRE_REQUEST_LIMIT", False):
@@ -373,7 +375,7 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
         if not body.is_file():
             continue
         html = _text(gzip.decompress(body.read_bytes()))
-        for link in _linked(site, html, url):
+        for link in _linked(site, html, url, queued):
             if link not in queued:
                 queued.add(link)
                 if bool(site.song_id(link)) != getattr(site, "LISTINGS_FIRST", False):
@@ -737,7 +739,7 @@ def collect(
                     _outcome(site, url, html, counts)
                     if site.is_artist_page(url):
                         artists += 1
-                    for link in () if seed_urls else _linked(site, html, url):
+                    for link in () if seed_urls else _linked(site, html, url, queued):
                         if link not in queued and session.allowed(link):
                             queued.add(link)
                             if bool(site.song_id(link)) != getattr(site, "LISTINGS_FIRST", False):

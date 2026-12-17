@@ -39,7 +39,7 @@ def test_only_song_links_and_the_next_page():
     [
         URL + "?x",
         URL + "#x",
-        BASE + "/artists/first",
+        BASE + "/artists/first/",
         BASE + "/artists/../x",
         "https://other.invalid/artists/a/b",
     ],
@@ -55,7 +55,7 @@ def test_list_only_stops_before_songs(tmp_path):
     second = INDEX + "?page=2"
     pages = {
         ROBOTS: RULES,
-        DIRECTORY: "<main></main>",
+        DIRECTORY: _listing(BASE + "/artists/first").replace("</a>", "1 song</a>"),
         INDEX: _listing(*([URL] * 50), total=51, following=second),
         second: _listing(OTHER, start=51),
     }
@@ -122,3 +122,12 @@ def test_the_limit_counts_robots_and_retries(tmp_path):
     [record] = run_records.read_run_records("MMR", tmp_path / "countries")
     assert record.state == "partial"
     assert record.limits_hit is not None and record.limits_hit["request_limit"] == 3
+
+
+def test_singers_are_requested_only_for_gaps():
+    singer = BASE + "/artists/first"
+    page = _listing(singer).replace("</a>", "1 song</a>")
+    assert site.crawl_urls(page, DIRECTORY, {URL}) == []
+    assert site.crawl_urls(page, DIRECTORY, {OTHER}) == [singer]
+    with pytest.raises(ValueError):
+        site.crawl_urls(_listing(singer), DIRECTORY)
