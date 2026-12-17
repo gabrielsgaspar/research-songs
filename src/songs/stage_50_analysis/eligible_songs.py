@@ -86,8 +86,11 @@ reads them into the connection of the songs.
 The two artist lists come from the master artist table of the old pipeline. The
 list of excluded artists holds the artists with `include` 0 and a short reason code.
 The list of artist countries holds the country of each artist that the old data
-put in the folder of another country. Both are tracked, with ids and codes and no
-names. `load_artist_lists` reads them, and the table of artist countries, which
+put in the folder of another country. Its rows for Cyprus also come from the Discogs
+profiles: an artist on the Greek roster counts for Cyprus only when the profile says
+that the artist is Cypriot, or when the artist is also on the Cyprus roster and the
+profile gives a birth place in Cyprus. Both lists are tracked, with ids and codes and
+no names. `load_artist_lists` reads them, and the table of artist countries, which
 `songs.stage_10_clean.artist_country` writes from Discogs evidence.
 `load_text_copies` reads the table of text copies, which
 `songs.stage_10_clean.text_copies` writes, and the table of uncredited songs, which
