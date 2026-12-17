@@ -14,13 +14,25 @@ SECOND = INDEX + "?page=2"
 URL = BASE + "/2020/01/invented.html"
 OTHER = BASE + "/2020/02/second.html"
 RULES = "User-agent: *\nDisallow: /2020/03/\n"
-PAGE = f"""<link rel="canonical" href="{URL}">
-<div class="post-body" id="post-body-123">
-Judul Lirik : Invented Title<br>
-Penyanyi : First Singer feat. Second Singer<br>
-<div class="lyrics">Invented opening<br>
-Invented middle<br><br>Invented end</div>
-</div>"""
+LINES = [f"Invented line {n}" for n in range(1, 9)]
+VERSE = "<br>\n".join(LINES[:4]) + "<br><br>\n" + "<br>\n".join(LINES[4:])
+TITLE = "Invented Title"
+ARTIST = "First Singer feat. Second Singer"
+HEADER = f"""<link rel="canonical" href="{URL}">
+<h1>Lirik Lagu {TITLE} - {ARTIST}</h1>
+<div class="post-body entry-content" data-id="123">"""
+FIELDS = f"""<table>
+<tr><td>Nama Artis</td><td>{ARTIST}</td></tr>
+<tr><td>Judul Lagu</td><td>{TITLE}</td></tr>
+<tr><td>Pencipta Lagu</td><td>Invented Writer</td></tr></table>"""
+PAGE = (
+    HEADER
+    + FIELDS
+    + f"""<div><div>Kolom 1: Teks Lirik Asli Resmi</div>
+<div>{VERSE}</div><div>Commentary</div></div>
+<div>Terjemahan</div><div>Invented translation</div></div>"""
+)
+EXPECTED = "\n".join(LINES[:4] + [""] + LINES[4:])
 
 
 def _xml(*urls, index=False):
@@ -80,9 +92,9 @@ def test_post_identity_and_line_breaks():
     assert row["song_name"] == "Invented Title"
     assert row["release_year_raw"] is None
     assert artists == [(None, "First Singer"), (None, "Second Singer")]
-    assert row["lyrics"] == "Invented opening\nInvented middle\n\nInvented end"
+    assert row["lyrics"] == EXPECTED
     assert site.parse_song(PAGE, OTHER)[2] == "unconfirmed_version"
-    assert site.parse_song(PAGE.replace("Invented opening", "Cuplikan"), URL)[2] == "excerpt"
+    assert site.parse_song(PAGE.replace(VERSE, "Cuplikan"), URL)[2] == "excerpt"
 
 
 @pytest.mark.parametrize("limit", [None, 0, -1])
@@ -101,7 +113,7 @@ def test_a_selected_song_uses_one_request_after_robots_and_no_other_links(tmp_pa
         asked,
         waits=waits,
         request_limit=2,
-        seed_urls=[URL, URL, URL.lower()],
+        seed_urls=[URL, URL],
     )
     assert asked == [ROBOTS, URL]
     assert waits == [5]
@@ -187,3 +199,102 @@ def test_blogger_can_repeat_the_html_suffix():
     link = URL + ".html"
     assert site.crawl_urls(_xml(URL, link), FIRST) == [URL, link]
     assert site.song_id(link) != site.song_id(URL)
+
+
+@pytest.mark.parametrize(
+    ("fragment", "reason"),
+    [
+        ("Berikut cuplikan", "excerpt"),
+        ("Untuk lirik lengkapnya silakan telusuri melalui Google Search.", "referral"),
+        ("Find the full lyrics by searching for the song on Google.", "referral"),
+        ("Terjemahan", "translation"),
+        ("G Am C D", "chords"),
+        ("[G]Invented", "chords"),
+        ("Baca juga", "commentary"),
+        ("<a href='/search'>Invented link</a>", "commentary"),
+    ],
+)
+def test_exclusions_even_when_the_text_is_long(fragment, reason):
+    assert site.parse_song(PAGE.replace(VERSE, VERSE + "<br>" + fragment), URL) == (
+        None,
+        [],
+        reason,
+    )
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "reason"),
+    [
+        ("data-id", "id", "no_post_id"),
+        ("Nama Artis", "Producer", "no_artist"),
+        ("Judul Lagu", "Other", "no_title"),
+        ("Lirik Lagu Invented Title", "Lirik Lagu Other", "title_mismatch"),
+        ("Lirik Asli", "Aransemen", "no_lyric_block"),
+        (VERSE, "Just a short line", "short_text"),
+    ],
+)
+def test_missing_metadata_does_not_use_the_writer_or_another_column(before, after, reason):
+    assert site.parse_song(PAGE.replace(before, after), URL) == (None, [], reason)
+
+
+def test_table_uses_only_the_original_column():
+    html = (
+        HEADER
+        + FIELDS
+        + f"""<table>
+    <tr><th>Kolom 1: Lirik Asli Panggung</th><th>Kolom 2: Terjemahan</th></tr>
+    <tr><td>{VERSE}</td><td>Invented translation</td></tr></table></div>"""
+    )
+    row, _, reason = site.parse_song(html, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+
+
+def test_combined_credit_needs_the_title_in_the_heading():
+    html = PAGE.replace("Judul Lagu", "Judul Lagu dan Pencipta").replace(
+        f">{TITLE}</td>", f">{TITLE} (Commentary)<br>(Pencipta: Invented Writer)</td>"
+    )
+    row, _, reason = site.parse_song(html, URL)
+    assert row and not reason and row["song_name"] == TITLE
+    assert (
+        site.parse_song(html.replace("Lirik Lagu Invented", "Lirik Lagu Different"), URL)[2]
+        == "no_title"
+    )
+
+
+@pytest.mark.parametrize("use_quote", [True, False])
+def test_old_posts_keep_only_the_lyrics_after_the_credits(use_quote):
+    text = (
+        f"<blockquote>{VERSE}</blockquote>"
+        if use_quote
+        else f"<b>{TITLE} | {ARTIST}</b><br>{VERSE}"
+    )
+    html = (
+        HEADER + f"Judul lagu: {TITLE}<br>Vocal : {ARTIST}<br>Commentary<br>{text}"
+        "<div class='abottom'>Advertisement</div></div>"
+    )
+    row, _, reason = site.parse_song(html, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+
+
+def test_repeated_paragraphs_and_line_breaks():
+    verse = "\n".join(LINES)
+    html = PAGE.replace(VERSE, f"<p>{verse}</p><p>Reff:</p><p>{verse}</p>")
+    row, _, reason = site.parse_song(html, URL)
+    assert row and not reason and row["lyrics"] == verse + "\n\n" + verse
+
+
+def test_a_missing_post_keeps_the_run_partial(tmp_path):
+    asked = []
+    result = _collect(tmp_path, {ROBOTS: RULES, INDEX: _xml(URL), URL: 404}, asked, request_limit=3)
+    assert result["state"] == "partial"
+    assert result["songs_left_out"] == {"http_error": 1}
+
+
+def test_exhausted_retries_stop_before_the_next_post(tmp_path):
+    asked = []
+    result = _collect(
+        tmp_path, {ROBOTS: RULES, INDEX: _xml(URL, OTHER), URL: 503}, asked, request_limit=10
+    )
+    assert asked == [ROBOTS, INDEX] + [URL] * 4
+    assert result["state"] == "partial"
+    assert "503" in result["known_gaps"][0]

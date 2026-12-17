@@ -30,7 +30,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
-from urllib.parse import parse_qs, quote_from_bytes, unquote_to_bytes, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
 
 from songs.common import lyric_sources, manifests, paths, run_records, tar_parts
 from songs.stage_00_ingest.site_pages import page_links, site_module, site_path
@@ -90,7 +90,7 @@ class _RequestLimit(_Stop):
 def request_url(url: str) -> str:
     """Return `url` with its path percent-encoded. Slashes stay slashes."""
     parts = urlsplit(url)
-    path = quote_from_bytes(unquote_to_bytes(parts.path), safe="/")
+    path = quote(unquote(parts.path), safe="/")
     return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
 
@@ -656,6 +656,8 @@ def collect(
             try:
                 if not seed_urls:
                     _replay(staging, site, seen, queue, queued)
+                    if bounded and not queue:
+                        raise _Stop("no pending URLs found in staging")
                 saved_robots = {"done": False}
 
                 def remember_robots(url: str, body: bytes) -> None:
@@ -719,6 +721,8 @@ def collect(
                         counts["http_error"] += 1
                         if bounded and not site.song_id(url):
                             raise _Stop(f"a sitemap request failed with HTTP {status}")
+                        if bounded and status not in (404, 410):
+                            raise _Stop(f"a post request failed with HTTP {status}")
                         if 400 <= status < 500:
                             seen.add(url)
                             _append_seen(staging, url)
@@ -759,6 +763,13 @@ def collect(
                             )
                         except UnicodeError:
                             pass
+                if (
+                    bounded
+                    and not stopped
+                    and (counts["http_error"] or counts["robots_disallowed"])
+                ):
+                    stopped = "Some posts were missing or robots.txt blocked them."
+                    record.state = "partial"
                 if bounded and seed_urls and not stopped:
                     stopped = "The run was limited to selected posts."
                     record.state = "partial"
