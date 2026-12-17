@@ -759,6 +759,9 @@ def collect(
                             )
                         except UnicodeError:
                             pass
+                if bounded and seed_urls and not stopped:
+                    stopped = "The run was limited to selected posts."
+                    record.state = "partial"
             except _Stop as stop:
                 stopped = f"The run stopped: {stop}."
                 limits["stopped"] = str(stop)

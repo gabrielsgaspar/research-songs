@@ -106,6 +106,8 @@ def test_a_selected_song_uses_one_request_after_robots_and_no_other_links(tmp_pa
     assert asked == [ROBOTS, URL]
     assert waits == [5]
     assert result["songs_written"] == 1
+    assert result["state"] == "partial"
+    assert (tmp_path / "data/staging/site_crawl/lirikindonesia/seen.txt").is_file()
 
 
 @pytest.mark.parametrize("answer", [301, 401, 403, 429, '<form id="challenge-form">'])
