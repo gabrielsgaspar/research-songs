@@ -307,3 +307,140 @@ def test_exhausted_retries_stop_before_the_next_post(tmp_path):
     assert asked == [ROBOTS, INDEX] + [URL] * 4
     assert result["state"] == "partial"
     assert "503" in result["known_gaps"][0]
+
+
+def legacy(body, *, singer=ARTIST, title=TITLE):
+    return (
+        HEADER
+        + "<div><strong>Judul Lirik Lagu</strong> : "
+        + title
+        + "<br>Artis Penyanyi : <span>"
+        + singer
+        + "</span><br>"
+        + "<blockquote><a href='/'>Baca juga</a></blockquote>"
+        + body
+        + "</div></div>"
+    )
+
+
+def test_nested_fields_work_with_either_heading_order():
+    html = legacy(f"<blockquote>{VERSE}</blockquote>").replace(
+        f"{TITLE} - {ARTIST}", f"{ARTIST} - {TITLE}"
+    )
+    row, artists, reason = site.parse_song(html, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+    assert row["song_name"] == TITLE
+    assert artists == [(None, "First Singer"), (None, "Second Singer")]
+
+
+@pytest.mark.parametrize("singer", ["Wrong Performer", "First Singer (live)"])
+def test_conflicting_credits_stay_out(singer):
+    page = legacy(f"<blockquote>{VERSE}</blockquote>", singer=singer)
+    assert site.parse_song(page, URL)[2] == "artist_mismatch"
+
+
+def test_named_performers_keep_their_order():
+    artist = "Example Band (Ft. Another Singer)"
+    page = legacy(f"<blockquote>{VERSE}</blockquote>", singer=artist).replace(ARTIST, artist)
+    _, credits, reason = site.parse_song(page, URL)
+    assert not reason and credits == [(None, "Example Band"), (None, "Another Singer")]
+
+
+PREVIEW = f"<h2>Berikut Cuplikan : Lirik Lagu {ARTIST} {TITLE}</h2>"
+REPEATED = VERSE + "<br><br>" + VERSE
+
+
+def test_preview_template_needs_evidence_of_a_repeated_verse():
+    page = legacy(f"<blockquote>{PREVIEW}{REPEATED}</blockquote>")
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED + "\n\n" + EXPECTED
+    assert site.parse_song(page.replace(REPEATED, VERSE), URL)[2] == "excerpt"
+    assert site.parse_song(page.replace(REPEATED, REPEATED + "<br>[...]"), URL)[2] == "excerpt"
+    assert site.parse_song(page.replace(PREVIEW, "Cuplikan"), URL)[2] == "excerpt"
+    assert (
+        site.parse_song(page.replace(REPEATED, REPEATED + "<br>Find full lyrics on Google"), URL)[2]
+        == "referral"
+    )
+
+
+def test_repeated_single_lines_are_not_a_chorus():
+    body = "<br><br>".join(["One invented line"] * 20)
+    assert site.parse_song(legacy(f"<blockquote>{PREVIEW}{body}</blockquote>"), URL)[2] == "excerpt"
+
+
+def test_a_separate_translation_never_enters_the_original():
+    page = HEADER + f"Judul Lirik: {TITLE}<br>Penyanyi: {ARTIST}<br><b>{TITLE} | {ARTIST}</b>"
+    page += VERSE + "<b>Terjemaahan lirik ke Bahasa Indonesia</b>Translated example</div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "Kolom 1: Teks Lirik Panggung Resmi (Original)",
+        "Kolom 1: Teks Lirik Asli (Bahasa Inggris)",
+        "Kolom 1: Teks Lirik Resmi (Baku)",
+    ],
+)
+def test_new_columns_and_explanatory_suffixes(label):
+    page = (
+        PAGE.replace("Kolom 1: Teks Lirik Asli Resmi", label)
+        .replace(f">{TITLE}</td>", f">{TITLE} (An explanation)</td>")
+        .replace("Nama Artis", "Nama Penyanyi")
+    )
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["song_name"] == TITLE and row["lyrics"] == EXPECTED
+    assert site.parse_song(page.replace(label, "Kolom 1: Lirik Asli (Arab-Latin)"), URL)[0] is None
+
+
+@pytest.mark.parametrize("marker", ["[Am]", "C G Am F<br>"])
+def test_chord_notation_needs_repeated_evidence(marker):
+    sheet = REPEATED.replace("Invented", marker + "Invented")
+    page = PAGE.replace(VERSE, "[Intro]<br>" + sheet + "<br>[Outro]")
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED + "\n\n" + EXPECTED
+    assert site.parse_song(page.replace(sheet, sheet.split("<br><br>")[0]), URL)[0] is None
+
+
+@pytest.mark.parametrize(
+    ("line", "reason"),
+    [
+        ("Lirik seterusnya diulang sesuai alur lagu", "excerpt"),
+        ("example.blogspot.com", "commentary"),
+        ("Kembali ke reff", "excerpt"),
+    ],
+)
+def test_omitted_verses_and_site_notices_are_not_lyrics(line, reason):
+    assert site.parse_song(PAGE.replace(VERSE, VERSE + "<br>" + line), URL)[2] == reason
+
+
+def test_alternating_glosses_stay_out():
+    text = "<br>".join(f"{line}<br>(Invented meaning)" for line in LINES)
+    assert site.parse_song(PAGE.replace(VERSE, text), URL)[2] == "translation"
+
+
+def test_a_preview_heading_cannot_hide_an_explicit_omission():
+    page = legacy(f"<blockquote>{PREVIEW}{REPEATED}<br>Cuplikan</blockquote>")
+    assert site.parse_song(page, URL)[2] == "excerpt"
+
+
+def test_score_fallback_needs_an_ending_and_no_referral():
+    score = REPEATED.replace("Invented", "Am G C<br>Invented")
+    page = HEADER + FIELDS + f"<h2>Kunci Gitar</h2><pre>{score}<br>[Outro] C G Am</pre></div>"
+    row, _, reason = site.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == EXPECTED + "\n\n" + EXPECTED
+    assert site.parse_song(page.replace("[Outro]", ""), URL)[2] == "no_lyric_block"
+    assert (
+        site.parse_song(page.replace("Kunci Gitar", "Kunci Gitar full lyrics on Google"), URL)[2]
+        == "referral"
+    )
+    assert (
+        site.parse_song(page.replace("Kunci Gitar", "Kunci Gitar Kutipan Pembuka"), URL)[2]
+        == "excerpt"
+    )
+
+
+def test_title_and_singer_must_have_separate_evidence():
+    page = legacy(f"<blockquote>{VERSE}</blockquote>", singer="Invented")
+    assert site.parse_song(page, URL)[2] == "artist_mismatch"
