@@ -7,7 +7,8 @@ from songs.stage_00_ingest.site_pages import page_tree
 SOURCE = "chordmyanmar"
 BASE = "https://chordmyanmar.com"
 INDEX = BASE + "/songs"
-SEEDS = (INDEX,)
+DIRECTORY = BASE + "/artists"
+SEEDS = (INDEX, DIRECTORY)
 REQUIRE_REQUEST_LIMIT = True
 LISTINGS_FIRST = True
 _PAGE = re.compile(re.escape(INDEX) + r"\?page=([1-9][0-9]*)")
@@ -22,7 +23,7 @@ def song_id(url: str) -> str | None:
 
 
 def canonicalize(url: str) -> str | None:
-    return url if url == INDEX or _PAGE.fullmatch(url) or song_id(url) else None
+    return url if url in (INDEX, DIRECTORY) or _PAGE.fullmatch(url) or song_id(url) else None
 
 
 def is_artist_page(url: str) -> bool:

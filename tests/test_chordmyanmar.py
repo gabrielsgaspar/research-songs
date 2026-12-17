@@ -9,6 +9,7 @@ from songs.stage_00_ingest import site_crawl
 BASE = site.BASE
 ROBOTS = BASE + "/robots.txt"
 INDEX = site.INDEX
+DIRECTORY = site.DIRECTORY
 URL = BASE + "/artists/first/test"
 OTHER = BASE + "/artists/second/test"
 RULES = "User-agent: *\nDisallow: /private/\n"
@@ -54,11 +55,12 @@ def test_list_only_stops_before_songs(tmp_path):
     second = INDEX + "?page=2"
     pages = {
         ROBOTS: RULES,
+        DIRECTORY: "<main></main>",
         INDEX: _listing(*([URL] * 50), total=51, following=second),
         second: _listing(OTHER, start=51),
     }
     result = _collect(tmp_path, pages, asked, request_limit=10, song_limit=0)
-    assert asked == [ROBOTS, INDEX, second]
+    assert asked == [ROBOTS, INDEX, second, DIRECTORY]
     assert result["state"] == "partial"
     assert result["songs_written"] == 0
 
