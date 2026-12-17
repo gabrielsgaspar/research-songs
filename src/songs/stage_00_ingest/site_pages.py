@@ -51,6 +51,7 @@ SITES = (
     "afghansonglyrics",
     "altkia",
     "besedilo",
+    "chordmyanmar",
     "cuspajz",
     "geolyrics",
     "georgianlyrics",
