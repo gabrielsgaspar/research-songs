@@ -1458,7 +1458,7 @@ url = "https://www.lirikindonesia.id"
 stored_path = ""
 routes = ["live"]
 access = "allowed"
-request_delay_seconds = 5.0
+request_delay_seconds = 2.0
 checked = true
 notes = "On 2026-12-17 robots.txt allowed the sitemap and dated posts for the research collector. It excluded /search and specified ai-train=no and use=reference. The disclaimer at /p/disclaimer-for-kumpulan-lirik-semua.html gave no general reuse license. Use a request limit. Check posts for excerpts, referrals, chords and translations."
 
