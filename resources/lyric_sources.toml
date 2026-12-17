@@ -1435,6 +1435,20 @@ checked = true
 notes = "A site archive dated 2026-11-11 exists. The songs have no year and no language. Many artist names have a Thai and a Latin form."
 
 [[source]]
+id = "oldsonghome"
+name = "Old Song Home"
+kind = "live_site"
+scope = "countries"
+countries = ["THA"]
+url = "https://oldsonghome.com"
+stored_path = ""
+routes = ["live"]
+access = "allowed"
+request_delay_seconds = 10
+checked = true
+notes = "Checked 2026-12-17. https://oldsonghome.com/robots.txt lists no restricted paths. Use public song pages and the sheet music sitemaps with a request limit. The site shows a copyright notice. We found no license for bulk collection or redistribution."
+
+[[source]]
 id = "kapanlagi"
 name = "KapanLagi"
 kind = "live_site"

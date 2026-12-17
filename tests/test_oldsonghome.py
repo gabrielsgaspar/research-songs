@@ -1,0 +1,225 @@
+"""Old Song Home collection and dump tests use invented pages only."""
+
+from urllib.parse import quote
+
+import pytest
+
+from songs.common import run_records
+from songs.stage_00_ingest import dumps, oldsonghome, site_crawl, site_pages
+
+BASE = oldsonghome.BASE
+ROBOTS = BASE + "/robots.txt"
+INDEX = oldsonghome.INDEX
+FIRST = BASE + "/crd_sheet_music-sitemap.xml"
+SECOND = BASE + "/crd_sheet_music-sitemap2.xml"
+THAI = BASE + "/lyrics/ชื่อสมมุติ/"
+URL = quote(THAI, safe=":/")
+OTHER = BASE + "/lyrics/second/"
+RULES = "User-agent: *\nDisallow: /lyrics/blocked/\n"
+PAGE = f"""<link rel="canonical" href="{THAI}">
+<body class="single postid-123">
+<article id="post-123" class="oso-single type-crd_sheet_music">
+<h1 class="oso-title">Invented Title</h1>
+<p class="oso-meta">December 17, 2026</p>
+<div class="oso-entry">
+<p><strong>Invented Title</strong><br>
+คำร้อง: Example Writer<br>
+First Singer และ Second Singer-ขับร้อง</p>
+<p><span>Invented line one</span><br>
+Invented line two<br><br>Invented line three</p>
+<p>Invented final line</p>
+</div>
+<p class="oso-meta"><a href="{OTHER}">Unrelated tag</a></p>
+</article></body>"""
+
+
+def _xml(*urls, index=False):
+    root, item = ("sitemapindex", "sitemap") if index else ("urlset", "url")
+    entries = "".join(f"<{item}><loc>{url}</loc></{item}>" for url in urls)
+    return f'<{root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</{root}>'
+
+
+def _collect(tmp_path, responses, asked, *, waits=None, **options):
+    def fetch(url):
+        asked.append(url)
+        value = responses[url]
+        if isinstance(value, int):
+            return value, {}, b""
+        return 200, {}, value.encode("utf-8")
+
+    return site_crawl.collect(
+        tmp_path / "data",
+        "oldsonghome",
+        "THA",
+        countries=tmp_path / "countries",
+        fetch=fetch,
+        sleep=waits.append if waits is not None else lambda seconds: None,
+        **options,
+    )
+
+
+def test_only_the_sheet_music_sitemaps_and_distinct_song_urls_enter_the_queue():
+    index = _xml(BASE + "/post-sitemap.xml", FIRST, SECOND, FIRST, index=True)
+    assert oldsonghome.crawl_urls(index, INDEX) == [FIRST, SECOND]
+    entries = _xml(THAI, URL.lower(), URL.rstrip("/"), URL + "#share", OTHER)
+    assert oldsonghome.crawl_urls(entries, FIRST) == [URL, OTHER]
+    assert oldsonghome.crawl_urls(PAGE, URL) == []
+    legacy = BASE + "/เนื้อเพลง/ชื่อสมมุติ/"
+    assert oldsonghome.canonicalize(legacy) == quote(legacy, safe=":/")
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "https://other.example/lyrics/example/",
+        "http://oldsonghome.com/lyrics/example/",
+        BASE + "/tag/singer/",
+        BASE + "/lyrics/a%2Fb/",
+        BASE + "/lyrics/%FF/",
+        URL + "?page=2",
+        FIRST,
+    ],
+)
+def test_an_unexpected_song_link_stops_the_index_and_cannot_be_a_seed(tmp_path, link):
+    with pytest.raises(ValueError, match="Unexpected song URL"):
+        oldsonghome.crawl_urls(_xml(link), FIRST)
+    asked = []
+    with pytest.raises(site_crawl.CollectError, match="song page"):
+        _collect(tmp_path, {}, asked, request_limit=2, seed_urls=[link])
+    assert not asked
+
+
+@pytest.mark.parametrize("br", ["<br>\n", "<br />\r\n", "<BR/> \n"])
+def test_the_post_keeps_the_singers_and_verse_breaks(br):
+    row, artists, reason = oldsonghome.parse_song(PAGE.replace("<br>\n", br), URL)
+    assert row is not None and not reason
+    assert row["provider_song_id"] == "123"
+    assert row["song_name"] == "Invented Title"
+    assert artists == [(None, "First Singer"), (None, "Second Singer")]
+    assert row["lyrics"] == (
+        "Invented line one\nInvented line two\n\nInvented line three\n\nInvented final line"
+    )
+    assert row["release_year_raw"] is None and row["language_label"] is None
+
+
+def test_a_singer_credit_can_confirm_the_title_without_the_artist_suffix():
+    page = PAGE.replace("Invented Title</h1>", "Invented Title First Singer</h1>")
+    page = page.replace("First Singer และ Second Singer-ขับร้อง", "ศิลปิน: First Singer")
+    row, artists, reason = oldsonghome.parse_song(page, URL)
+    assert row is not None and not reason
+    assert artists == [(None, "First Singer")]
+    assert row["song_name"] == "Invented Title"
+
+
+@pytest.mark.parametrize(
+    ("original", "replacement", "reason"),
+    [
+        (THAI, OTHER, "unconfirmed_version"),
+        ("canonical", "alternate", "unconfirmed_version"),
+        ("postid-123", "postid-456", "unconfirmed_version"),
+        ("post-123", "missing", "no_post_id"),
+        ("oso-title", "other", "no_title"),
+        ("oso-entry", "other", "no_lyric_block"),
+        ("First Singer และ Second Singer-ขับร้อง", "", "no_artist"),
+        ("Invented Title", "แปลเพลง Invented Title", "translation_label"),
+    ],
+)
+def test_missing_fields_and_other_versions_have_reasons(original, replacement, reason):
+    page = PAGE.replace(original, replacement)
+    assert oldsonghome.parse_song(page, URL) == (None, [], reason)
+
+
+@pytest.mark.parametrize("limit", [None, 0, -1])
+def test_the_crawl_needs_a_positive_request_limit(tmp_path, limit):
+    asked = []
+    with pytest.raises(site_crawl.CollectError, match="--request-limit"):
+        _collect(tmp_path, {}, asked, request_limit=limit)
+    assert not asked
+
+
+def test_a_selected_song_uses_one_request_after_robots_and_no_other_links(tmp_path):
+    asked, waits = [], []
+    result = _collect(
+        tmp_path,
+        {ROBOTS: RULES, URL: PAGE},
+        asked,
+        waits=waits,
+        request_limit=2,
+        seed_urls=[THAI, URL, URL.lower()],
+    )
+    assert asked == [ROBOTS, URL]
+    assert waits == [10]
+    assert result["songs_written"] == 1
+
+
+@pytest.mark.parametrize("answer", [301, 401, 403, 429, '<form id="challenge-form">'])
+def test_a_refusal_or_redirect_stops_before_the_next_song(tmp_path, answer):
+    asked = []
+    result = _collect(
+        tmp_path,
+        {ROBOTS: RULES, URL: answer},
+        asked,
+        request_limit=5,
+        seed_urls=[URL, OTHER],
+    )
+    assert asked == [ROBOTS, URL]
+    assert result["state"] == "partial" and result["retries"] == 0
+    assert (tmp_path / "data" / result["path"] / "STOP").is_file()
+
+
+def test_the_limit_counts_robots_and_retries(tmp_path):
+    asked, waits = [], []
+    result = _collect(
+        tmp_path,
+        {ROBOTS: RULES + "Crawl-delay: 15\n", INDEX: 503},
+        asked,
+        waits=waits,
+        request_limit=3,
+    )
+    assert asked == [ROBOTS, INDEX, INDEX]
+    assert waits == [15, 60, 15]
+    assert result["requests_sent"] == 3 and result["retries"] == 1
+    [record] = run_records.read_run_records("THA", tmp_path / "countries")
+    assert record.state == "partial"
+    assert record.limits_hit is not None and record.limits_hit["request_limit"] == 3
+
+
+def test_an_invalid_sitemap_does_not_end_as_a_complete_run(tmp_path):
+    asked = []
+    result = _collect(tmp_path, {ROBOTS: RULES, INDEX: "<html/>"}, asked, request_limit=4)
+    assert asked == [ROBOTS, INDEX]
+    assert result["state"] == "partial"
+    assert "sitemap" in result["known_gaps"][0]
+
+
+def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, monkeypatch):
+    ids = iter(["20261201T000001Z", "20261202T000001Z"])
+    monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
+    responses = {
+        ROBOTS: RULES,
+        INDEX: _xml(FIRST, SECOND, index=True),
+        FIRST: _xml(THAI, BASE + "/lyrics/blocked/"),
+        SECOND: _xml(URL, OTHER),
+        URL: PAGE,
+        OTHER: PAGE.replace(THAI, OTHER),
+    }
+    asked = []
+    first = _collect(tmp_path, responses, asked, request_limit=5, day="20261201")
+    assert asked == [ROBOTS, INDEX, FIRST, SECOND, URL]
+    assert first["state"] == "partial"
+    assert first["songs_left_out"] == {"robots_disallowed": 1}
+    asked.clear()
+    second = _collect(tmp_path, responses, asked, request_limit=2, day="20261202")
+    assert asked == [ROBOTS, OTHER]
+    assert second["state"] == "complete"
+    data = tmp_path / "data"
+    parsed = site_pages.parse_folder(data, "oldsonghome", second["path"], day="20261203")
+    assert parsed["pages_in"] == 7
+    assert parsed["left_out_not_song_page"] == 5
+    assert parsed["left_out_duplicate_url"] == 1
+    assert parsed["songs_out"] == 1 and parsed["credits_out"] == 2
+    built = dumps.build_dump(
+        "oldsonghome", data / parsed["path"], parsed["path"], data, day="20261204"
+    )
+    assert built["rows_in"] == built["songs_out"] == 1
+    assert built["rows_out"] == 2 and built["dropped"] == {}
