@@ -136,6 +136,61 @@ def test_itunes_answers_are_kept_and_an_artist_is_asked_one_time(tmp_path):
         year_lookup.fetch_itunes(tmp_path, {"ISL": ["New Name"]}, "20260105", fetch=fetch)
 
 
+def test_itunes_takes_the_latin_artist_of_an_answer_for_a_name_in_arabic_script(tmp_path):
+    name = "نديم قمر"
+    known = [(name, f"Known {number}", 1980 + number) for number in range(5)]
+    songs = [("Nadim Qamar", title, f"{year}-01-01T12:00:00Z") for _, title, year in known]
+    songs += [("Nadim Qamar", "Nadim Qamar", "1999-01-01T12:00:00Z")]
+    songs += [("Other Singer", "Lantern Song", "2001-01-01T12:00:00Z")]
+    body = json.dumps(
+        {"results": [{"artistName": a, "trackName": t, "releaseDate": d} for a, t, d in songs]}
+    ).encode("utf-8")
+    year_lookup.fetch_itunes(
+        tmp_path, {"EGY": [name]}, "20260105", fetch=lambda url: (200, {}, body)
+    )
+    # The Arabic title has the skeleton of a Latin title of the artist. The song of the
+    # other artist of the answer does not count.
+    wanted = [("s1", name, "نديم قمر"), ("s2", name, "Lantern Song")]
+    assert year_lookup.itunes_years(tmp_path, wanted, known) == {"s1": 1999}
+    assert year_lookup.answer_artist("anna jons", [{"artistName": "Other"}]) == "anna jons"
+
+
+def test_itunes_reads_the_answers_of_every_day_folder(tmp_path):
+    def fetch(url: str) -> tuple[int, dict, bytes]:
+        artist = "Anna Jons" if "Anna" in url else "Bara Lind"
+        songs = [(artist, f"Known {n}", f"{1980 + n}-01-01T12:00:00Z") for n in range(5)]
+        songs.append((artist, "Night Train", "1990-01-01T12:00:00Z"))
+        results = [{"artistName": a, "trackName": t, "releaseDate": d} for a, t, d in songs]
+        return 200, {}, json.dumps({"results": results}).encode("utf-8")
+
+    year_lookup.fetch_itunes(tmp_path, {"ISL": ["Anna Jons"]}, "20260105", fetch=fetch)
+    year_lookup.fetch_itunes(tmp_path, {"ISL": ["Bara Lind"]}, "20260106", fetch=fetch)
+    known = KNOWN + [("Bara Lind", title, year) for _, title, year in KNOWN]
+    songs = [("s1", "Anna Jons", "Night Train"), ("s2", "Bara Lind", "Night Train")]
+    assert year_lookup.itunes_years(tmp_path, songs, known) == {"s1": 1990, "s2": 1990}
+
+
+def test_a_title_comes_from_the_page_address():
+    page = "https://lyricstranslate.com/en/{}"
+    rows = [
+        ("s1", "a1", "Anna Jons", page.format("anna-jons-night-train-lyrics.html")),
+        ("s2", "a1", "Anna Jons", page.format("anna-jons-you-lyrics.html")),
+        # The address does not start with the Latin name: the artist part is the start
+        # that the three addresses of the artist share.
+        ("s3", "a2", "نديم", page.format("nadim-q-ya-leil-lyrics")),
+        ("s4", "a2", "نديم", page.format("nadim-q-sahar-lyrics.html")),
+        ("s5", "a2", "نديم", page.format("Nadim-Q-bahri-lyrics-0")),
+        ("s6", "a3", "سامي", page.format("sami-nour-lantern-lyrics")),
+        ("s7", "a1", "Anna Jons", page.format("12345")),
+    ]
+    assert year_lookup.address_titles(rows) == {
+        "s1": "night train",
+        "s3": "ya leil",
+        "s4": "sahar",
+        "s5": "bahri",
+    }
+
+
 def test_itunes_stops_at_a_refusal_and_states_it(tmp_path):
     def fetch(url: str) -> tuple[int, dict, bytes]:
         return (403, {}, b"") if "Second" in url else (200, {}, answer())
@@ -317,6 +372,86 @@ def test_a_recheck_takes_back_the_year_of_a_song_of_another_artist(tmp_path):
     ]
     (record,) = run_records.read_run_records("ISL", countries)
     assert record.songs_accepted + sum(record.songs_rejected.values()) == record.songs_attempted
+
+
+def test_a_re_release_row_takes_an_independent_year_that_is_not_later(tmp_path):
+    data, countries = tmp_path / "data", tmp_path / "countries"
+    _, country = make_folders(data)
+    catalog = paths.clean_catalog_dir(data, "musicbrainz", "20260103")
+    write_musicbrainz(catalog)
+    manifests.write_manifest(
+        data, catalog, "clean_catalog", source="musicbrainz", inputs=["raw/musicbrainz/20260103/"]
+    )
+    genius = paths.clean_dump_dir(data, "genius", "20260103")
+    write(
+        schemas.DUMP_SONGS,
+        genius,
+        [
+            credit("g1", "Anna Jons", "Riverside", "k1") | {"source": "genius", "year": 2005},
+            credit("g2", "Anna Jons", "Morning Song", "k2") | {"source": "genius", "year": 1991},
+        ],
+    )
+    write(schemas.DUMP_ARTIST_NAMES, genius, [])
+    manifests.write_manifest(data, genius, "clean_dump", source="genius", inputs=["raw/g/1/"])
+    (country / schemas.COUNTRY_SONGS.file).unlink()
+    (country / schemas.COUNTRY_ARTISTS.file).unlink()
+    write(
+        schemas.COUNTRY_ARTISTS, country, [artist("a1", "Anna Jons") | {"discogs_artist_id": "11"}]
+    )
+
+    def flagged(song_id: str, title: str, year: int, canonical: str | None = None) -> dict:
+        row = held(song_id, "a1", "Anna Jons", title, f"h{song_id}")
+        return row | {"year": year, "re_release": True, "canonical_song_id": canonical or song_id}
+
+    write(
+        schemas.COUNTRY_SONGS,
+        country,
+        [
+            flagged("s1", "Morning Song", 1992),  # Genius 1991: confirmed
+            flagged("s2", "Lantern (Live)", 1995),  # 1988: earlier
+            flagged("s3", "Harbour Song", 1991),  # only another artist with the name
+            flagged("s4", "Riverside", 1995),  # Genius 2005: later, not written
+            flagged("s5", "Lantern", 1980),  # before 1990: does not wait
+            flagged("s6", "Lantern", 1995, canonical="s1"),  # a copy: does not wait
+            flagged("s7", "Unknown Tune", 1992),  # no independent year
+        ],
+    )
+    manifests.write_manifest(
+        data, country, "country_songs", country_iso3="ISL", run_id=RUN, inputs=["lyrics/isl/"]
+    )
+    write_discogs(tmp_path / "discogs")
+
+    result = dump_match.date_held_songs(
+        data, "ISL", tmp_path / "discogs", countries=countries, re_release=True
+    )
+
+    assert result["songs_attempted"] == 5
+    assert result["re_release"] == {"confirmed": 1, "earlier": 1, "later": 1}
+    assert result["rejected"] == {
+        "other_artist_of_name": 1,
+        "later_year": 1,
+        "no_independent_year": 1,
+    }
+    songs = (
+        schemas.read_table(schemas.COUNTRY_SONGS, result["path"])
+        .order("song_id")
+        .project("song_id, year, year_source, year_basis, re_release")
+        .fetchall()
+    )
+    basis = dump_match.RE_RELEASE_BASIS
+    assert songs == [
+        ("s1", 1991, "genius", basis, True),
+        ("s2", 1988, "musicbrainz", basis, True),
+        ("s3", 1991, None, None, True),
+        ("s4", 1995, None, None, True),
+        ("s5", 1980, None, None, True),
+        ("s6", 1995, None, None, True),
+        ("s7", 1992, None, None, True),
+    ]
+    (record,) = run_records.read_run_records("ISL", countries)
+    assert (record.songs_accepted, record.songs_rejected) == (2, result["rejected"])
+    with pytest.raises(ValueError, match="re-release"):
+        dump_match.date_held_songs(data, "ISL", tmp_path / "discogs", re_release=True, recheck=True)
 
 
 @pytest.mark.parametrize("discogs_only", [False, True])

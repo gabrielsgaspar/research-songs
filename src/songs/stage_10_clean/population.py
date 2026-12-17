@@ -45,6 +45,17 @@ def clean_population(frame: pd.DataFrame) -> pd.DataFrame:
     return population.sort_values(["country_iso3", "year"]).reset_index(drop=True)
 
 
+def load_m49_codes(path: Path) -> dict[int, str]:
+    """Return the UN M49 code (`LocID`) -> ISO3 code of every country or area in the raw file."""
+    frame = pd.read_csv(
+        path, usecols=["LocID", "ISO3_code", "LocTypeName"], encoding="utf-8", low_memory=False
+    )
+    codes = frame[frame["LocTypeName"].eq("Country/Area")].drop_duplicates(["LocID", "ISO3_code"])
+    if codes["LocID"].duplicated().any():
+        raise ValueError("the population source gives one M49 code two ISO3 codes")
+    return dict(zip(codes["LocID"].astype(int), codes["ISO3_code"].str.upper(), strict=True))
+
+
 def load_population(path: Path) -> pd.DataFrame:
     """Read the raw file, clean it, and refuse a file that is not the full 2024 edition."""
     population = clean_population(pd.read_csv(path, usecols=SOURCE_COLUMNS, low_memory=False))

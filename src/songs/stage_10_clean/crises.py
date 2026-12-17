@@ -16,9 +16,9 @@ from songs.common.paths import resolve_project_root
 KEYS = ["country_iso3", "year"]
 
 BANKING_CONCEPT = "Banking crises"
-BANKING_FILE_NAME = "SYSTEMIC_BANKING_CRISES_DATABASE_2026.xlsx"
+BANKING_FILE_NAME = "41308_2013_BFimfer201312_MOESM1_ESM.xlsx"
 BANKING_SHEET = "Crisis Resolution and Outcomes"
-BANKING_YEARS = range(1970, 2026)
+BANKING_YEARS = range(1970, 2012)  # the 2013 database covers 1970 to 2011
 
 DEFAULT_CONCEPT = "Sovereign defaults"
 DEFAULT_FILE_NAME = "BoC-BoE-Database-2024.xlsx"
@@ -34,8 +34,8 @@ CURRENCY_YEARS = range(1971, 2025)
 HYPERINFLATION_FILE = Path("resources") / "hyperinflation_episodes.csv"
 HYPERINFLATION_YEARS = range(1795, 2013)
 
-# Country names as the crisis sources spell them, where the registry spells them differently.
-NAMES_FILE = Path("resources") / "crisis_country_names.csv"
+# Country names as the sources spell them, where the registry spells them differently.
+NAMES_FILE = Path("resources") / "country_names.csv"
 
 
 def name_lookup(registry: pd.DataFrame) -> dict[str, str]:
@@ -56,8 +56,8 @@ def name_lookup(registry: pd.DataFrame) -> dict[str, str]:
 
 def to_iso3(names: pd.Series, lookup: dict[str, str]) -> pd.Series:
     """Turn source country names into ISO3 codes. Refuse a name that the lookup does not know."""
-    # The sources mark footnotes with a number and a slash, or with a dagger or section sign.
-    cleaned = names.astype(str).str.replace(r"\s*\d+/\s*$|[†§]", "", regex=True).str.strip()
+    # The sources mark footnotes with numbers and a slash ("12/ 13/"), or a dagger or section sign.
+    cleaned = names.astype(str).str.replace(r"(?:\s*\d+/)+\s*$|[†§]", "", regex=True).str.strip()
     unknown = sorted({name for name in cleaned if name.casefold() not in lookup})
     if unknown:
         raise ValueError(f"country names not in {NAMES_FILE.as_posix()}: {unknown}")

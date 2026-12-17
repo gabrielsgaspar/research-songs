@@ -1,13 +1,13 @@
 {
  "figure": "songs_and_gdp_per_capita",
- "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its GDP per capita in 2010 (2011 international dollars). Both axes have a log scale. The line is a least-squares fit of log songs on log GDP per capita. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261212; Maddison Project Database, through Our World in Data (2023). Sample: 163 countries, 1900 to 2026, 4,917,936 songs, of which 7,907 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. Left out, no GDP per capita in 2010 (44): ABW, AIA, AND, ATG, BHS, BLZ, BMU, BTN, CSK, CUW, CYM, DDR, ERI, ESH, FJI, FRO, GGY, GIB, GLP, GRD, GRL, GUY, JEY, KNA, LIE, MAC, MCO, MDV, MTQ, NCL, PNG, SDN, SMR, SOM, SSD, SUN, SUR, TLS, TON, VCT, VGB, VIR, XKX, YUG. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
- "source": "analysis release 20261212; Maddison Project Database, through Our World in Data (2023)",
+ "note": "Notes: Each point is one country: its eligible songs of all years, and songs with no year, against its GDP per capita in 2010 (2011 international dollars). Both axes have a log scale. The line is a least-squares fit of log songs on log GDP per capita. The plot gives the number of countries, the slope with its standard error in parentheses, and R squared. Source: analysis release 20261216; Maddison Project Database, through Our World in Data (2023). Sample: 163 countries, 1900 to 2026, 5,079,671 songs, of which 7,861 entered by exception. Left out, no region (5): GUF, MAF, MYT, PYF, REU. Left out, no GDP per capita in 2010 (44): ABW, AIA, AND, ATG, BHS, BLZ, BMU, BTN, CSK, CUW, CYM, DDR, ERI, ESH, FJI, FRO, GGY, GIB, GLP, GRD, GRL, GUY, JEY, KNA, LIE, MAC, MCO, MDV, MTQ, NCL, PNG, SDN, SMR, SOM, SSD, SUN, SUR, TLS, TON, VCT, VGB, VIR, XKX, YUG. The standard error is robust. With one row for each country, this is the same as a cluster for each country.",
+ "source": "analysis release 20261216; Maddison Project Database, through Our World in Data (2023)",
  "sample": {
   "countries": 163,
   "first_year": 1900,
   "last_year": 2026,
-  "songs": 4917936,
-  "by_exception": 7907,
+  "songs": 5079671,
+  "by_exception": 7861,
   "left_out": {
    "no region": [
     "GUF",
@@ -80,49 +80,49 @@
     "country_iso3": "AGO",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 7520.6655,
-    "songs": 1314
+    "songs": 1700
    },
    {
     "country_iso3": "ALB",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 9222.973,
-    "songs": 699
+    "songs": 862
    },
    {
     "country_iso3": "ARE",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 60112.402,
-    "songs": 2146
+    "songs": 2315
    },
    {
     "country_iso3": "ARG",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 18979.992,
-    "songs": 74931
+    "songs": 76413
    },
    {
     "country_iso3": "ARM",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 8330.812,
-    "songs": 406
+    "songs": 477
    },
    {
     "country_iso3": "AUS",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 45400.223,
-    "songs": 87062
+    "songs": 87868
    },
    {
     "country_iso3": "AUT",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 40288.348,
-    "songs": 22569
+    "songs": 23154
    },
    {
     "country_iso3": "AZE",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 16153.837,
-    "songs": 1223
+    "songs": 1568
    },
    {
     "country_iso3": "BDI",
@@ -134,7 +134,7 @@
     "country_iso3": "BEL",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 37739.33,
-    "songs": 37181
+    "songs": 37606
    },
    {
     "country_iso3": "BEN",
@@ -146,61 +146,61 @@
     "country_iso3": "BFA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1326.1975,
-    "songs": 79
+    "songs": 78
    },
    {
     "country_iso3": "BGD",
     "region_name": "South Asia",
     "gdp_per_capita": 2599.2083,
-    "songs": 566
+    "songs": 588
    },
    {
     "country_iso3": "BGR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 14686.461,
-    "songs": 18921
+    "songs": 19719
    },
    {
     "country_iso3": "BHR",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 34057.715,
-    "songs": 671
+    "songs": 684
    },
    {
     "country_iso3": "BIH",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 8982.458,
-    "songs": 11750
+    "songs": 12416
    },
    {
     "country_iso3": "BLR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 17172.46,
-    "songs": 2786
+    "songs": 3112
    },
    {
     "country_iso3": "BOL",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 5141.759,
-    "songs": 1877
+    "songs": 2021
    },
    {
     "country_iso3": "BRA",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 14215.612,
-    "songs": 232361
+    "songs": 238544
    },
    {
     "country_iso3": "BRB",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 11954.322,
-    "songs": 670
+    "songs": 777
    },
    {
     "country_iso3": "BWA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 12544.728,
-    "songs": 36
+    "songs": 95
    },
    {
     "country_iso3": "CAF",
@@ -212,55 +212,55 @@
     "country_iso3": "CAN",
     "region_name": "North America",
     "gdp_per_capita": 41209.426,
-    "songs": 149397
+    "songs": 150813
    },
    {
     "country_iso3": "CHE",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 57219.5,
-    "songs": 19492
+    "songs": 20285
    },
    {
     "country_iso3": "CHL",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 18909.848,
-    "songs": 21407
+    "songs": 21599
    },
    {
     "country_iso3": "CHN",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 9658.419,
-    "songs": 28128
+    "songs": 25618
    },
    {
     "country_iso3": "CIV",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2555.0164,
-    "songs": 2536
+    "songs": 2583
    },
    {
     "country_iso3": "CMR",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2420.1328,
-    "songs": 1623
+    "songs": 1784
    },
    {
     "country_iso3": "COD",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 637.1298,
-    "songs": 3581
+    "songs": 3717
    },
    {
     "country_iso3": "COG",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 5738.163,
-    "songs": 356
+    "songs": 392
    },
    {
     "country_iso3": "COL",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 11191.687,
-    "songs": 27748
+    "songs": 28772
    },
    {
     "country_iso3": "COM",
@@ -272,37 +272,37 @@
     "country_iso3": "CPV",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 6033.72,
-    "songs": 877
+    "songs": 1431
    },
    {
     "country_iso3": "CRI",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 12031.571,
-    "songs": 1184
+    "songs": 1807
    },
    {
     "country_iso3": "CUB",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 6578.1904,
-    "songs": 9685
+    "songs": 10796
    },
    {
     "country_iso3": "CYP",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 27630.104,
-    "songs": 612
+    "songs": 1284
    },
    {
     "country_iso3": "CZE",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 25922.395,
-    "songs": 45044
+    "songs": 45875
    },
    {
     "country_iso3": "DEU",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 41109.582,
-    "songs": 226125
+    "songs": 228669
    },
    {
     "country_iso3": "DMA",
@@ -314,85 +314,85 @@
     "country_iso3": "DNK",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 42932.4,
-    "songs": 30038
+    "songs": 30663
    },
    {
     "country_iso3": "DOM",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 11276.461,
-    "songs": 7036
+    "songs": 7613
    },
    {
     "country_iso3": "DZA",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 12587.744,
-    "songs": 2916
+    "songs": 3584
    },
    {
     "country_iso3": "ECU",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 9327.213,
-    "songs": 3765
+    "songs": 4100
    },
    {
     "country_iso3": "EGY",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 10719.291,
-    "songs": 13402
+    "songs": 14656
    },
    {
     "country_iso3": "ESP",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 31786.404,
-    "songs": 134824
+    "songs": 136779
    },
    {
     "country_iso3": "EST",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 20713.426,
-    "songs": 2510
+    "songs": 3184
    },
    {
     "country_iso3": "ETH",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1106.383,
-    "songs": 772
+    "songs": 910
    },
    {
     "country_iso3": "FIN",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 37615.113,
-    "songs": 52922
+    "songs": 53283
    },
    {
     "country_iso3": "FRA",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 36086.727,
-    "songs": 198421
+    "songs": 200302
    },
    {
     "country_iso3": "GAB",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 14926.699,
-    "songs": 269
+    "songs": 268
    },
    {
     "country_iso3": "GBR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 34754.473,
-    "songs": 386905
+    "songs": 391505
    },
    {
     "country_iso3": "GEO",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 8443.437,
-    "songs": 307
+    "songs": 477
    },
    {
     "country_iso3": "GHA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2946.0393,
-    "songs": 3972
+    "songs": 4243
    },
    {
     "country_iso3": "GIN",
@@ -404,7 +404,7 @@
     "country_iso3": "GMB",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1772.7268,
-    "songs": 18
+    "songs": 21
    },
    {
     "country_iso3": "GNB",
@@ -422,163 +422,163 @@
     "country_iso3": "GRC",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 26517.465,
-    "songs": 112903
+    "songs": 114285
    },
    {
     "country_iso3": "GTM",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 6526.4575,
-    "songs": 1303
+    "songs": 1583
    },
    {
     "country_iso3": "HKG",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 43170.55,
-    "songs": 31202
+    "songs": 39102
    },
    {
     "country_iso3": "HND",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 4305.892,
-    "songs": 263
+    "songs": 307
    },
    {
     "country_iso3": "HRV",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 19511.35,
-    "songs": 24133
+    "songs": 24547
    },
    {
     "country_iso3": "HTI",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 1556.5504,
-    "songs": 1677
+    "songs": 1779
    },
    {
     "country_iso3": "HUN",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 20036.334,
-    "songs": 15142
+    "songs": 20654
    },
    {
     "country_iso3": "IDN",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 8386.434,
-    "songs": 24294
+    "songs": 24498
    },
    {
     "country_iso3": "IND",
     "region_name": "South Asia",
     "gdp_per_capita": 4525.7456,
-    "songs": 58667
+    "songs": 59690
    },
    {
     "country_iso3": "IRL",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 48623.81,
-    "songs": 21081
+    "songs": 21566
    },
    {
     "country_iso3": "IRN",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 17751.33,
-    "songs": 11467
+    "songs": 12546
    },
    {
     "country_iso3": "IRQ",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 10274.33,
-    "songs": 3346
+    "songs": 3379
    },
    {
     "country_iso3": "ISL",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 36272.688,
-    "songs": 5192
+    "songs": 6774
    },
    {
     "country_iso3": "ISR",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 28575.531,
-    "songs": 20822
+    "songs": 30698
    },
    {
     "country_iso3": "ITA",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 34765.938,
-    "songs": 145948
+    "songs": 147136
    },
    {
     "country_iso3": "JAM",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 7025.93,
-    "songs": 30385
+    "songs": 31707
    },
    {
     "country_iso3": "JOR",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 11601.088,
-    "songs": 688
+    "songs": 802
    },
    {
     "country_iso3": "JPN",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 35011.402,
-    "songs": 177874
+    "songs": 189962
    },
    {
     "country_iso3": "KAZ",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 19964.53,
-    "songs": 1565
+    "songs": 1812
    },
    {
     "country_iso3": "KEN",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2579.531,
-    "songs": 5091
+    "songs": 5388
    },
    {
     "country_iso3": "KGZ",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 3977.649,
-    "songs": 191
+    "songs": 197
    },
    {
     "country_iso3": "KHM",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 2426.687,
-    "songs": 100
+    "songs": 138
    },
    {
     "country_iso3": "KOR",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 31537.773,
-    "songs": 56675
+    "songs": 58607
    },
    {
     "country_iso3": "KWT",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 68865.31,
-    "songs": 2004
+    "songs": 2046
    },
    {
     "country_iso3": "LBN",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 15622.367,
-    "songs": 9951
+    "songs": 10933
    },
    {
     "country_iso3": "LBR",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 854.235,
-    "songs": 65
+    "songs": 70
    },
    {
     "country_iso3": "LBY",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 29157.143,
-    "songs": 165
+    "songs": 177
    },
    {
     "country_iso3": "LCA",
@@ -590,61 +590,61 @@
     "country_iso3": "LKA",
     "region_name": "South Asia",
     "gdp_per_capita": 8319.703,
-    "songs": 328
+    "songs": 528
    },
    {
     "country_iso3": "LSO",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2313.882,
-    "songs": 24
+    "songs": 38
    },
    {
     "country_iso3": "LTU",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 18663.762,
-    "songs": 5785
+    "songs": 5902
    },
    {
     "country_iso3": "LUX",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 54086.336,
-    "songs": 635
+    "songs": 636
    },
    {
     "country_iso3": "LVA",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 17140.227,
-    "songs": 5358
+    "songs": 5646
    },
    {
     "country_iso3": "MAR",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 6931.558,
-    "songs": 4155
+    "songs": 4523
    },
    {
     "country_iso3": "MDA",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 4615.324,
-    "songs": 694
+    "songs": 853
    },
    {
     "country_iso3": "MDG",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1349.6199,
-    "songs": 1482
+    "songs": 1509
    },
    {
     "country_iso3": "MEX",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 14697.298,
-    "songs": 78542
+    "songs": 84081
    },
    {
     "country_iso3": "MKD",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 11038.29,
-    "songs": 1861
+    "songs": 2033
    },
    {
     "country_iso3": "MLI",
@@ -656,31 +656,31 @@
     "country_iso3": "MLT",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 23632.625,
-    "songs": 438
+    "songs": 451
    },
    {
     "country_iso3": "MMR",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 3772.9985,
-    "songs": 90
+    "songs": 121
    },
    {
     "country_iso3": "MNE",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 14509.766,
-    "songs": 1064
+    "songs": 1295
    },
    {
     "country_iso3": "MNG",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 7830.064,
-    "songs": 62
+    "songs": 126
    },
    {
     "country_iso3": "MOZ",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 956.53046,
-    "songs": 162
+    "songs": 213
    },
    {
     "country_iso3": "MRT",
@@ -692,7 +692,7 @@
     "country_iso3": "MUS",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 16269.32,
-    "songs": 99
+    "songs": 102
    },
    {
     "country_iso3": "MWI",
@@ -704,7 +704,7 @@
     "country_iso3": "MYS",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 18574.299,
-    "songs": 8624
+    "songs": 10116
    },
    {
     "country_iso3": "NAM",
@@ -716,43 +716,43 @@
     "country_iso3": "NER",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 810.1572,
-    "songs": 100
+    "songs": 101
    },
    {
     "country_iso3": "NGA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 4904.8657,
-    "songs": 14225
+    "songs": 15444
    },
    {
     "country_iso3": "NIC",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 3916.9658,
-    "songs": 523
+    "songs": 540
    },
    {
     "country_iso3": "NLD",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 43812.348,
-    "songs": 71870
+    "songs": 72835
    },
    {
     "country_iso3": "NOR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 78476.15,
-    "songs": 38225
+    "songs": 38835
    },
    {
     "country_iso3": "NPL",
     "region_name": "South Asia",
     "gdp_per_capita": 2152.2747,
-    "songs": 153
+    "songs": 210
    },
    {
     "country_iso3": "NZL",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 31586.09,
-    "songs": 11772
+    "songs": 12728
    },
    {
     "country_iso3": "OMN",
@@ -764,37 +764,37 @@
     "country_iso3": "PAK",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 4354.267,
-    "songs": 2571
+    "songs": 2868
    },
    {
     "country_iso3": "PAN",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 15169.125,
-    "songs": 2237
+    "songs": 2633
    },
    {
     "country_iso3": "PER",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 9507.78,
-    "songs": 11732
+    "songs": 12662
    },
    {
     "country_iso3": "PHL",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 5694.047,
-    "songs": 8895
+    "songs": 14056
    },
    {
     "country_iso3": "POL",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 20608.693,
-    "songs": 60118
+    "songs": 61541
    },
    {
     "country_iso3": "PRI",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 33195.44,
-    "songs": 16403
+    "songs": 23784
    },
    {
     "country_iso3": "PRK",
@@ -806,103 +806,103 @@
     "country_iso3": "PRT",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 25463.164,
-    "songs": 27836
+    "songs": 28297
    },
    {
     "country_iso3": "PRY",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 7139.027,
-    "songs": 611
+    "songs": 637
    },
    {
     "country_iso3": "PSE",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 4548.5312,
-    "songs": 1096
+    "songs": 1308
    },
    {
     "country_iso3": "QAT",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 134802.78,
-    "songs": 454
+    "songs": 456
    },
    {
     "country_iso3": "ROU",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 16377.328,
-    "songs": 17374
+    "songs": 18672
    },
    {
     "country_iso3": "RUS",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 21737.385,
-    "songs": 68870
+    "songs": 71521
    },
    {
     "country_iso3": "RWA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1416.3923,
-    "songs": 1998
+    "songs": 2018
    },
    {
     "country_iso3": "SAU",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 42737.656,
-    "songs": 4605
+    "songs": 4979
    },
    {
     "country_iso3": "SEN",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2151.3247,
-    "songs": 1210
+    "songs": 1248
    },
    {
     "country_iso3": "SGP",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 58612.73,
-    "songs": 2387
+    "songs": 3581
    },
    {
     "country_iso3": "SLE",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1421.1521,
-    "songs": 11
+    "songs": 36
    },
    {
     "country_iso3": "SLV",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 7351.1147,
-    "songs": 447
+    "songs": 469
    },
    {
     "country_iso3": "SRB",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 11963.555,
-    "songs": 39746
+    "songs": 40741
    },
    {
     "country_iso3": "STP",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 3093.3452,
-    "songs": 15
+    "songs": 60
    },
    {
     "country_iso3": "SVK",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 21941.213,
-    "songs": 11842
+    "songs": 13433
    },
    {
     "country_iso3": "SVN",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 26000.92,
-    "songs": 7150
+    "songs": 7970
    },
    {
     "country_iso3": "SWE",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 42634.754,
-    "songs": 97643
+    "songs": 98302
    },
    {
     "country_iso3": "SWZ",
@@ -920,7 +920,7 @@
     "country_iso3": "SYR",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 6520.6123,
-    "songs": 2941
+    "songs": 3354
    },
    {
     "country_iso3": "TCD",
@@ -938,7 +938,7 @@
     "country_iso3": "THA",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 13343.547,
-    "songs": 8361
+    "songs": 9141
    },
    {
     "country_iso3": "TJK",
@@ -956,104 +956,104 @@
     "country_iso3": "TTO",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 30235.994,
-    "songs": 1781
+    "songs": 2002
    },
    {
     "country_iso3": "TUN",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 10721.812,
-    "songs": 1237
+    "songs": 1281
    },
    {
     "country_iso3": "TUR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 16528.12,
-    "songs": 34361
+    "songs": 42451
    },
    {
     "country_iso3": "TWN",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 37385.49,
-    "songs": 58740
+    "songs": 59193
    },
    {
     "country_iso3": "TZA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 2068.8638,
-    "songs": 3497
+    "songs": 3539
    },
    {
     "country_iso3": "UGA",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1831.2906,
-    "songs": 950
+    "songs": 985
    },
    {
     "country_iso3": "UKR",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 9601.209,
-    "songs": 19264
+    "songs": 21484
    },
    {
     "country_iso3": "URY",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 16415.629,
-    "songs": 6814
+    "songs": 7403
    },
    {
     "country_iso3": "USA",
     "region_name": "North America",
     "gdp_per_capita": 49266.914,
-    "songs": 1471471
+    "songs": 1496588
    },
    {
     "country_iso3": "UZB",
     "region_name": "Europe & Central Asia",
     "gdp_per_capita": 7002.8594,
-    "songs": 177
+    "songs": 232
    },
    {
     "country_iso3": "VEN",
     "region_name": "Latin America & Caribbean",
     "gdp_per_capita": 17105.58,
-    "songs": 10722
+    "songs": 11712
    },
    {
     "country_iso3": "VNM",
     "region_name": "East Asia & Pacific",
     "gdp_per_capita": 4571.8486,
-    "songs": 8898
+    "songs": 9190
    },
    {
     "country_iso3": "YEM",
     "region_name": "Middle East & North Africa",
     "gdp_per_capita": 4812.345,
-    "songs": 681
+    "songs": 690
    },
    {
     "country_iso3": "ZAF",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 11318.6045,
-    "songs": 15976
+    "songs": 17638
    },
    {
     "country_iso3": "ZMB",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 3032.0679,
-    "songs": 340
+    "songs": 344
    },
    {
     "country_iso3": "ZWE",
     "region_name": "Sub-Saharan Africa",
     "gdp_per_capita": 1401.8566,
-    "songs": 1564
+    "songs": 1588
    }
   ],
   "fit": {
-   "intercept": -2.917472618749593,
-   "slope": 1.1550559003701886,
-   "standard_error": 0.15064990132942044,
-   "r_squared": 0.26384882297982415
+   "intercept": -2.7011478744267867,
+   "slope": 1.1441826252455227,
+   "standard_error": 0.14817311819051912,
+   "r_squared": 0.2675512483706378
   }
  }
 }

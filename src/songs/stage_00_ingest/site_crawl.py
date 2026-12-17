@@ -44,6 +44,7 @@ STOP_FILE = "STOP"
 ROUTE = "live"
 SOURCES = (
     "aama",
+    "akordite",
     "afghansonglyrics",
     "akkordlar",
     "besedilo",
@@ -58,9 +59,12 @@ SOURCES = (
     "paroles2chansons",
     "parolesnet",
     "pesninet",
+    "pisniua",
+    "slolyrics",
     "solfegebohio",
     "songteksten",
     "tekstpesnionline",
+    "versurius",
 )
 PAGE_CAP = 5_000
 OFFSET_CAP = 20_000

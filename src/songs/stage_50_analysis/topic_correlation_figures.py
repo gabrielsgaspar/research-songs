@@ -1,7 +1,7 @@
 """Figures of the correlations between topic scores across songs.
 
 `build` reads the newest analysis release and writes four kinds of figure: the
-correlation matrix of the 38 topics in a clustered order, the matrices of two periods
+correlation matrix of the 38 topics over all years, the matrices of two periods
 side by side, the percent change of each correlation between the periods, and bars
 of the change of the correlation of one group of topics with each other topic.
 
@@ -69,7 +69,7 @@ SAMPLES = {
     "core_without_usa": (CORE, False, True),
     "core_high_income_without_usa": (CORE, True, True),
 }
-CLUSTERED = (
+ALL_YEARS = (
     ("extended", SONGS),
     ("extended", EQUAL),
     ("extended_without_usa", SONGS),
@@ -183,24 +183,6 @@ def correlation(matrix: np.ndarray) -> np.ndarray:
     return matrix / np.outer(scale, scale)
 
 
-def cluster_order(distance: np.ndarray) -> list[int]:
-    """Return the leaf order of an average-linkage clustering of a distance matrix.
-
-    Each step joins the two clusters with the smallest mean distance between their
-    members. The joined cluster holds the leaves of the older cluster first.
-    """
-    clusters = {leaf: [leaf] for leaf in range(len(distance))}
-    for joined in range(len(distance), 2 * len(distance) - 1):
-        _, first, second = min(
-            (distance[np.ix_(clusters[a], clusters[b])].mean(), a, b)
-            for a in clusters
-            for b in clusters
-            if a < b
-        )
-        clusters[joined] = clusters.pop(first) + clusters.pop(second)
-    return next(iter(clusters.values()))
-
-
 def percent_change(early: np.ndarray, late: np.ndarray) -> np.ndarray:
     """Return the percent change from `early` to `late`, relative to the size of `early`."""
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -293,28 +275,27 @@ def _period_covariances(table: Moments, kept: pd.DataFrame) -> tuple[np.ndarray,
     return early, late
 
 
-def clustered(
-    table: Moments, sample_name: str, weight: str, order: list[int], folder: Path, release: str
-) -> dict:
-    """Draw the correlation matrix of the topics over the songs of all years, in `order`."""
+def all_years(table: Moments, sample_name: str, weight: str, folder: Path, release: str) -> dict:
+    """Draw the correlation matrix of the topics over the songs of all years, in display order."""
     name = f"topic_correlation_{sample_name}{WEIGHTS[weight][0]}"
     kept, sample = select(table.rows, sample_name)
     matrix = correlation(covariance(table, kept, weight))
     fig = Figure(figsize=ps.SIZE_TALL, layout="constrained")
     ax = fig.subplots()
-    fig.colorbar(_draw_matrix(ax, matrix, order, 1), ax=ax, label="Correlation", shrink=0.5)
+    fig.colorbar(_draw_matrix(ax, matrix, DISPLAY_ORDER, 1), ax=ax, label="Correlation", shrink=0.5)
     ps.save_figure(
         fig,
         folder,
         name,
         data="Each cell is the Pearson correlation of two topic scores (0 to 100) across the "
-        f"scored songs of all years and the scored songs with no year. {WEIGHTS[weight][1]} "
-        "The topics are in the order of an average-linkage clustering of the correlations of "
-        "the Extended sample with the same weight for each song. Every figure of this kind "
-        "uses this order.",
+        f"scored songs of all years and the scored songs with no year. {WEIGHTS[weight][1]}",
         source=_source(release, sample_name),
         sample=sample,
-        values={"color": "Correlation", "weight": weight, **_matrix_values(matrix, order, 4)},
+        values={
+            "color": "Correlation",
+            "weight": weight,
+            **_matrix_values(matrix, DISPLAY_ORDER, 4),
+        },
     )
     return report(name, table.rows, sample)
 
@@ -448,18 +429,13 @@ def build(data: Path, folder: Path) -> list[dict]:
     connection.execute("SET memory_limit='6GB'")
     table = moments(connection, release)
     ps.apply_paper_matplotlib(matplotlib)
-    extended, _ = select(table.rows, "extended")
-    order = cluster_order(1 - correlation(covariance(table, extended)))
     core, core_sample = select(table.rows, "core", (EARLY, LATE))
     early, late = _period_covariances(table, core)
     changes = {bundle: bundle_changes(early, late, topics) for bundle, topics in BUNDLES.items()}
     largest = max(part.loc[part["shown"], "change"].abs().max() for part in changes.values())
     bound = float(np.ceil(largest * 20) / 20)
     return [
-        *(
-            clustered(table, sample, weight, order, folder, release.name)
-            for sample, weight in CLUSTERED
-        ),
+        *(all_years(table, sample, weight, folder, release.name) for sample, weight in ALL_YEARS),
         *(two_periods(table, sample, folder, release.name) for sample in TWO_PERIODS),
         *(change(table, sample, folder, release.name) for sample in TWO_PERIODS),
         *(

@@ -3,10 +3,12 @@
 import json
 
 import duckdb
+import numpy as np
 import pandas as pd
 import pytest
 
 from songs.common import paths
+from songs.common import plot_style as ps
 from songs.stage_50_analysis import count_figures
 
 
@@ -48,7 +50,40 @@ def release(tmp_path):
         connection.register("frame", frame)
         connection.execute(f"COPY frame TO '{(folder / name).as_posix()}.parquet' (FORMAT parquet)")
     (folder / paths.MANIFEST_NAME).write_text("{}", encoding="utf-8")
+    shapes(tmp_path)
     return tmp_path
+
+
+def square(x, y, size=10):
+    return [[x, y], [x + size, y], [x + size, y + size], [x, y + size], [x, y]]
+
+
+def shapes(data):
+    """Write invented country shapes: AAA with a hole, BBB in two parts, Kosovo, and QQQ.
+
+    A hole runs in the other direction than the outer ring, as in the real file.
+    """
+    features = [
+        ("AAA", "AAA", "Polygon", [square(0, 0), square(2, 2, 2)[::-1]]),
+        ("BBB", "BBB", "MultiPolygon", [[square(20, 0)], [square(40, 0)]]),
+        ("-99", "KOS", "Polygon", [square(60, 0)]),
+        ("QQQ", "QQQ", "Polygon", [square(80, 0)]),
+    ]
+    record = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"ISO_A3_EH": code, "ADM0_A3": other},
+                "geometry": {"type": kind, "coordinates": coordinates},
+            }
+            for code, other, kind, coordinates in features
+        ],
+    }
+    folder = paths.raw_dir(data, "country_shapes_natural_earth", "20260101")
+    folder.mkdir(parents=True)
+    (folder / "invented.geojson").write_text(json.dumps(record), encoding="utf-8")
+    (folder / paths.MANIFEST_NAME).write_text("{}", encoding="utf-8")
 
 
 def test_log_fit_finds_the_slope_and_a_robust_error():
@@ -60,9 +95,19 @@ def test_log_fit_finds_the_slope_and_a_robust_error():
     assert count_figures.log_fit(x, pd.Series([1.0, 30.0, 80.0, 1200.0]))["standard_error"] > 0
 
 
-def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
-    population, gdp, songs, artists = count_figures.build(release(tmp_path), tmp_path / "out")
-    for report in (population, gdp, songs, artists):
+def test_build_writes_eight_figures_and_reports_the_rows(tmp_path):
+    reports = count_figures.build(release(tmp_path), tmp_path / "out")[:7]
+    population, gdp, by_artists, songs, _, shares, largest = reports
+    assert [report["figure"] for report in reports] == [
+        "songs_and_population",
+        "songs_and_gdp_per_capita",
+        "songs_and_artists",
+        "songs_by_decade_and_region",
+        "artists_by_decade_and_region",
+        "songs_by_region_shares_and_totals",
+        "songs_of_largest_countries",
+    ]
+    for report in reports:
         folder = tmp_path / "out" / report["figure"]
         assert (folder / f"{report['figure']}.png").read_bytes()[:4] == b"\x89PNG"
         note = (folder / f"{report['figure']}.tex").read_text(encoding="utf-8")
@@ -91,6 +136,69 @@ def test_build_writes_four_figures_and_reports_the_rows(tmp_path):
     assert songs["songs_with_no_year"] == 2
     assert songs["left_out"]["no song with a year"] == ["EEE"]
     assert population["left_out"]["no population in 2010"] == ["EEE"]
+
+
+def test_the_figures_of_the_paper_hold_artists_shares_and_the_largest_countries(tmp_path):
+    reports = count_figures.build(release(tmp_path), tmp_path / "out")
+    by_artists, shares, largest = reports[2], reports[5], reports[6]
+
+    def values(name):
+        path = tmp_path / "out" / name / f"{name}.json"
+        return json.loads(path.read_text(encoding="utf-8"))["values"]
+
+    assert by_artists["left_out"] == {"no region": ["ZZZ"]}
+    points = {point["country_iso3"]: point for point in values("songs_and_artists")["points"]}
+    assert {code: point["artists"] for code, point in points.items()} == {
+        "AAA": 2,
+        "BBB": 2,
+        "CCC": 2,
+        "DDD": 2,
+        "EEE": 1,
+    }
+    assert points["AAA"]["songs"] == 11
+    assert "x_year" not in values("songs_and_artists")
+
+    assert shares["songs"] == 1160 and shares["songs_with_no_year"] == 2
+    share = {row["decade"]: row for row in values("songs_by_region_shares_and_totals")["shares"]}
+    totals = {row["decade"]: row for row in values("songs_by_region_shares_and_totals")["bars"]}
+    assert totals["1980s"]["North America"] == 100
+    assert share["1980s"]["North America"] == 1
+    assert share["2010s"]["Sub-Saharan Africa"] == 1
+    assert all(sum(row[region] for region in ps.REGION_COLORS) == 1 for row in share.values())
+
+    bars = values("songs_of_largest_countries")["bars"]
+    assert [bar["country_iso3"] for bar in bars] == ["CCC", "BBB", "DDD", "AAA", "EEE"]
+    assert bars[0]["share"] == pytest.approx(1000 / 1162)
+    assert largest["songs"] == 1162
+    note = tmp_path / "out" / "songs_of_largest_countries" / "songs_of_largest_countries.tex"
+    assert "The 5 countries have 100\\% of the songs." in note.read_text(encoding="utf-8")
+
+
+def test_the_map_reads_the_shapes_and_names_the_countries_with_no_shape(tmp_path):
+    data = release(tmp_path)
+    outlines = count_figures.world_shapes(data)
+    assert [code for code, _ in outlines] == ["AAA", "BBB", "BBB", "XKX", "QQQ"]
+    with_hole, part = outlines[0][1], outlines[1][1]
+    codes, vertices = np.asarray(with_hole.codes), np.asarray(with_hole.vertices)
+    assert np.count_nonzero(codes == with_hole.MOVETO) == 2
+    assert vertices[5:].tolist() == square(2, 2, 2)[::-1]
+    assert part.contains_point((25, 5)) and not part.contains_point((45, 5))
+
+    report = count_figures.build(data, tmp_path / "out")[7]
+    assert report["figure"] == "songs_map"
+    assert report["left_out"] == {"no shape on the map": ["CCC", "DDD", "EEE", "ZZZ"]}
+    assert report["countries_out"] == 2 and report["songs"] == 111
+    folder = tmp_path / "out" / "songs_map"
+    assert (folder / "songs_map.png").read_bytes()[:4] == b"\x89PNG"
+    record = json.loads((folder / "songs_map.json").read_text(encoding="utf-8"))
+    assert record["values"]["countries"] == [
+        {"country_iso3": "AAA", "songs": 11},
+        {"country_iso3": "BBB", "songs": 100},
+    ]
+    assert "Natural Earth" in record["source"]
+
+    with pytest.raises(FileNotFoundError, match="country_shapes_natural_earth"):
+        count_figures.world_shapes(tmp_path / "empty")
 
 
 def test_years_before_the_first_decade_form_one_group(tmp_path):

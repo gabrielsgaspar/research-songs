@@ -75,11 +75,34 @@ def load_names(path: Path) -> pd.DataFrame:
     return names
 
 
+def _country_records(path: Path) -> list[dict]:
+    """Return the records of a stored World Bank country list.
+
+    The file is the API answer, `[page information, records]`, with all records on one
+    page, or the paged form `{"pages": [{"records": [...]}, ...]}`.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        information, records = data
+        if int(information["pages"]) != 1 or len(records) != int(information["total"]):
+            raise ValueError(f"{path.name} does not hold the whole country list on one page")
+        return records
+    return [record for page in data["pages"] for record in page["records"]]
+
+
+def load_alpha2_codes(path: Path) -> dict[str, str]:
+    """Return ISO alpha-2 code -> ISO3 code for each country of the stored World Bank list."""
+    return {
+        record["iso2Code"].upper(): record["id"].upper()
+        for record in _country_records(path)
+        if record["region"]["id"] != "NA"  # an aggregate, not a country
+    }
+
+
 def load_regions(path: Path) -> pd.DataFrame:
     """Return `country_iso3`, `region_name` from the stored World Bank country list."""
-    pages = json.loads(path.read_text(encoding="utf-8"))["pages"]
     regions = {}
-    for record in (record for page in pages for record in page["records"]):
+    for record in _country_records(path):
         if record["region"]["id"] == "NA":  # an aggregate, not a country
             continue
         name = record["region"]["value"].strip()

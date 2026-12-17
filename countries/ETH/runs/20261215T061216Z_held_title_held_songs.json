@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 19,
+  "backfilled": false,
+  "bulk_file": "clean/catalog/discogs/20260601/",
+  "campaign_id": "20261215T061003Z",
+  "code_commit": "b181d41adaba6966b9070a3d6ba269234dc3b100",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T06:12:18Z",
+  "iso3": "ETH",
+  "known_gaps": [],
+  "limits_hit": {},
+  "notes": "27 songs that the country held got a year: 0 from a Discogs track, {'musicbrainz': 26, 'genius': 1} from a song of the same artist and title (year_basis artist_title_match) and 0 from the year that their source prints (year_basis source_printed_unverified). 0 songs lost a MusicBrainz year: the lookup gives them none now. No song was added. Re-release rows checked against an independent year: {'earlier': 4, 'confirmed': 23, 'later': 2}; a later year was not written (year_basis independent_first_release).",
+  "request_delay_seconds": null,
+  "requests_sent": 0,
+  "route": "held_title",
+  "rows_added": 0,
+  "run_id": "20261215T061216Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 27,
+  "songs_attempted": 67,
+  "songs_rejected": {
+    "later_year": 2,
+    "no_independent_year": 28,
+    "other_artist_of_name": 10
+  },
+  "source": "held_songs",
+  "started_utc": "2026-12-15T06:12:16Z",
+  "state": "complete"
+}

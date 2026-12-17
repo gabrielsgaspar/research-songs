@@ -357,6 +357,13 @@ def lyrics_date_held(
             help="Use only linked Discogs master dates in these years. Repeat for each year.",
         ),
     ] = None,
+    re_release: Annotated[
+        bool,
+        typer.Option(
+            "--re-release",
+            help="Give an independent year to re_release rows with a year of 1990 or later.",
+        ),
+    ] = False,
 ) -> None:
     """Give a year to the songs of a country that have no year.
 
@@ -383,6 +390,7 @@ def lyrics_date_held(
             recheck=recheck,
             catalog_only=catalog_only,
             linked_master_years=set(linked_master_year or ()),
+            re_release=re_release,
         )
     except (FileNotFoundError, ValueError) as error:
         typer.echo(f"error: {error}", err=True)
@@ -400,6 +408,8 @@ def lyrics_date_held(
         typer.echo(f"lost a MusicBrainz year: {result['songs_undated']}")
     for name, value in result["rejected"].items():
         typer.echo(f"no year, {name}: {value}")
+    for name, value in result["re_release"].items():
+        typer.echo(f"re-release rows, {name}: {value}")
 
 
 @lyrics_app.command("itunes-years")
@@ -411,22 +421,35 @@ def lyrics_itunes_years(
             "--day", help="Date of the new folder, YYYYMMDD. The default is today in UTC."
         ),
     ] = None,
+    confirmed_artists: Annotated[
+        int | None,
+        typer.Option(
+            "--confirmed-artists",
+            help="Ask instead for this many artists that can have a confirmed dump credit.",
+        ),
+    ] = None,
 ) -> None:
     """Ask iTunes for the songs of each artist that has a song with a title and no year.
 
     The command sends one request for each artist name, 3.1 seconds apart, and keeps each
     answer in a new raw/itunes/<YYYYMMDD>/. It asks no name twice. It gives no year:
-    date-held reads the answers.
+    date-held reads the answers. With --confirmed-artists, it asks for the roster artists
+    with the most songs with a catalog link (dump_match.confirmed_artists).
     """
     from datetime import UTC, datetime
 
     from songs.common.paths import data_root
-    from songs.stage_00_ingest import year_lookup
+    from songs.stage_00_ingest import dump_match, year_lookup
 
     data = data_root()
     codes = [_country(code) for code in iso3]
     try:
-        artists = {code: year_lookup.artists_without_year(data, code) for code in codes}
+        artists = {
+            code: dump_match.confirmed_artists(data, code, confirmed_artists)
+            if confirmed_artists
+            else year_lookup.artists_without_year(data, code)
+            for code in codes
+        }
         result = year_lookup.fetch_itunes(
             data, artists, day or datetime.now(UTC).strftime("%Y%m%d")
         )
@@ -661,9 +684,44 @@ def figures_draw(
                 typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
 
 
+@figures_app.command("validation")
+def figures_validation() -> None:
+    """Write the exhibits of the validation presentation to exhibits/ and list them.
+
+    The command reads the newest analysis release. It skips a figure whose measure the
+    release does not have, and it adds a row to exhibits/exhibits.csv for each new exhibit.
+    """
+    from songs.common import exhibits
+    from songs.common.paths import data_root
+    from songs.stage_50_analysis import validation_figures
+
+    root = resolve_project_root()
+    reports = validation_figures.build(data_root(), root / "exhibits")
+    for report in reports:
+        if "skipped" in report:
+            typer.echo(f"skipped {report['figure']}: {report['skipped']}")
+            continue
+        typer.echo(
+            f"wrote {report['file']}: {report['countries_out']} countries, {report['songs']} "
+            f"songs ({report['songs_by_exception']} by exception)"
+        )
+        for reason, codes in report["left_out"].items():
+            typer.echo(f"  left out, {reason}: {len(codes)} {' '.join(codes)}")
+    rows = [
+        {
+            "file": report["file"],
+            "command": validation_figures.COMMAND,
+            "document": validation_figures.DOCUMENT,
+        }
+        for report in reports
+        if "file" in report
+    ]
+    typer.echo(f"added {exhibits.add_exhibits(rows, root)} rows to {exhibits.EXHIBITS_FILE}")
+
+
 @figures_app.command("to-presentation")
 def figures_to_presentation() -> None:
-    """Copy the folder of each presentation figure to overleaf/00_resources/figures/."""
+    """Copy the figures and tables of the presentations to overleaf/00_resources/."""
     from songs.common import exhibits
 
     resources = resolve_project_root() / "overleaf" / "00_resources"
@@ -811,11 +869,14 @@ def dumps_parse(
     `songs dumps build` reads the new folder. The command only reads the pages folder.
     """
     from songs.common.paths import data_root
-    from songs.stage_00_ingest import site_pages
+    from songs.stage_00_ingest import open_datasets, site_pages
 
     data = data_root()
     try:
-        result = site_pages.parse_folder(data, source, raw_input, day=day, also=also or ())
+        if source in open_datasets.SOURCES:
+            result = open_datasets.parse_dataset(data, source, raw_input, day=day)
+        else:
+            result = site_pages.parse_folder(data, source, raw_input, day=day, also=also or ())
     except (FileExistsError, ValueError) as error:
         typer.echo(f"error: {error}", err=True)
         raise typer.Exit(1) from error
@@ -1065,6 +1126,11 @@ def lyrics_survey(countries: CountriesArgument, years: YearsOption = None) -> No
                 f"{row['seconds']} s; {_decades(dump_match.by_decade(row['by_year']))}; "
                 f"no year: {row['no_year']}"
             )
+            if row.get("would_add_by_confirmed_credit") is not None:
+                line += (
+                    f"; confirmed credit: {row['would_add_by_confirmed_credit']}, with no year "
+                    f"{row['rejected'][dump_match.CONFIRMED_NO_YEAR]}"
+                )
             if span:
                 inside += _in_years(row["by_year"], span)
                 line += f"; {span[0]}-{span[1]}: {_in_years(row['by_year'], span)}"
@@ -1246,6 +1312,35 @@ def lyrics_drop_copies(
         typer.echo("dry run: nothing written")
 
 
+@lyrics_app.command("drop-confirmed")
+def lyrics_drop_confirmed(
+    countries: Annotated[list[str], typer.Argument(help="Country codes, three capital letters.")],
+    day: Annotated[str, typer.Option(help="Day of the import runs, YYYYMMDD.")],
+    write: Annotated[
+        bool,
+        typer.Option("--write", help="Write the folders. Without it, the command only prints."),
+    ] = False,
+) -> None:
+    """Write a songs folder of each country without the confirmed-credit songs of the runs
+    of one day that are a version or an unreleased take (dump_match.drop_confirmed).
+    """
+    from songs.common.paths import data_root
+    from songs.stage_00_ingest import dump_match
+
+    typer.echo("country	songs	confirmed	dropped")
+    for code in map(_country, countries):
+        try:
+            found = dump_match.drop_confirmed(data_root(), code, day, write=write)
+        except (FileNotFoundError, ValueError) as error:
+            typer.echo(f"error: {error}", err=True)
+            raise typer.Exit(1) from error
+        typer.echo(f"{code}	{found['songs']}	{found['confirmed']}	{found['dropped']}")
+        if found["path"] is not None:
+            typer.echo(f"wrote {found['path']}")
+    if not write:
+        typer.echo("dry run: nothing written")
+
+
 @lyrics_app.command("credit-check")
 def lyrics_credit_check(
     write: Annotated[
@@ -1269,6 +1364,7 @@ def lyrics_credit_check(
     typer.echo(f"countries: {counts['countries']}, campaign songs: {counts['campaign_songs']}")
     typer.echo(f"left out, not in the newest dump: {counts['not_in_dump']}")
     typer.echo(f"credited: {counts['credited']}, by a split name: {counts['credited_by_split']}")
+    typer.echo(f"credited by another name of the artist: {counts['credited_by_variant']}")
     typer.echo(f"uncredited (rows out): {counts['uncredited']}")
     for reason in uncredited_songs.REASONS:
         typer.echo(f"  {reason}: {counts[reason]}")

@@ -1,5 +1,6 @@
 """The clean builders and the country-year panel, on small invented inputs."""
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -130,8 +131,24 @@ def test_income_groups_and_regions(tmp_path):
     assert "WLD" not in regions
 
 
+def test_the_country_list_reads_the_api_answer_and_refuses_a_partial_one(tmp_path):
+    paged = FIXTURES / "world_bank_countries.json"
+    records = json.loads(paged.read_text(encoding="utf-8"))["pages"][0]["records"]
+    answer = tmp_path / "countries.json"
+    information = {"page": 1, "pages": 1, "per_page": "400", "total": len(records)}
+    answer.write_text(json.dumps([information, records]), encoding="utf-8")
+    assert world_bank_countries.load_regions(answer).equals(
+        world_bank_countries.load_regions(paged)
+    )
+    assert world_bank_countries.load_alpha2_codes(answer)["BR"] == "BRA"
+
+    answer.write_text(json.dumps([information | {"pages": 2}, records]), encoding="utf-8")
+    with pytest.raises(ValueError, match="whole country list"):
+        world_bank_countries.load_regions(answer)
+
+
 def test_country_names_become_codes_and_an_unknown_name_stops_the_build():
-    names = pd.Series(["Brazil 2/", "Portugal†", "Old Empire"])
+    names = pd.Series(["Brazil 12/ 13/", "Portugal†", "Old Empire"])
     codes = crises.to_iso3(names, LOOKUP)
     assert codes[:2].tolist() == ["BRA", "PRT"] and pd.isna(codes[2])  # a known entity, no code
     with pytest.raises(ValueError, match="Atlantis"):
@@ -188,6 +205,26 @@ def test_banking_reads_start_and_end_years(tmp_path):
         1994,
     ]
     assert in_crisis[in_crisis["country_iso3"] == "PRT"]["year"].tolist() == [2008]  # no end year
+
+
+def test_populism_marks_the_first_year_of_each_spell(tmp_path):
+    workbook = tmp_path / democracy.POPULISM_FILE_NAME
+    sheet = pd.DataFrame(
+        {
+            "country": ["Brazil"] * 5 + ["Portugal"] * 2,
+            "iso": ["BRA"] * 5 + ["PRT"] * 2,
+            "year": [1990, 1991, 1992, 1993, 1994, 1990, 1991],
+            "ind": [1] * 7,
+            "pop": [0, 1, 1, 0, 1, 1, 0],
+        }
+    )
+    sheet.to_excel(workbook, sheet_name=democracy.POPULISM_SHEET, index=False)
+    table = democracy.load_populism(workbook)
+    assert list(table.columns) == panel._columns("populism")
+    assert table["populism_start"].tolist() == [0, 1, 0, 0, 1, 1, 0]
+    sheet.assign(pop=2).to_excel(workbook, sheet_name=democracy.POPULISM_SHEET, index=False)
+    with pytest.raises(ValueError, match="not 0 or 1"):
+        democracy.load_populism(workbook)
 
 
 def test_sovereign_default_reads_debt_in_default(tmp_path):

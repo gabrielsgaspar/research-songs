@@ -1,18 +1,20 @@
 {
  "figure": "spirituality_by_region",
- "note": "Notes: Left: the mean score (0 to 100) of the topic T13 Religious faith & spirituality by year, for all countries and for each World Bank region. Each line is the mean of the country means of the year. Right: the linear trend of the country-year mean score, in score points per decade, for each region, with its 95% interval. Source: analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records)). Sample: 127 countries, 1950 to 2019, 3,638,835 songs, of which 3,625 entered by exception. Left out, no region (1): REU. Left out, no country-year with 25 or more scored songs in 1950 to 2019: 78 countries; the data file of the figure names them. A country-year has 25 or more scored songs. Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The trend has one intercept for each country. Its standard error has one cluster for each country, and its interval uses Student's t with the number of countries less 1 as degrees of freedom.",
- "source": "analysis release 20261212; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records))",
+ "note": "Notes: Left: the mean score (0 to 100) of the topic T13 Religious faith & spirituality by year, for all countries and for each World Bank region. Each line is the mean of the country means of the year. Right: the linear trend of the country-year mean score, in score points per decade, for each region, with its 95% interval. Source: analysis release 20261216; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records)). Sample: 132 countries, 1950 to 2019, 3,743,384 songs, of which 3,636 entered by exception. Left out, no region (2): PYF, REU. Left out, no country-year with 25 or more scored songs in 1950 to 2019: 74 countries; the data file of the figure names them. A country-year has 25 or more scored songs. Each line is a centered 5-year moving average of the yearly values, with 3 or more years. The trend has one intercept for each country. Its standard error has one cluster for each country, and its interval uses Student's t with the number of countries less 1 as degrees of freedom.",
+ "source": "analysis release 20261216; World Bank regions from the World Development Indicators country list (api.worldbank.org/v2/country), with a short list of project overrides (country list retrieved 2026-06-27 (296 records))",
  "sample": {
-  "countries": 127,
+  "countries": 132,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 3638835,
-  "by_exception": 3625,
+  "songs": 3743384,
+  "by_exception": 3636,
   "left_out": {
    "no region": [
+    "PYF",
     "REU"
    ],
    "no country-year with 25 or more scored songs in 1950 to 2019": [
+    "ABW",
     "AFG",
     "AIA",
     "AND",
@@ -41,11 +43,9 @@
     "GNB",
     "GNQ",
     "GRD",
-    "GRL",
     "GUY",
     "HND",
     "JEY",
-    "JOR",
     "KGZ",
     "KHM",
     "KNA",
@@ -53,13 +53,11 @@
     "LBY",
     "LCA",
     "LIE",
-    "LKA",
     "LSO",
     "MCO",
     "MDV",
     "MMR",
     "MNG",
-    "MOZ",
     "MRT",
     "MTQ",
     "MUS",
@@ -85,7 +83,6 @@
     "TKM",
     "TLS",
     "TON",
-    "UZB",
     "VCT",
     "VGB",
     "VIR",
@@ -101,352 +98,352 @@
   "lines": [
    {
     "year": 1950,
-    "value": 11.0036737056,
+    "value": 10.7293464902,
     "line": "All countries"
    },
    {
     "year": 1951,
-    "value": 10.6424088678,
+    "value": 10.3822673417,
     "line": "All countries"
    },
    {
     "year": 1952,
-    "value": 10.7164477959,
+    "value": 10.4392385871,
     "line": "All countries"
    },
    {
     "year": 1953,
-    "value": 10.5738402489,
+    "value": 10.3674939549,
     "line": "All countries"
    },
    {
     "year": 1954,
-    "value": 10.1162869729,
+    "value": 9.9388076068,
     "line": "All countries"
    },
    {
     "year": 1955,
-    "value": 9.0899030089,
+    "value": 8.9088272587,
     "line": "All countries"
    },
    {
     "year": 1956,
-    "value": 8.4898211003,
+    "value": 8.4053721494,
     "line": "All countries"
    },
    {
     "year": 1957,
-    "value": 7.5408458429,
+    "value": 7.5332020984,
     "line": "All countries"
    },
    {
     "year": 1958,
-    "value": 6.9342151504,
+    "value": 6.9150269882,
     "line": "All countries"
    },
    {
     "year": 1959,
-    "value": 6.6650107558,
+    "value": 6.6338526067,
     "line": "All countries"
    },
    {
     "year": 1960,
-    "value": 6.3609586186,
+    "value": 6.3501276355,
     "line": "All countries"
    },
    {
     "year": 1961,
-    "value": 6.4704596121,
+    "value": 6.3495343088,
     "line": "All countries"
    },
    {
     "year": 1962,
-    "value": 6.5583065819,
+    "value": 6.3676034177,
     "line": "All countries"
    },
    {
     "year": 1963,
-    "value": 6.5604411733,
+    "value": 6.3954743167,
     "line": "All countries"
    },
    {
     "year": 1964,
-    "value": 6.3972012772,
+    "value": 6.2774036123,
     "line": "All countries"
    },
    {
     "year": 1965,
-    "value": 6.3399264205,
+    "value": 6.4127466568,
     "line": "All countries"
    },
    {
     "year": 1966,
-    "value": 6.1445318772,
+    "value": 6.2319982227,
     "line": "All countries"
    },
    {
     "year": 1967,
-    "value": 5.9727100172,
+    "value": 6.128877549,
     "line": "All countries"
    },
    {
     "year": 1968,
-    "value": 6.0295624237,
+    "value": 6.1613860349,
     "line": "All countries"
    },
    {
     "year": 1969,
-    "value": 6.0084510915,
+    "value": 6.1984542323,
     "line": "All countries"
    },
    {
     "year": 1970,
-    "value": 6.2973284038,
+    "value": 6.3362735081,
     "line": "All countries"
    },
    {
     "year": 1971,
-    "value": 6.3048376424,
+    "value": 6.3894210773,
     "line": "All countries"
    },
    {
     "year": 1972,
-    "value": 6.3703092123,
+    "value": 6.4261041681,
     "line": "All countries"
    },
    {
     "year": 1973,
-    "value": 6.3187480762,
+    "value": 6.3876107428,
     "line": "All countries"
    },
    {
     "year": 1974,
-    "value": 6.4998134041,
+    "value": 6.4862893839,
     "line": "All countries"
    },
    {
     "year": 1975,
-    "value": 6.3428051887,
+    "value": 6.4385949686,
     "line": "All countries"
    },
    {
     "year": 1976,
-    "value": 6.4594781884,
+    "value": 6.5655301557,
     "line": "All countries"
    },
    {
     "year": 1977,
-    "value": 6.5783315073,
+    "value": 6.7164879843,
     "line": "All countries"
    },
    {
     "year": 1978,
-    "value": 6.5352387478,
+    "value": 6.637200511,
     "line": "All countries"
    },
    {
     "year": 1979,
-    "value": 6.4217080828,
+    "value": 6.5403166434,
     "line": "All countries"
    },
    {
     "year": 1980,
-    "value": 6.5650672714,
+    "value": 6.5146343685,
     "line": "All countries"
    },
    {
     "year": 1981,
-    "value": 6.4273939605,
+    "value": 6.4041341214,
     "line": "All countries"
    },
    {
     "year": 1982,
-    "value": 6.2929248618,
+    "value": 6.2303578205,
     "line": "All countries"
    },
    {
     "year": 1983,
-    "value": 6.2041441068,
+    "value": 6.2143794969,
     "line": "All countries"
    },
    {
     "year": 1984,
-    "value": 6.1618251903,
+    "value": 6.316549074,
     "line": "All countries"
    },
    {
     "year": 1985,
-    "value": 6.1513930876,
+    "value": 6.3427219467,
     "line": "All countries"
    },
    {
     "year": 1986,
-    "value": 6.504805875,
+    "value": 6.6089875603,
     "line": "All countries"
    },
    {
     "year": 1987,
-    "value": 6.7317409756,
+    "value": 6.8364126515,
     "line": "All countries"
    },
    {
     "year": 1988,
-    "value": 7.2705079627,
+    "value": 7.3138153496,
     "line": "All countries"
    },
    {
     "year": 1989,
-    "value": 7.6234698196,
+    "value": 7.5464120361,
     "line": "All countries"
    },
    {
     "year": 1990,
-    "value": 8.0679513882,
+    "value": 7.9152639595,
     "line": "All countries"
    },
    {
     "year": 1991,
-    "value": 8.2325901199,
+    "value": 8.0988928908,
     "line": "All countries"
    },
    {
     "year": 1992,
-    "value": 8.7767441013,
+    "value": 8.6480935829,
     "line": "All countries"
    },
    {
     "year": 1993,
-    "value": 8.8372977499,
+    "value": 8.6703589107,
     "line": "All countries"
    },
    {
     "year": 1994,
-    "value": 9.225149234,
+    "value": 9.0470765888,
     "line": "All countries"
    },
    {
     "year": 1995,
-    "value": 9.2140557395,
+    "value": 9.1902166297,
     "line": "All countries"
    },
    {
     "year": 1996,
-    "value": 9.5195029025,
+    "value": 9.402199174,
     "line": "All countries"
    },
    {
     "year": 1997,
-    "value": 9.6435179032,
+    "value": 9.53403912,
     "line": "All countries"
    },
    {
     "year": 1998,
-    "value": 9.8932435241,
+    "value": 9.8360611063,
     "line": "All countries"
    },
    {
     "year": 1999,
-    "value": 9.8671017874,
+    "value": 9.8428188069,
     "line": "All countries"
    },
    {
     "year": 2000,
-    "value": 10.1022180468,
+    "value": 10.0525661045,
     "line": "All countries"
    },
    {
     "year": 2001,
-    "value": 10.0959646995,
+    "value": 10.2800159531,
     "line": "All countries"
    },
    {
     "year": 2002,
-    "value": 9.8786536571,
+    "value": 10.0892589535,
     "line": "All countries"
    },
    {
     "year": 2003,
-    "value": 9.7922862136,
+    "value": 10.059664469,
     "line": "All countries"
    },
    {
     "year": 2004,
-    "value": 9.8846037474,
+    "value": 10.0962239091,
     "line": "All countries"
    },
    {
     "year": 2005,
-    "value": 9.8666613516,
+    "value": 10.0869678031,
     "line": "All countries"
    },
    {
     "year": 2006,
-    "value": 9.7842775262,
+    "value": 9.8894905113,
     "line": "All countries"
    },
    {
     "year": 2007,
-    "value": 9.8442217065,
+    "value": 9.9244049421,
     "line": "All countries"
    },
    {
     "year": 2008,
-    "value": 9.8538209172,
+    "value": 9.9064944315,
     "line": "All countries"
    },
    {
     "year": 2009,
-    "value": 9.7015257431,
+    "value": 9.767437428,
     "line": "All countries"
    },
    {
     "year": 2010,
-    "value": 9.680071562,
+    "value": 9.7017096197,
     "line": "All countries"
    },
    {
     "year": 2011,
-    "value": 9.5472923587,
+    "value": 9.587155568,
     "line": "All countries"
    },
    {
     "year": 2012,
-    "value": 9.8560707417,
+    "value": 9.9011589305,
     "line": "All countries"
    },
    {
     "year": 2013,
-    "value": 9.8427971112,
+    "value": 9.8758174668,
     "line": "All countries"
    },
    {
     "year": 2014,
-    "value": 9.9533910068,
+    "value": 9.9656058056,
     "line": "All countries"
    },
    {
     "year": 2015,
-    "value": 9.823059048,
+    "value": 9.8006772876,
     "line": "All countries"
    },
    {
     "year": 2016,
-    "value": 9.8125694231,
+    "value": 9.7643282248,
     "line": "All countries"
    },
    {
     "year": 2017,
-    "value": 9.4843562368,
+    "value": 9.4210551155,
     "line": "All countries"
    },
    {
     "year": 2018,
-    "value": 9.44579819,
+    "value": 9.3553733198,
     "line": "All countries"
    },
    {
     "year": 2019,
-    "value": 9.2904901097,
+    "value": 9.2128413807,
     "line": "All countries"
    },
    {
@@ -481,1022 +478,1022 @@
    },
    {
     "year": 1956,
-    "value": 2.5687140539,
+    "value": 2.3363924721,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1957,
-    "value": 2.3305254394,
+    "value": 3.1280384017,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1958,
-    "value": 2.3283220412,
+    "value": 2.9988645596,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1959,
-    "value": 2.3232311322,
+    "value": 3.3856970894,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1960,
-    "value": 2.2975332485,
+    "value": 3.4156222881,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1961,
-    "value": 3.1537930288,
+    "value": 4.1583532264,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1962,
-    "value": 3.9375163143,
+    "value": 3.9930856236,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1963,
-    "value": 4.4716350374,
+    "value": 4.6880348551,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1964,
-    "value": 4.4435577108,
+    "value": 4.5274195757,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1965,
-    "value": 4.6758611799,
+    "value": 4.7647940677,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1966,
-    "value": 4.2014873287,
+    "value": 4.1808448183,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1967,
-    "value": 3.8476712912,
+    "value": 3.9790630128,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1968,
-    "value": 3.678292882,
+    "value": 3.6188208552,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1969,
-    "value": 3.8593017067,
+    "value": 3.8900348962,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1970,
-    "value": 3.8142954543,
+    "value": 4.1705653206,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1971,
-    "value": 4.0038894055,
+    "value": 4.3797731566,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1972,
-    "value": 4.0703424699,
+    "value": 4.4785201753,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1973,
-    "value": 4.0570530979,
+    "value": 4.4380078256,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1974,
-    "value": 4.2194240823,
+    "value": 4.5876011912,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1975,
-    "value": 4.2697128142,
+    "value": 4.6742424457,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1976,
-    "value": 4.0095429374,
+    "value": 4.5489802072,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1977,
-    "value": 4.2054485919,
+    "value": 4.8387084901,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1978,
-    "value": 4.2809630057,
+    "value": 4.9173211185,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1979,
-    "value": 4.6354382427,
+    "value": 5.2389216445,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1980,
-    "value": 4.8412873795,
+    "value": 5.0645258917,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1981,
-    "value": 4.8616900682,
+    "value": 5.236847234,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1982,
-    "value": 4.7147185076,
+    "value": 4.9873204492,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1983,
-    "value": 4.8147696521,
+    "value": 5.1235228834,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1984,
-    "value": 4.7229621311,
+    "value": 5.0083019692,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1985,
-    "value": 4.976614371,
+    "value": 5.2724268581,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1986,
-    "value": 5.1846560104,
+    "value": 5.1883751344,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1987,
-    "value": 5.3351441827,
+    "value": 5.3168739258,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1988,
-    "value": 5.3722901572,
+    "value": 5.3568590043,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1989,
-    "value": 5.4042881452,
+    "value": 5.4110225609,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1990,
-    "value": 5.3030575701,
+    "value": 5.3104728677,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1991,
-    "value": 5.427947805,
+    "value": 5.431754325,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1992,
-    "value": 5.5706887848,
+    "value": 5.5670823391,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1993,
-    "value": 5.6975322888,
+    "value": 5.6799990613,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1994,
-    "value": 5.8653765972,
+    "value": 5.759961258,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1995,
-    "value": 5.9665143589,
+    "value": 6.0657799187,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1996,
-    "value": 6.130349403,
+    "value": 6.1627442373,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1997,
-    "value": 6.6949540501,
+    "value": 6.5862026437,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1998,
-    "value": 6.9008300596,
+    "value": 6.8051177188,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1999,
-    "value": 7.2439445313,
+    "value": 7.2452992093,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2000,
-    "value": 7.5845311727,
+    "value": 7.3726352187,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2001,
-    "value": 7.7311439108,
+    "value": 7.5802463412,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2002,
-    "value": 7.3806946624,
+    "value": 7.3891554032,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2003,
-    "value": 7.4703293673,
+    "value": 7.4655724632,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2004,
-    "value": 7.2301226631,
+    "value": 7.2247228687,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2005,
-    "value": 7.049306818,
+    "value": 7.0446978338,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2006,
-    "value": 6.9734873841,
+    "value": 6.9673822308,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2007,
-    "value": 6.908076604,
+    "value": 6.900201316,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2008,
-    "value": 6.686812153,
+    "value": 6.6639067732,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2009,
-    "value": 6.7717518627,
+    "value": 6.7610416214,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2010,
-    "value": 7.0854468159,
+    "value": 7.0829342748,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2011,
-    "value": 7.1629499269,
+    "value": 7.1762815905,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2012,
-    "value": 7.2797859702,
+    "value": 7.2954122151,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2013,
-    "value": 7.6217606789,
+    "value": 7.6582062333,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2014,
-    "value": 7.4010074521,
+    "value": 7.4336989982,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2015,
-    "value": 6.9401334031,
+    "value": 6.9767974024,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2016,
-    "value": 6.7050933885,
+    "value": 6.7280429648,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2017,
-    "value": 6.3536748446,
+    "value": 6.3909978831,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2018,
-    "value": 5.9781827552,
+    "value": 6.0135260586,
     "line": "East Asia & Pacific"
    },
    {
     "year": 2019,
-    "value": 5.8489950575,
+    "value": 5.8721019005,
     "line": "East Asia & Pacific"
    },
    {
     "year": 1950,
-    "value": 12.386736975,
+    "value": 12.6550626508,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1951,
-    "value": 12.0753678224,
+    "value": 12.2243329157,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1952,
-    "value": 11.7808063307,
+    "value": 11.9267377807,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1953,
-    "value": 11.1191029342,
+    "value": 11.1969263112,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1954,
-    "value": 10.2900897663,
+    "value": 10.4266434669,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1955,
-    "value": 8.5080457581,
+    "value": 8.6228577189,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1956,
-    "value": 7.5499376502,
+    "value": 7.8580335527,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1957,
-    "value": 6.7256522139,
+    "value": 6.9619720009,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1958,
-    "value": 6.1686434931,
+    "value": 6.3392156272,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1959,
-    "value": 6.5700450548,
+    "value": 6.5589516142,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1960,
-    "value": 6.4167310839,
+    "value": 6.4128277759,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1961,
-    "value": 6.1877250238,
+    "value": 6.0485460229,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1962,
-    "value": 6.0108579981,
+    "value": 5.8871871411,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1963,
-    "value": 5.7179790277,
+    "value": 5.5962137998,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1964,
-    "value": 5.2890897716,
+    "value": 5.3708618511,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1965,
-    "value": 5.2778395201,
+    "value": 5.2958881638,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1966,
-    "value": 5.4322304633,
+    "value": 5.3644504454,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1967,
-    "value": 5.4649210971,
+    "value": 5.4307554089,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1968,
-    "value": 5.5639426406,
+    "value": 5.5308696536,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1969,
-    "value": 5.4830916155,
+    "value": 5.4137656194,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1970,
-    "value": 5.8848306948,
+    "value": 5.7954076949,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1971,
-    "value": 5.7166250878,
+    "value": 5.6919725737,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1972,
-    "value": 5.5248010789,
+    "value": 5.4843970389,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1973,
-    "value": 5.507980074,
+    "value": 5.4900975221,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1974,
-    "value": 5.4847986005,
+    "value": 5.4505105039,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1975,
-    "value": 5.0000969971,
+    "value": 4.9788098016,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1976,
-    "value": 5.0935979251,
+    "value": 5.0547926058,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1977,
-    "value": 5.1003251791,
+    "value": 5.0951959557,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1978,
-    "value": 4.9915451992,
+    "value": 4.9700332898,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1979,
-    "value": 4.9171779354,
+    "value": 4.9500499574,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1980,
-    "value": 5.0312525964,
+    "value": 5.0983529906,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1981,
-    "value": 5.0042361569,
+    "value": 5.1177899984,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1982,
-    "value": 5.105076923,
+    "value": 5.1511794486,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1983,
-    "value": 5.1574488607,
+    "value": 5.2461721119,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1984,
-    "value": 5.2092762309,
+    "value": 5.2721184302,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1985,
-    "value": 5.4317576634,
+    "value": 5.472732587,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1986,
-    "value": 5.4674287003,
+    "value": 5.4721024704,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1987,
-    "value": 5.6276540015,
+    "value": 5.6336433775,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1988,
-    "value": 6.031345198,
+    "value": 6.0079533383,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1989,
-    "value": 6.6259825987,
+    "value": 6.6088132156,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1990,
-    "value": 7.0238517174,
+    "value": 6.9702326152,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1991,
-    "value": 7.6922448615,
+    "value": 7.6023873022,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1992,
-    "value": 8.0556620497,
+    "value": 7.9892890951,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1993,
-    "value": 8.3598602727,
+    "value": 8.2474996796,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1994,
-    "value": 8.6281716285,
+    "value": 8.3606153831,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1995,
-    "value": 8.6214574788,
+    "value": 8.3570497021,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1996,
-    "value": 8.7191706617,
+    "value": 8.4441174542,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1997,
-    "value": 9.0383219777,
+    "value": 8.7320210176,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1998,
-    "value": 9.037755368,
+    "value": 8.7236614673,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1999,
-    "value": 8.9061619397,
+    "value": 8.7125683439,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2000,
-    "value": 9.0188990536,
+    "value": 8.885881929,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2001,
-    "value": 8.788861292,
+    "value": 8.6846830626,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2002,
-    "value": 8.5081383407,
+    "value": 8.4353770163,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2003,
-    "value": 8.5349067842,
+    "value": 8.4412140242,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2004,
-    "value": 8.6398792572,
+    "value": 8.5388417998,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2005,
-    "value": 8.5217030864,
+    "value": 8.3633035583,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2006,
-    "value": 8.5177417097,
+    "value": 8.3873720889,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2007,
-    "value": 8.5524567475,
+    "value": 8.4476251171,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2008,
-    "value": 8.6415133134,
+    "value": 8.6532444247,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2009,
-    "value": 8.6177995641,
+    "value": 8.5898295849,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2010,
-    "value": 8.5808535237,
+    "value": 8.5827375032,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2011,
-    "value": 8.4661150388,
+    "value": 8.4958185261,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2012,
-    "value": 8.4797957023,
+    "value": 8.474226664,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2013,
-    "value": 8.1736231347,
+    "value": 8.1774767276,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2014,
-    "value": 7.9033527606,
+    "value": 7.9192929003,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2015,
-    "value": 7.7360992928,
+    "value": 7.753925612,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2016,
-    "value": 7.5664178343,
+    "value": 7.5501976753,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2017,
-    "value": 7.3149085051,
+    "value": 7.3577604892,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2018,
-    "value": 7.2111991933,
+    "value": 7.1936524331,
     "line": "Europe & Central Asia"
    },
    {
     "year": 2019,
-    "value": 7.0539408855,
+    "value": 7.0974107884,
     "line": "Europe & Central Asia"
    },
    {
     "year": 1950,
-    "value": 8.865184147,
+    "value": 8.8542918927,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1951,
-    "value": 8.0631420277,
+    "value": 8.0460636616,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1952,
-    "value": 8.3745472274,
+    "value": 8.2198423725,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1953,
-    "value": 8.8017958891,
+    "value": 8.4548068355,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1954,
-    "value": 9.0054695068,
+    "value": 8.5980491972,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1955,
-    "value": 9.5215692589,
+    "value": 9.0231650177,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1956,
-    "value": 9.8553024351,
+    "value": 9.3070488814,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1957,
-    "value": 9.1058170827,
+    "value": 8.6524648902,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1958,
-    "value": 8.5761087918,
+    "value": 8.189225974,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1959,
-    "value": 6.9621898141,
+    "value": 6.6993798851,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1960,
-    "value": 6.4735569974,
+    "value": 6.1826797182,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1961,
-    "value": 6.9368025635,
+    "value": 6.5697481569,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1962,
-    "value": 7.2484870116,
+    "value": 6.8838257031,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1963,
-    "value": 7.7229921673,
+    "value": 7.3708610886,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1964,
-    "value": 8.0660030392,
+    "value": 7.7147429252,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1965,
-    "value": 7.7740285005,
+    "value": 7.5728064656,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1966,
-    "value": 7.2545231789,
+    "value": 7.181672447,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1967,
-    "value": 7.1616073742,
+    "value": 7.1486167925,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1968,
-    "value": 7.4744514932,
+    "value": 7.4664794661,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1969,
-    "value": 7.5226783388,
+    "value": 7.5917533586,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1970,
-    "value": 7.8274423283,
+    "value": 7.8967169088,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1971,
-    "value": 7.9830476233,
+    "value": 8.0513780093,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1972,
-    "value": 8.3117508032,
+    "value": 8.3408899316,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1973,
-    "value": 8.1119468573,
+    "value": 8.1585221304,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1974,
-    "value": 8.5000527466,
+    "value": 8.5077447184,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1975,
-    "value": 8.9876978894,
+    "value": 9.0412487542,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1976,
-    "value": 9.2445263989,
+    "value": 9.3464624916,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1977,
-    "value": 9.5279392176,
+    "value": 9.6268553761,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1978,
-    "value": 9.7361580344,
+    "value": 9.7282226029,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1979,
-    "value": 9.3538528632,
+    "value": 9.2738009044,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1980,
-    "value": 9.2345414004,
+    "value": 9.0102774057,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1981,
-    "value": 8.9734869678,
+    "value": 8.658624197,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1982,
-    "value": 8.5488956767,
+    "value": 8.2035909,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1983,
-    "value": 8.0285714651,
+    "value": 7.7024053653,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1984,
-    "value": 7.888624834,
+    "value": 7.6563738458,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1985,
-    "value": 7.3434704488,
+    "value": 7.2677432605,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1986,
-    "value": 7.9231653939,
+    "value": 7.8590568473,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1987,
-    "value": 8.3781673056,
+    "value": 8.2807074128,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1988,
-    "value": 9.4836898026,
+    "value": 9.3564398929,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1989,
-    "value": 9.5150840664,
+    "value": 9.2998548417,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1990,
-    "value": 10.2160402953,
+    "value": 9.8939710171,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1991,
-    "value": 9.7134118064,
+    "value": 9.4089133899,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1992,
-    "value": 10.4368642264,
+    "value": 10.1449662172,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1993,
-    "value": 9.641827317,
+    "value": 9.3635204191,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1994,
-    "value": 10.2520590416,
+    "value": 9.9970171335,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1995,
-    "value": 10.1750934469,
+    "value": 10.3791366887,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1996,
-    "value": 11.1210423448,
+    "value": 11.0570773265,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1997,
-    "value": 10.7382373765,
+    "value": 11.0977731834,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1998,
-    "value": 11.2607614092,
+    "value": 11.6450689271,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 1999,
-    "value": 11.1731542447,
+    "value": 11.6368996253,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2000,
-    "value": 11.2362331807,
+    "value": 11.5079550575,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2001,
-    "value": 10.9523327371,
+    "value": 12.1404655928,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2002,
-    "value": 11.0320356945,
+    "value": 11.9719332314,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2003,
-    "value": 10.794426821,
+    "value": 12.1762769084,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2004,
-    "value": 11.2801562448,
+    "value": 12.5824044235,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2005,
-    "value": 11.3553767081,
+    "value": 12.6313606499,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2006,
-    "value": 11.7471322861,
+    "value": 12.3427253591,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2007,
-    "value": 11.8422051577,
+    "value": 12.2719805617,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2008,
-    "value": 11.500760352,
+    "value": 11.5859700674,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2009,
-    "value": 10.9075672088,
+    "value": 11.0033789146,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2010,
-    "value": 11.0146087044,
+    "value": 10.9738372344,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2011,
-    "value": 10.4748210348,
+    "value": 10.5904171709,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2012,
-    "value": 10.0697169979,
+    "value": 10.3094285278,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2013,
-    "value": 10.3288066918,
+    "value": 10.6361629257,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2014,
-    "value": 10.1781472797,
+    "value": 10.5434500956,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2015,
-    "value": 10.2441214912,
+    "value": 10.4841595016,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2016,
-    "value": 10.1570459883,
+    "value": 10.2191746907,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2017,
-    "value": 9.9491715466,
+    "value": 9.8617161066,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2018,
-    "value": 9.9782514389,
+    "value": 9.734924012,
     "line": "Latin America & Caribbean"
    },
    {
     "year": 2019,
-    "value": 10.3430279852,
+    "value": 9.9503670524,
     "line": "Latin America & Caribbean"
    },
    {
@@ -1551,652 +1548,652 @@
    },
    {
     "year": 1960,
-    "value": null,
+    "value": 6.4791875209,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1961,
-    "value": null,
+    "value": 5.6090162743,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1962,
-    "value": null,
+    "value": 7.7285013362,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1963,
-    "value": null,
+    "value": 7.0502918767,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1964,
-    "value": 9.6419891131,
+    "value": 6.4426502961,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1965,
-    "value": 11.4654661938,
+    "value": 10.6122255496,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1966,
-    "value": 11.0051002278,
+    "value": 11.830824794,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1967,
-    "value": 9.3980247561,
+    "value": 10.5521246962,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1968,
-    "value": 9.6203507323,
+    "value": 10.4411852105,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1969,
-    "value": 10.2090949757,
+    "value": 11.0017855566,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1970,
-    "value": 8.4598664265,
+    "value": 7.7166894892,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1971,
-    "value": 8.1790200315,
+    "value": 7.5208808234,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1972,
-    "value": 8.0215399476,
+    "value": 7.1851368474,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1973,
-    "value": 7.74322762,
+    "value": 7.1388221992,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1974,
-    "value": 8.5147966407,
+    "value": 7.5084486902,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1975,
-    "value": 7.9611168892,
+    "value": 8.2229938875,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1976,
-    "value": 7.9417513488,
+    "value": 8.7249891946,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1977,
-    "value": 9.2402499938,
+    "value": 8.9885621105,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1978,
-    "value": 9.4901497897,
+    "value": 8.7633283119,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1979,
-    "value": 9.0940592306,
+    "value": 8.2641960762,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1980,
-    "value": 9.3151538978,
+    "value": 7.391077663,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1981,
-    "value": 8.750327918,
+    "value": 6.3183397536,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1982,
-    "value": 7.4835416913,
+    "value": 6.7372874458,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1983,
-    "value": 6.7729564901,
+    "value": 6.9171981321,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1984,
-    "value": 6.262679048,
+    "value": 7.5592893626,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1985,
-    "value": 6.3411738577,
+    "value": 7.4714139097,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1986,
-    "value": 8.0695640052,
+    "value": 9.0244033345,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1987,
-    "value": 8.2075701933,
+    "value": 8.8833567858,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1988,
-    "value": 8.9854275384,
+    "value": 9.1476868917,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1989,
-    "value": 9.5519173306,
+    "value": 9.3453661777,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1990,
-    "value": 10.6998482201,
+    "value": 9.8898203101,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1991,
-    "value": 9.4565860965,
+    "value": 8.9882914617,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1992,
-    "value": 9.7988346379,
+    "value": 9.1008751904,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1993,
-    "value": 9.2679978704,
+    "value": 8.5068188248,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1994,
-    "value": 9.055426579,
+    "value": 8.2603652056,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1995,
-    "value": 8.6337003347,
+    "value": 8.5129689757,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1996,
-    "value": 9.0361774954,
+    "value": 8.7948771567,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1997,
-    "value": 8.8574807415,
+    "value": 8.4028449626,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1998,
-    "value": 9.5053257342,
+    "value": 9.0624947768,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1999,
-    "value": 9.7337011638,
+    "value": 9.3018040853,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2000,
-    "value": 9.3707561223,
+    "value": 8.8953349581,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2001,
-    "value": 9.9330855957,
+    "value": 9.2716383625,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2002,
-    "value": 9.4262808581,
+    "value": 9.1570560394,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2003,
-    "value": 9.5244627858,
+    "value": 9.2058439283,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2004,
-    "value": 9.1636813926,
+    "value": 8.7159021371,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2005,
-    "value": 9.4541292285,
+    "value": 9.1354421523,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2006,
-    "value": 8.6762804196,
+    "value": 8.6045615892,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2007,
-    "value": 9.1294687802,
+    "value": 9.0521706783,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2008,
-    "value": 8.9320404565,
+    "value": 8.9454633287,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2009,
-    "value": 9.190272627,
+    "value": 9.1871734582,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2010,
-    "value": 8.9693450605,
+    "value": 9.0870679282,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2011,
-    "value": 9.1094467335,
+    "value": 9.0944307977,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2012,
-    "value": 10.1619948819,
+    "value": 9.9895635953,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2013,
-    "value": 9.9691856096,
+    "value": 9.7308487729,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2014,
-    "value": 10.3619054602,
+    "value": 10.1517174842,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2015,
-    "value": 10.0501714811,
+    "value": 9.6887264325,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2016,
-    "value": 10.0501814732,
+    "value": 9.9184264222,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2017,
-    "value": 8.7036778924,
+    "value": 8.5894120962,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2018,
-    "value": 8.6929773155,
+    "value": 8.6828345481,
     "line": "Middle East & North Africa"
    },
    {
     "year": 2019,
-    "value": 7.8015607636,
+    "value": 7.8458216453,
     "line": "Middle East & North Africa"
    },
    {
     "year": 1950,
-    "value": 9.7525677762,
+    "value": 8.7343099519,
     "line": "North America"
    },
    {
     "year": 1951,
-    "value": 10.3004441455,
+    "value": 9.358890349,
     "line": "North America"
    },
    {
     "year": 1952,
-    "value": 10.4219802019,
+    "value": 9.3854463537,
     "line": "North America"
    },
    {
     "year": 1953,
-    "value": 10.2766727743,
+    "value": 9.3406125045,
     "line": "North America"
    },
    {
     "year": 1954,
-    "value": 10.0678800345,
+    "value": 9.2509646678,
     "line": "North America"
    },
    {
     "year": 1955,
-    "value": 9.0261399145,
+    "value": 8.5607273244,
     "line": "North America"
    },
    {
     "year": 1956,
-    "value": 7.9948746942,
+    "value": 7.8115651387,
     "line": "North America"
    },
    {
     "year": 1957,
-    "value": 7.6194339409,
+    "value": 7.6047558275,
     "line": "North America"
    },
    {
     "year": 1958,
-    "value": 8.1715209213,
+    "value": 8.0129531151,
     "line": "North America"
    },
    {
     "year": 1959,
-    "value": 8.3679538007,
+    "value": 8.0748907342,
     "line": "North America"
    },
    {
     "year": 1960,
-    "value": 8.5140323763,
+    "value": 8.2579195706,
     "line": "North America"
    },
    {
     "year": 1961,
-    "value": 8.5040487018,
+    "value": 8.1344442041,
     "line": "North America"
    },
    {
     "year": 1962,
-    "value": 8.0861792428,
+    "value": 7.7581476436,
     "line": "North America"
    },
    {
     "year": 1963,
-    "value": 7.4926884392,
+    "value": 7.274890423,
     "line": "North America"
    },
    {
     "year": 1964,
-    "value": 7.3803098122,
+    "value": 7.2041377849,
     "line": "North America"
    },
    {
     "year": 1965,
-    "value": 7.577357892,
+    "value": 7.3318468289,
     "line": "North America"
    },
    {
     "year": 1966,
-    "value": 7.5711980754,
+    "value": 7.316321888,
     "line": "North America"
    },
    {
     "year": 1967,
-    "value": 7.6613441748,
+    "value": 7.4454876969,
     "line": "North America"
    },
    {
     "year": 1968,
-    "value": 7.882596942,
+    "value": 7.7239005467,
     "line": "North America"
    },
    {
     "year": 1969,
-    "value": 8.0878776205,
+    "value": 8.0525099395,
     "line": "North America"
    },
    {
     "year": 1970,
-    "value": 8.3201382435,
+    "value": 8.3690797688,
     "line": "North America"
    },
    {
     "year": 1971,
-    "value": 8.79034976,
+    "value": 8.8350796117,
     "line": "North America"
    },
    {
     "year": 1972,
-    "value": 9.024477515,
+    "value": 9.063230368,
     "line": "North America"
    },
    {
     "year": 1973,
-    "value": 8.7652420331,
+    "value": 8.770117618,
     "line": "North America"
    },
    {
     "year": 1974,
-    "value": 8.4275749127,
+    "value": 8.3652874644,
     "line": "North America"
    },
    {
     "year": 1975,
-    "value": 8.0582831097,
+    "value": 7.9757965075,
     "line": "North America"
    },
    {
     "year": 1976,
-    "value": 7.5602110038,
+    "value": 7.4993098812,
     "line": "North America"
    },
    {
     "year": 1977,
-    "value": 7.1752207024,
+    "value": 7.3459264757,
     "line": "North America"
    },
    {
     "year": 1978,
-    "value": 7.035083612,
+    "value": 7.238971225,
     "line": "North America"
    },
    {
     "year": 1979,
-    "value": 6.9967493438,
+    "value": 7.2464888267,
     "line": "North America"
    },
    {
     "year": 1980,
-    "value": 7.3262193702,
+    "value": 7.5914470939,
     "line": "North America"
    },
    {
     "year": 1981,
-    "value": 7.9315202453,
+    "value": 8.1845492992,
     "line": "North America"
    },
    {
     "year": 1982,
-    "value": 8.4380341649,
+    "value": 8.51034527,
     "line": "North America"
    },
    {
     "year": 1983,
-    "value": 9.1314318636,
+    "value": 9.2164612974,
     "line": "North America"
    },
    {
     "year": 1984,
-    "value": 9.8014229319,
+    "value": 9.8675184323,
     "line": "North America"
    },
    {
     "year": 1985,
-    "value": 10.1174282317,
+    "value": 10.2078093904,
     "line": "North America"
    },
    {
     "year": 1986,
-    "value": 10.3873629146,
+    "value": 10.4579974399,
     "line": "North America"
    },
    {
     "year": 1987,
-    "value": 10.7791482785,
+    "value": 10.8789732511,
     "line": "North America"
    },
    {
     "year": 1988,
-    "value": 10.719472668,
+    "value": 10.8175622333,
     "line": "North America"
    },
    {
     "year": 1989,
-    "value": 10.7426313159,
+    "value": 10.828923555,
     "line": "North America"
    },
    {
     "year": 1990,
-    "value": 10.8161812787,
+    "value": 10.8963877343,
     "line": "North America"
    },
    {
     "year": 1991,
-    "value": 10.8886012064,
+    "value": 10.9614428432,
     "line": "North America"
    },
    {
     "year": 1992,
-    "value": 10.8311233605,
+    "value": 10.9066038261,
     "line": "North America"
    },
    {
     "year": 1993,
-    "value": 10.9967380874,
+    "value": 11.065350961,
     "line": "North America"
    },
    {
     "year": 1994,
-    "value": 10.878477384,
+    "value": 10.9971738444,
     "line": "North America"
    },
    {
     "year": 1995,
-    "value": 11.0724030762,
+    "value": 11.1633533104,
     "line": "North America"
    },
    {
     "year": 1996,
-    "value": 11.0842602313,
+    "value": 11.1672156438,
     "line": "North America"
    },
    {
     "year": 1997,
-    "value": 11.1910703396,
+    "value": 11.2104378392,
     "line": "North America"
    },
    {
     "year": 1998,
-    "value": 11.2041411802,
+    "value": 11.2085534825,
     "line": "North America"
    },
    {
     "year": 1999,
-    "value": 11.2517047255,
+    "value": 11.2258602646,
     "line": "North America"
    },
    {
     "year": 2000,
-    "value": 11.2760049226,
+    "value": 11.2618145469,
     "line": "North America"
    },
    {
     "year": 2001,
-    "value": 11.1160430953,
+    "value": 11.1075823064,
     "line": "North America"
    },
    {
     "year": 2002,
-    "value": 11.1030417249,
+    "value": 11.1240167065,
     "line": "North America"
    },
    {
     "year": 2003,
-    "value": 10.9688551424,
+    "value": 10.9907304861,
     "line": "North America"
    },
    {
     "year": 2004,
-    "value": 10.9140429212,
+    "value": 10.9463934109,
     "line": "North America"
    },
    {
     "year": 2005,
-    "value": 10.7668993341,
+    "value": 10.7608248031,
     "line": "North America"
    },
    {
     "year": 2006,
-    "value": 10.8214237079,
+    "value": 10.8214109965,
     "line": "North America"
    },
    {
     "year": 2007,
-    "value": 10.6239907309,
+    "value": 10.617692739,
     "line": "North America"
    },
    {
     "year": 2008,
-    "value": 10.5698624988,
+    "value": 10.5563945729,
     "line": "North America"
    },
    {
     "year": 2009,
-    "value": 10.5213888411,
+    "value": 10.512458387,
     "line": "North America"
    },
    {
     "year": 2010,
-    "value": 10.3764295135,
+    "value": 10.3675548151,
     "line": "North America"
    },
    {
     "year": 2011,
-    "value": 10.0949000827,
+    "value": 10.0836174746,
     "line": "North America"
    },
    {
     "year": 2012,
-    "value": 9.8412498161,
+    "value": 9.8244513501,
     "line": "North America"
    },
    {
     "year": 2013,
-    "value": 9.517480236,
+    "value": 9.5053285342,
     "line": "North America"
    },
    {
     "year": 2014,
-    "value": 9.2149095016,
+    "value": 9.2001038022,
     "line": "North America"
    },
    {
     "year": 2015,
-    "value": 8.9669140753,
+    "value": 8.9536838974,
     "line": "North America"
    },
    {
     "year": 2016,
-    "value": 8.7529865647,
+    "value": 8.7412470004,
     "line": "North America"
    },
    {
     "year": 2017,
-    "value": 8.5174646051,
+    "value": 8.5053000658,
     "line": "North America"
    },
    {
     "year": 2018,
-    "value": 8.4737378657,
+    "value": 8.4590324517,
     "line": "North America"
    },
    {
     "year": 2019,
-    "value": 8.3439132232,
+    "value": 8.3278265096,
     "line": "North America"
    },
    {
@@ -2216,337 +2213,337 @@
    },
    {
     "year": 1953,
-    "value": 13.3703453373,
+    "value": 13.3649521178,
     "line": "South Asia"
    },
    {
     "year": 1954,
-    "value": 15.3892940218,
+    "value": 15.3839008024,
     "line": "South Asia"
    },
    {
     "year": 1955,
-    "value": 17.2151770477,
+    "value": 17.2097838283,
     "line": "South Asia"
    },
    {
     "year": 1956,
-    "value": 17.3145104169,
+    "value": 17.3091171974,
     "line": "South Asia"
    },
    {
     "year": 1957,
-    "value": 15.8287821725,
+    "value": 15.823388953,
     "line": "South Asia"
    },
    {
     "year": 1958,
-    "value": 14.3033181879,
+    "value": 14.3031385784,
     "line": "South Asia"
    },
    {
     "year": 1959,
-    "value": 12.7747294433,
+    "value": 12.7708786406,
     "line": "South Asia"
    },
    {
     "year": 1960,
-    "value": 10.5359488742,
+    "value": 10.5592757772,
     "line": "South Asia"
    },
    {
     "year": 1961,
-    "value": 9.4390397475,
+    "value": 9.4578261033,
     "line": "South Asia"
    },
    {
     "year": 1962,
-    "value": 9.5067887489,
+    "value": 9.525739646,
     "line": "South Asia"
    },
    {
     "year": 1963,
-    "value": 10.2955544856,
+    "value": 10.292379475,
     "line": "South Asia"
    },
    {
     "year": 1964,
-    "value": 10.134034012,
+    "value": 10.1283538345,
     "line": "South Asia"
    },
    {
     "year": 1965,
-    "value": 10.1959873907,
+    "value": 10.1832601769,
     "line": "South Asia"
    },
    {
     "year": 1966,
-    "value": 10.7385447456,
+    "value": 10.7535851853,
     "line": "South Asia"
    },
    {
     "year": 1967,
-    "value": 10.4281345723,
+    "value": 10.4340242508,
     "line": "South Asia"
    },
    {
     "year": 1968,
-    "value": 9.9977683772,
+    "value": 10.0409295844,
     "line": "South Asia"
    },
    {
     "year": 1969,
-    "value": 10.3513181549,
+    "value": 10.3828849215,
     "line": "South Asia"
    },
    {
     "year": 1970,
-    "value": 10.7472231611,
+    "value": 10.768800563,
     "line": "South Asia"
    },
    {
     "year": 1971,
-    "value": 10.8575663209,
+    "value": 10.8737648488,
     "line": "South Asia"
    },
    {
     "year": 1972,
-    "value": 11.6861550699,
+    "value": 11.7038410819,
     "line": "South Asia"
    },
    {
     "year": 1973,
-    "value": 11.6818640906,
+    "value": 11.8422685107,
     "line": "South Asia"
    },
    {
     "year": 1974,
-    "value": 11.8947460717,
+    "value": 12.0653407666,
     "line": "South Asia"
    },
    {
     "year": 1975,
-    "value": 13.0407644588,
+    "value": 13.2983848309,
     "line": "South Asia"
    },
    {
     "year": 1976,
-    "value": 13.5304123545,
+    "value": 13.7515748041,
     "line": "South Asia"
    },
    {
     "year": 1977,
-    "value": 13.7791555133,
+    "value": 14.0310761139,
     "line": "South Asia"
    },
    {
     "year": 1978,
-    "value": 14.372106453,
+    "value": 14.5199629496,
     "line": "South Asia"
    },
    {
     "year": 1979,
-    "value": 14.4984380517,
+    "value": 14.7062984677,
     "line": "South Asia"
    },
    {
     "year": 1980,
-    "value": 13.3872639167,
+    "value": 13.5134591216,
     "line": "South Asia"
    },
    {
     "year": 1981,
-    "value": 13.6132036546,
+    "value": 13.780051016,
     "line": "South Asia"
    },
    {
     "year": 1982,
-    "value": 12.8107637406,
+    "value": 12.95337387,
     "line": "South Asia"
    },
    {
     "year": 1983,
-    "value": 12.0192971423,
+    "value": 12.195989417,
     "line": "South Asia"
    },
    {
     "year": 1984,
-    "value": 12.0577133533,
+    "value": 12.133762656,
     "line": "South Asia"
    },
    {
     "year": 1985,
-    "value": 11.9033338903,
+    "value": 11.9612624303,
     "line": "South Asia"
    },
    {
     "year": 1986,
-    "value": 11.2563857696,
+    "value": 11.3498572677,
     "line": "South Asia"
    },
    {
     "year": 1987,
-    "value": 11.2083045297,
+    "value": 11.2716005944,
     "line": "South Asia"
    },
    {
     "year": 1988,
-    "value": 10.7024620949,
+    "value": 10.7011012801,
     "line": "South Asia"
    },
    {
     "year": 1989,
-    "value": 10.2849236979,
+    "value": 10.3630372215,
     "line": "South Asia"
    },
    {
     "year": 1990,
-    "value": 10.0200922182,
+    "value": 10.1369508322,
     "line": "South Asia"
    },
    {
     "year": 1991,
-    "value": 9.8898187131,
+    "value": 9.9448403999,
     "line": "South Asia"
    },
    {
     "year": 1992,
-    "value": 9.2733219787,
+    "value": 9.3690600118,
     "line": "South Asia"
    },
    {
     "year": 1993,
-    "value": 9.3581231023,
+    "value": 9.3958712132,
     "line": "South Asia"
    },
    {
     "year": 1994,
-    "value": 8.6936582924,
+    "value": 8.7149209396,
     "line": "South Asia"
    },
    {
     "year": 1995,
-    "value": 8.9753525596,
+    "value": 9.0174544347,
     "line": "South Asia"
    },
    {
     "year": 1996,
-    "value": 8.3642151369,
+    "value": 8.4448777498,
     "line": "South Asia"
    },
    {
     "year": 1997,
-    "value": 8.6973775793,
+    "value": 8.3987604207,
     "line": "South Asia"
    },
    {
     "year": 1998,
-    "value": 8.6408201707,
+    "value": 8.4299920206,
     "line": "South Asia"
    },
    {
     "year": 1999,
-    "value": 8.8371993084,
+    "value": 8.610402517,
     "line": "South Asia"
    },
    {
     "year": 2000,
-    "value": 8.6292717703,
+    "value": 8.3696888149,
     "line": "South Asia"
    },
    {
     "year": 2001,
-    "value": 9.0431681998,
+    "value": 8.795755851,
     "line": "South Asia"
    },
    {
     "year": 2002,
-    "value": 8.4449757658,
+    "value": 8.5683114178,
     "line": "South Asia"
    },
    {
     "year": 2003,
-    "value": 9.0995219825,
+    "value": 9.1454683163,
     "line": "South Asia"
    },
    {
     "year": 2004,
-    "value": 9.2253983695,
+    "value": 9.3157539294,
     "line": "South Asia"
    },
    {
     "year": 2005,
-    "value": 9.8156424066,
+    "value": 9.8702173011,
     "line": "South Asia"
    },
    {
     "year": 2006,
-    "value": 9.8320269738,
+    "value": 9.859532834,
     "line": "South Asia"
    },
    {
     "year": 2007,
-    "value": 11.2561687018,
+    "value": 11.3574184328,
     "line": "South Asia"
    },
    {
     "year": 2008,
-    "value": 11.2552655931,
+    "value": 11.4246080796,
     "line": "South Asia"
    },
    {
     "year": 2009,
-    "value": 11.9814535355,
+    "value": 12.0751730603,
     "line": "South Asia"
    },
    {
     "year": 2010,
-    "value": 11.5804360006,
+    "value": 11.6843701557,
     "line": "South Asia"
    },
    {
     "year": 2011,
-    "value": 11.9300209622,
+    "value": 12.0761151424,
     "line": "South Asia"
    },
    {
     "year": 2012,
-    "value": 11.6339795024,
+    "value": 11.7337296064,
     "line": "South Asia"
    },
    {
     "year": 2013,
-    "value": 11.6334226425,
+    "value": 11.7318443444,
     "line": "South Asia"
    },
    {
     "year": 2014,
-    "value": 11.1915534462,
+    "value": 11.3249033663,
     "line": "South Asia"
    },
    {
     "year": 2015,
-    "value": 12.2853834811,
+    "value": 12.3899004938,
     "line": "South Asia"
    },
    {
     "year": 2016,
-    "value": 11.6753598023,
+    "value": 11.7097381122,
     "line": "South Asia"
    },
    {
     "year": 2017,
-    "value": 12.4172425975,
+    "value": 12.4224642436,
     "line": "South Asia"
    },
    {
     "year": 2018,
-    "value": 12.6656858999,
+    "value": 12.6194383293,
     "line": "South Asia"
    },
    {
     "year": 2019,
-    "value": 13.1787849036,
+    "value": 13.1129295798,
     "line": "South Asia"
    },
    {
@@ -2631,22 +2628,22 @@
    },
    {
     "year": 1966,
-    "value": null,
+    "value": 4.6943666355,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1967,
-    "value": null,
+    "value": 4.6943666355,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1968,
-    "value": null,
+    "value": 4.6943666355,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1969,
-    "value": null,
+    "value": 5.9195518207,
     "line": "Sub-Saharan Africa"
    },
    {
@@ -2661,242 +2658,242 @@
    },
    {
     "year": 1972,
-    "value": null,
+    "value": 10.0548005148,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1973,
-    "value": null,
+    "value": 10.0922367497,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1974,
-    "value": 12.6392058725,
+    "value": 9.2755179997,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1975,
-    "value": 12.6392058725,
+    "value": 8.489379917,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1976,
-    "value": 14.907975833,
+    "value": 10.8959275361,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1977,
-    "value": 15.2416603796,
+    "value": 11.5400822109,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1978,
-    "value": 13.5335522715,
+    "value": 10.5075064533,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1979,
-    "value": 14.3978620358,
+    "value": 12.0078491953,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1980,
-    "value": 17.8801943905,
+    "value": 15.8916109508,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1981,
-    "value": 14.8827917931,
+    "value": 13.299349046,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1982,
-    "value": 14.132034632,
+    "value": 12.0175618019,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1983,
-    "value": 14.1875448361,
+    "value": 11.9177030448,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1984,
-    "value": 12.4738748024,
+    "value": 12.7905662888,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1985,
-    "value": 10.0775950405,
+    "value": 11.5320918896,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1986,
-    "value": 11.9411292591,
+    "value": 13.031106668,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1987,
-    "value": 12.1371610052,
+    "value": 14.0126061811,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1988,
-    "value": 15.4187936582,
+    "value": 16.9799936738,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1989,
-    "value": 16.2671972342,
+    "value": 15.4294960212,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1990,
-    "value": 15.8340180441,
+    "value": 15.1209628028,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1991,
-    "value": 18.1133970596,
+    "value": 17.778953519,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1992,
-    "value": 20.6747479309,
+    "value": 20.4000264532,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1993,
-    "value": 20.7613045505,
+    "value": 20.7440112486,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1994,
-    "value": 22.7297199228,
+    "value": 23.596154595,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1995,
-    "value": 22.2278737127,
+    "value": 22.7918308847,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1996,
-    "value": 20.7549877093,
+    "value": 21.3063051845,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1997,
-    "value": 19.5828893047,
+    "value": 19.9280790627,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1998,
-    "value": 20.0219670838,
+    "value": 21.0741623954,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 1999,
-    "value": 19.5778417999,
+    "value": 20.08909785,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2000,
-    "value": 21.4521757107,
+    "value": 22.2818665062,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2001,
-    "value": 21.7656887607,
+    "value": 23.1987064863,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2002,
-    "value": 22.3470842248,
+    "value": 23.5756035122,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2003,
-    "value": 20.7769540155,
+    "value": 21.699813759,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2004,
-    "value": 20.3536926683,
+    "value": 20.9227097519,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2005,
-    "value": 19.2688423034,
+    "value": 20.1283785363,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2006,
-    "value": 18.1834116432,
+    "value": 18.7285349167,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2007,
-    "value": 17.356334055,
+    "value": 17.8640784127,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2008,
-    "value": 17.9861643488,
+    "value": 18.2164846591,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2009,
-    "value": 16.9222901739,
+    "value": 17.3860489305,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2010,
-    "value": 16.6676343319,
+    "value": 16.9365495923,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2011,
-    "value": 16.2298579246,
+    "value": 16.25777194,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2012,
-    "value": 17.8440332637,
+    "value": 18.0605996374,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2013,
-    "value": 17.6134725566,
+    "value": 17.7166499176,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2014,
-    "value": 19.5416815401,
+    "value": 19.2834271939,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2015,
-    "value": 19.4740363383,
+    "value": 19.2379557575,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2016,
-    "value": 19.810904098,
+    "value": 19.6337687516,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2017,
-    "value": 18.5460312692,
+    "value": 18.2446417682,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2018,
-    "value": 18.667643295,
+    "value": 18.4325559971,
     "line": "Sub-Saharan Africa"
    },
    {
     "year": 2019,
-    "value": 17.2869989369,
+    "value": 17.210658538,
     "line": "Sub-Saharan Africa"
    }
   ],
@@ -2904,79 +2901,79 @@
    {
     "region": "East Asia & Pacific",
     "countries": 14,
-    "country_years": 629,
-    "estimate": 0.4976523481855727,
-    "standard_error": 0.08278611074493206,
-    "ci90_low": 0.35104365969603757,
-    "ci90_high": 0.6442610366751078,
-    "ci95_low": 0.318803829071179,
-    "ci95_high": 0.6765008672999664
+    "country_years": 633,
+    "estimate": 0.47089869253631467,
+    "standard_error": 0.09290868663025453,
+    "ci90_low": 0.3063635963277918,
+    "ci90_high": 0.6354337887448376,
+    "ci95_low": 0.27018167772351875,
+    "ci95_high": 0.6716157073491106
    },
    {
     "region": "Europe & Central Asia",
-    "countries": 48,
-    "country_years": 1938,
-    "estimate": 0.6094928524260939,
-    "standard_error": 0.13983904204856085,
-    "ci90_low": 0.3748531866342456,
-    "ci90_high": 0.8441325182179421,
-    "ci95_low": 0.3281729855966501,
-    "ci95_high": 0.8908127192555376
+    "countries": 50,
+    "country_years": 1998,
+    "estimate": 0.6068683671497285,
+    "standard_error": 0.14433473151692347,
+    "ci90_low": 0.3648838437029911,
+    "ci90_high": 0.8488528905964658,
+    "ci95_low": 0.3168168643530532,
+    "ci95_high": 0.8969198699464038
    },
    {
     "region": "Latin America & Caribbean",
     "countries": 24,
-    "country_years": 940,
-    "estimate": 0.3807475676920299,
-    "standard_error": 0.242823489374269,
-    "ci90_low": -0.03542069772772283,
-    "ci90_high": 0.7969158331117826,
-    "ci95_low": -0.12157109249844966,
-    "ci95_high": 0.8830662278825094
+    "country_years": 957,
+    "estimate": 0.3840690101914862,
+    "standard_error": 0.237770571718601,
+    "ci90_low": -0.02343920351132983,
+    "ci90_high": 0.7915772238943022,
+    "ci95_low": -0.10779689341688264,
+    "ci95_high": 0.8759349137998551
    },
    {
     "region": "Middle East & North Africa",
-    "countries": 14,
-    "country_years": 340,
-    "estimate": 0.40788867969351267,
-    "standard_error": 0.22786792655347043,
-    "ci90_low": 0.004349758004536852,
-    "ci90_high": 0.8114276013824885,
-    "ci95_low": -0.08439004739055267,
-    "ci95_high": 0.900167406777578
+    "countries": 15,
+    "country_years": 396,
+    "estimate": 0.08316937714453825,
+    "standard_error": 0.2870713079063105,
+    "ci90_low": -0.4224522277325567,
+    "ci90_high": 0.5887909820216332,
+    "ci95_low": -0.5325373432363055,
+    "ci95_high": 0.6988760975253819
    },
    {
     "region": "North America",
     "countries": 2,
-    "country_years": 139,
-    "estimate": 0.31670082417007683,
-    "standard_error": 0.35426597083463907,
-    "ci90_low": -1.9200464860130124,
-    "ci90_high": 2.5534481343531663,
-    "ci95_low": -4.184675132373897,
-    "ci95_high": 4.818076780714051
+    "country_years": 140,
+    "estimate": 0.3831977383590556,
+    "standard_error": 0.2653997970599279,
+    "ci90_low": -1.2924706324933672,
+    "ci90_high": 2.058866109211478,
+    "ci95_low": -2.9890264200680705,
+    "ci95_high": 3.755421896786182
    },
    {
     "region": "South Asia",
-    "countries": 2,
-    "country_years": 74,
-    "estimate": -0.25297922026161096,
-    "standard_error": 0.0027138399567273315,
-    "ci90_low": -0.27011373140073086,
-    "ci90_high": -0.23584470912249106,
-    "ci95_low": -0.28746182637345463,
-    "ci95_high": -0.21849661414976732
+    "countries": 3,
+    "country_years": 75,
+    "estimate": -0.23941648972094381,
+    "standard_error": 0.002366574907791438,
+    "ci90_low": -0.24632685432937812,
+    "ci90_high": -0.2325061251125095,
+    "ci95_low": -0.2495990397112062,
+    "ci95_high": -0.22923393973068143
    },
    {
     "region": "Sub-Saharan Africa",
-    "countries": 23,
-    "country_years": 235,
-    "estimate": 1.0037102096346622,
-    "standard_error": 0.554316130576132,
-    "ci90_low": 0.05186938257338192,
-    "ci90_high": 1.9555510366959425,
-    "ci95_low": -0.1458710864987982,
-    "ci95_high": 2.153291505768123
+    "countries": 24,
+    "country_years": 248,
+    "estimate": 1.2113622389683298,
+    "standard_error": 0.7469820823568448,
+    "ci90_low": -0.0688690859136385,
+    "ci90_high": 2.491593563850298,
+    "ci95_low": -0.33388793333870526,
+    "ci95_high": 2.756612411275365
    }
   ]
  }

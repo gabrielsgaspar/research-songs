@@ -1,0 +1,34 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": null,
+  "code_commit": "11779a247df08ed247ddf2ec1b44252c5f533346",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-15T08:16:22Z",
+  "iso3": "UKR",
+  "known_gaps": [
+    "The run reached the song limit of 1."
+  ],
+  "limits_hit": {
+    "song_limit": 1
+  },
+  "notes": "Close the run of 02:05 UTC, stopped by the coordinator with 55 seed pages left Wrote raw/pisniua/20261216/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 10,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261215T073253Z",
+  "schema_version": 2,
+  "song_limit": 1,
+  "songs_accepted": 0,
+  "songs_attempted": 3,
+  "songs_rejected": {
+    "http_error": 2,
+    "not_song_page": 1
+  },
+  "source": "pisniua",
+  "started_utc": "2026-12-15T07:32:53Z",
+  "state": "complete"
+}

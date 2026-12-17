@@ -1,0 +1,211 @@
+{
+ "figure": "validation_debt_crisis",
+ "note": "Notes: Each line is the percent of the scored songs of a year pooled over the songs of Greece, Portugal, Ireland, Italy, Spain with a score of 20 or more on the topic. A year with fewer than 10 scored songs has no value. The dashed line marks the start of the debt crisis (2010). The middle panel gives the growth of GDP per capita (the percent change from the year before) and the unemployment rate, as means over the countries. The bars at the bottom are the scored songs of each year. Source: analysis release 20261219; Maddison Project Database, through Our World in Data (2023); OECD, infra-annual labour statistics, harmonised unemployment rate (DSD_LFS@DF_IALFS_UNE_M), annual, not seasonally adjusted (downloaded 2026-11-25, years 1955 to 2025). Sample: 5 countries, 2000 to 2019, 218,353 songs, of which 0 entered by exception. No country is left out.",
+ "source": "analysis release 20261219; Maddison Project Database, through Our World in Data (2023); OECD, infra-annual labour statistics, harmonised unemployment rate (DSD_LFS@DF_IALFS_UNE_M), annual, not seasonally adjusted (downloaded 2026-11-25, years 1955 to 2025)",
+ "sample": {
+  "countries": 5,
+  "first_year": 2000,
+  "last_year": 2019,
+  "songs": 218353,
+  "by_exception": 0,
+  "left_out": {
+   "no scored song from 2000 to 2019": []
+  }
+ },
+ "values": {
+  "pooled": {
+   "years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "songs": {
+    "2000": 7701,
+    "2001": 8408,
+    "2002": 8669,
+    "2003": 10091,
+    "2004": 10411,
+    "2005": 10708,
+    "2006": 10868,
+    "2007": 10710,
+    "2008": 10435,
+    "2009": 10729,
+    "2010": 10899,
+    "2011": 10788,
+    "2012": 10897,
+    "2013": 11062,
+    "2014": 11402,
+    "2015": 11626,
+    "2016": 12621,
+    "2017": 13269,
+    "2018": 13986,
+    "2019": 13073
+   },
+   "shares": {
+    "T25": {
+     "2000": 7.0380470069,
+     "2001": 7.7783063749,
+     "2002": 7.647940939,
+     "2003": 7.7395699138,
+     "2004": 8.8656228989,
+     "2005": 8.3488980202,
+     "2006": 8.5296282665,
+     "2007": 8.3099906629,
+     "2008": 8.327743172,
+     "2009": 8.938391276,
+     "2010": 8.560418387,
+     "2011": 10.7619577308,
+     "2012": 10.6634853629,
+     "2013": 10.9925872356,
+     "2014": 11.2085599018,
+     "2015": 10.5797350766,
+     "2016": 10.8073845179,
+     "2017": 10.2117717989,
+     "2018": 9.5238095238,
+     "2019": 10.5484586552
+    },
+    "T23": {
+     "2000": 14.0631086872,
+     "2001": 14.9500475737,
+     "2002": 15.6650132657,
+     "2003": 15.5385987514,
+     "2004": 17.42387859,
+     "2005": 16.2962271199,
+     "2006": 16.8844313581,
+     "2007": 16.629318394,
+     "2008": 17.2496406325,
+     "2009": 17.2429862988,
+     "2010": 17.2401137719,
+     "2011": 20.226177234,
+     "2012": 20.4184637974,
+     "2013": 20.1681431929,
+     "2014": 20.9612348711,
+     "2015": 19.0951316016,
+     "2016": 18.5405276919,
+     "2017": 17.1678348029,
+     "2018": 17.2386672387,
+     "2019": 16.5149544863
+    }
+   },
+   "macro": [
+    {
+     "year": 2000,
+     "gdp_growth": 5.5263648829,
+     "unemployment_rate": 8.5733334
+    },
+    {
+     "year": 2001,
+     "gdp_growth": 3.6866311295,
+     "unemployment_rate": 7.9583326
+    },
+    {
+     "year": 2002,
+     "gdp_growth": 2.6022250449,
+     "unemployment_rate": 8.2883334
+    },
+    {
+     "year": 2003,
+     "gdp_growth": 2.2591506264,
+     "unemployment_rate": 8.4650006
+    },
+    {
+     "year": 2004,
+     "gdp_growth": 3.5534672718,
+     "unemployment_rate": 8.5049988
+    },
+    {
+     "year": 2005,
+     "gdp_growth": 2.1316539798,
+     "unemployment_rate": 8.1649994
+    },
+    {
+     "year": 2006,
+     "gdp_growth": 3.5970812102,
+     "unemployment_rate": 7.6900002
+    },
+    {
+     "year": 2007,
+     "gdp_growth": 2.5794046655,
+     "unemployment_rate": 7.475
+    },
+    {
+     "year": 2008,
+     "gdp_growth": -1.0348389284,
+     "unemployment_rate": 8.3683342
+    },
+    {
+     "year": 2009,
+     "gdp_growth": -3.9329912547,
+     "unemployment_rate": 11.875
+    },
+    {
+     "year": 2010,
+     "gdp_growth": 0.5182732811,
+     "unemployment_rate": 13.7066654
+    },
+    {
+     "year": 2011,
+     "gdp_growth": -1.644086315,
+     "unemployment_rate": 15.3899986
+    },
+    {
+     "year": 2012,
+     "gdp_growth": -3.9647959739,
+     "unemployment_rate": 18.506666
+    },
+    {
+     "year": 2013,
+     "gdp_growth": -0.7049107499,
+     "unemployment_rate": 19.465002
+    },
+    {
+     "year": 2014,
+     "gdp_growth": 1.8913711554,
+     "unemployment_rate": 18.091666
+    },
+    {
+     "year": 2015,
+     "gdp_growth": 2.480982641,
+     "unemployment_rate": 16.393332
+    },
+    {
+     "year": 2016,
+     "gdp_growth": 1.5253472291,
+     "unemployment_rate": 15.0316668
+    },
+    {
+     "year": 2017,
+     "gdp_growth": 2.6032840687,
+     "unemployment_rate": 13.2649994
+    },
+    {
+     "year": 2018,
+     "gdp_growth": 2.5202388251,
+     "unemployment_rate": 11.711668
+    },
+    {
+     "year": 2019,
+     "gdp_growth": 1.8784658741,
+     "unemployment_rate": 10.7166652
+    }
+   ]
+  }
+ }
+}

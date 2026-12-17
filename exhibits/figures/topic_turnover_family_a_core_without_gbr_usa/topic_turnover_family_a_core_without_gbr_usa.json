@@ -1,15 +1,16 @@
 {
  "figure": "topic_turnover_family_a_core_without_gbr_usa",
- "note": "Notes: Each row is one topic of family A Romantic love, desire & conflict and each column is one year, in the sample Core without GBR and USA. A cell is the mean score of the topic in the year, less its mean over the years, in units of its standard deviation over the years. The mean score of a year is the mean over the songs of the year, each song with the same weight, as a centered 5-year moving average with 3 or more years. Source: analysis release 20261212. Sample: 26 countries, 1950 to 2019, 1,733,446 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 178 countries; the data file of the figure names them. Left out, GBR and USA are left out by design (2): GBR, USA. The black mark in a row is the year with the highest value. The color scale stops at 2 standard deviations.",
- "source": "analysis release 20261212",
+ "note": "Notes: Each row is one topic of family A Romantic love, desire & conflict and each column is one year, in the sample Core without GBR and USA. A cell is the mean score of the topic in the year, less its mean over the years, in units of its standard deviation over the years. The mean score of a year is the mean over the songs of the year, each song with the same weight, as a centered 5-year moving average with 3 or more years. Source: analysis release 20261216. Sample: 26 countries, 1950 to 2019, 1,777,101 songs, of which 445 entered by exception. Left out, not in the Core sample (under 100 songs in a required decade): 180 countries; the data file of the figure names them. Left out, GBR and USA are left out by design (2): GBR, USA. The black mark in a row is the year with the highest value. The color scale stops at 2 standard deviations.",
+ "source": "analysis release 20261216",
  "sample": {
   "countries": 26,
   "first_year": 1950,
   "last_year": 2019,
-  "songs": 1733446,
+  "songs": 1777101,
   "by_exception": 445,
   "left_out": {
    "not in the Core sample (under 100 songs in a required decade)": [
+    "ABW",
     "AFG",
     "AGO",
     "AIA",
@@ -141,6 +142,7 @@
     "PRK",
     "PRY",
     "PSE",
+    "PYF",
     "QAT",
     "REU",
     "ROU",
@@ -202,2530 +204,2530 @@
    {
     "year": 1950,
     "topic_id": "T01",
-    "value": 0.9080669885,
-    "mean_score": 30.5892115062
+    "value": 0.8826321668,
+    "mean_score": 30.4741250631
    },
    {
     "year": 1950,
     "topic_id": "T02",
-    "value": 1.358242034,
-    "mean_score": 20.319140751
+    "value": 1.3274281782,
+    "mean_score": 20.1005989373
    },
    {
     "year": 1950,
     "topic_id": "T03",
-    "value": 1.2955418948,
-    "mean_score": 21.636726349
+    "value": 1.1724665141,
+    "mean_score": 21.2294687116
    },
    {
     "year": 1950,
     "topic_id": "T04",
-    "value": 1.8022348888,
-    "mean_score": 12.1022044007
+    "value": 1.7215764032,
+    "mean_score": 11.8736088653
    },
    {
     "year": 1950,
     "topic_id": "T05",
-    "value": -0.5486368847,
-    "mean_score": 12.2645329083
+    "value": -0.4923023517,
+    "mean_score": 12.3286633819
    },
    {
     "year": 1950,
     "topic_id": "T06",
-    "value": 1.0382899395,
-    "mean_score": 13.4310767669
+    "value": 0.7296460587,
+    "mean_score": 13.1998329149
    },
    {
     "year": 1951,
     "topic_id": "T01",
-    "value": 1.0823801077,
-    "mean_score": 31.5514004084
+    "value": 1.0803693916,
+    "mean_score": 31.5684529424
    },
    {
     "year": 1951,
     "topic_id": "T02",
-    "value": 1.3773216558,
-    "mean_score": 20.3830401671
+    "value": 1.3498206989,
+    "mean_score": 20.174608278
    },
    {
     "year": 1951,
     "topic_id": "T03",
-    "value": 1.071487543,
-    "mean_score": 21.0104296646
+    "value": 0.9723482139,
+    "mean_score": 20.669473643
    },
    {
     "year": 1951,
     "topic_id": "T04",
-    "value": 1.5581516453,
-    "mean_score": 11.6708237041
+    "value": 1.5256085521,
+    "mean_score": 11.532922136
    },
    {
     "year": 1951,
     "topic_id": "T05",
-    "value": -0.4616155626,
-    "mean_score": 12.3792666468
+    "value": -0.3759205397,
+    "mean_score": 12.4830076976
    },
    {
     "year": 1951,
     "topic_id": "T06",
-    "value": 0.4587803024,
-    "mean_score": 13.0848920296
+    "value": 0.2867378647,
+    "mean_score": 12.937716312
    },
    {
     "year": 1952,
     "topic_id": "T01",
-    "value": 1.0892677906,
-    "mean_score": 31.5894196465
+    "value": 1.0946915853,
+    "mean_score": 31.647715589
    },
    {
     "year": 1952,
     "topic_id": "T02",
-    "value": 1.2267653189,
-    "mean_score": 19.8788130861
+    "value": 1.2204001657,
+    "mean_score": 19.7468615103
    },
    {
     "year": 1952,
     "topic_id": "T03",
-    "value": 0.7436603957,
-    "mean_score": 20.0940580174
+    "value": 0.6750137756,
+    "mean_score": 19.8374366979
    },
    {
     "year": 1952,
     "topic_id": "T04",
-    "value": 1.3469811316,
-    "mean_score": 11.2976113442
+    "value": 1.3493305283,
+    "mean_score": 11.2264658318
    },
    {
     "year": 1952,
     "topic_id": "T05",
-    "value": -0.4279255515,
-    "mean_score": 12.4236854263
+    "value": -0.3454860121,
+    "mean_score": 12.5233696431
    },
    {
     "year": 1952,
     "topic_id": "T06",
-    "value": -0.0900585352,
-    "mean_score": 12.7570292699
+    "value": -0.1639543951,
+    "mean_score": 12.6709930368
    },
    {
     "year": 1953,
     "topic_id": "T01",
-    "value": 1.1129354601,
-    "mean_score": 31.7200625322
+    "value": 1.1411301371,
+    "mean_score": 31.9047182953
    },
    {
     "year": 1953,
     "topic_id": "T02",
-    "value": 1.2315762884,
-    "mean_score": 19.8949254674
+    "value": 1.2329374828,
+    "mean_score": 19.7882984966
    },
    {
     "year": 1953,
     "topic_id": "T03",
-    "value": 0.7629401391,
-    "mean_score": 20.1479504735
+    "value": 0.7156070836,
+    "mean_score": 19.9510297691
    },
    {
     "year": 1953,
     "topic_id": "T04",
-    "value": 1.3514844147,
-    "mean_score": 11.3055702248
+    "value": 1.3809826586,
+    "mean_score": 11.2814925145
    },
    {
     "year": 1953,
     "topic_id": "T05",
-    "value": -0.1588997455,
-    "mean_score": 12.7783839729
+    "value": -0.0792868091,
+    "mean_score": 12.8764001822
    },
    {
     "year": 1953,
     "topic_id": "T06",
-    "value": 0.6129702227,
-    "mean_score": 13.1770012779
+    "value": 0.5775686095,
+    "mean_score": 13.1098322672
    },
    {
     "year": 1954,
     "topic_id": "T01",
-    "value": 1.2961909156,
-    "mean_score": 32.7316121295
+    "value": 1.3262672607,
+    "mean_score": 32.9293140233
    },
    {
     "year": 1954,
     "topic_id": "T02",
-    "value": 1.1759187546,
-    "mean_score": 19.7085232448
+    "value": 1.1509720031,
+    "mean_score": 19.5173950462
    },
    {
     "year": 1954,
     "topic_id": "T03",
-    "value": 0.6025709854,
-    "mean_score": 19.6996723285
+    "value": 0.552664937,
+    "mean_score": 19.4950654796
    },
    {
     "year": 1954,
     "topic_id": "T04",
-    "value": 1.196238115,
-    "mean_score": 11.0311955649
+    "value": 1.2090330438,
+    "mean_score": 10.9825610747
    },
    {
     "year": 1954,
     "topic_id": "T05",
-    "value": 0.0325671889,
-    "mean_score": 13.0308246008
+    "value": 0.1040250114,
+    "mean_score": 13.1195063603
    },
    {
     "year": 1954,
     "topic_id": "T06",
-    "value": 0.3723680494,
-    "mean_score": 13.0332714849
+    "value": 0.3403335062,
+    "mean_score": 12.9694346402
    },
    {
     "year": 1955,
     "topic_id": "T01",
-    "value": 1.3136219526,
-    "mean_score": 32.8278295024
+    "value": 1.3553211047,
+    "mean_score": 33.0901053537
    },
    {
     "year": 1955,
     "topic_id": "T02",
-    "value": 1.1049167149,
-    "mean_score": 19.4707308547
+    "value": 1.092437632,
+    "mean_score": 19.3239335649
    },
    {
     "year": 1955,
     "topic_id": "T03",
-    "value": 0.4292111466,
-    "mean_score": 19.2150814629
+    "value": 0.4097961219,
+    "mean_score": 19.0952727978
    },
    {
     "year": 1955,
     "topic_id": "T04",
-    "value": 1.1626913234,
-    "mean_score": 10.9719066186
+    "value": 1.1878305916,
+    "mean_score": 10.9457009772
    },
    {
     "year": 1955,
     "topic_id": "T05",
-    "value": 0.1259557322,
-    "mean_score": 13.1539532368
+    "value": 0.1841390082,
+    "mean_score": 13.225752687
    },
    {
     "year": 1955,
     "topic_id": "T06",
-    "value": 0.4560261097,
-    "mean_score": 13.0832467429
+    "value": 0.5298859326,
+    "mean_score": 13.0816132785
    },
    {
     "year": 1956,
     "topic_id": "T01",
-    "value": 1.2601896439,
-    "mean_score": 32.5328891406
+    "value": 1.2843012598,
+    "mean_score": 32.6970635466
    },
    {
     "year": 1956,
     "topic_id": "T02",
-    "value": 1.0069020747,
-    "mean_score": 19.1424707697
+    "value": 0.9939547681,
+    "mean_score": 18.9984386403
    },
    {
     "year": 1956,
     "topic_id": "T03",
-    "value": 0.481756299,
-    "mean_score": 19.3619603539
+    "value": 0.4556985247,
+    "mean_score": 19.2237224157
    },
    {
     "year": 1956,
     "topic_id": "T04",
-    "value": 1.1858310521,
-    "mean_score": 11.0128026348
+    "value": 1.1826199462,
+    "mean_score": 10.9366423601
    },
    {
     "year": 1956,
     "topic_id": "T05",
-    "value": 0.2786368744,
-    "mean_score": 13.3552565246
+    "value": 0.2853350011,
+    "mean_score": 13.3599577317
    },
    {
     "year": 1956,
     "topic_id": "T06",
-    "value": 0.7880293847,
-    "mean_score": 13.2815772955
+    "value": 0.7541490655,
+    "mean_score": 13.2143339899
    },
    {
     "year": 1957,
     "topic_id": "T01",
-    "value": 1.4081640455,
-    "mean_score": 33.3496912701
+    "value": 1.4283884282,
+    "mean_score": 33.4944784266
    },
    {
     "year": 1957,
     "topic_id": "T02",
-    "value": 1.1543861784,
-    "mean_score": 19.6364086579
+    "value": 1.1114024028,
+    "mean_score": 19.3866138769
    },
    {
     "year": 1957,
     "topic_id": "T03",
-    "value": 0.6630640055,
-    "mean_score": 19.8687678073
+    "value": 0.6198462551,
+    "mean_score": 19.6830603145
    },
    {
     "year": 1957,
     "topic_id": "T04",
-    "value": 1.296750251,
-    "mean_score": 11.2088357611
+    "value": 1.2534888044,
+    "mean_score": 11.0598466478
    },
    {
     "year": 1957,
     "topic_id": "T05",
-    "value": 0.5378468996,
-    "mean_score": 13.6970134013
+    "value": 0.5251233039,
+    "mean_score": 13.6779624173
    },
    {
     "year": 1957,
     "topic_id": "T06",
-    "value": 1.0439076758,
-    "mean_score": 13.4344326638
+    "value": 0.8905615071,
+    "mean_score": 13.2950639612
    },
    {
     "year": 1958,
     "topic_id": "T01",
-    "value": 1.5646591862,
-    "mean_score": 34.2135269257
+    "value": 1.592104182,
+    "mean_score": 34.4005228687
    },
    {
     "year": 1958,
     "topic_id": "T02",
-    "value": 1.1891565717,
-    "mean_score": 19.7528579173
+    "value": 1.1630960217,
+    "mean_score": 19.5574660427
    },
    {
     "year": 1958,
     "topic_id": "T03",
-    "value": 0.431289314,
-    "mean_score": 19.2208905415
+    "value": 0.3973310882,
+    "mean_score": 19.060391643
    },
    {
     "year": 1958,
     "topic_id": "T04",
-    "value": 1.1416744266,
-    "mean_score": 10.9347623908
+    "value": 1.0875966104,
+    "mean_score": 10.7714459296
    },
    {
     "year": 1958,
     "topic_id": "T05",
-    "value": 0.5481985498,
-    "mean_score": 13.7106615912
+    "value": 0.4966042334,
+    "mean_score": 13.6401407307
    },
    {
     "year": 1958,
     "topic_id": "T06",
-    "value": -0.2094541594,
-    "mean_score": 12.6857052744
+    "value": -0.3529590286,
+    "mean_score": 12.5591385867
    },
    {
     "year": 1959,
     "topic_id": "T01",
-    "value": 1.6033626279,
-    "mean_score": 34.4271655909
+    "value": 1.622079801,
+    "mean_score": 34.5664155356
    },
    {
     "year": 1959,
     "topic_id": "T02",
-    "value": 1.2996678897,
-    "mean_score": 20.1229705306
+    "value": 1.3070017174,
+    "mean_score": 20.0330876053
    },
    {
     "year": 1959,
     "topic_id": "T03",
-    "value": 0.7414916615,
-    "mean_score": 20.0879957783
+    "value": 0.7328143981,
+    "mean_score": 19.9991813436
    },
    {
     "year": 1959,
     "topic_id": "T04",
-    "value": 1.1807596737,
-    "mean_score": 11.0038397306
+    "value": 1.1590649198,
+    "mean_score": 10.8956923529
    },
    {
     "year": 1959,
     "topic_id": "T05",
-    "value": 0.4140076257,
-    "mean_score": 13.5337368327
+    "value": 0.394884957,
+    "mean_score": 13.505241713
    },
    {
     "year": 1959,
     "topic_id": "T06",
-    "value": 0.0327315038,
-    "mean_score": 12.830381005
+    "value": -0.062752306,
+    "mean_score": 12.7308852405
    },
    {
     "year": 1960,
     "topic_id": "T01",
-    "value": 1.7286293515,
-    "mean_score": 35.1186238804
+    "value": 1.7316324405,
+    "mean_score": 35.1727075866
    },
    {
     "year": 1960,
     "topic_id": "T02",
-    "value": 1.3749465494,
-    "mean_score": 20.3750857161
+    "value": 1.3823397988,
+    "mean_score": 20.2820868946
    },
    {
     "year": 1960,
     "topic_id": "T03",
-    "value": 0.9399733122,
-    "mean_score": 20.6428093704
+    "value": 0.9244985466,
+    "mean_score": 20.5355749558
    },
    {
     "year": 1960,
     "topic_id": "T04",
-    "value": 1.248512776,
-    "mean_score": 11.1235832249
+    "value": 1.2221748889,
+    "mean_score": 11.0054079457
    },
    {
     "year": 1960,
     "topic_id": "T05",
-    "value": 0.3495093391,
-    "mean_score": 13.4486987137
+    "value": 0.317965913,
+    "mean_score": 13.4032324985
    },
    {
     "year": 1960,
     "topic_id": "T06",
-    "value": 0.3293680856,
-    "mean_score": 13.0075843691
+    "value": 0.2182802452,
+    "mean_score": 12.8972025465
    },
    {
     "year": 1961,
     "topic_id": "T01",
-    "value": 1.7995489059,
-    "mean_score": 35.5100918806
+    "value": 1.8026097242,
+    "mean_score": 35.5655138499
    },
    {
     "year": 1961,
     "topic_id": "T02",
-    "value": 1.5186588491,
-    "mean_score": 20.8563914845
+    "value": 1.5234308788,
+    "mean_score": 20.7484058934
    },
    {
     "year": 1961,
     "topic_id": "T03",
-    "value": 1.1644200862,
-    "mean_score": 21.2702029883
+    "value": 1.1771593642,
+    "mean_score": 21.2426008085
    },
    {
     "year": 1961,
     "topic_id": "T04",
-    "value": 1.3892983083,
-    "mean_score": 11.372400637
+    "value": 1.3739139986,
+    "mean_score": 11.269203771
    },
    {
     "year": 1961,
     "topic_id": "T05",
-    "value": 0.1411066526,
-    "mean_score": 13.1739290507
+    "value": 0.121425848,
+    "mean_score": 13.142583164
    },
    {
     "year": 1961,
     "topic_id": "T06",
-    "value": 0.5386676834,
-    "mean_score": 13.1326147769
+    "value": 0.5355834548,
+    "mean_score": 13.0849851176
    },
    {
     "year": 1962,
     "topic_id": "T01",
-    "value": 1.7576811446,
-    "mean_score": 35.2789865258
+    "value": 1.7492881853,
+    "mean_score": 35.2704189496
    },
    {
     "year": 1962,
     "topic_id": "T02",
-    "value": 1.5580232145,
-    "mean_score": 20.9882263808
+    "value": 1.5844984433,
+    "mean_score": 20.9502398117
    },
    {
     "year": 1962,
     "topic_id": "T03",
-    "value": 1.4771958871,
-    "mean_score": 22.1445017711
+    "value": 1.4985117408,
+    "mean_score": 22.1418476338
    },
    {
     "year": 1962,
     "topic_id": "T04",
-    "value": 1.545403248,
-    "mean_score": 11.6482928149
+    "value": 1.5478858171,
+    "mean_score": 11.571650777
    },
    {
     "year": 1962,
     "topic_id": "T05",
-    "value": -0.3265754395,
-    "mean_score": 12.5573110363
+    "value": -0.3393071092,
+    "mean_score": 12.5315640381
    },
    {
     "year": 1962,
     "topic_id": "T06",
-    "value": 0.9726560229,
-    "mean_score": 13.391868687
+    "value": 1.0509314998,
+    "mean_score": 13.3899722024
    },
    {
     "year": 1963,
     "topic_id": "T01",
-    "value": 1.648645945,
-    "mean_score": 34.6771244314
+    "value": 1.6265109461,
+    "mean_score": 34.5909386151
    },
    {
     "year": 1963,
     "topic_id": "T02",
-    "value": 1.5596233074,
-    "mean_score": 20.9935852397
+    "value": 1.5804642885,
+    "mean_score": 20.9369065589
    },
    {
     "year": 1963,
     "topic_id": "T03",
-    "value": 1.6871623011,
-    "mean_score": 22.7314185968
+    "value": 1.7264899002,
+    "mean_score": 22.7798035074
    },
    {
     "year": 1963,
     "topic_id": "T04",
-    "value": 1.5496349804,
-    "mean_score": 11.6557717701
+    "value": 1.5743131177,
+    "mean_score": 11.6175941832
    },
    {
     "year": 1963,
     "topic_id": "T05",
-    "value": -0.7042942645,
-    "mean_score": 12.0593055838
+    "value": -0.6977077136,
+    "mean_score": 12.0562569853
    },
    {
     "year": 1963,
     "topic_id": "T06",
-    "value": 1.3605649219,
-    "mean_score": 13.6235958779
+    "value": 1.5015701568,
+    "mean_score": 13.656663755
    },
    {
     "year": 1964,
     "topic_id": "T01",
-    "value": 1.4745283302,
-    "mean_score": 33.7160146916
+    "value": 1.4465233073,
+    "mean_score": 33.5948414399
    },
    {
     "year": 1964,
     "topic_id": "T02",
-    "value": 1.5000269873,
-    "mean_score": 20.7939916579
+    "value": 1.4962074028,
+    "mean_score": 20.6584298007
    },
    {
     "year": 1964,
     "topic_id": "T03",
-    "value": 1.7234544813,
-    "mean_score": 22.8328657322
+    "value": 1.7575705701,
+    "mean_score": 22.8667771717
    },
    {
     "year": 1964,
     "topic_id": "T04",
-    "value": 1.4530716826,
-    "mean_score": 11.4851105561
+    "value": 1.4569871151,
+    "mean_score": 11.4136249512
    },
    {
     "year": 1964,
     "topic_id": "T05",
-    "value": -1.0250561016,
-    "mean_score": 11.6363953837
+    "value": -1.0331921799,
+    "mean_score": 11.6113410701
    },
    {
     "year": 1964,
     "topic_id": "T06",
-    "value": 1.4249776016,
-    "mean_score": 13.6620744211
+    "value": 1.560981034,
+    "mean_score": 13.6918235861
    },
    {
     "year": 1965,
     "topic_id": "T01",
-    "value": 1.3726648857,
-    "mean_score": 33.1537398828
+    "value": 1.3384593597,
+    "mean_score": 32.9967881871
    },
    {
     "year": 1965,
     "topic_id": "T02",
-    "value": 1.4691537824,
-    "mean_score": 20.6905944426
+    "value": 1.468008213,
+    "mean_score": 20.5652288843
    },
    {
     "year": 1965,
     "topic_id": "T03",
-    "value": 1.7683117723,
-    "mean_score": 22.9582548281
+    "value": 1.8173144761,
+    "mean_score": 23.0339597468
    },
    {
     "year": 1965,
     "topic_id": "T04",
-    "value": 1.3496230127,
-    "mean_score": 11.3022804747
+    "value": 1.3749177501,
+    "mean_score": 11.2709487756
    },
    {
     "year": 1965,
     "topic_id": "T05",
-    "value": -1.4183936733,
-    "mean_score": 11.1177973092
+    "value": -1.4285074311,
+    "mean_score": 11.087078207
    },
    {
     "year": 1965,
     "topic_id": "T06",
-    "value": 0.9644926224,
-    "mean_score": 13.3869920733
+    "value": 1.0930145024,
+    "mean_score": 13.4148772591
    },
    {
     "year": 1966,
     "topic_id": "T01",
-    "value": 1.1860214912,
-    "mean_score": 32.1234892412
+    "value": 1.1645693304,
+    "mean_score": 32.034436727
    },
    {
     "year": 1966,
     "topic_id": "T02",
-    "value": 1.4003066926,
-    "mean_score": 20.4600191785
+    "value": 1.4063519868,
+    "mean_score": 20.3614493851
    },
    {
     "year": 1966,
     "topic_id": "T03",
-    "value": 1.7404984889,
-    "mean_score": 22.8805086605
+    "value": 1.7728960542,
+    "mean_score": 22.9096627825
    },
    {
     "year": 1966,
     "topic_id": "T04",
-    "value": 1.212421941,
-    "mean_score": 11.0597980615
+    "value": 1.2346615749,
+    "mean_score": 11.0271158341
    },
    {
     "year": 1966,
     "topic_id": "T05",
-    "value": -1.7574157466,
-    "mean_score": 10.6708118007
+    "value": -1.7666044642,
+    "mean_score": 10.6386975336
    },
    {
     "year": 1966,
     "topic_id": "T06",
-    "value": 0.6851983107,
-    "mean_score": 13.2201485529
+    "value": 0.7691595881,
+    "mean_score": 13.2232173369
    },
    {
     "year": 1967,
     "topic_id": "T01",
-    "value": 1.0529376027,
-    "mean_score": 31.3888810768
+    "value": 1.0374529957,
+    "mean_score": 31.330942739
    },
    {
     "year": 1967,
     "topic_id": "T02",
-    "value": 1.3594452328,
-    "mean_score": 20.3231703749
+    "value": 1.3588389378,
+    "mean_score": 20.2044143873
    },
    {
     "year": 1967,
     "topic_id": "T03",
-    "value": 1.6295508956,
-    "mean_score": 22.5703780639
+    "value": 1.6662015177,
+    "mean_score": 22.6110973127
    },
    {
     "year": 1967,
     "topic_id": "T04",
-    "value": 1.023360118,
-    "mean_score": 10.7256595122
+    "value": 1.0403296149,
+    "mean_score": 10.6892730732
    },
    {
     "year": 1967,
     "topic_id": "T05",
-    "value": -1.8514657651,
-    "mean_score": 10.546811039
+    "value": -1.8513535902,
+    "mean_score": 10.526304148
    },
    {
     "year": 1967,
     "topic_id": "T06",
-    "value": 0.1986969826,
-    "mean_score": 12.9295246811
+    "value": 0.2798401389,
+    "mean_score": 12.9336341828
    },
    {
     "year": 1968,
     "topic_id": "T01",
-    "value": 0.9027167266,
-    "mean_score": 30.5596786597
+    "value": 0.8999946557,
+    "mean_score": 30.5702134738
    },
    {
     "year": 1968,
     "topic_id": "T02",
-    "value": 1.2326783296,
-    "mean_score": 19.898616305
+    "value": 1.2386055988,
+    "mean_score": 19.8070321412
    },
    {
     "year": 1968,
     "topic_id": "T03",
-    "value": 1.4158055873,
-    "mean_score": 21.9728981361
+    "value": 1.4503685149,
+    "mean_score": 22.0071274755
    },
    {
     "year": 1968,
     "topic_id": "T04",
-    "value": 0.8708219026,
-    "mean_score": 10.456070987
+    "value": 0.8860816379,
+    "mean_score": 10.4211156255
    },
    {
     "year": 1968,
     "topic_id": "T05",
-    "value": -1.8627358387,
-    "mean_score": 10.5319519487
+    "value": -1.8791557971,
+    "mean_score": 10.4894331582
    },
    {
     "year": 1968,
     "topic_id": "T06",
-    "value": -0.4017669705,
-    "mean_score": 12.5708223531
+    "value": -0.3559326638,
+    "mean_score": 12.5573787657
    },
    {
     "year": 1969,
     "topic_id": "T01",
-    "value": 0.7797713475,
-    "mean_score": 29.8810339315
+    "value": 0.7849372886,
+    "mean_score": 29.933456866
    },
    {
     "year": 1969,
     "topic_id": "T02",
-    "value": 1.1147148111,
-    "mean_score": 19.5035455838
+    "value": 1.1305229385,
+    "mean_score": 19.4498090063
    },
    {
     "year": 1969,
     "topic_id": "T03",
-    "value": 1.2865828719,
-    "mean_score": 21.61168329
+    "value": 1.3126880933,
+    "mean_score": 21.6218535797
    },
    {
     "year": 1969,
     "topic_id": "T04",
-    "value": 0.7387879686,
-    "mean_score": 10.2227207185
+    "value": 0.7527883929,
+    "mean_score": 10.189387618
    },
    {
     "year": 1969,
     "topic_id": "T05",
-    "value": -1.8113313771,
-    "mean_score": 10.5997264426
+    "value": -1.8338522925,
+    "mean_score": 10.549514182
    },
    {
     "year": 1969,
     "topic_id": "T06",
-    "value": -0.7203086177,
-    "mean_score": 12.3805334443
+    "value": -0.6987591188,
+    "mean_score": 12.3544913343
    },
    {
     "year": 1970,
     "topic_id": "T01",
-    "value": 0.6034108436,
-    "mean_score": 28.9075436956
+    "value": 0.6152205115,
+    "mean_score": 28.9942012408
    },
    {
     "year": 1970,
     "topic_id": "T02",
-    "value": 0.8809619439,
-    "mean_score": 18.7206856371
+    "value": 0.8959561895,
+    "mean_score": 18.6745443229
    },
    {
     "year": 1970,
     "topic_id": "T03",
-    "value": 1.0460829437,
-    "mean_score": 20.9394164654
+    "value": 1.0693321669,
+    "mean_score": 20.9408657913
    },
    {
     "year": 1970,
     "topic_id": "T04",
-    "value": 0.5322619035,
-    "mean_score": 9.8577167282
+    "value": 0.5460422802,
+    "mean_score": 9.8299630666
    },
    {
     "year": 1970,
     "topic_id": "T05",
-    "value": -1.78697284,
-    "mean_score": 10.6318420891
+    "value": -1.8117921905,
+    "mean_score": 10.5787700536
    },
    {
     "year": 1970,
     "topic_id": "T06",
-    "value": -1.1086784448,
-    "mean_score": 12.1485309063
+    "value": -1.0798266936,
+    "mean_score": 12.1289725032
    },
    {
     "year": 1971,
     "topic_id": "T01",
-    "value": 0.523744504,
-    "mean_score": 28.4677944204
+    "value": 0.5262349484,
+    "mean_score": 28.5017325992
    },
    {
     "year": 1971,
     "topic_id": "T02",
-    "value": 0.7206061125,
-    "mean_score": 18.1836391438
+    "value": 0.732480484,
+    "mean_score": 18.1342420779
    },
    {
     "year": 1971,
     "topic_id": "T03",
-    "value": 0.8105181944,
-    "mean_score": 20.2809448923
+    "value": 0.8409149545,
+    "mean_score": 20.3016813071
    },
    {
     "year": 1971,
     "topic_id": "T04",
-    "value": 0.3625628383,
-    "mean_score": 9.5577989629
+    "value": 0.3717460605,
+    "mean_score": 9.5269520947
    },
    {
     "year": 1971,
     "topic_id": "T05",
-    "value": -1.625100942,
-    "mean_score": 10.8452629792
+    "value": -1.6519244829,
+    "mean_score": 10.7907848996
    },
    {
     "year": 1971,
     "topic_id": "T06",
-    "value": -1.5194792437,
-    "mean_score": 11.90312866
+    "value": -1.4799594049,
+    "mean_score": 11.8921707722
    },
    {
     "year": 1972,
     "topic_id": "T01",
-    "value": 0.3605220765,
-    "mean_score": 27.5668248944
+    "value": 0.3640569252,
+    "mean_score": 27.6041983474
    },
    {
     "year": 1972,
     "topic_id": "T02",
-    "value": 0.5048110541,
-    "mean_score": 17.4609215577
+    "value": 0.5127434566,
+    "mean_score": 17.4079909884
    },
    {
     "year": 1972,
     "topic_id": "T03",
-    "value": 0.6558133447,
-    "mean_score": 19.8485001144
+    "value": 0.6841108004,
+    "mean_score": 19.8628930857
    },
    {
     "year": 1972,
     "topic_id": "T04",
-    "value": 0.2257367685,
-    "mean_score": 9.3159793095
+    "value": 0.2242537358,
+    "mean_score": 9.2705392321
    },
    {
     "year": 1972,
     "topic_id": "T05",
-    "value": -1.5329684346,
-    "mean_score": 10.966735588
+    "value": -1.5747827799,
+    "mean_score": 10.893089402
    },
    {
     "year": 1972,
     "topic_id": "T06",
-    "value": -1.5224831156,
-    "mean_score": 11.9013342212
+    "value": -1.4978955811,
+    "mean_score": 11.881556
    },
    {
     "year": 1973,
     "topic_id": "T01",
-    "value": 0.2749235154,
-    "mean_score": 27.0943304208
+    "value": 0.2708982572,
+    "mean_score": 27.0886346864
    },
    {
     "year": 1973,
     "topic_id": "T02",
-    "value": 0.3626082663,
-    "mean_score": 16.9846712842
+    "value": 0.3694296291,
+    "mean_score": 16.9343256048
    },
    {
     "year": 1973,
     "topic_id": "T03",
-    "value": 0.5737612647,
-    "mean_score": 19.6191408306
+    "value": 0.604325066,
+    "mean_score": 19.6396270586
    },
    {
     "year": 1973,
     "topic_id": "T04",
-    "value": 0.1368832332,
-    "mean_score": 9.1589439497
+    "value": 0.1382188772,
+    "mean_score": 9.1209691142
    },
    {
     "year": 1973,
     "topic_id": "T05",
-    "value": -1.479805699,
-    "mean_score": 11.0368282878
+    "value": -1.5085772707,
+    "mean_score": 10.9808904411
    },
    {
     "year": 1973,
     "topic_id": "T06",
-    "value": -1.3004596528,
-    "mean_score": 12.0339655516
+    "value": -1.2670095009,
+    "mean_score": 12.0181962244
    },
    {
     "year": 1974,
     "topic_id": "T01",
-    "value": 0.1566515957,
-    "mean_score": 26.4414826657
+    "value": 0.1602405375,
+    "mean_score": 26.4762268414
    },
    {
     "year": 1974,
     "topic_id": "T02",
-    "value": 0.2445010437,
-    "mean_score": 16.5891192849
+    "value": 0.2567759725,
+    "mean_score": 16.5619949065
    },
    {
     "year": 1974,
     "topic_id": "T03",
-    "value": 0.4557400339,
-    "mean_score": 19.2892373719
+    "value": 0.4919833298,
+    "mean_score": 19.3252589165
    },
    {
     "year": 1974,
     "topic_id": "T04",
-    "value": 0.0749381651,
-    "mean_score": 9.049465289
+    "value": 0.0933048847,
+    "mean_score": 9.0428869129
    },
    {
     "year": 1974,
     "topic_id": "T05",
-    "value": -1.4232097847,
-    "mean_score": 11.1114474807
+    "value": -1.4461817408,
+    "mean_score": 11.0636387263
    },
    {
     "year": 1974,
     "topic_id": "T06",
-    "value": -1.1604976056,
-    "mean_score": 12.1175754201
+    "value": -1.1130848095,
+    "mean_score": 12.1092900849
    },
    {
     "year": 1975,
     "topic_id": "T01",
-    "value": 0.101172743,
-    "mean_score": 26.13524561
+    "value": 0.103301165,
+    "mean_score": 26.1611099343
    },
    {
     "year": 1975,
     "topic_id": "T02",
-    "value": 0.2500802647,
-    "mean_score": 16.6078046113
+    "value": 0.2593322832,
+    "mean_score": 16.5704437486
    },
    {
     "year": 1975,
     "topic_id": "T03",
-    "value": 0.5718514278,
-    "mean_score": 19.6138022844
+    "value": 0.5943703635,
+    "mean_score": 19.6117706143
    },
    {
     "year": 1975,
     "topic_id": "T04",
-    "value": 0.1130158509,
-    "mean_score": 9.1167619144
+    "value": 0.1294253027,
+    "mean_score": 9.1056816365
    },
    {
     "year": 1975,
     "topic_id": "T05",
-    "value": -1.1724380181,
-    "mean_score": 11.4420788891
+    "value": -1.2030656629,
+    "mean_score": 11.3860566716
    },
    {
     "year": 1975,
     "topic_id": "T06",
-    "value": -0.5455340861,
-    "mean_score": 12.4849394308
+    "value": -0.5374463915,
+    "mean_score": 12.4499574934
    },
    {
     "year": 1976,
     "topic_id": "T01",
-    "value": 0.0180010075,
-    "mean_score": 25.676146942
+    "value": 0.022259801,
+    "mean_score": 25.7126065021
    },
    {
     "year": 1976,
     "topic_id": "T02",
-    "value": 0.1493180625,
-    "mean_score": 16.2703426876
+    "value": 0.1633826197,
+    "mean_score": 16.2533212841
    },
    {
     "year": 1976,
     "topic_id": "T03",
-    "value": 0.5850244604,
-    "mean_score": 19.6506247186
+    "value": 0.5955942019,
+    "mean_score": 19.6151953059
    },
    {
     "year": 1976,
     "topic_id": "T04",
-    "value": 0.1387878836,
-    "mean_score": 9.162310135
+    "value": 0.1573079658,
+    "mean_score": 9.1541551656
    },
    {
     "year": 1976,
     "topic_id": "T05",
-    "value": -0.9163769661,
-    "mean_score": 11.7796839849
+    "value": -0.953122758,
+    "mean_score": 11.717528282
    },
    {
     "year": 1976,
     "topic_id": "T06",
-    "value": -0.0053537354,
-    "mean_score": 12.8076298242
+    "value": -0.0330921177,
+    "mean_score": 12.7484383766
    },
    {
     "year": 1977,
     "topic_id": "T01",
-    "value": -0.0343740256,
-    "mean_score": 25.3870426232
+    "value": -0.0292875614,
+    "mean_score": 25.4273303445
    },
    {
     "year": 1977,
     "topic_id": "T02",
-    "value": 0.0857083564,
-    "mean_score": 16.0573079054
+    "value": 0.1020277725,
+    "mean_score": 16.0505378699
    },
    {
     "year": 1977,
     "topic_id": "T03",
-    "value": 0.5560171192,
-    "mean_score": 19.5695408142
+    "value": 0.5578632031,
+    "mean_score": 19.5096118924
    },
    {
     "year": 1977,
     "topic_id": "T04",
-    "value": 0.1129594102,
-    "mean_score": 9.1166621639
+    "value": 0.1442363486,
+    "mean_score": 9.1314303845
    },
    {
     "year": 1977,
     "topic_id": "T05",
-    "value": -0.5981568373,
-    "mean_score": 12.1992430557
+    "value": -0.654212548,
+    "mean_score": 12.1139398093
    },
    {
     "year": 1977,
     "topic_id": "T06",
-    "value": 0.407842498,
-    "mean_score": 13.0544630439
+    "value": 0.3297488867,
+    "mean_score": 12.963170578
    },
    {
     "year": 1978,
     "topic_id": "T01",
-    "value": -0.0536771613,
-    "mean_score": 25.2804914754
+    "value": -0.050928391,
+    "mean_score": 25.307564513
    },
    {
     "year": 1978,
     "topic_id": "T02",
-    "value": 0.0140592262,
-    "mean_score": 15.8173483495
+    "value": 0.0294725597,
+    "mean_score": 15.8107362172
    },
    {
     "year": 1978,
     "topic_id": "T03",
-    "value": 0.5023939067,
-    "mean_score": 19.4196484335
+    "value": 0.5066981276,
+    "mean_score": 19.3664356313
    },
    {
     "year": 1978,
     "topic_id": "T04",
-    "value": 0.1082121823,
-    "mean_score": 9.1082721473
+    "value": 0.1429752362,
+    "mean_score": 9.1292379623
    },
    {
     "year": 1978,
     "topic_id": "T05",
-    "value": -0.3208542414,
-    "mean_score": 12.5648541812
+    "value": -0.3878549707,
+    "mean_score": 12.4671803828
    },
    {
     "year": 1978,
     "topic_id": "T06",
-    "value": 0.6376790433,
-    "mean_score": 13.1917617167
+    "value": 0.57439681,
+    "mean_score": 13.1079551709
    },
    {
     "year": 1979,
     "topic_id": "T01",
-    "value": -0.0402000774,
-    "mean_score": 25.3548834699
+    "value": -0.0422554937,
+    "mean_score": 25.355562523
    },
    {
     "year": 1979,
     "topic_id": "T02",
-    "value": -0.0512580655,
-    "mean_score": 15.5985947054
+    "value": -0.0374778801,
+    "mean_score": 15.5894588549
    },
    {
     "year": 1979,
     "topic_id": "T03",
-    "value": 0.4793733275,
-    "mean_score": 19.3552992596
+    "value": 0.4844911194,
+    "mean_score": 19.3042933133
    },
    {
     "year": 1979,
     "topic_id": "T04",
-    "value": 0.0920846711,
-    "mean_score": 9.0797691787
+    "value": 0.1116271862,
+    "mean_score": 9.074739918
    },
    {
     "year": 1979,
     "topic_id": "T05",
-    "value": 0.0173446129,
-    "mean_score": 13.0107543121
+    "value": -0.0647018335,
+    "mean_score": 12.8957426212
    },
    {
     "year": 1979,
     "topic_id": "T06",
-    "value": 0.8676788238,
-    "mean_score": 13.3291579023
+    "value": 0.8094996399,
+    "mean_score": 13.2470909014
    },
    {
     "year": 1980,
     "topic_id": "T01",
-    "value": -0.0540675196,
-    "mean_score": 25.2783367414
+    "value": -0.0579009063,
+    "mean_score": 25.2689768475
    },
    {
     "year": 1980,
     "topic_id": "T02",
-    "value": -0.1250945518,
-    "mean_score": 15.3513094914
+    "value": -0.1147844887,
+    "mean_score": 15.333953402
    },
    {
     "year": 1980,
     "topic_id": "T03",
-    "value": 0.3350576486,
-    "mean_score": 18.9518952175
+    "value": 0.3432597062,
+    "mean_score": 18.9090826063
    },
    {
     "year": 1980,
     "topic_id": "T04",
-    "value": 0.0998941094,
-    "mean_score": 9.0935711951
+    "value": 0.1031101953,
+    "mean_score": 9.0599332763
    },
    {
     "year": 1980,
     "topic_id": "T05",
-    "value": 0.2828303647,
-    "mean_score": 13.3607854549
+    "value": 0.2092127115,
+    "mean_score": 13.2590051645
    },
    {
     "year": 1980,
     "topic_id": "T06",
-    "value": 0.8535452125,
-    "mean_score": 13.3207148321
+    "value": 0.8034072054,
+    "mean_score": 13.2434853501
    },
    {
     "year": 1981,
     "topic_id": "T01",
-    "value": -0.0342306249,
-    "mean_score": 25.3878341793
+    "value": -0.0413697898,
+    "mean_score": 25.3604642324
    },
    {
     "year": 1981,
     "topic_id": "T02",
-    "value": -0.1577146677,
-    "mean_score": 15.2420617099
+    "value": -0.1435268067,
+    "mean_score": 15.2389573967
    },
    {
     "year": 1981,
     "topic_id": "T03",
-    "value": 0.2373953588,
-    "mean_score": 18.6789008846
+    "value": 0.2585244355,
+    "mean_score": 18.671966192
    },
    {
     "year": 1981,
     "topic_id": "T04",
-    "value": 0.1047379017,
-    "mean_score": 9.102131875
+    "value": 0.1175226591,
+    "mean_score": 9.084989096
    },
    {
     "year": 1981,
     "topic_id": "T05",
-    "value": 0.492411509,
-    "mean_score": 13.6371088618
+    "value": 0.43301548,
+    "mean_score": 13.5558100053
    },
    {
     "year": 1981,
     "topic_id": "T06",
-    "value": 0.9224829458,
-    "mean_score": 13.3618965305
+    "value": 0.8991527225,
+    "mean_score": 13.300148311
    },
    {
     "year": 1982,
     "topic_id": "T01",
-    "value": 0.0156945247,
-    "mean_score": 25.6634154151
+    "value": 0.0054263056,
+    "mean_score": 25.6194456756
    },
    {
     "year": 1982,
     "topic_id": "T02",
-    "value": -0.1629991239,
-    "mean_score": 15.2243635779
+    "value": -0.1466995218,
+    "mean_score": 15.2284712815
    },
    {
     "year": 1982,
     "topic_id": "T03",
-    "value": 0.2020039844,
-    "mean_score": 18.5799717619
+    "value": 0.2275848702,
+    "mean_score": 18.5853873836
    },
    {
     "year": 1982,
     "topic_id": "T04",
-    "value": 0.1405124481,
-    "mean_score": 9.1653580453
+    "value": 0.1556389412,
+    "mean_score": 9.1512535951
    },
    {
     "year": 1982,
     "topic_id": "T05",
-    "value": 0.763655212,
-    "mean_score": 13.9947316069
+    "value": 0.7347019196,
+    "mean_score": 13.9559033386
    },
    {
     "year": 1982,
     "topic_id": "T06",
-    "value": 1.0903314599,
-    "mean_score": 13.4621650852
+    "value": 1.1304851003,
+    "mean_score": 13.4370526579
    },
    {
     "year": 1983,
     "topic_id": "T01",
-    "value": 0.0541966437,
-    "mean_score": 25.8759428013
+    "value": 0.0427418108,
+    "mean_score": 25.8259591317
    },
    {
     "year": 1983,
     "topic_id": "T02",
-    "value": -0.0935137066,
-    "mean_score": 15.4570766595
+    "value": -0.080764674,
+    "mean_score": 15.446392019
    },
    {
     "year": 1983,
     "topic_id": "T03",
-    "value": 0.2171774997,
-    "mean_score": 18.6223861238
+    "value": 0.2372196586,
+    "mean_score": 18.612348606
    },
    {
     "year": 1983,
     "topic_id": "T04",
-    "value": 0.2429349804,
-    "mean_score": 9.3463745817
+    "value": 0.2495021371,
+    "mean_score": 9.3144331422
    },
    {
     "year": 1983,
     "topic_id": "T05",
-    "value": 1.0162497368,
-    "mean_score": 14.3277662409
+    "value": 1.0018444605,
+    "mean_score": 14.3101849225
    },
    {
     "year": 1983,
     "topic_id": "T06",
-    "value": 1.1972977329,
-    "mean_score": 13.5260640936
+    "value": 1.2435750827,
+    "mean_score": 13.5039802117
    },
    {
     "year": 1984,
     "topic_id": "T01",
-    "value": 0.0865401061,
-    "mean_score": 26.054475093
+    "value": 0.0722481348,
+    "mean_score": 25.9892546008
    },
    {
     "year": 1984,
     "topic_id": "T02",
-    "value": -0.0249873101,
-    "mean_score": 15.6865778922
+    "value": -0.0137926947,
+    "mean_score": 15.6677405713
    },
    {
     "year": 1984,
     "topic_id": "T03",
-    "value": 0.2285938464,
-    "mean_score": 18.6542981129
+    "value": 0.2402499572,
+    "mean_score": 18.6208283517
    },
    {
     "year": 1984,
     "topic_id": "T04",
-    "value": 0.3525675096,
-    "mean_score": 9.5401337115
+    "value": 0.3643113447,
+    "mean_score": 9.5140269696
    },
    {
     "year": 1984,
     "topic_id": "T05",
-    "value": 1.3515799406,
-    "mean_score": 14.7698841836
+    "value": 1.3523208345,
+    "mean_score": 14.7749829456
    },
    {
     "year": 1984,
     "topic_id": "T06",
-    "value": 1.46149926,
-    "mean_score": 13.6838915573
+    "value": 1.5009188333,
+    "mean_score": 13.6562782966
    },
    {
     "year": 1985,
     "topic_id": "T01",
-    "value": 0.0722274774,
-    "mean_score": 25.9754709851
+    "value": 0.0604822254,
+    "mean_score": 25.9241390785
    },
    {
     "year": 1985,
     "topic_id": "T02",
-    "value": 0.0009763658,
-    "mean_score": 15.7735326413
+    "value": 0.0057079835,
+    "mean_score": 15.7321921068
    },
    {
     "year": 1985,
     "topic_id": "T03",
-    "value": 0.2813237786,
-    "mean_score": 18.8016935172
+    "value": 0.2823569996,
+    "mean_score": 18.738657336
    },
    {
     "year": 1985,
     "topic_id": "T04",
-    "value": 0.381339477,
-    "mean_score": 9.5909838687
+    "value": 0.3929249515,
+    "mean_score": 9.5637712315
    },
    {
     "year": 1985,
     "topic_id": "T05",
-    "value": 1.5640213789,
-    "mean_score": 15.0499787609
+    "value": 1.5632044919,
+    "mean_score": 15.0546545991
    },
    {
     "year": 1985,
     "topic_id": "T06",
-    "value": 1.7310532069,
-    "mean_score": 13.8449164245
+    "value": 1.7661354509,
+    "mean_score": 13.8132356069
    },
    {
     "year": 1986,
     "topic_id": "T01",
-    "value": 0.0606323938,
-    "mean_score": 25.9114674218
+    "value": 0.0491276706,
+    "mean_score": 25.8613000971
    },
    {
     "year": 1986,
     "topic_id": "T02",
-    "value": 0.0103449363,
-    "mean_score": 15.8049088492
+    "value": 0.0115310499,
+    "mean_score": 15.7514378769
    },
    {
     "year": 1986,
     "topic_id": "T03",
-    "value": 0.3209508534,
-    "mean_score": 18.9124626467
+    "value": 0.3141371581,
+    "mean_score": 18.8275883934
    },
    {
     "year": 1986,
     "topic_id": "T04",
-    "value": 0.3589019627,
-    "mean_score": 9.5513289117
+    "value": 0.3682021546,
+    "mean_score": 9.5207910756
    },
    {
     "year": 1986,
     "topic_id": "T05",
-    "value": 1.7258739397,
-    "mean_score": 15.2633741558
+    "value": 1.7117512595,
+    "mean_score": 15.2516557354
    },
    {
     "year": 1986,
     "topic_id": "T06",
-    "value": 1.9678836394,
-    "mean_score": 13.9863930727
+    "value": 1.9812589868,
+    "mean_score": 13.9405474318
    },
    {
     "year": 1987,
     "topic_id": "T01",
-    "value": 0.021981483,
-    "mean_score": 25.6981187213
+    "value": 0.0140958661,
+    "mean_score": 25.6674252192
    },
    {
     "year": 1987,
     "topic_id": "T02",
-    "value": -0.0128403594,
-    "mean_score": 15.7272591522
+    "value": -0.0083381856,
+    "mean_score": 15.6857682257
    },
    {
     "year": 1987,
     "topic_id": "T03",
-    "value": 0.2406156235,
-    "mean_score": 18.6879024554
+    "value": 0.2310540467,
+    "mean_score": 18.59509525
    },
    {
     "year": 1987,
     "topic_id": "T04",
-    "value": 0.3070845306,
-    "mean_score": 9.4597493356
+    "value": 0.3132221626,
+    "mean_score": 9.4252093076
    },
    {
     "year": 1987,
     "topic_id": "T05",
-    "value": 1.8000566529,
-    "mean_score": 15.3611807601
+    "value": 1.7674206465,
+    "mean_score": 15.3254838818
    },
    {
     "year": 1987,
     "topic_id": "T06",
-    "value": 1.8034772981,
-    "mean_score": 13.888180787
+    "value": 1.780677142,
+    "mean_score": 13.8218414957
    },
    {
     "year": 1988,
     "topic_id": "T01",
-    "value": -0.0203875919,
-    "mean_score": 25.4642461716
+    "value": -0.0257708689,
+    "mean_score": 25.4467926111
    },
    {
     "year": 1988,
     "topic_id": "T02",
-    "value": -0.1073784144,
-    "mean_score": 15.4106424724
+    "value": -0.1076989904,
+    "mean_score": 15.3573716254
    },
    {
     "year": 1988,
     "topic_id": "T03",
-    "value": 0.1201203823,
-    "mean_score": 18.3510834227
+    "value": 0.0991158419,
+    "mean_score": 18.2258899151
    },
    {
     "year": 1988,
     "topic_id": "T04",
-    "value": 0.1564494872,
-    "mean_score": 9.193524383
+    "value": 0.1642315202,
+    "mean_score": 9.1661916454
    },
    {
     "year": 1988,
     "topic_id": "T05",
-    "value": 1.8031917567,
-    "mean_score": 15.3653142548
+    "value": 1.7638915989,
+    "mean_score": 15.3208036965
    },
    {
     "year": 1988,
     "topic_id": "T06",
-    "value": 1.5686696977,
-    "mean_score": 13.7479125287
+    "value": 1.5300083561,
+    "mean_score": 13.6734937082
    },
    {
     "year": 1989,
     "topic_id": "T01",
-    "value": -0.079837465,
-    "mean_score": 25.1360895278
+    "value": -0.0825212972,
+    "mean_score": 25.1327213693
    },
    {
     "year": 1989,
     "topic_id": "T02",
-    "value": -0.1627685548,
-    "mean_score": 15.2251357751
+    "value": -0.1679272946,
+    "mean_score": 15.1583115395
    },
    {
     "year": 1989,
     "topic_id": "T03",
-    "value": 0.054879669,
-    "mean_score": 18.1687167687
+    "value": 0.0298174161,
+    "mean_score": 18.0319707351
    },
    {
     "year": 1989,
     "topic_id": "T04",
-    "value": 0.0167138316,
-    "mean_score": 8.9465624711
+    "value": 0.0148986512,
+    "mean_score": 8.9065790281
    },
    {
     "year": 1989,
     "topic_id": "T05",
-    "value": 1.6774080178,
-    "mean_score": 15.1994739957
+    "value": 1.6498769765,
+    "mean_score": 15.1695987223
    },
    {
     "year": 1989,
     "topic_id": "T06",
-    "value": 1.3607556223,
-    "mean_score": 13.6237097976
+    "value": 1.326862328,
+    "mean_score": 13.5532702681
    },
    {
     "year": 1990,
     "topic_id": "T01",
-    "value": -0.0984327214,
-    "mean_score": 25.0334457944
+    "value": -0.1007143111,
+    "mean_score": 25.0320366227
    },
    {
     "year": 1990,
     "topic_id": "T02",
-    "value": -0.1915297977,
-    "mean_score": 15.1288117154
+    "value": -0.1951275686,
+    "mean_score": 15.068412132
    },
    {
     "year": 1990,
     "topic_id": "T03",
-    "value": -0.046915076,
-    "mean_score": 17.8841710288
+    "value": -0.0654092354,
+    "mean_score": 17.7654960788
    },
    {
     "year": 1990,
     "topic_id": "T04",
-    "value": -0.0752677075,
-    "mean_score": 8.7839988315
+    "value": -0.0803592883,
+    "mean_score": 8.7409747433
    },
    {
     "year": 1990,
     "topic_id": "T05",
-    "value": 1.6505026478,
-    "mean_score": 15.1640004633
+    "value": 1.6341627513,
+    "mean_score": 15.1487586847
    },
    {
     "year": 1990,
     "topic_id": "T06",
-    "value": 1.1250564532,
-    "mean_score": 13.4829089382
+    "value": 1.1171682019,
+    "mean_score": 13.4291716112
    },
    {
     "year": 1991,
     "topic_id": "T01",
-    "value": -0.1398993077,
-    "mean_score": 24.8045548805
+    "value": -0.1459363515,
+    "mean_score": 24.7817663985
    },
    {
     "year": 1991,
     "topic_id": "T02",
-    "value": -0.2608569255,
-    "mean_score": 14.8966287599
+    "value": -0.2689454776,
+    "mean_score": 14.8244371519
    },
    {
     "year": 1991,
     "topic_id": "T03",
-    "value": -0.2051914609,
-    "mean_score": 17.4417427776
+    "value": -0.2233957411,
+    "mean_score": 17.3233992592
    },
    {
     "year": 1991,
     "topic_id": "T04",
-    "value": -0.2009936974,
-    "mean_score": 8.5617969126
+    "value": -0.2144010643,
+    "mean_score": 8.5079454274
    },
    {
     "year": 1991,
     "topic_id": "T05",
-    "value": 1.5208564138,
-    "mean_score": 14.9930676763
+    "value": 1.5086328629,
+    "mean_score": 14.9822822878
    },
    {
     "year": 1991,
     "topic_id": "T06",
-    "value": 0.6853717471,
-    "mean_score": 13.2202521595
+    "value": 0.7139205517,
+    "mean_score": 13.1905264344
    },
    {
     "year": 1992,
     "topic_id": "T01",
-    "value": -0.1906073891,
-    "mean_score": 24.5246519486
+    "value": -0.2011983604,
+    "mean_score": 24.4759324464
    },
    {
     "year": 1992,
     "topic_id": "T02",
-    "value": -0.3038579725,
-    "mean_score": 14.7526142812
+    "value": -0.3243638891,
+    "mean_score": 14.641274204
    },
    {
     "year": 1992,
     "topic_id": "T03",
-    "value": -0.3090003703,
-    "mean_score": 17.1515668658
+    "value": -0.331236066,
+    "mean_score": 17.021627507
    },
    {
     "year": 1992,
     "topic_id": "T04",
-    "value": -0.2741426937,
-    "mean_score": 8.4325169811
+    "value": -0.2918854627,
+    "mean_score": 8.3732401373
    },
    {
     "year": 1992,
     "topic_id": "T05",
-    "value": 1.3036157851,
-    "mean_score": 14.7066455802
+    "value": 1.3018464907,
+    "mean_score": 14.7080444099
    },
    {
     "year": 1992,
     "topic_id": "T06",
-    "value": 0.3404857503,
-    "mean_score": 13.0142257872
+    "value": 0.3941296181,
+    "mean_score": 13.0012716084
    },
    {
     "year": 1993,
     "topic_id": "T01",
-    "value": -0.2582273302,
-    "mean_score": 24.1513974446
+    "value": -0.2704944583,
+    "mean_score": 24.0924302916
    },
    {
     "year": 1993,
     "topic_id": "T02",
-    "value": -0.363396201,
-    "mean_score": 14.5532152536
+    "value": -0.3828865474,
+    "mean_score": 14.4478514347
    },
    {
     "year": 1993,
     "topic_id": "T03",
-    "value": -0.4514197846,
-    "mean_score": 16.7534634313
+    "value": -0.4661378407,
+    "mean_score": 16.6441291547
    },
    {
     "year": 1993,
     "topic_id": "T04",
-    "value": -0.376743883,
-    "mean_score": 8.2511846952
+    "value": -0.3933927971,
+    "mean_score": 8.196771387
    },
    {
     "year": 1993,
     "topic_id": "T05",
-    "value": 1.1108387238,
-    "mean_score": 14.4524776085
+    "value": 1.1041920345,
+    "mean_score": 14.4459171817
    },
    {
     "year": 1993,
     "topic_id": "T06",
-    "value": -0.0248998044,
-    "mean_score": 12.7959534856
+    "value": 0.0436900676,
+    "mean_score": 12.7938786865
    },
    {
     "year": 1994,
     "topic_id": "T01",
-    "value": -0.342614303,
-    "mean_score": 23.6855908022
+    "value": -0.3556997097,
+    "mean_score": 23.6208828519
    },
    {
     "year": 1994,
     "topic_id": "T02",
-    "value": -0.4490064036,
-    "mean_score": 14.2664987764
+    "value": -0.4662772332,
+    "mean_score": 14.1722375469
    },
    {
     "year": 1994,
     "topic_id": "T03",
-    "value": -0.6283231595,
-    "mean_score": 16.2589673582
+    "value": -0.6411128512,
+    "mean_score": 16.15449306
    },
    {
     "year": 1994,
     "topic_id": "T04",
-    "value": -0.4643489246,
-    "mean_score": 8.0963558617
+    "value": -0.4805164922,
+    "mean_score": 8.0453083457
    },
    {
     "year": 1994,
     "topic_id": "T05",
-    "value": 0.8962259212,
-    "mean_score": 14.1695201841
+    "value": 0.8867494544,
+    "mean_score": 14.1575471548
    },
    {
     "year": 1994,
     "topic_id": "T06",
-    "value": -0.5132173755,
-    "mean_score": 12.5042446351
+    "value": -0.476665868,
+    "mean_score": 12.4859278921
    },
    {
     "year": 1995,
     "topic_id": "T01",
-    "value": -0.4486873711,
-    "mean_score": 23.1000793422
+    "value": -0.4622091241,
+    "mean_score": 23.0314327795
    },
    {
     "year": 1995,
     "topic_id": "T02",
-    "value": -0.5480930558,
-    "mean_score": 13.9346484241
+    "value": -0.5631290315,
+    "mean_score": 13.8521334441
    },
    {
     "year": 1995,
     "topic_id": "T03",
-    "value": -0.7892808534,
-    "mean_score": 15.8090440731
+    "value": -0.8004960851,
+    "mean_score": 15.7084877477
    },
    {
     "year": 1995,
     "topic_id": "T04",
-    "value": -0.5809600238,
-    "mean_score": 7.8902631513
+    "value": -0.5918770571,
+    "mean_score": 7.8517099243
    },
    {
     "year": 1995,
     "topic_id": "T05",
-    "value": 0.5798290606,
-    "mean_score": 13.7523650112
+    "value": 0.5765937796,
+    "mean_score": 13.7462220123
    },
    {
     "year": 1995,
     "topic_id": "T06",
-    "value": -0.980666103,
-    "mean_score": 12.2250023161
+    "value": -0.9717349895,
+    "mean_score": 12.1929420361
    },
    {
     "year": 1996,
     "topic_id": "T01",
-    "value": -0.5532867306,
-    "mean_score": 22.5227025886
+    "value": -0.5610973803,
+    "mean_score": 22.4841601263
    },
    {
     "year": 1996,
     "topic_id": "T02",
-    "value": -0.6052779297,
-    "mean_score": 13.7431309987
+    "value": -0.6190820158,
+    "mean_score": 13.6672036837
    },
    {
     "year": 1996,
     "topic_id": "T03",
-    "value": -0.8642732621,
-    "mean_score": 15.5994186114
+    "value": -0.8778782131,
+    "mean_score": 15.4919477808
    },
    {
     "year": 1996,
     "topic_id": "T04",
-    "value": -0.6384043605,
-    "mean_score": 7.7887388613
+    "value": -0.6506186858,
+    "mean_score": 7.7495886159
    },
    {
     "year": 1996,
     "topic_id": "T05",
-    "value": 0.3493660418,
-    "mean_score": 13.4485097825
+    "value": 0.3483153403,
+    "mean_score": 13.4434815848
    },
    {
     "year": 1996,
     "topic_id": "T06",
-    "value": -1.2328077287,
-    "mean_score": 12.0743791394
+    "value": -1.2525560788,
+    "mean_score": 12.0267498749
    },
    {
     "year": 1997,
     "topic_id": "T01",
-    "value": -0.6655253143,
-    "mean_score": 21.9031581727
+    "value": -0.6719647294,
+    "mean_score": 21.870592139
    },
    {
     "year": 1997,
     "topic_id": "T02",
-    "value": -0.6837343686,
-    "mean_score": 13.4803731368
+    "value": -0.6904790354,
+    "mean_score": 13.4312299658
    },
    {
     "year": 1997,
     "topic_id": "T03",
-    "value": -0.9678016188,
-    "mean_score": 15.3100269255
+    "value": -0.9771067222,
+    "mean_score": 15.214274646
    },
    {
     "year": 1997,
     "topic_id": "T04",
-    "value": -0.7497388329,
-    "mean_score": 7.5919718012
+    "value": -0.763339527,
+    "mean_score": 7.5536253776
    },
    {
     "year": 1997,
     "topic_id": "T05",
-    "value": 0.1709588553,
-    "mean_score": 13.2132878508
+    "value": 0.1713249521,
+    "mean_score": 13.2087588227
    },
    {
     "year": 1997,
     "topic_id": "T06",
-    "value": -1.4031605686,
-    "mean_score": 11.9726145623
+    "value": -1.4513862587,
+    "mean_score": 11.909080588
    },
    {
     "year": 1998,
     "topic_id": "T01",
-    "value": -0.7393543219,
-    "mean_score": 21.4956303166
+    "value": -0.7422967168,
+    "mean_score": 21.4813571092
    },
    {
     "year": 1998,
     "topic_id": "T02",
-    "value": -0.7183016695,
-    "mean_score": 13.3646040526
+    "value": -0.7209312755,
+    "mean_score": 13.3305825112
    },
    {
     "year": 1998,
     "topic_id": "T03",
-    "value": -0.9987123875,
-    "mean_score": 15.2236223912
+    "value": -1.0060696321,
+    "mean_score": 15.1332271521
    },
    {
     "year": 1998,
     "topic_id": "T04",
-    "value": -0.7969281373,
-    "mean_score": 7.50857175
+    "value": -0.8093065209,
+    "mean_score": 7.4737125514
    },
    {
     "year": 1998,
     "topic_id": "T05",
-    "value": 0.0497852511,
-    "mean_score": 13.053525849
+    "value": 0.0659051323,
+    "mean_score": 13.0689521839
    },
    {
     "year": 1998,
     "topic_id": "T06",
-    "value": -1.4794082617,
-    "mean_score": 11.9270660745
+    "value": -1.5325094717,
+    "mean_score": 11.8610712234
    },
    {
     "year": 1999,
     "topic_id": "T01",
-    "value": -0.7878857264,
-    "mean_score": 21.2277423976
+    "value": -0.789329465,
+    "mean_score": 21.2210659695
    },
    {
     "year": 1999,
     "topic_id": "T02",
-    "value": -0.74975551,
-    "mean_score": 13.2592622349
+    "value": -0.74991188,
+    "mean_score": 13.2347989473
    },
    {
     "year": 1999,
     "topic_id": "T03",
-    "value": -1.0052694515,
-    "mean_score": 15.2052935019
+    "value": -1.0088111025,
+    "mean_score": 15.1255556402
    },
    {
     "year": 1999,
     "topic_id": "T04",
-    "value": -0.8462763093,
-    "mean_score": 7.4213562225
+    "value": -0.857452227,
+    "mean_score": 7.3900120717
    },
    {
     "year": 1999,
     "topic_id": "T05",
-    "value": -0.0418463013,
-    "mean_score": 12.9327137272
+    "value": -0.0221944544,
+    "mean_score": 12.9521154532
    },
    {
     "year": 1999,
     "topic_id": "T06",
-    "value": -1.4856278775,
-    "mean_score": 11.9233506298
+    "value": -1.5230519758,
+    "mean_score": 11.8666682449
    },
    {
     "year": 2000,
     "topic_id": "T01",
-    "value": -0.8054861482,
-    "mean_score": 21.1305900399
+    "value": -0.8056920028,
+    "mean_score": 21.1305115417
    },
    {
     "year": 2000,
     "topic_id": "T02",
-    "value": -0.7496220496,
-    "mean_score": 13.2597092063
+    "value": -0.7479702188,
+    "mean_score": 13.2412163162
    },
    {
     "year": 2000,
     "topic_id": "T03",
-    "value": -0.987989619,
-    "mean_score": 15.2535956291
+    "value": -0.9897854861,
+    "mean_score": 15.1787954057
    },
    {
     "year": 2000,
     "topic_id": "T04",
-    "value": -0.8669323409,
-    "mean_score": 7.3848497702
+    "value": -0.8733510869,
+    "mean_score": 7.362372178
    },
    {
     "year": 2000,
     "topic_id": "T05",
-    "value": -0.1075110179,
-    "mean_score": 12.8461377222
+    "value": -0.0916136691,
+    "mean_score": 12.8600524323
    },
    {
     "year": 2000,
     "topic_id": "T06",
-    "value": -1.4748391423,
-    "mean_score": 11.9297955535
+    "value": -1.4908792274,
+    "mean_score": 11.8857083341
    },
    {
     "year": 2001,
     "topic_id": "T01",
-    "value": -0.8352554548,
-    "mean_score": 20.9662668
+    "value": -0.8350158686,
+    "mean_score": 20.9682258421
    },
    {
     "year": 2001,
     "topic_id": "T02",
-    "value": -0.745741595,
-    "mean_score": 13.272705207
+    "value": -0.7439844816,
+    "mean_score": 13.2543895443
    },
    {
     "year": 2001,
     "topic_id": "T03",
-    "value": -0.9724818256,
-    "mean_score": 15.2969443945
+    "value": -0.971529224,
+    "mean_score": 15.2298822714
    },
    {
     "year": 2001,
     "topic_id": "T04",
-    "value": -0.9010315762,
-    "mean_score": 7.3245844621
+    "value": -0.9046300111,
+    "mean_score": 7.3079943077
    },
    {
     "year": 2001,
     "topic_id": "T05",
-    "value": -0.1368519272,
-    "mean_score": 12.8074530397
+    "value": -0.1123268031,
+    "mean_score": 12.8325828952
    },
    {
     "year": 2001,
     "topic_id": "T06",
-    "value": -1.4511663693,
-    "mean_score": 11.9439370832
+    "value": -1.4576003096,
+    "mean_score": 11.9054030632
    },
    {
     "year": 2002,
     "topic_id": "T01",
-    "value": -0.8731210742,
-    "mean_score": 20.7572528203
+    "value": -0.8694707811,
+    "mean_score": 20.7775436309
    },
    {
     "year": 2002,
     "topic_id": "T02",
-    "value": -0.7441918329,
-    "mean_score": 13.2778955038
+    "value": -0.7384315181,
+    "mean_score": 13.2727425994
    },
    {
     "year": 2002,
     "topic_id": "T03",
-    "value": -0.8992393477,
-    "mean_score": 15.5016782937
+    "value": -0.8941314597,
+    "mean_score": 15.4464659935
    },
    {
     "year": 2002,
     "topic_id": "T04",
-    "value": -0.9076424231,
-    "mean_score": 7.312900777
+    "value": -0.9066734969,
+    "mean_score": 7.3044417429
    },
    {
     "year": 2002,
     "topic_id": "T05",
-    "value": -0.2171428978,
-    "mean_score": 12.7015929699
+    "value": -0.1875493635,
+    "mean_score": 12.7328235392
    },
    {
     "year": 2002,
     "topic_id": "T06",
-    "value": -1.2331447974,
-    "mean_score": 12.0741777829
+    "value": -1.2230150085,
+    "mean_score": 12.044232516
    },
    {
     "year": 2003,
     "topic_id": "T01",
-    "value": -0.9289250081,
-    "mean_score": 20.4492213534
+    "value": -0.9269046377,
+    "mean_score": 20.4596901234
    },
    {
     "year": 2003,
     "topic_id": "T02",
-    "value": -0.7767996907,
-    "mean_score": 13.1686887756
+    "value": -0.7726758607,
+    "mean_score": 13.1595618971
    },
    {
     "year": 2003,
     "topic_id": "T03",
-    "value": -0.8970505477,
-    "mean_score": 15.5077966225
+    "value": -0.8974000657,
+    "mean_score": 15.4373193877
    },
    {
     "year": 2003,
     "topic_id": "T04",
-    "value": -0.9522591517,
-    "mean_score": 7.2340473695
+    "value": -0.9559662339,
+    "mean_score": 7.2187471698
    },
    {
     "year": 2003,
     "topic_id": "T05",
-    "value": -0.26070964,
-    "mean_score": 12.6441521602
+    "value": -0.2351135651,
+    "mean_score": 12.6697444032
    },
    {
     "year": 2003,
     "topic_id": "T06",
-    "value": -1.1522636927,
-    "mean_score": 12.1224941562
+    "value": -1.1578920979,
+    "mean_score": 12.0827727741
    },
    {
     "year": 2004,
     "topic_id": "T01",
-    "value": -0.9700833792,
-    "mean_score": 20.2220317526
+    "value": -0.9681351834,
+    "mean_score": 20.2315098416
    },
    {
     "year": 2004,
     "topic_id": "T02",
-    "value": -0.7919777025,
-    "mean_score": 13.1178562119
+    "value": -0.7895397619,
+    "mean_score": 13.1038251522
    },
    {
     "year": 2004,
     "topic_id": "T03",
-    "value": -0.8612779068,
-    "mean_score": 15.6077914954
+    "value": -0.8609930217,
+    "mean_score": 15.5391979519
    },
    {
     "year": 2004,
     "topic_id": "T04",
-    "value": -0.9738857874,
-    "mean_score": 7.1958255193
+    "value": -0.9783855149,
+    "mean_score": 7.1797716363
    },
    {
     "year": 2004,
     "topic_id": "T05",
-    "value": -0.3124593509,
-    "mean_score": 12.5759224706
+    "value": -0.2952661513,
+    "mean_score": 12.5899706859
    },
    {
     "year": 2004,
     "topic_id": "T06",
-    "value": -0.9674999756,
-    "mean_score": 12.2328674352
+    "value": -0.9761452075,
+    "mean_score": 12.1903320339
    },
    {
     "year": 2005,
     "topic_id": "T01",
-    "value": -1.0383916678,
-    "mean_score": 19.8449776474
+    "value": -1.0367555017,
+    "mean_score": 19.8517476224
    },
    {
     "year": 2005,
     "topic_id": "T02",
-    "value": -0.8269531018,
-    "mean_score": 13.0007203684
+    "value": -0.8232625695,
+    "mean_score": 12.9923681706
    },
    {
     "year": 2005,
     "topic_id": "T03",
-    "value": -0.8259739931,
-    "mean_score": 15.7064761401
+    "value": -0.8234386991,
+    "mean_score": 15.6442869688
    },
    {
     "year": 2005,
     "topic_id": "T04",
-    "value": -1.0016870551,
-    "mean_score": 7.1466909288
+    "value": -1.0059293844,
+    "mean_score": 7.1318870943
    },
    {
     "year": 2005,
     "topic_id": "T05",
-    "value": -0.3626456348,
-    "mean_score": 12.5097540898
+    "value": -0.3437267402,
+    "mean_score": 12.5257027706
    },
    {
     "year": 2005,
     "topic_id": "T06",
-    "value": -0.6907868575,
-    "mean_score": 12.3981690144
+    "value": -0.6986231178,
+    "mean_score": 12.3545718208
    },
    {
     "year": 2006,
     "topic_id": "T01",
-    "value": -1.0971278994,
-    "mean_score": 19.5207602249
+    "value": -1.0945129338,
+    "mean_score": 19.5321033661
    },
    {
     "year": 2006,
     "topic_id": "T02",
-    "value": -0.9000579397,
-    "mean_score": 12.7558855127
+    "value": -0.8945462728,
+    "mean_score": 12.7567689738
    },
    {
     "year": 2006,
     "topic_id": "T03",
-    "value": -0.8475972297,
-    "mean_score": 15.6460329428
+    "value": -0.8435138445,
+    "mean_score": 15.5881102853
    },
    {
     "year": 2006,
     "topic_id": "T04",
-    "value": -1.0450760662,
-    "mean_score": 7.0700073287
+    "value": -1.0498466815,
+    "mean_score": 7.0555376308
    },
    {
     "year": 2006,
     "topic_id": "T05",
-    "value": -0.4520439275,
-    "mean_score": 12.3918864215
+    "value": -0.4303647955,
+    "mean_score": 12.4108043072
    },
    {
     "year": 2006,
     "topic_id": "T06",
-    "value": -0.5033666054,
-    "mean_score": 12.5101292417
+    "value": -0.505818872,
+    "mean_score": 12.4686749117
    },
    {
     "year": 2007,
     "topic_id": "T01",
-    "value": -1.1113985819,
-    "mean_score": 19.4419876553
+    "value": -1.1073494583,
+    "mean_score": 19.4610627884
    },
    {
     "year": 2007,
     "topic_id": "T02",
-    "value": -0.9432322223,
-    "mean_score": 12.6112908519
+    "value": -0.9405391614,
+    "mean_score": 12.6047582462
    },
    {
     "year": 2007,
     "topic_id": "T03",
-    "value": -0.8606529655,
-    "mean_score": 15.609538387
+    "value": -0.857026584,
+    "mean_score": 15.5502973142
    },
    {
     "year": 2007,
     "topic_id": "T04",
-    "value": -1.0700966829,
-    "mean_score": 7.0257871237
+    "value": -1.0764791394,
+    "mean_score": 7.009237562
    },
    {
     "year": 2007,
     "topic_id": "T05",
-    "value": -0.5175527749,
-    "mean_score": 12.3055159229
+    "value": -0.4949896517,
+    "mean_score": 12.3250995133
    },
    {
     "year": 2007,
     "topic_id": "T06",
-    "value": -0.4317974772,
-    "mean_score": 12.5528828704
+    "value": -0.4270356691,
+    "mean_score": 12.5152994398
    },
    {
     "year": 2008,
     "topic_id": "T01",
-    "value": -1.1408871392,
-    "mean_score": 19.2792141206
+    "value": -1.136093595,
+    "mean_score": 19.3019854567
    },
    {
     "year": 2008,
     "topic_id": "T02",
-    "value": -1.0045757934,
-    "mean_score": 12.4058455651
+    "value": -1.0022164647,
+    "mean_score": 12.4009090848
    },
    {
     "year": 2008,
     "topic_id": "T03",
-    "value": -0.9099491899,
-    "mean_score": 15.4717411887
+    "value": -0.9021425182,
+    "mean_score": 15.4240484872
    },
    {
     "year": 2008,
     "topic_id": "T04",
-    "value": -1.0872218923,
-    "mean_score": 6.9955208724
+    "value": -1.0880705786,
+    "mean_score": 6.989086045
    },
    {
     "year": 2008,
     "topic_id": "T05",
-    "value": -0.5510262376,
-    "mean_score": 12.2613826528
+    "value": -0.5270031992,
+    "mean_score": 12.2826434886
    },
    {
     "year": 2008,
     "topic_id": "T06",
-    "value": -0.4353397417,
-    "mean_score": 12.5507668092
+    "value": -0.4136915827,
+    "mean_score": 12.5231965766
    },
    {
     "year": 2009,
     "topic_id": "T01",
-    "value": -1.1994282869,
-    "mean_score": 18.9560735394
+    "value": -1.1926140996,
+    "mean_score": 18.9891866701
    },
    {
     "year": 2009,
     "topic_id": "T02",
-    "value": -1.107903568,
-    "mean_score": 12.0597913025
+    "value": -1.1036107043,
+    "mean_score": 12.0657917956
    },
    {
     "year": 2009,
     "topic_id": "T03",
-    "value": -1.025555281,
-    "mean_score": 15.1485887439
+    "value": -1.0131271379,
+    "mean_score": 15.1134779915
    },
    {
     "year": 2009,
     "topic_id": "T04",
-    "value": -1.1482131309,
-    "mean_score": 6.8877279629
+    "value": -1.1469188401,
+    "mean_score": 6.8867793572
    },
    {
     "year": 2009,
     "topic_id": "T05",
-    "value": -0.5811850672,
-    "mean_score": 12.2216195789
+    "value": -0.5547601356,
+    "mean_score": 12.2458325361
    },
    {
     "year": 2009,
     "topic_id": "T06",
-    "value": -0.5518198651,
-    "mean_score": 12.4811844617
+    "value": -0.5181255162,
+    "mean_score": 12.4613917415
    },
    {
     "year": 2010,
     "topic_id": "T01",
-    "value": -1.2480660663,
-    "mean_score": 18.6875984429
+    "value": -1.2383240502,
+    "mean_score": 18.7362162278
    },
    {
     "year": 2010,
     "topic_id": "T02",
-    "value": -1.2147671665,
-    "mean_score": 11.7018952388
+    "value": -1.2108469107,
+    "mean_score": 11.7113662688
    },
    {
     "year": 2010,
     "topic_id": "T03",
-    "value": -1.1760368052,
-    "mean_score": 14.7279493815
+    "value": -1.1627813929,
+    "mean_score": 14.6946974768
    },
    {
     "year": 2010,
     "topic_id": "T04",
-    "value": -1.2303498125,
-    "mean_score": 6.7425636394
+    "value": -1.2266534979,
+    "mean_score": 6.7481620298
    },
    {
     "year": 2010,
     "topic_id": "T05",
-    "value": -0.5335242529,
-    "mean_score": 12.2844582404
+    "value": -0.5039976524,
+    "mean_score": 12.3131531991
    },
    {
     "year": 2010,
     "topic_id": "T06",
-    "value": -0.8074004159,
-    "mean_score": 12.3285069561
+    "value": -0.7694754287,
+    "mean_score": 12.3126408579
    },
    {
     "year": 2011,
     "topic_id": "T01",
-    "value": -1.2950132623,
-    "mean_score": 18.4284551772
+    "value": -1.2854741041,
+    "mean_score": 18.4752758887
    },
    {
     "year": 2011,
     "topic_id": "T02",
-    "value": -1.297314476,
-    "mean_score": 11.4254366734
+    "value": -1.2947370617,
+    "mean_score": 11.4341016026
    },
    {
     "year": 2011,
     "topic_id": "T03",
-    "value": -1.2889886511,
-    "mean_score": 14.4122163194
+    "value": -1.2747898094,
+    "mean_score": 14.3812620696
    },
    {
     "year": 2011,
     "topic_id": "T04",
-    "value": -1.2851527533,
-    "mean_score": 6.6457076224
+    "value": -1.2786305973,
+    "mean_score": 6.657800739
    },
    {
     "year": 2011,
     "topic_id": "T05",
-    "value": -0.4325538622,
-    "mean_score": 12.4175832048
+    "value": -0.4086579584,
+    "mean_score": 12.4395916828
    },
    {
     "year": 2011,
     "topic_id": "T06",
-    "value": -1.0078772223,
-    "mean_score": 12.2087470658
+    "value": -0.9668361531,
+    "mean_score": 12.1958412066
    },
    {
     "year": 2012,
     "topic_id": "T01",
-    "value": -1.3546758027,
-    "mean_score": 18.0991246337
+    "value": -1.3454272193,
+    "mean_score": 18.143480166
    },
    {
     "year": 2012,
     "topic_id": "T02",
-    "value": -1.4073470093,
-    "mean_score": 11.0569275543
+    "value": -1.4063567591,
+    "mean_score": 11.0651882344
    },
    {
     "year": 2012,
     "topic_id": "T03",
-    "value": -1.4369886503,
-    "mean_score": 13.9985135368
+    "value": -1.423732121,
+    "mean_score": 13.9644738005
    },
    {
     "year": 2012,
     "topic_id": "T04",
-    "value": -1.3606530856,
-    "mean_score": 6.5122720555
+    "value": -1.3537759745,
+    "mean_score": 6.5271617966
    },
    {
     "year": 2012,
     "topic_id": "T05",
-    "value": -0.2683438201,
-    "mean_score": 12.6340868337
+    "value": -0.2436532543,
+    "mean_score": 12.6584191586
    },
    {
     "year": 2012,
     "topic_id": "T06",
-    "value": -1.1699391837,
-    "mean_score": 12.1119352547
+    "value": -1.1346838257,
+    "mean_score": 12.0965076147
    },
    {
     "year": 2013,
     "topic_id": "T01",
-    "value": -1.3936566349,
-    "mean_score": 17.8839548044
+    "value": -1.3844251845,
+    "mean_score": 17.9276555507
    },
    {
     "year": 2013,
     "topic_id": "T02",
-    "value": -1.4919045489,
-    "mean_score": 10.7737365425
+    "value": -1.4924657069,
+    "mean_score": 10.7805902406
    },
    {
     "year": 2013,
     "topic_id": "T03",
-    "value": -1.5652036065,
-    "mean_score": 13.6401156689
+    "value": -1.5512806116,
+    "mean_score": 13.6075522912
    },
    {
     "year": 2013,
     "topic_id": "T04",
-    "value": -1.442163595,
-    "mean_score": 6.3682143979
+    "value": -1.4391001491,
+    "mean_score": 6.3788271907
    },
    {
     "year": 2013,
     "topic_id": "T05",
-    "value": -0.0755615957,
-    "mean_score": 12.8882616128
+    "value": -0.0454054005,
+    "mean_score": 12.9213333445
    },
    {
     "year": 2013,
     "topic_id": "T06",
-    "value": -1.2404420353,
-    "mean_score": 12.0698185933
+    "value": -1.2107210656,
+    "mean_score": 12.0515081695
    },
    {
     "year": 2014,
     "topic_id": "T01",
-    "value": -1.4234968592,
-    "mean_score": 17.7192401067
+    "value": -1.4170282193,
+    "mean_score": 17.7472220989
    },
    {
     "year": 2014,
     "topic_id": "T02",
-    "value": -1.548480532,
-    "mean_score": 10.5842583487
+    "value": -1.5519433792,
+    "mean_score": 10.5840110622
    },
    {
     "year": 2014,
     "topic_id": "T03",
-    "value": -1.6236808578,
-    "mean_score": 13.4766548466
+    "value": -1.6140991081,
+    "mean_score": 13.4317660275
    },
    {
     "year": 2014,
     "topic_id": "T04",
-    "value": -1.4955062328,
-    "mean_score": 6.2739392486
+    "value": -1.4939778033,
+    "mean_score": 6.2834233353
    },
    {
     "year": 2014,
     "topic_id": "T05",
-    "value": 0.1751415833,
-    "mean_score": 13.2188025915
+    "value": 0.2070172543,
+    "mean_score": 13.2560935727
    },
    {
     "year": 2014,
     "topic_id": "T06",
-    "value": -1.0548118223,
-    "mean_score": 12.1807094955
+    "value": -1.0307972466,
+    "mean_score": 12.1579885211
    },
    {
     "year": 2015,
     "topic_id": "T01",
-    "value": -1.4498081111,
-    "mean_score": 17.5740049421
+    "value": -1.4460756607,
+    "mean_score": 17.5864662023
    },
    {
     "year": 2015,
     "topic_id": "T02",
-    "value": -1.5855480802,
-    "mean_score": 10.4601157052
+    "value": -1.5910812318,
+    "mean_score": 10.4546568592
    },
    {
     "year": 2015,
     "topic_id": "T03",
-    "value": -1.6390591442,
-    "mean_score": 13.4336680905
+    "value": -1.62869779,
+    "mean_score": 13.3909142421
    },
    {
     "year": 2015,
     "topic_id": "T04",
-    "value": -1.5314874372,
-    "mean_score": 6.210347841
+    "value": -1.535234818,
+    "mean_score": 6.2116987268
    },
    {
     "year": 2015,
     "topic_id": "T05",
-    "value": 0.4501375514,
-    "mean_score": 13.581372531
+    "value": 0.4753234939,
+    "mean_score": 13.6119184413
    },
    {
     "year": 2015,
     "topic_id": "T06",
-    "value": -0.6432696054,
-    "mean_score": 12.4265546466
+    "value": -0.6207456438,
+    "mean_score": 12.4006603313
    },
    {
     "year": 2016,
     "topic_id": "T01",
-    "value": -1.4624968975,
-    "mean_score": 17.5039642618
+    "value": -1.4598823678,
+    "mean_score": 17.5100563887
    },
    {
     "year": 2016,
     "topic_id": "T02",
-    "value": -1.6138734207,
-    "mean_score": 10.3652515231
+    "value": -1.6208105457,
+    "mean_score": 10.3563987419
    },
    {
     "year": 2016,
     "topic_id": "T03",
-    "value": -1.6590307526,
-    "mean_score": 13.3778416715
+    "value": -1.6493284274,
+    "mean_score": 13.3331831141
    },
    {
     "year": 2016,
     "topic_id": "T04",
-    "value": -1.5674022183,
-    "mean_score": 6.1468738266
+    "value": -1.5730153656,
+    "mean_score": 6.1460178965
    },
    {
     "year": 2016,
     "topic_id": "T05",
-    "value": 0.8201453381,
-    "mean_score": 14.0692113228
+    "value": 0.8539013191,
+    "mean_score": 14.1139843088
    },
    {
     "year": 2016,
     "topic_id": "T06",
-    "value": -0.3109569609,
-    "mean_score": 12.6250700089
+    "value": -0.2816084889,
+    "mean_score": 12.6013644054
    },
    {
     "year": 2017,
     "topic_id": "T01",
-    "value": -1.4926116244,
-    "mean_score": 17.337734341
+    "value": -1.490688664,
+    "mean_score": 17.3395665438
    },
    {
     "year": 2017,
     "topic_id": "T02",
-    "value": -1.6332415217,
-    "mean_score": 10.3003859638
+    "value": -1.6396946422,
+    "mean_score": 10.2939850656
    },
    {
     "year": 2017,
     "topic_id": "T03",
-    "value": -1.6278210817,
-    "mean_score": 13.4650817239
+    "value": -1.6148014427,
+    "mean_score": 13.4298006707
    },
    {
     "year": 2017,
     "topic_id": "T04",
-    "value": -1.5920395456,
-    "mean_score": 6.1033310285
+    "value": -1.5970391683,
+    "mean_score": 6.1042529297
    },
    {
     "year": 2017,
     "topic_id": "T05",
-    "value": 1.1733465416,
-    "mean_score": 14.5348913831
+    "value": 1.1984476882,
+    "mean_score": 14.5709180227
    },
    {
     "year": 2017,
     "topic_id": "T06",
-    "value": 0.2067188034,
-    "mean_score": 12.9343167186
+    "value": 0.2456842167,
+    "mean_score": 12.9134204355
    },
    {
     "year": 2018,
     "topic_id": "T01",
-    "value": -1.5126366692,
-    "mean_score": 17.2271983356
+    "value": -1.5103197398,
+    "mean_score": 17.2309231989
    },
    {
     "year": 2018,
     "topic_id": "T02",
-    "value": -1.6446422956,
-    "mean_score": 10.2622037187
+    "value": -1.6498175591,
+    "mean_score": 10.2605278941
    },
    {
     "year": 2018,
     "topic_id": "T03",
-    "value": -1.5967061189,
-    "mean_score": 13.5520570397
+    "value": -1.5828983844,
+    "mean_score": 13.5190756409
    },
    {
     "year": 2018,
     "topic_id": "T04",
-    "value": -1.6026859023,
-    "mean_score": 6.0845151822
+    "value": -1.6069612156,
+    "mean_score": 6.0870036216
    },
    {
     "year": 2018,
     "topic_id": "T05",
-    "value": 1.341650918,
-    "mean_score": 14.7567932094
+    "value": 1.3620129544,
+    "mean_score": 14.7878365314
    },
    {
     "year": 2018,
     "topic_id": "T06",
-    "value": 0.5334369307,
-    "mean_score": 13.1294900545
+    "value": 0.5791973581,
+    "mean_score": 13.1107961736
    },
    {
     "year": 2019,
     "topic_id": "T01",
-    "value": -1.5178218149,
-    "mean_score": 17.198576912
+    "value": -1.5144335231,
+    "mean_score": 17.2081564803
    },
    {
     "year": 2019,
     "topic_id": "T02",
-    "value": -1.635867735,
-    "mean_score": 10.2915905326
+    "value": -1.6408842575,
+    "mean_score": 10.2900532775
    },
    {
     "year": 2019,
     "topic_id": "T03",
-    "value": -1.5631927372,
-    "mean_score": 13.6457366301
+    "value": -1.5471384955,
+    "mean_score": 13.6191432579
    },
    {
     "year": 2019,
     "topic_id": "T04",
-    "value": -1.5970207462,
-    "mean_score": 6.0945274999
+    "value": -1.6000998815,
+    "mean_score": 6.0989319326
    },
    {
     "year": 2019,
     "topic_id": "T05",
-    "value": 1.5463354046,
-    "mean_score": 15.0266605913
+    "value": 1.5643461591,
+    "mean_score": 15.056168666
    },
    {
     "year": 2019,
     "topic_id": "T06",
-    "value": 0.7915921116,
-    "mean_score": 13.2837055805
+    "value": 0.846111392,
+    "mean_score": 13.2687580284
    }
   ],
   "peak_year": {
    "T01": 1961,
-   "T02": 1963,
+   "T02": 1962,
    "T03": 1965,
    "T04": 1950,
-   "T05": 1988,
+   "T05": 1987,
    "T06": 1986
   },
   "rows": {

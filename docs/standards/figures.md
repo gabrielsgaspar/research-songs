@@ -129,6 +129,8 @@ Each World Bank region has one color (`REGION_COLORS`). Every figure that shows 
 
 For a plot that is about neither families nor regions, use `CATEGORICAL` in order. It holds six colors: `#2a78d6`, `#eb6834`, `#1baf7a`, `#eda100`, `#e87ba4`, `#008300`. Do not use more than six series in one panel.
 
+A map of a count colors each country on a log scale. The colors run from the smallest to the largest count (`MAP_SCALE`): `#c7e9f1`, `#7fcdbb`, `#41b6c4`, `#2c7fb8`, `#08306b`. A country with no count is gray `#d9d9d9` (`MAP_MISSING`). The borders are white. The country shapes come from the source of the concept `Country shapes` in `resources/data_sources.toml`.
+
 ## Markers
 
 Seven colors are hard to tell apart. So the marker is a second code for the family. Always draw the family marker with the family color. Label important points directly on the plot.
@@ -138,6 +140,10 @@ A scatter with one point for each country draws every point as a circle in the c
 ## Axis labels
 
 An axis label is short: the name of the variable, and no more. Write `Log` in front when the axis is in logs: `Log GDP per capita`, `Log population`, `Log songs`. The year, the unit and the source of the variable go in the note.
+
+Do not tilt the text of an axis. An axis label and its tick labels are level, and the label of the y-axis reads from the bottom to the top. The one exception is the row of topic ids under a matrix of topics, which reads from the bottom to the top because 38 ids do not fit side by side.
+
+A figure that shows all the topics, such as a matrix of correlations, shows them in the display order (`TOPIC_DISPLAY_IDS`). Do not sort them in another way.
 
 ## Notes
 
