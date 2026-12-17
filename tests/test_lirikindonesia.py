@@ -162,13 +162,14 @@ def test_an_invalid_sitemap_does_not_end_as_a_complete_run(tmp_path):
     assert "sitemap" in result["known_gaps"][0]
 
 
-def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, monkeypatch):
+@pytest.mark.parametrize("blocked", [False, True])
+def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, monkeypatch, blocked):
     ids = iter(["20261201T000001Z", "20261202T000001Z"])
     monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
     responses = {
         ROBOTS: RULES,
         INDEX: _xml(FIRST, SECOND, index=True),
-        FIRST: _xml(URL, BASE + "/2020/03/blocked.html"),
+        FIRST: _xml(URL, BASE + "/2020/03/blocked.html") if blocked else _xml(URL),
         SECOND: _xml(URL, OTHER),
         URL: PAGE,
         OTHER: PAGE.replace(URL, OTHER),
@@ -177,11 +178,13 @@ def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, mo
     first = _collect(tmp_path, responses, asked, request_limit=5, day="20261201")
     assert asked == [ROBOTS, INDEX, FIRST, SECOND, URL]
     assert first["state"] == "partial"
-    assert first["songs_left_out"] == {"robots_disallowed": 1}
+    left_out = {"robots_disallowed": 1} if blocked else {}
+    assert first["songs_left_out"] == left_out
     asked.clear()
     second = _collect(tmp_path, responses, asked, request_limit=2, day="20261202")
     assert asked == [ROBOTS, OTHER]
-    assert second["state"] == "complete"
+    assert second["state"] == ("partial" if blocked else "complete")
+    assert second["songs_left_out"] == left_out
     data = tmp_path / "data"
     parsed = site_pages.parse_folder(data, "lirikindonesia", second["path"], day="20261203")
     assert parsed["pages_in"] == 7
@@ -189,8 +192,14 @@ def test_resume_reuses_the_index_and_the_dump_counts_each_post_once(tmp_path, mo
     assert parsed["left_out_duplicate_url"] == 1
     assert parsed["songs_out"] == 1 and parsed["credits_out"] == 2
     built = dumps.build_dump(
-        "lirikindonesia", data / parsed["path"], parsed["path"], data, day="20261204"
+        "lirikindonesia",
+        data / parsed["path"],
+        parsed["path"],
+        data,
+        day="20261204",
+        incomplete=blocked,
     )
+    assert built["incomplete"] == blocked
     assert built["rows_in"] == built["songs_out"] == 1
     assert built["rows_out"] == 2 and built["dropped"] == {}
 
