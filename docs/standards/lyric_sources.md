@@ -186,6 +186,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `kpoplyrics` | [K-Pop Lyrics](https://k-poplyrics.com) | Countries: KOR | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `siamzone` | [SiamZone](https://www.siamzone.com) | Countries: THA | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `kapanlagi` | [KapanLagi](https://lirik.kapanlagi.com) | Countries: IDN, MYS | live, roster_update, recover | allowed, 1 s between requests | - | yes | robots.txt allows the song pages. The Indonesian artists are under /id/<letter>/, 24 on a page, up to 19 pages for a letter. A pilot of 2026-11-29 read 753 pages of 72 artists and gave 274 songs; an import would add 2 of them. 130 were in the data already, 94 were of artists not on the roster, and 47 had no Discogs track. |
+| `lirikindonesia` | [LirikIndonesia.id](https://www.lirikindonesia.id) | Countries: IDN | live | allowed, 5 s between requests | - | yes | On 2026-12-17 robots.txt allowed the sitemap and dated posts for the research collector. It excluded /search and specified ai-train=no and use=reference. The disclaimer at /p/disclaimer-for-kumpulan-lirik-semua.html gave no general reuse license. Use a request limit. Check posts for excerpts, referrals, chords and translations. |
 | `lirikid` | [Lirik.id](https://lirik.id) | Countries: IDN | live, roster_update, recover | allowed, 1 s between requests | - | no | The address and the country are inferred. |
 | `lyricvn` | [LyricVN](https://lyricvn.com) | Countries: VNM | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
 | `lyricsvn` | [Lyrics.vn](https://lyrics.vn) | Countries: VNM | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
@@ -314,7 +315,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | HRV | `cuspajz`, `eurovision_lyrics_hf`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | HTI | `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet`, `solfegebohio`, `wikimizik` |
 | HUN | `dalszoveg`, `eurovision_lyrics_hf`, `zeneszoveg` |
-| IDN | `kapanlagi`, `lirikid` |
+| IDN | `kapanlagi`, `lirikid`, `lirikindonesia` |
 | IND | `bengalisonglyrics4u`, `bharatlyrics`, `giitaayan`, `gitimala`, `hindigeetmala`, `tagoreweb`, `tamilcorpus`, `wikisource` |
 | IRL | `bellsirishlyrics` |
 | IRN | `ganjoor`, `lyric_erfan`, `musicdel`, `mustext`, `navahang`, `ritmahang`, `satext`, `zibamatn` |

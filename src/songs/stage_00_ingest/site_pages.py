@@ -65,6 +65,7 @@ SITES = (
     "kyrgyzaudio",
     "lacoccinelle",
     "letras",
+    "lirikindonesia",
     "loibaihat",
     "lyricsaz",
     "lyricslk",
