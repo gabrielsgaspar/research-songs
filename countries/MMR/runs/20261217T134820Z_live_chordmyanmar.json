@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 4,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T133622Z",
+  "code_commit": "cfe98352a65724c6fb1f7a1b1639d148e819023e",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T13:48:31Z",
+  "iso3": "MMR",
+  "known_gaps": [
+    "The run stopped: the run reached the request limit of 5."
+  ],
+  "limits_hit": {
+    "request_limit": 5,
+    "stopped": "the run reached the request limit of 5"
+  },
+  "notes": "Check singer lists with a nonzero result because the first singer listed one song but showed none. Limit of 5 requests. Wrote raw/chordmyanmar/20261220/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 5,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T134820Z",
+  "schema_version": 2,
+  "song_limit": 0,
+  "songs_accepted": 0,
+  "songs_attempted": 0,
+  "songs_rejected": {},
+  "source": "chordmyanmar",
+  "started_utc": "2026-12-17T13:48:20Z",
+  "state": "partial"
+}

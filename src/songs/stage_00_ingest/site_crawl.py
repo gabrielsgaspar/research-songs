@@ -378,10 +378,14 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
         for link in _linked(site, html, url, queued):
             if link not in queued:
                 queued.add(link)
-                if bool(site.song_id(link)) != getattr(site, "LISTINGS_FIRST", False):
+                if site.song_id(link) and not getattr(site, "LISTINGS_FIRST", False):
                     queue.appendleft(link)
                 else:
                     queue.append(link)
+    if getattr(site, "LISTINGS_FIRST", False):
+        ordered = sorted(queue, key=lambda u: (bool(site.song_id(u)), site.is_artist_page(u)))
+        queue.clear()
+        queue.extend(ordered)
 
 
 def _load_seen(staging: Path) -> set[str]:
