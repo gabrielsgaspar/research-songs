@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T130718Z",
+  "code_commit": "5c6aa581cd65b3acd2d3494a7c321d00b2f3c542",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T13:08:26Z",
+  "iso3": "IDN",
+  "known_gaps": [
+    "The run stopped: the run reached the request limit of 4."
+  ],
+  "limits_hit": {
+    "request_limit": 4,
+    "stopped": "the run reached the request limit of 4"
+  },
+  "notes": "Read the remaining three sitemaps after validating repeated .html suffixes. Limit of 4 requests. Wrote raw/lirikindonesia/20261219/",
+  "request_delay_seconds": 5.0,
+  "requests_sent": 4,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T130809Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 0,
+  "songs_rejected": {},
+  "source": "lirikindonesia",
+  "started_utc": "2026-12-17T13:08:09Z",
+  "state": "partial"
+}
