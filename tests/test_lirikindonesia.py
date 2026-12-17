@@ -444,3 +444,22 @@ def test_score_fallback_needs_an_ending_and_no_referral():
 def test_title_and_singer_must_have_separate_evidence():
     page = legacy(f"<blockquote>{VERSE}</blockquote>", singer="Invented")
     assert site.parse_song(page, URL)[2] == "artist_mismatch"
+
+
+def test_title_cannot_join_two_fragments_of_a_singer_name():
+    page = legacy(f"<blockquote>{VERSE}</blockquote>", singer="One Two").replace(
+        f"{TITLE} - {ARTIST}", f"One {TITLE} Two"
+    )
+    assert site.parse_song(page, URL)[2] == "artist_mismatch"
+
+
+def test_guest_can_follow_a_title_between_two_performers():
+    page = legacy(f"<blockquote>{VERSE}</blockquote>").replace(
+        f"{TITLE} - {ARTIST}", f"First Singer - {TITLE} ft. Second Singer"
+    )
+    row, artists, reason = site.parse_song(page, URL)
+    assert row and not reason and artists == [(None, "First Singer"), (None, "Second Singer")]
+    assert (
+        site.parse_song(page.replace("Second Singer</h1>", "Other</h1>"), URL)[2]
+        == "artist_mismatch"
+    )

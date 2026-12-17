@@ -392,6 +392,30 @@ def _complete_repeat(lines: list[str]) -> bool:
     return False
 
 
+def _performers(singer: str) -> list[tuple[None, str]]:
+    singer = re.sub(
+        r",?\s*\(,?(?:feat(?:uring)?|ft)[.,]?\s*([^()]+)\)$", r" feat. \1", singer, flags=re.I
+    )
+    artists = [
+        (None, name.strip())
+        for name in re.split(r"\s+(?:feat\.?|ft\.?|featuring|&)\s+", singer, flags=re.I)
+    ]
+    if any(not _key(name) or name.count("(") != name.count(")") for _, name in artists):
+        return []
+    return artists
+
+
+def _confirmed_credits(heading: str, title: str, artists: list[tuple[None, str]]) -> bool:
+    """Check each name in order without joining text across the song title."""
+    heading = re.sub(r"^Lirik Lagu\s+", "", heading, flags=re.I)
+    remaining = _key(heading).replace(_key(title), " ", 1)
+    for _, name in artists:
+        _, match, remaining = remaining.partition(_key(name))
+        if not match:
+            return False
+    return True
+
+
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
     if not song_id(url):
         return None, [], "not_song_page"
@@ -423,14 +447,16 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
     title, singer = _credits(body, heading)
     if not _key(title):
         return None, [], "no_title"
-    if not _key(singer):
+    if not _key(singer) or re.match(r"^lirik lagu\b", singer, re.I):
         return None, [], "no_artist"
     if _key(title) not in _key(heading):
         return None, [], "title_mismatch"
     if re.match(r"^(?:lagu\b|various artists|penyanyi\b|seperti\b|feat\b|\(feat\b)", singer, re.I):
         return None, [], "no_artist"
-    remaining = _key(heading).replace(_key(title), "", 1)
-    if _key(singer) not in remaining or _key(singer) == _key(title):
+    artists = _performers(singer)
+    if not artists:
+        return None, [], "no_artist"
+    if not _confirmed_credits(heading, title, artists) or _key(singer) == _key(title):
         return None, [], "artist_mismatch"
     blocks = _blocks(body, title, singer)
     if len(blocks) != 1:
@@ -441,13 +467,4 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
         return None, [], reason
     if preview and not _complete_repeat(lines):
         return None, [], "excerpt"
-    singer = re.sub(
-        r",?\s*\(,?(?:feat(?:uring)?|ft)[.,]?\s*([^()]+)\)$", r" feat. \1", singer, flags=re.I
-    )
-    artists = [
-        (None, name.strip())
-        for name in re.split(r"\s+(?:feat\.?|ft\.?|featuring|&)\s+", singer, flags=re.I)
-    ]
-    if any(not _key(name) or name.count("(") != name.count(")") for _, name in artists):
-        return None, [], "no_artist"
     return song_row(sys.modules[__name__], url, title, artists, lines, provider_song_id=post)
