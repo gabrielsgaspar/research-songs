@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T130718Z",
+  "code_commit": "21fb4c98c59a65f6b23079348e240c15861bd8f8",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T13:09:38Z",
+  "iso3": "IDN",
+  "known_gaps": [
+    "The run reached the song limit of 8."
+  ],
+  "limits_hit": {
+    "song_limit": 8
+  },
+  "notes": "Check eight fixed posts across layouts before the full run. Selected 8 song URLs. Limit of 9 requests. Wrote raw/lirikindonesia/20261220/",
+  "request_delay_seconds": 5.0,
+  "requests_sent": 9,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T130852Z",
+  "schema_version": 2,
+  "song_limit": 8,
+  "songs_accepted": 0,
+  "songs_attempted": 8,
+  "songs_rejected": {
+    "no_post_id": 8
+  },
+  "source": "lirikindonesia",
+  "started_utc": "2026-12-17T13:08:52Z",
+  "state": "partial"
+}

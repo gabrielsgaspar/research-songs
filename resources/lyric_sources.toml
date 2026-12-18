@@ -1449,6 +1449,20 @@ checked = true
 notes = "robots.txt allows the song pages. The Indonesian artists are under /id/<letter>/, 24 on a page, up to 19 pages for a letter. A pilot of 2026-11-29 read 753 pages of 72 artists and gave 274 songs; an import would add 2 of them. 130 were in the data already, 94 were of artists not on the roster, and 47 had no Discogs track."
 
 [[source]]
+id = "lirikindonesia"
+name = "LirikIndonesia.id"
+kind = "live_site"
+scope = "countries"
+countries = ["IDN"]
+url = "https://www.lirikindonesia.id"
+stored_path = ""
+routes = ["live"]
+access = "allowed"
+request_delay_seconds = 2.0
+checked = true
+notes = "On 2026-12-17 robots.txt allowed the sitemap and dated posts for the research collector. It excluded /search and specified ai-train=no and use=reference. The disclaimer at /p/disclaimer-for-kumpulan-lirik-semua.html gave no general reuse license. Use a request limit. Check posts for excerpts, referrals, chords and translations."
+
+[[source]]
 id = "lirikid"
 name = "Lirik.id"
 kind = "live_site"
