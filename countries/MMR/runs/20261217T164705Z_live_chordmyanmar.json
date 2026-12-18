@@ -1,0 +1,35 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T133622Z",
+  "code_commit": "82477d5605de0a1cc64b380490b5748df9ff0df2",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T21:00:34Z",
+  "iso3": "MMR",
+  "known_gaps": [
+    "3 earlier song requests had no saved response.",
+    "Some songs or lists were missing or blocked."
+  ],
+  "limits_hit": {},
+  "notes": "Limit of 6600 requests. Wrote raw/chordmyanmar/20261225/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 6472,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T164705Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 6183,
+  "songs_attempted": 6471,
+  "songs_rejected": {
+    "http_error": 266,
+    "no_lyric_lines": 2,
+    "unconfirmed_version": 19,
+    "unknown_artist": 1
+  },
+  "source": "chordmyanmar",
+  "started_utc": "2026-12-17T16:47:05Z",
+  "state": "partial"
+}
