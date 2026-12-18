@@ -665,3 +665,92 @@ def test_table_lyrics_rejoin_syllables_only_with_matching_rows_and_no_extra_vers
         page.replace("directive", "comment"),
     ):
         assert oldsonghome.parse_song(broken, URL)[2] == "chord_sheet"
+
+
+def test_two_tagged_singers_keep_the_credit_order_in_a_joint_heading():
+    page = _article(
+        '<h1>Invented Title</h1><p class="directive">Artist: Singer A # Singer B</p>'
+        "<p><strong>Invented Title<br>Singer A Singer B</strong></p>"
+        "<p>First verse<br>Invented Title</p>"
+    ).replace("</article>", '<a rel="tag">Singer B</a><a rel="tag">Singer A</a></article>')
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Singer A"), (None, "Singer B")]
+    assert row["lyrics"] == "First verse\nInvented Title"
+    for broken in (
+        page.replace("Singer A Singer B", "Singer B Singer A"),
+        page.replace('rel="tag">Singer A', 'rel="tag">Other'),
+        page.replace("Singer A # Singer B", "Singer A # Other"),
+    ):
+        assert oldsonghome.parse_song(broken, URL)[2] == "unconfirmed_artist"
+
+
+def test_only_one_column_can_contain_text_below_an_explicit_singer():
+    page = _article(
+        '<p class="lyrics">เพลง Invented Title</p><p class="lyrics">Artist: Example Singer</p>'
+        '<div class="cols"><div class="two"> </div><div class="two">'
+        "<p>First<br>Second</p><p>Third</p></div></div>"
+    )
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Example Singer")]
+    assert row["lyrics"] == "First\nSecond\n\nThird"
+    for broken in (
+        page.replace("> </div>", "><p>Another version</p></div>"),
+        page.replace("<p>Third", "Extra text<p>Third"),
+        page.replace("Artist:", "Album:"),
+        page.replace("First", "<hr>First"),
+    ):
+        assert oldsonghome.parse_song(broken, URL)[2] == "unsupported_layout"
+
+
+@pytest.mark.parametrize(
+    ("head", "href", "footer"),
+    [
+        ("เนื้อเพลง-คอร์ดเพลง<br>Invented Title", "/Example-Singer/", ""),
+        ("เนื้อเพลง / คอร์ดเพลง Invented Title", "/artist/group/example/", ""),
+        ("", "/artist/example/", "<p>คอร์ดเพลง Invented Title</p>"),
+    ],
+)
+def test_a_matching_sheet_title_link_and_tag_confirm_the_singer(head, href, footer):
+    heading = f"<h1>{head}</h1>" if head else ""
+    page = _article(
+        f'{heading}<p><strong>Album: Example<br><a href="{href}">Example Singer</a></strong></p>'
+        f'<p>First<br>Second</p>{footer}<img src="sheet.png">'
+    ).replace("</article>", '<a rel="tag">Example Singer</a></article>')
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Example Singer")]
+    assert row["lyrics"] == "First\nSecond"
+    for broken in (
+        page.replace('rel="tag">Example Singer', 'rel="tag">Other'),
+        page.replace(href, "/lyrics/other/"),
+        page.replace(href, "https://other.example/artist/group/example/"),
+        page.replace("First", "C G"),
+    ):
+        assert oldsonghome.parse_song(broken, URL)[2] == "chord_sheet"
+
+
+def test_repeated_header_must_match_the_linked_singer_and_title():
+    page = _article(
+        "<p>เพลง Invented Title</p><p>Example Singer</p><p>Album: Demo</p>"
+        "<p>คอร์ดเพลง Invented Title</p>"
+        '<p>Artist: <a href="/artist/example/">Example Singer</a><br>Album: Demo</p>'
+        '<p>First verse</p><img src="sheet.png">'
+    ).replace("</article>", '<a rel="tag">Example Singer</a></article>')
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Example Singer")]
+    assert row["lyrics"] == "First verse"
+    for broken in (
+        page.replace("<p>Example Singer", "<p>Other"),
+        page.replace("คอร์ดเพลง Invented", "คอร์ดเพลง Other"),
+        page.replace("<p>Album: Demo", "<p>First line"),
+    ):
+        assert oldsonghome.parse_song(broken, URL)[2] == "chord_sheet"
+
+
+def test_singing_word_inside_a_thai_phrase_is_not_a_standalone_credit():
+    page = _article(
+        '<p>Artist: Example Singer</p><p>กขับร้องข<br>คงจ</p><img src="sheet.png">'
+    ).replace("Invented Title</h1>", "คอร์ดเพลง Invented Title</h1>")
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == "กขับร้องข\nคงจ"
+    for credit in ("ก ขับร้อง ข", "กขับร้อง: ข", "กทำนองข"):
+        assert oldsonghome.parse_song(page.replace("กขับร้องข", credit), URL)[2] == "chord_sheet"

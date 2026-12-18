@@ -62,7 +62,10 @@ _SCORE_MARK = re.compile(
     r"|\((?:\*,[’']til )?fade\)|\(\d+ ครั้ง\)"
     r"|[\s/|*:.,+…()\[\]0-9–—\-{}]"
 )
-_CREDIT_WORD = re.compile(r"ศิลปิน|อัลบั้ม|ทำนอง|เนื้อร้อง|คำร้อง|คําร้อง|เพลงประกอบ|ขับร้อง|คอร์ดเพลง|เนื้อเพลง")
+_CREDIT_WORD = re.compile(
+    r"ศิลปิน|อัลบั้ม|ทำนอง|เนื้อร้อง|คำร้อง|คําร้อง|เพลงประกอบ|คอร์ดเพลง|เนื้อเพลง"
+    r"|(?<![ก-๙])ขับร้อง|ขับร้อง(?![ก-๙])"
+)
 
 
 def _valid_slug(raw: bytes) -> bool:
@@ -214,14 +217,17 @@ def _name_key(name: str) -> str:
     return re.sub(r"[\s.–—-]", "", unicodedata.normalize("NFKC", name)).casefold()
 
 
-def _artist_link(paragraph: Element, line: str) -> bool:
+def _artist_link(paragraph: Element, line: str, *, tagged: bool = False) -> bool:
     for link in paragraph.find_all("a"):
+        if link.text() != line:
+            continue
         href = unquote(link.attrs.get("href", "").removeprefix(BASE))
-        if link.text() == line and re.fullmatch(r"/(?:artist|ศิลปิน)/[^/?#]+/?", href):
+        if re.fullmatch(r"/(?:artist|ศิลปิน)/[^/?#]+/?", href):
+            return True
+        if tagged and re.fullmatch(r"/artist/[^/?#]+/[^/?#]+/?", href):
             return True
         if (
-            link.text() == line
-            and _bold(paragraph, line)
+            _bold(paragraph, line)
             and re.fullmatch(r"/[^/?#]+/?", href)
             and _name_key(href.strip("/")) == _name_key(line)
             and _name_key(line)
@@ -330,9 +336,26 @@ def _confirmed_url(root: Element, key: str, post_id: str) -> bool:
     return short == [f"{BASE}/?p={post_id}"] and shared == canonical
 
 
+def _single_column(entry: Element, columns: Element) -> bool:
+    """Require a singer above one text column and one empty column."""
+    cells = columns.find_all("div", "two")
+    if len(cells) != 2 or len(entry.find_all("div", "cols")) != 1:
+        return False
+    filled = [cell for cell in cells if cell.text()]
+    if len(filled) != 1 or filled[0].text() != columns.text():
+        return False
+    paragraphs = filled[0].find_all("p")
+    header = entry.find_all("p", "lyrics")
+    if not paragraphs or not header or not _performers(header[-1].text()):
+        return False
+    text = "".join(verse_text(p) for p in header + paragraphs)
+    return "".join(text.split()) == "".join(verse_text(entry).split())
+
+
 def _layout(entry: Element) -> str:
     """Recognize verse divisions and plain Thai text. Hold mixed columns and chord notation."""
-    if entry.find("div", "cols") or entry.find("hr"):
+    columns = entry.find("div", "cols")
+    if entry.find("hr") or (columns and not _single_column(entry, columns)):
         return "unsupported"
     pre = entry.find_all("pre")
     if pre:
@@ -415,8 +438,27 @@ class _Header:
         suffix = self.title.removeprefix(self.inner + " ")
         return suffix in (" ".join(names), " ".join(name.split()[0] for name in names))
 
+    def split_directive(self, paragraph: Element, block: list[str]) -> bool:
+        """Check the order of two tagged singers against their joint credit."""
+        if len(self.directive) != 1 or self.inner != self.title or len(block) != 2:
+            return False
+        names = [name.strip() for name in self.directive[0].split("#")]
+        if len(names) != 2 or not all(names) or names[0] == names[1]:
+            return False
+        tags = {a.text() for a in self.article.find_all("a") if a.attrs.get("rel") == "tag"}
+        if (
+            block != [self.title, " ".join(names)]
+            or tags != set(names)
+            or not all(_bold(paragraph, line) for line in block)
+        ):
+            return False
+        self.artists = names
+        return True
+
     def read_block(self, paragraph: Element, block: list[str]) -> tuple[list[str], str]:
         """Return the part of the paragraph after the credits or a reason to hold the page."""
+        if not self.artists and self.split_directive(paragraph, block):
+            return [], ""
         for index, line in enumerate(block):
             if (
                 not line
@@ -611,6 +653,45 @@ def _clean_sheet(lines: list[str]) -> bool:
     )
 
 
+def _sheet_blocks(
+    header: _Header, blocks: list[tuple[Element, list[str]]], labels: list[str]
+) -> list[tuple[Element, list[str]]]:
+    """Read a linked credit only when a post tag and a sheet title confirm it."""
+    if not blocks:
+        return blocks
+    tags = {a.text() for a in header.article.find_all("a") if a.attrs.get("rel") == "tag"}
+    if len(tags) != 1:
+        return blocks
+    singer = tags.pop()
+    title = header.title
+    first, lines = blocks[0]
+    if (
+        len(blocks) >= 5
+        and lines == ["เพลง " + title]
+        and blocks[1][1] == [singer]
+        and all(_metadata(s) for s in blocks[2][1])
+        and len(blocks[3][1]) == 1
+        and _CHORD_LABEL.match(blocks[3][1][0])
+        and _sheet_title(blocks[3][1][0]) == title
+        and _performers(blocks[4][1][0]) == [singer]
+        and _artist_link(blocks[4][0], singer)
+    ):
+        return blocks[3:]
+    if [s for s in lines if not _metadata(s)] != [singer]:
+        return blocks
+    footer = blocks[-1][1]
+    if title not in labels and not (
+        len(footer) == 1 and _CHORD_LABEL.match(footer[0]) and _sheet_title(footer[0]) == title
+    ):
+        return blocks
+    if header.directive and header.directive != [singer]:
+        return blocks
+    if _artist_link(first, singer, tagged=True):
+        header.artists = [singer]
+        return blocks[1:]
+    return blocks
+
+
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
     """Separate the title and performer lines from the verses in the article."""
     key = song_id(url)
@@ -686,6 +767,8 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
             break
         header.fields.append(line)
     header.read_heading(blocks[0][0] if blocks else None)
+    if illustrated:
+        blocks = _sheet_blocks(header, blocks, labels)
     lines: list[str] = []
     previous = None
     for paragraph, block in _content(blocks):
