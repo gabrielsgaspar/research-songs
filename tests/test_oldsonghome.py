@@ -515,3 +515,153 @@ def test_divisions_and_preformatted_lines_preserve_the_whole_song(markup, expect
 def test_chords_or_a_second_version_hold_the_entire_page(markup, reason):
     page = _article("<p>ศิลปิน Example Singer</p><p>Invented verse</p>" + markup)
     assert oldsonghome.parse_song(page, URL) == (None, [], reason)
+
+
+@pytest.mark.parametrize(
+    ("suffix", "artist", "album"),
+    [
+        (" – Example Band", "Example Band", "Example Album"),
+        (" Example Band", "วง Example Band", "Example Album"),
+        (" Stage Name", "Example Singer (Stage Name)", "Example Album"),
+        (" Example Album", "Example Singer", "“Example Album”"),
+    ],
+)
+def test_title_suffix_needs_a_matching_field_in_the_header(suffix, artist, album):
+    page = _article(
+        f"<p>Title: Invented Title<br>Artist: {artist}<br>Album: {album}</p><p>First verse</p>"
+    ).replace("Title</h1>", f"Title{suffix}</h1>")
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, artist)]
+    assert row["song_name"] == "Invented Title" and row["lyrics"] == "First verse"
+    wrong = page.replace(suffix + "</h1>", " Unknown</h1>") + "<p>Album: Unknown</p>"
+    assert oldsonghome.parse_song(wrong, URL)[2] == "title_mismatch"
+
+
+def test_adjacent_title_and_verse_spans_keep_the_whole_first_line():
+    page = _article(
+        "<table><tr><td>Artist: Example Singer<br>Album: Example Album<br>"
+        "<span>Title: Invented Title</span><span>First </span><span>line</span>"
+        "<br>Next line</td></tr></table>"
+    )
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == "First line\nNext line"
+    merged = page.replace("Title</span><span>First", "TitleFirst")
+    assert oldsonghome.parse_song(merged, URL)[2] == "title_mismatch"
+
+
+@pytest.mark.parametrize(
+    ("heading", "field", "album"),
+    [
+        ("เพลง Example เพลงประกอบละคร Series", "Example", "Series"),
+        ("Example ประกอบภาพยนตร์ Series", "Example (ประกอบภาพยนตร์ Series)", "Series"),
+        ("Example", "Example (เพลงโฆษณา)", "เพลงโฆษณา Series"),
+    ],
+)
+def test_work_labels_allow_only_the_documented_title_variants(heading, field, album):
+    page = _article(
+        f"<p>Artist: Example Singer<br>Album: {album}<br>Title: {field}</p><p>First</p>"
+    ).replace("Invented Title", heading)
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["song_name"] == field and row["lyrics"] == "First"
+    assert (
+        oldsonghome.parse_song(page.replace("Title: Example", "Title: Other"), URL)[2]
+        == "title_mismatch"
+    )
+
+
+def test_sheet_image_can_follow_separate_text_with_a_matching_heading():
+    page = _article(
+        "<p>Artist: Example Singer</p><p>First<br>Second</p>"
+        "<h2>คอร์ดเพลง Invented Title</h2><img src='sheet.png'>"
+    )
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == "First\nSecond"
+    for bad in ("Other", "Invented Title Extra"):
+        assert (
+            oldsonghome.parse_song(page.replace("Invented Title</h2>", bad + "</h2>"), URL)[2]
+            == "chord_sheet"
+        )
+    for bad in ("Am7", "G7 First", "Album: Example", "ศิลปิน Example"):
+        assert oldsonghome.parse_song(page.replace("Second", bad), URL)[2] == "chord_sheet"
+
+
+def test_image_label_in_the_outer_title_and_first_paragraph_is_not_a_verse():
+    page = _article(
+        "<p>คอร์ดเพลง Invented Title<br>Artist: Example Singer</p>"
+        "<pre>กขค\nงจฉ</pre><p>คอร์ดเพลง Invented Title</p><img src='sheet.png'>"
+    ).replace("Invented Title</h1>", "คอร์ดเพลง Invented Title</h1>")
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["song_name"] == "Invented Title"
+    assert row["lyrics"] == "กขค\nงจฉ"
+
+
+@pytest.mark.parametrize(
+    "header", ["Invented Title: Example Singer", "Invented Title<br>Example Singer"]
+)
+def test_only_a_matching_tag_confirms_the_singer_above_chord_lines(header):
+    page = _article(
+        f"<p>{header}</p><pre>Intro: C / D\nAm G\nกขค\nดนตรี: G / D\nDm7\nงจฉ\n(ซ้ำ *)\nกขค</pre>"
+    )
+    assert oldsonghome.parse_song(page, URL)[2] == "chord_sheet"
+    page = page.replace("</article>", '<a rel="tag">Example Singer</a></article>')
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Example Singer")]
+    assert row["lyrics"] == "กขค\nงจฉ\nกขค"
+    for bad in ("G7 กขค", "English line", "FACE", "Title: Other", "ศิลปิน Example"):
+        assert oldsonghome.parse_song(page.replace("งจฉ", bad), URL)[2] == "chord_sheet"
+
+
+def test_separate_chord_paragraphs_need_a_consistent_title_field():
+    page = _article(
+        "<p>Artist: Example Singer<br>Title: Invented Title</p><p>C G<br>กขค</p><p>Am7<br>งจฉ</p>"
+    )
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == "กขค\nงจฉ"
+    for extra in ("<h1>Other</h1>", "งจฉ", "<hr>"):
+        assert (
+            oldsonghome.parse_song(page.replace("</div>", extra + "</div>"), URL)[2]
+            == "chord_sheet"
+        )
+    assert (
+        oldsonghome.parse_song(page.replace("Title: Invented", "Title: Other"), URL)[2]
+        == "chord_sheet"
+    )
+
+
+def test_notation_can_include_chord_extensions_and_performance_cues():
+    page = _article(
+        "<p>Invented Title: Example – BAND</p><pre>Am G\nกขค\nDm7\n"
+        "C(add9) D7b9 Dmmaj7 Em7b5 A7sus4\nงจฉ\nSolo: A / E (4 ครั้ง)\n"
+        "(*,’til fade)</pre>"
+    ).replace("</article>", '<a rel="tag">Example Band</a></article>')
+    row, credits, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and credits == [(None, "Example Band")]
+    assert row["lyrics"] == "กขค\nงจฉ"
+    ambiguous = page.replace("</article>", '<a rel="tag">Example-Band</a></article>')
+    assert oldsonghome.parse_song(ambiguous, URL)[2] == "chord_sheet"
+    assert oldsonghome.parse_song(page.replace("C(add9)", "Unknown"), URL)[2] == "chord_sheet"
+
+
+def test_table_lyrics_rejoin_syllables_only_with_matching_rows_and_no_extra_verse():
+    table = (
+        '<table class="verse-line"><tr><td class="chords">C</td><td class="chords">Am</td></tr>'
+        '<tr><td class="lyrics">กข</td><td class="lyrics">ค ง</td></tr></table>'
+    )
+    page = _article(
+        '<h1>Invented Title</h1><p class="directive">Artist: Example Singer</p>'
+        + table
+        + "<p>(ซ้ำ *)</p>"
+        + table
+    )
+    row, _, reason = oldsonghome.parse_song(page, URL)
+    assert row and not reason and row["lyrics"] == "กขค ง\nกขค ง"
+    for broken in (
+        page.replace('<td class="chords">C</td>', ""),
+        page.replace(">Am<", ">กข<"),
+        page.replace("กข", "Em กข"),
+        page.replace("(ซ้ำ *)", "กขค ง"),
+        page.replace("(ซ้ำ *)", "Artist: Other Singer"),
+        page.replace("</tr>", "<th>กขค</th></tr>"),
+        page.replace("directive", "comment"),
+    ):
+        assert oldsonghome.parse_song(broken, URL)[2] == "chord_sheet"

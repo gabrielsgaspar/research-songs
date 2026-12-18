@@ -56,6 +56,13 @@ _TRANSLATION = re.compile(r"^(?:แปลเพลง|คำแปล|เนื�
 _THANKS = re.compile(r"^(?:[(<]ขอบคุณ\s*(?:\.{2,}|…|คุณ)|ขอบคุณ\s*\.{2,}\s*คุณ)")
 _CHORD_LABEL = re.compile(r"^(?:เนื้อเพลง[\s/:：-]*)?คอร์ดเพลง")
 _CHORD_LINE = re.compile(r"(?:[A-G][#b]?(?:maj|sus|dim|add)?m?\d*(?:/[A-G][#b]?)?\s*)+")
+_SCORE_MARK = re.compile(
+    r"(?i:intro|instru|solo|times?)|ซ้ำ|ดนตรี"
+    r"|[A-G][#b]?(?:m?maj|sus|dim|add|m|M)?\d*(?:sus\d*|b\d+|\(add\d+\))?"
+    r"|\((?:\*,[’']til )?fade\)|\(\d+ ครั้ง\)"
+    r"|[\s/|*:.,+…()\[\]0-9–—\-{}]"
+)
+_CREDIT_WORD = re.compile(r"ศิลปิน|อัลบั้ม|ทำนอง|เนื้อร้อง|คำร้อง|คําร้อง|เพลงประกอบ|ขับร้อง|คอร์ดเพลง|เนื้อเพลง")
 
 
 def _valid_slug(raw: bytes) -> bool:
@@ -151,6 +158,37 @@ def _title(text: str) -> str:
 
 def _title_key(text: str) -> str:
     return unicodedata.normalize("NFKC", _title(text)).replace("“", "").replace("”", "")
+
+
+def _sheet_title(text: str) -> str:
+    if not _CHORD_LABEL.match(text):
+        return text
+    return _title(_CHORD_LABEL.sub("", text).lstrip(" /:：–—-"))
+
+
+def _matches_title(title: str, given: str, fields: list[str]) -> bool:
+    """Check extra title words against the credits in the same header."""
+    outer, inner = _title_key(title), _title_key(given)
+    if outer == inner or outer.startswith((inner + " เพลงประกอบ", "เพลง " + inner + " เพลงประกอบ")):
+        return True
+    if re.search(r" \(ประกอบภาพยนต(?:ร์|์) [^()]+\)$", inner):
+        return outer == inner.replace(" (", " ", 1)[:-1]
+    if outer.startswith(inner + " "):
+        suffix = outer[len(inner) :].strip(" –-")
+        if not suffix:
+            return False
+        for line in fields:
+            if any(
+                _name_key(suffix) == _name_key(name) or name.endswith("(" + suffix + ")")
+                for name in _performers(line)
+            ):
+                return True
+            album = re.fullmatch(r"Album\s*:\s*(.+)", line, re.I)
+            if album and suffix == _title_key(album[1]):
+                return True
+    return inner == outer + " (เพลงโฆษณา)" and any(
+        re.match(r"Album\s*:\s*เพลงโฆษณา", s, re.I) for s in fields
+    )
 
 
 def _metadata(line: str) -> bool:
@@ -254,6 +292,16 @@ def _blocks(entry: Element, *, divisions: bool = False) -> Iterator[tuple[Elemen
             if not {"oso-meta", "post-thumbnail"}.intersection(child.classes()):
                 yield from _blocks(child, divisions=divisions)
             continue
+        if (
+            entry.tag == "td"
+            and isinstance(child, Element)
+            and child.tag == "span"
+            and block.children
+            and isinstance(previous := block.children[-1], Element)
+            and previous.tag == "span"
+            and _TITLE_FIELD.fullmatch(previous.text())
+        ):
+            block.children.append(Element("br", {}, block))
         block.children.append(child)
     if is_text or (entry.tag == "td" and _SINGER.match(block.text())):
         yield entry, verse_text(block)
@@ -333,12 +381,15 @@ class _Header:
     inner: str = ""
     artists: list[str] = field(default_factory=list)
     directive: list[str] = field(default_factory=list)
+    fields: list[str] = field(default_factory=list)
 
     def read_heading(self, first_block: Element | None) -> None:
         heading = self.entry.find("h1")
         if not heading:
             return
         self.inner = _title(verse_text(heading).strip().partition("\n")[0])
+        if _CHORD_LABEL.match(self.inner):
+            self.inner = _sheet_title(self.inner)
         if _title_key(self.inner) != _title_key(self.title):
             return
         directive = self.entry.find("p", "directive")
@@ -394,8 +445,7 @@ class _Header:
                 self.artists.extend(names)
                 continue
             if label := _TITLE_FIELD.fullmatch(line):
-                expected, given = _title_key(self.title), _title_key(label[1])
-                if expected != given and not expected.startswith(given + " เพลงประกอบ"):
+                if not _matches_title(self.title, label[1], self.fields):
                     return [], "title_mismatch"
                 self.title = label[1]
                 continue
@@ -457,6 +507,110 @@ class _Header:
         return [], ""
 
 
+def _score_text(line: str) -> bool:
+    """A line of music notation can include a repeat or an instrumental cue."""
+    return not re.search("[A-G]{2}", line) and not _SCORE_MARK.sub("", line)
+
+
+def _table_verses(entry: Element, title: str) -> tuple[list[str], list[str]]:
+    """Read only complete pairs of chord rows and lyric rows."""
+    headings = entry.find_all("h1")
+    credits = entry.find_all("p", "directive")
+    if (
+        len(headings) != 1
+        or _title_key(headings[0].text()) != _title_key(title)
+        or len(credits) != 1
+    ):
+        return [], []
+    singers = _performers(credits[0].text())
+    keys = [_name_key(name) for name in singers]
+    verses = []
+    for node in entry.children:
+        if isinstance(node, str):
+            if node.strip():
+                return [], []
+            continue
+        if node is headings[0]:
+            continue
+        if node.tag == "p":
+            for value in verse_text(node).splitlines():
+                line = value.strip()
+                if _metadata(line) or _THANKS.match(line) or _score_text(line):
+                    continue
+                if not singers or [_name_key(name) for name in _performers(line)] != keys:
+                    return [], []
+            continue
+        if node.tag != "table" or "verse-line" not in node.classes():
+            return [], []
+        rows = node.find_all("tr")
+        if len(rows) != 2 or node.find("br"):
+            return [], []
+        chords = rows[0].find_all("td", "chords")
+        cells = rows[1].find_all("td", "lyrics")
+        if not cells or len(chords) != len(cells) or len(node.find_all("td")) != 2 * len(cells):
+            return [], []
+        if any(not _score_text(cell.text()) for cell in chords):
+            return [], []
+        text = "".join(verse_text(d) for d in chords + cells)
+        if "".join(verse_text(node).split()) != "".join(text.split()):
+            return [], []
+        verses.append("".join(verse_text(cell) for cell in cells).strip())
+    return singers, verses
+
+
+def _line_verses(
+    article: Element, entry: Element, title: str, lines: list[str]
+) -> tuple[list[str], list[str]]:
+    """Read a singer field or a title and name pair confirmed by a post tag."""
+    heading = entry.find("h1")
+    if heading and _title_key(_sheet_title(heading.text())) != _title_key(title):
+        return [], []
+    text = (verse_text(heading) if heading else "") + "".join(lines)
+    if "".join(verse_text(entry).split()) != "".join(text.split()):
+        return [], []
+    singers = _performers(lines[0])
+    if singers:
+        lines = lines[1:]
+        while lines and (_metadata(lines[0]) or _TITLE_FIELD.fullmatch(lines[0])):
+            field = _TITLE_FIELD.fullmatch(lines.pop(0))
+            if field and _title_key(field[1]) != _title_key(title):
+                return [], []
+    else:
+        pair = re.fullmatch(r"(.+?)\s*:\s*(.+)", lines[0])
+        if pair:
+            heading, singer = pair.groups()
+            lines = lines[1:]
+        else:
+            heading, singer = lines[:2]
+            lines = lines[2:]
+        tags = {
+            tag.text()
+            for tag in article.find_all("a")
+            if tag.attrs.get("rel") == "tag" and _name_key(tag.text()) == _name_key(singer)
+        }
+        if _title_key(heading) != _title_key(title) or not _name_key(singer) or len(tags) != 1:
+            return [], []
+        singers = _names(tags.pop())
+    if lines and _THANKS.match(lines[-1]):
+        lines.pop()
+    return singers, [line for line in lines if not _score_text(line)]
+
+
+def _clean_sheet(lines: list[str]) -> bool:
+    return bool(lines) and all(
+        not (
+            _metadata(line)
+            or _performers(line)
+            or _CREDIT_WORD.search(line)
+            or _TRANSLATION.match(line)
+            or _THANKS.match(line)
+            or _TITLE_FIELD.fullmatch(line)
+        )
+        for line in lines
+        if line
+    )
+
+
 def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]], str]:
     """Separate the title and performer lines from the verses in the article."""
     key = song_id(url)
@@ -485,8 +639,11 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
         for h in headings
     ):
         return None, [], "translation_label"
-    if entry.find("table", "verse-line") or any(_CHORD_LABEL.match(h) for h in headings):
-        return None, [], "chord_sheet"
+    labels = [_sheet_title(h) for h in headings if _CHORD_LABEL.match(h)]
+    if labels:
+        title = _sheet_title(title)
+        if any(not h or not (title == h or title.startswith(h + " ")) for h in labels):
+            return None, [], "chord_sheet"
     layout = _layout(entry)
     blocks = [
         (p, [" ".join(s.split()) for s in t.strip().splitlines()])
@@ -495,13 +652,39 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
     ]
     if any(_TRANSLATION.match(line) for _, block in blocks for line in block):
         return None, [], "translation_label"
-    if (blocks and blocks[0][1] and _CHORD_LABEL.match(blocks[0][1][0])) or sum(
-        bool(_CHORD_LINE.fullmatch(line)) for _, block in blocks for line in block
-    ) >= 2:
+    flat = [s for _, block in blocks for s in block if s]
+    table = entry.find("table", "verse-line")
+    if table or sum(bool(_CHORD_LINE.fullmatch(line)) for line in flat) >= 2:
+        if entry.find("hr") or entry.find("div", "cols"):
+            return None, [], "chord_sheet"
+        artists, verses = (
+            _table_verses(entry, title) if table else _line_verses(article, entry, title, flat)
+        )
+        if (
+            not artists
+            or any("เพลงประกอบ" in name for name in artists)
+            or not _clean_sheet(verses)
+            or any(not re.search(r"[ก-ฮ]", s) or re.search("[a-zA-Z]", s) for s in verses)
+        ):
+            return None, [], "chord_sheet"
+        return song_row(
+            sys.modules[__name__],
+            url,
+            title,
+            [(None, a) for a in artists],
+            verses,
+            provider_song_id=post[1],
+        )
+    illustrated = bool(labels or any(_CHORD_LABEL.match(s) for _, b in _content(blocks) for s in b))
+    if illustrated and (not entry.find("img") or any(_CHORD_LINE.fullmatch(s) for s in flat)):
         return None, [], "chord_sheet"
     if layout == "unsupported":
-        return None, [], "unsupported_layout"
+        return None, [], "chord_sheet" if illustrated else "unsupported_layout"
     header = _Header(article, entry, title)
+    for line in flat:
+        if not (_performers(line) or _metadata(line) or _TITLE_FIELD.fullmatch(line)):
+            break
+        header.fields.append(line)
     header.read_heading(blocks[0][0] if blocks else None)
     lines: list[str] = []
     previous = None
@@ -517,13 +700,21 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
             and block == ["เพลง " + header.title]
         ):
             break
+        if block and _CHORD_LABEL.match(block[0]):
+            if _sheet_title(block[0]) != title:
+                return None, [], "chord_sheet"
+            if lines:
+                if len(block) != 1:
+                    return None, [], "chord_sheet"
+                continue
+            block[0] = title
         if any(_CHORD_LABEL.match(line) for line in block):
             return None, [], "chord_sheet"
         verse = block
         if not lines:
             verse, reason = header.read_block(paragraph, block)
             if reason:
-                return None, [], reason
+                return None, [], "chord_sheet" if illustrated else reason
         if not verse:
             continue
         if previous and not (
@@ -534,6 +725,12 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[None, str]]
         previous = paragraph
     title = header.title
     artists = list(dict.fromkeys(header.artists or header.directive))
+    if illustrated and (
+        not artists
+        or not _clean_sheet(lines)
+        or any(re.search(r"\b[A-G][#b]?(?:maj|sus|dim|add)?m?\d*\b", s) for s in lines if s)
+    ):
+        return None, [], "chord_sheet"
     if not artists or any("เพลงประกอบ" in name for name in artists):
         return None, [], "no_artist"
     for separator in (" - ", " – ", " "):
