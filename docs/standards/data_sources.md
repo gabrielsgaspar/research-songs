@@ -20,6 +20,7 @@ It answers one question: where does a variable come from? Each concept has at mo
 | Concept | Canonical source | Version |
 | --- | --- | --- |
 | GDP per capita | Maddison Project Database, through Our World in Data | 2023 |
+| GDP per capita growth | World Bank, World Development Indicators, NY.GDP.PCAP.KD.ZG | last updated 2026-11-11, downloaded 2026-12-17 |
 | Income inequality (Gini) | World Bank, World Development Indicators, SI.POV.GINI | downloaded 2026-11-10 |
 | Income group | World Bank country classification by income | fiscal year 2027 |
 | Population | United Nations, World Population Prospects | 2024, medium variant |
@@ -61,7 +62,7 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Link: <https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database>
 - Raw files: `raw/gdp_maddison/20261013/`
 - Checked: yes
-- Notes: This is the GDP series in the country-year panel.
+- Notes: This is the GDP series in the country-year panel. It ends in 2022; the panel extends it with `gdp_growth_wdi`.
 
 ### `gdp_pwt` (robustness)
 
@@ -81,6 +82,18 @@ It answers one question: where does a variable come from? Each concept has at mo
 - Link: <https://data.worldbank.org/indicator/NY.GDP.PCAP.CD>
 - Checked: no
 - Notes: Current dollars are not comparable over long periods.
+
+## GDP per capita growth
+
+### `gdp_growth_wdi` (canonical)
+
+- Source: World Bank, World Development Indicators, NY.GDP.PCAP.KD.ZG
+- Version: last updated 2026-11-11, downloaded 2026-12-17
+- Unit: percent per year, real GDP per capita in constant 2015 US dollars
+- Link: <https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG>
+- Raw files: `raw/gdp_growth_wdi/20261217/`
+- Checked: yes
+- Notes: Used only to carry `gdp_per_capita` past the last Maddison year: each later year is the year before times one plus the growth rate. The chain stops at the first year with no rate. `gdp_source_name` names the extension on those rows.
 
 ## Income inequality (Gini)
 
