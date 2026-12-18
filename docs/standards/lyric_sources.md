@@ -213,6 +213,7 @@ A run record may name only a source on this page. To use a new source, add its e
 | `tekstovipesama` | [Tekstovi Pesama](https://tekstovi-pesama.com) | Countries: BIH, HRV, MKD, MNE, SRB, SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-25 exists. |
 | `tekstovipjesama` | [Tekstovi Pjesama](https://tekstovi-pjesama.com) | Countries: BIH, HRV, MKD, MNE, SRB, SVN | live, roster_update, recover | allowed, 1 s between requests | - | yes | A site archive dated 2026-09-25 exists. |
 | `hitovi` | [Hitovi.ba](https://hitovi.ba) | Countries: BIH, MNE | live, roster_update, recover | allowed, 1 s between requests | - | yes | - |
+| `chordmyanmar` | [ChordMyanmar](https://chordmyanmar.com) | Countries: MMR | live | allowed, 2 s between requests | - | yes | On 2026-12-17 robots.txt gave no restrictions or delay. Use a request limit. Read the public /songs list, the /artists directory, singer lists with missing links and the song pages. Use clean/dumps/chordmyanmar/20261219/ for the 6208 songs from the December 2026 collection. The privacy page describes study and practice. It gives no explicit permission for bulk reuse or redistribution. |
 | `besedilo` | [Besedilo.si](https://besedilo.si) | Countries: SVN | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-09. The site policy at https://besedilo.si/o-meni says the credited authors retain their rights. The robots file at https://besedilo.si/robots.txt allows public song pages. |
 | `slolyrics` | [SloLyrics](https://slolyrics.com) | Countries: SVN | live, roster_update, recover | allowed, 2 s between requests | - | yes | Checked 2026-12-15: the site has no robots.txt (the address answers with the home page). The terms page (pogoji-uporabe.html) says the lyrics belong to their authors and are for non-commercial use only; it does not forbid automated reading. Plain HTML. Artists are listed under /izvajalci/<letter>/ (about 5,450 artists, many foreign), an artist page /<artist>/ lists its songs, a song page is /<artist>/<song>/. Users post the text; a song page prints no release year, and a first text line such as Artist - Album (year) is dropped, not read as a year. The crawl follows the artist pages of the roster artists only (seeds.txt in the staging folder, matched by name key). |
 | `pesmi` | [Pesmi.si](https://pesmi.si) | Countries: SVN | live, roster_update, recover | allowed, 1 s between requests | - | no | The address of the site is inferred. |
@@ -348,7 +349,7 @@ These sources serve every country: `review_workbook`, `held_songs`, `text_copies
 | MKD | `cuspajz`, `eurovision_lyrics_hf`, `pesmarica`, `pevcheskipodsetnik`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama`, `textovenapesni` |
 | MLI | `afrikalyrics`, `lacoccinelle`, `musica`, `paroles2chansons`, `parolesnet` |
 | MLT | `eurovision_lyrics_hf` |
-| MMR | `musiburma` |
+| MMR | `chordmyanmar`, `musiburma` |
 | MNE | `cuspajz`, `eurovision_lyrics_hf`, `hitovi`, `pesmarica`, `tekstomanija`, `tekstovi`, `tekstovipesama`, `tekstovipjesama` |
 | MOZ | `letras` |
 | MRT | `aama`, `aghanilyrics`, `aghanylyrics`, `altkia`, `fnanen`, `kalimat_anghami`, `lacoccinelle`, `lyricsarabic`, `paroles2chansons`, `parolesnet`, `songnu`, `tarab_hf` |

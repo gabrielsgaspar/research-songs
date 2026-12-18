@@ -2090,6 +2090,20 @@ checked = false
 notes = "A site archive dated 2026-09-25 exists. The address and the countries are not confirmed."
 
 [[source]]
+id = "chordmyanmar"
+name = "ChordMyanmar"
+kind = "live_site"
+scope = "countries"
+countries = ["MMR"]
+url = "https://chordmyanmar.com"
+stored_path = ""
+routes = ["live"]
+access = "allowed"
+request_delay_seconds = 2.0
+checked = true
+notes = "On 2026-12-17 robots.txt gave no restrictions or delay. Use a request limit. Read the public /songs list, the /artists directory, singer lists with missing links and the song pages. Use clean/dumps/chordmyanmar/20261219/ for the 6208 songs from the December 2026 collection. The privacy page describes study and practice. It gives no explicit permission for bulk reuse or redistribution."
+
+[[source]]
 id = "cuspajz"
 name = "Cuspajz"
 kind = "site_archive"

@@ -479,7 +479,8 @@ def lyrics_collect(
         int | None, typer.Option("--song-limit", help="Read at most this number of songs.")
     ] = None,
     request_limit: Annotated[
-        int | None, typer.Option("--request-limit", help="Cap all Dainutekstai requests.")
+        int | None,
+        typer.Option("--request-limit", help="Cap Dainutekstai or ChordMyanmar requests."),
     ] = None,
     reason: Annotated[
         str | None,
@@ -523,13 +524,12 @@ def lyrics_collect(
                 reason=reason,
             )
         else:
-            if request_limit is not None:
-                raise ValueError("--request-limit is available for dainutekstai")
             result = site_crawl.collect(
                 data,
                 source,
                 code,
                 seed_urls=seed_url,
+                request_limit=request_limit,
                 delay=delay,
                 artist_limit=artist_limit,
                 song_limit=song_limit,
