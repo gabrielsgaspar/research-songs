@@ -4,7 +4,8 @@ The collector is the same for every site that has a page reader. It reads
 `robots.txt` first and does not request a page that file disallows. It waits
 between requests. A request with no answer, a server error or an empty page is
 sent again after each wait of `RETRY_WAITS`. Status 401, 403 or 429 stops the
-crawl. Each response is one receipt and one body. At the end the collector packs
+crawl. A limited session stops for review on transient errors.
+Each response is one receipt and one body. At the end the collector packs
 those files into `raw/<source>/<YYYYMMDD>/` (`pages-00001.tar.gz`,
 `members.parquet` and the manifest). A folder that already has a manifest is
 never rewritten. A stopped crawl writes `STOP`, and a later run continues in a
@@ -305,11 +306,15 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         with conn.getresponse() as response:
             kind = response.getheader("Content-Type", "") or ""
             headers = {"Content-Type": kind}
-            if response.status != 200 or not kind.lower().startswith(
+            if response.status not in (200, 404, 410) or not kind.lower().startswith(
                 ("text/html", "text/plain", "text/xml", "application/xml")
             ):
                 return response.status, headers, b""
-            return response.status, headers, response.read(8_000_001)
+            size = response.length
+            body = response.read(8_000_001)
+            if size is not None and len(body) < size:
+                return 0, {}, b""
+            return response.status, headers, body
     except OSError, http.client.HTTPException:
         return 0, {}, b""
     finally:
@@ -319,9 +324,10 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
 class _LimitedSession(_Session):
     """Count each attempt. Leave transient failures for review before a retry."""
 
-    def __init__(self, fetch, sleep, delay, limit: int, staging: Path):
+    def __init__(self, fetch, sleep, delay, limit: int, staging: Path, site):
         super().__init__(fetch, sleep, delay)
         self.limit = limit
+        self.site = site
         self.staging = staging
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
@@ -332,11 +338,7 @@ class _LimitedSession(_Session):
         self.requests += 1
         status, headers, body = self.fetch(url)
         problem = ""
-        if status != 200:
-            problem = f"HTTP {status}" if status else "connection failure"
-        elif not body.strip() or len(body) > 8_000_000:
-            problem = "empty, non-text or oversized response"
-        elif re.search(
+        if re.search(
             rb"captcha|cf-chl-|challenge-platform|challenge-form"
             rb"|<title>\s*(?:just a moment|access denied)|verify you are human"
             rb"|http-equiv=[\"']?refresh",
@@ -344,12 +346,18 @@ class _LimitedSession(_Session):
             re.I,
         ):
             problem = "access challenge or redirect"
+        elif status != 200:
+            problem = f"HTTP {status}" if status else "connection failure"
+        elif not body.strip() or len(body) > 8_000_000:
+            problem = "empty, non-text or oversized response"
         elif url == self._robots_url and not re.search(rb"(?im)^\s*user-agent\s*:", body):
             problem = "unexpected robots.txt"
         if problem:
             with (self.staging / "errors.tsv").open("a", encoding="utf-8") as out:
                 out.write(f"{run_records.utc_now()}\t{status}\t{url}\t{problem}\n")
-            if status not in (404, 410) or url == self._robots_url or url.endswith(".xml"):
+            if not (
+                status in (404, 410) and problem == f"HTTP {status}" and self.site.song_id(url)
+            ):
                 raise _Stop(problem)
         if url == self._robots_url:
             for delay in re.findall(rb"(?im)^\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", body):
@@ -392,7 +400,7 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
     for path in sorted(folder.glob("*.json")):
         receipt = json.loads(path.read_text(encoding="utf-8"))
         url = receipt.get("url") or ""
-        if url not in seen:
+        if url not in seen or (getattr(site, "LISTINGS_FIRST", False) and site.song_id(url)):
             continue
         body = staging / "responses" / f"{receipt.get('receipt_id', '')}.body.gz"
         if not body.is_file():
@@ -401,7 +409,7 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
         for link in _linked(site, html, url):
             if link not in queued:
                 queued.add(link)
-                if site.song_id(link) and not getattr(site, "REQUIRE_REQUEST_LIMIT", False):
+                if site.song_id(link) and not getattr(site, "LISTINGS_FIRST", False):
                     queue.appendleft(link)
                 else:
                     queue.append(link)
@@ -559,6 +567,9 @@ def _pack(data: Path, staging: Path, folder: Path, site, stopped: str, counts: d
         part.path.replace(folder / part.name)
         parts.append(part)
     tar_parts.write_members(work, folder)
+    errors = staging / "errors.tsv"
+    if getattr(site, "REQUIRE_REQUEST_LIMIT", False) and errors.is_file():
+        (folder / "errors.tsv").write_bytes(errors.read_bytes())
     if stopped:
         (folder / STOP_FILE).write_text(stopped + "\n", encoding="utf-8", newline="\n")
     manifests.write_manifest(
@@ -653,7 +664,7 @@ def collect(
         raise
     delay = max(delay, MIN_DELAY_SECONDS, listed.request_delay_seconds or 0)
     session = (
-        _LimitedSession(fetch or _single_fetch, sleep, delay, request_limit, staging)
+        _LimitedSession(fetch or _single_fetch, sleep, delay, request_limit, staging, site)
         if request_limit is not None
         else _Session(fetch or http_fetch, sleep, delay)
     )
@@ -696,9 +707,9 @@ def collect(
                     number += 1
                     _store_id(staging, number)
 
-                session.read_robots(site, remember_robots)
                 if limited:
                     record.notes = f"{record.notes} Request limit {request_limit}.".strip()
+                session.read_robots(site, remember_robots)
                 timed_prefix = ""
                 timed_run = 0
                 skip_prefixes: set[str] = set()
@@ -733,8 +744,13 @@ def collect(
                     ):
                         limits["artist_limit"] = artist_limit
                         continue
+                    before = session.requests
                     try:
                         status, headers, body, problem = session.get(url)
+                    except _Stop:
+                        if limited and session.requests > before and site.song_id(url):
+                            counts["fetch_failed"] += 1
+                        raise
                     except UnicodeError:
                         status, headers, body, problem = 400, {}, b"", "bad_url"
                     if problem == "robots_disallowed":
@@ -765,9 +781,7 @@ def collect(
                     for link in () if seed_urls else _linked(site, html, url):
                         if link not in queued and session.allowed(link):
                             queued.add(link)
-                            if site.song_id(link) and not getattr(
-                                site, "REQUIRE_REQUEST_LIMIT", False
-                            ):
+                            if site.song_id(link) and not getattr(site, "LISTINGS_FIRST", False):
                                 queue.appendleft(link)
                             else:
                                 queue.append(link)
@@ -824,12 +838,21 @@ def collect(
                 record.requests_sent = session.requests
                 record.artists_attempted = artists
                 record.songs_attempted = counts["songs_fetched"] + sum(
-                    counts[name] for name in ("http_error", "robots_disallowed", "parse_error")
+                    counts[name]
+                    for name in (
+                        "http_error",
+                        "robots_disallowed",
+                        "fetch_failed" if limited else "parse_error",
+                    )
                 )
                 record.songs_accepted = counts["songs_parsed"]
                 record.songs_rejected = left
                 record.limits_hit = limits
                 record.rows_added = 0
+                if limited and counts["http_error"]:
+                    record.known_gaps.append(
+                        f"{counts['http_error']} pages returned HTTP 404 or 410."
+                    )
                 if session.robots_disallowed:
                     record.known_gaps.append(
                         "robots.txt disallows "

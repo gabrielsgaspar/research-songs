@@ -42,7 +42,7 @@ def test_stop(tmp_path, status):
         if url == ROBOTS:
             return 200, {}, b"User-agent: *\nAllow: /"
         assert url == A
-        return status, {}, b"<title>CAPTCHA</title>"
+        return status, {}, b"<title>CAPTCHA</title>" if status == 200 else b""
 
     result = crawl.collect(
         tmp_path,
@@ -59,9 +59,14 @@ def test_stop(tmp_path, status):
     stage = tmp_path / "staging/site_crawl/melovy"
     assert f"\t{status}\t{A}\t" in (stage / "errors.tsv").read_text(encoding="utf-8")
     assert A not in crawl._load_seen(stage)
+    assert (tmp_path / result["path"] / "errors.tsv").read_bytes() == (
+        stage / "errors.tsv"
+    ).read_bytes()
+    assert result["songs_left_out"] == {"fetch_failed": 1}
 
 
-def test_lists_first_then_resume(tmp_path, monkeypatch):
+@pytest.mark.parametrize("permanent", [404, 410])
+def test_lists_first_then_resume(tmp_path, monkeypatch, permanent):
     ids = iter(f"20261218T00000{i}Z" for i in range(6))
     monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
     last = m.SINGLES + "page/2/"
@@ -81,7 +86,7 @@ def test_lists_first_then_resume(tmp_path, monkeypatch):
 
     def fetch(url):
         asked.append(url)
-        return (404 if url == A else 200), {}, pages[url].encode()
+        return (permanent if url == A else 200), {}, pages[url].encode()
 
     def collect(cap, limit=None):
         asked.clear()
@@ -103,4 +108,89 @@ def test_lists_first_then_resume(tmp_path, monkeypatch):
     assert asked == [ROBOTS, A]
     collect(5)
     assert asked == [ROBOTS, B]
+    collect(5)
+    assert asked == [ROBOTS]
     assert (tmp_path / "staging/site_crawl/melovy/status.txt").exists()
+
+
+def _page(text="<p>واژه یک<br>\nواژه دو</p>", label="", tags=None):
+    return f"""<link rel="canonical" href="{A}"><link rel="shortlink" href="{m.BASE}/?p=42">
+    <h1>آهنگ ساختگی {label}</h1><div class="date-mi">2019</div>
+    <div class="name-faen">
+    <h2>دانلود آهنگ اول و دوم به نام ساختگی با لینک مستقیم</h2></div>
+    <div class="tanzim">ترانه سرا: سوم</div>
+    <div class="matn-a"><h3>متن آهنگ ساختگی اول و دوم</h3>
+    <div class="matn-aa">{text}</div></div>
+    <div class="dl-link">دانلود</div>
+    <div class="tag-si">{tags if tags is not None else _tags()}</div>
+    <div id="post-ratings-42"></div>"""
+
+
+def _tags():
+    return f'<a href="{m.BASE}/tag/two/">دوم</a><a href="{m.BASE}/tag/one/">اول</a>'
+
+
+def test_title_artist_order_and_verse_spacing():
+    html = _page("<p>واژه یک<br>\nواژه دو<br><br>نَوا‌ی نو</p><p>سطر <b>بعد</b></p>")
+    row, artists, reason = m.parse_song(html, A)
+    assert not reason and row
+    assert artists == [("one", "اول"), ("two", "دوم")]
+    assert row["lyrics"] == "واژه یک\nواژه دو\n\nنَوا‌ی نو\n\nسطر بعد"
+    assert row["song_name"] == "ساختگی"
+    assert row["song_url"] == A
+    assert row["provider_song_id"] == "42"
+    assert row["release_year_raw"] is None
+
+
+def test_group_tag():
+    _, artists, _ = m.parse_song(_page(tags=f'<a href="{m.BASE}/tag/band/">اول و دوم</a>'), A)
+    assert artists == [("band", "اول و دوم")]
+
+
+@pytest.mark.parametrize(
+    ("html", "reason"),
+    [
+        (_page(label="بی کلام"), "instrumental"),
+        (_page(label="ریمیکس"), "held_version"),
+        (_page(label="ترجمه فارسی"), "held_translation"),
+        (_page("<p>نمونه<br>Sample</p>"), "held_mixed_languages"),
+        (_page("<p>واژه<br>تنظیم: سوم</p>"), "held_annotation"),
+        (_page("<p>واژه<br>دانلود</p>"), "held_annotation"),
+        (_page("<p>واژه</p><p><img></p>"), "held_possible_excerpt"),
+        (_page("<img>"), "held_image_only"),
+        (_page(""), "no_lyrics"),
+        (_page(tags=""), "held_artist"),
+        (_page().replace("post-ratings-42", "post-ratings-43"), "held_post_id"),
+        (_page().replace(A, B), "held_canonical"),
+        (_page().replace("shortlink", "other"), "parse_post_id"),
+        (_page().replace("متن آهنگ", "other"), "held_heading"),
+        (_page().replace("matn-aa", "other"), "no_lyric_block"),
+    ],
+)
+def test_reasons(html, reason):
+    assert m.parse_song(html, A) == (None, [], reason)
+
+
+def test_distinct_urls_with_one_post_id(tmp_path):
+    from songs.stage_00_ingest import site_pages
+
+    def fetch(url):
+        html = "User-agent: *\nAllow: /" if url == ROBOTS else _page().replace(A, url)
+        return 200, {}, html.encode()
+
+    result = crawl.collect(
+        tmp_path,
+        "melovy",
+        "IRN",
+        fetch=fetch,
+        seed_urls=[A, A, B],
+        request_limit=3,
+        countries=tmp_path / "countries",
+        sleep=lambda _: None,
+        day="20261218",
+    )
+    assert result["requests_sent"] == 3
+    parsed = site_pages.parse_folder(tmp_path, "melovy", result["path"], day="20261219")
+    assert parsed["songs_out"] == 1
+    assert parsed["credits_out"] == 2
+    assert parsed["left_out_duplicate_url"] == 1
