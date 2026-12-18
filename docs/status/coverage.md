@@ -203,7 +203,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [TCA](../../countries/TCA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [TCD](../../countries/TCD/) | 3 | 2026-12-10 | dump_name, old_layout | lrclib, old_pipeline | 25 |
 | [TGO](../../countries/TGO/) | 10 | 2026-12-15 | drop_copies, dump_name, manual_review, old_layout | genius, lacoccinelle, lrclib, old_pipeline, paroles2chansons, review_workbook, text_copies | 920 |
-| [THA](../../countries/THA/) | 29 | 2026-12-15 | drop_copies, dump_name, held_title, manual_review, old_layout | deungdutjai, genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 21217 |
+| [THA](../../countries/THA/) | 38 | 2026-12-17 | drop_copies, dump_name, held_title, live, manual_review, old_layout | deungdutjai, genius, held_songs, lrclib, old_pipeline, oldsonghome, review_workbook, text_copies | 21217 |
 | [TJK](../../countries/TJK/) | 2 | 2026-11-21 | old_layout | old_pipeline | 16 |
 | [TKM](../../countries/TKM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 1 |
 | [TLS](../../countries/TLS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 2 |

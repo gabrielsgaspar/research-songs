@@ -1,0 +1,29 @@
+{
+  "artist_limit": null,
+  "artists_attempted": null,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T123516Z",
+  "code_commit": "30f8f597985acff947ac79594b909c97befb9a3f",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T18:08:07Z",
+  "iso3": "THA",
+  "known_gaps": [],
+  "limits_hit": null,
+  "notes": "Look up only missing sitemap URLs in the public Yoast metadata API. Reuse earlier responses. Keep descriptions separate from lyrics. Limit of 166 requests. Wrote raw/oldsonghome/20261224/",
+  "request_delay_seconds": 2,
+  "requests_sent": 166,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T180109Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 165,
+  "songs_rejected": {
+    "metadata_only": 165
+  },
+  "source": "oldsonghome",
+  "started_utc": "2026-12-17T18:01:09Z",
+  "state": "complete"
+}

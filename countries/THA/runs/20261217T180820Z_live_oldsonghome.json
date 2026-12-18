@@ -1,0 +1,29 @@
+{
+  "artist_limit": null,
+  "artists_attempted": null,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T123516Z",
+  "code_commit": "30f8f597985acff947ac79594b909c97befb9a3f",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T18:08:23Z",
+  "iso3": "THA",
+  "known_gaps": [
+    "the site redirected the request with HTTP 301"
+  ],
+  "limits_hit": null,
+  "notes": "Check the public WordPress RSS for the publication date of missing sheet music posts. Verify links, IDs and content fields. Limit of 2 requests. Wrote raw/oldsonghome/20261225/ Stopped by _Stop.",
+  "request_delay_seconds": 2,
+  "requests_sent": 2,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T180820Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": null,
+  "songs_attempted": null,
+  "songs_rejected": null,
+  "source": "oldsonghome",
+  "started_utc": "2026-12-17T18:08:20Z",
+  "state": "failed"
+}

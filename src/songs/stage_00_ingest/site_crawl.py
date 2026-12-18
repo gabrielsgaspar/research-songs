@@ -28,8 +28,9 @@ import urllib.request
 from collections import Counter, deque
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
-from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote_from_bytes, unquote_to_bytes, urljoin, urlsplit, urlunsplit
 
 from songs.common import lyric_sources, manifests, paths, run_records, tar_parts
 from songs.stage_00_ingest.site_pages import page_links, site_module, site_path
@@ -55,6 +56,7 @@ SOURCES = (
     "lyricslk",
     "musiburma",
     "musica",
+    "oldsonghome",
     "paroles2chansons",
     "parolesnet",
     "pesninet",
@@ -81,21 +83,35 @@ class _Stop(Exception):
     """The crawl ends now. The text is the cause."""
 
 
+class _RequestLimit(_Stop):
+    """The next request would exceed the limit for this run."""
+
+
 def request_url(url: str) -> str:
     """Return `url` with its path percent-encoded. Slashes stay slashes."""
     parts = urlsplit(url)
-    path = quote(unquote(parts.path), safe="/")
+    path = quote_from_bytes(unquote_to_bytes(parts.path), safe="/")
     return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
 
-def _http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would send an extra request outside the session's count."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _http_fetch(url: str, *, follow_redirects: bool = True) -> tuple[int, dict[str, str], bytes]:
     socket.setdefaulttimeout(TIMEOUT_SECONDS)
     try:
         request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT})
     except UnicodeError:
         return 400, {}, b""
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        send = urllib.request.urlopen
+        if not follow_redirects:
+            send = urllib.request.build_opener(_NoRedirect()).open
+        with send(request, timeout=TIMEOUT_SECONDS) as response:
             kind = response.headers.get("Content-Type", "")
             return response.status, {"Content-Type": kind}, response.read()
     except UnicodeError:
@@ -108,7 +124,7 @@ def _http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         return 0, {"X-Timeout": "1"}, b""
 
 
-def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+def http_fetch(url: str, *, follow_redirects: bool = True) -> tuple[int, dict[str, str], bytes]:
     """Send one GET. Return the status, a content-type header and the body.
 
     Status 0 means no answer. The body is the bytes the site sent. A path that
@@ -118,7 +134,7 @@ def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
     box: dict = {}
 
     def run() -> None:
-        box["result"] = _http_fetch(url)
+        box["result"] = _http_fetch(url, follow_redirects=follow_redirects)
 
     thread = threading.Thread(target=run, daemon=True)
     thread.start()
@@ -173,7 +189,12 @@ def _accept(site, url: str) -> str | None:
 def _linked(site, html: str, page_url: str) -> list[str]:
     """Return the song and listing URLs a page links to."""
     if hasattr(site, "crawl_urls"):
-        return [url for url in site.crawl_urls(html, page_url) if url]
+        try:
+            return [url for url in site.crawl_urls(html, page_url) if url]
+        except ValueError as error:
+            if getattr(site, "REQUIRE_REQUEST_LIMIT", False):
+                raise _Stop(str(error)) from error
+            raise
     found: list[str] = []
     seen: set[str] = set()
 
@@ -231,8 +252,15 @@ def _seeds(site) -> list[str]:
 class _Session:
     """One run: robots first, a wait between requests, a stop when the site refuses."""
 
-    def __init__(self, fetch: Fetch, sleep: Callable[[float], None], delay: float) -> None:
+    def __init__(
+        self,
+        fetch: Fetch,
+        sleep: Callable[[float], None],
+        delay: float,
+        request_limit: int | None = None,
+    ) -> None:
         self.fetch, self.sleep, self.delay = fetch, sleep, delay
+        self.request_limit = request_limit
         self.requests = self.errors = self.errors_in_a_row = self.robots_disallowed = 0
         self.retries = 0
         self.robots_ready = False
@@ -240,7 +268,13 @@ class _Session:
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
         waits = iter(RETRY_WAITS)
+        wait = None
         while True:
+            if self.request_limit is not None and self.requests >= self.request_limit:
+                raise _RequestLimit(f"the run reached the request limit of {self.request_limit}")
+            if wait is not None:
+                self.retries += 1
+                self.sleep(wait)
             if self.requests:
                 self.sleep(self.delay)
             self.requests += 1
@@ -249,6 +283,11 @@ class _Session:
             except UnicodeError:
                 return 400, {}, b""
             self.requests += int(headers.get("X-Redirect-Requests", "0"))
+            if self.request_limit is not None:
+                if 300 <= status < 400:
+                    raise _Stop(f"the site redirected the request with HTTP {status}")
+                if b"challenge-form" in body or b"cf-chl-" in body:
+                    raise _Stop("the site returned an access challenge")
             if headers.get("X-Timeout"):
                 return status, headers, body
             empty = status == 200 and not body.strip()
@@ -256,8 +295,6 @@ class _Session:
             wait = next(waits, None) if passing else None
             if wait is None:
                 return status, headers, body
-            self.retries += 1
-            self.sleep(wait)
 
     def read_robots(self, site, fetch_robots: Callable[[str, bytes], None]) -> None:
         from urllib.robotparser import RobotFileParser
@@ -339,7 +376,7 @@ def _replay(staging: Path, site, seen: set[str], queue: deque[str], queued: set[
         for link in _linked(site, html, url):
             if link not in queued:
                 queued.add(link)
-                if site.song_id(link):
+                if site.song_id(link) and not getattr(site, "LISTINGS_FIRST", False):
                     queue.appendleft(link)
                 else:
                     queue.append(link)
@@ -535,6 +572,7 @@ def collect(
     delay: float = MIN_DELAY_SECONDS,
     artist_limit: int | None = None,
     song_limit: int | None = None,
+    request_limit: int | None = None,
     reason: str | None = None,
     seed_urls: list[str] | None = None,
     fetch: Fetch | None = None,
@@ -556,6 +594,11 @@ def collect(
         raise CollectError(f"requests to {source} are {listed.access} in the source file")
     if all(item.id != source for item in lyric_sources.sources_for(iso3)):
         raise CollectError(f"{source} does not serve {iso3} in the source file")
+    bounded = getattr(site, "REQUIRE_REQUEST_LIMIT", False)
+    if request_limit is not None and not bounded:
+        raise CollectError(f"--request-limit is not available for {source}")
+    if bounded and (request_limit is None or request_limit < 1):
+        raise CollectError(f"give a positive --request-limit for {source}")
     if seed_urls:
         seeds = []
         for url in seed_urls:
@@ -566,6 +609,8 @@ def collect(
                 or not site.song_id(url)
             ):
                 raise CollectError(f"expected a song page on {site.BASE}: {url}")
+            if bounded:
+                url = site.canonicalize(url)
             if url not in seeds:
                 seeds.append(url)
     else:
@@ -582,13 +627,13 @@ def collect(
         _unlock(staging)
         raise
     delay = max(delay, MIN_DELAY_SECONDS, listed.request_delay_seconds or 0)
-    session = _Session(fetch or http_fetch, sleep, delay)
+    if fetch is None:
+        fetch = partial(http_fetch, follow_redirects=False) if bounded else http_fetch
+    session = _Session(fetch, sleep, delay, request_limit)
     number = _next_id(staging)
     counts: Counter = Counter()
     queue: deque[str] = deque(url for url in seeds if url not in seen)
     queued = set(queue) | seen
-    if not seed_urls:
-        _replay(staging, site, seen, queue, queued)
     artists = 0
     stopped = ""
     limits: dict = {}
@@ -606,7 +651,11 @@ def collect(
         ) as record:
             if seed_urls:
                 record.notes = (record.notes + f" Selected {len(seeds)} song URLs.").strip()
+            if bounded:
+                record.notes = (record.notes + f" Limit of {request_limit} requests.").strip()
             try:
+                if not seed_urls:
+                    _replay(staging, site, seen, queue, queued)
                 saved_robots = {"done": False}
 
                 def remember_robots(url: str, body: bytes) -> None:
@@ -654,9 +703,13 @@ def collect(
                         status, headers, body, problem = 400, {}, b"", "bad_url"
                     if problem == "robots_disallowed":
                         counts["robots_disallowed"] += 1
+                        if bounded and not site.song_id(url):
+                            raise _Stop("robots.txt disallows a sitemap")
                         continue
                     if headers.get("X-Timeout"):
                         counts["timeout"] += 1
+                        if bounded:
+                            raise _Stop("a request timed out")
                         timed_run = timed_run + 1 if section == timed_prefix else 1
                         timed_prefix = section
                         if timed_run >= 2 and section:
@@ -664,6 +717,8 @@ def collect(
                         continue
                     if problem:
                         counts["http_error"] += 1
+                        if bounded and not site.song_id(url):
+                            raise _Stop(f"a sitemap request failed with HTTP {status}")
                         if 400 <= status < 500:
                             seen.add(url)
                             _append_seen(staging, url)
@@ -680,16 +735,20 @@ def collect(
                     for link in () if seed_urls else _linked(site, html, url):
                         if link not in queued and session.allowed(link):
                             queued.add(link)
-                            if site.song_id(link):
+                            if site.song_id(link) and not getattr(site, "LISTINGS_FIRST", False):
                                 queue.appendleft(link)
                             else:
                                 queue.append(link)
                         elif link not in queued:
                             counts["robots_disallowed"] += 1
                             queued.add(link)
+                            if bounded and not site.song_id(link):
+                                raise _Stop("robots.txt disallows a sitemap")
                     if song_limit is not None and counts["songs_fetched"] >= song_limit:
                         limits["song_limit"] = song_limit
                         stopped = f"The run reached the song limit of {song_limit}."
+                        if bounded:
+                            record.state = "partial"
                         break
                     if counts["songs_fetched"] and counts["songs_fetched"] % 25 == 0:
                         try:
@@ -703,6 +762,8 @@ def collect(
             except _Stop as stop:
                 stopped = f"The run stopped: {stop}."
                 limits["stopped"] = str(stop)
+                if isinstance(stop, _RequestLimit):
+                    limits["request_limit"] = request_limit
                 record.state = "partial"
             except BaseException as error:
                 stopped = f"The run stopped: {type(error).__name__}."

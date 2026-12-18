@@ -73,6 +73,7 @@ SITES = (
     "mojimlyrics",
     "musiburma",
     "musica",
+    "oldsonghome",
     "opmtunes",
     "paroles2chansons",
     "parolesnet",
