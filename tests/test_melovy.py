@@ -1,5 +1,6 @@
 """Offline checks for Melovy. The page contents are invented."""
 
+import json
 from urllib.parse import quote
 
 import pytest
@@ -71,7 +72,7 @@ def test_lists_first_then_resume(tmp_path, monkeypatch, permanent):
     monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
     last = m.SINGLES + "page/2/"
     pages = {
-        ROBOTS: "User-agent: *\nCrawl-delay: 4\nDisallow: /skip/",
+        ROBOTS: "User-agent: *\nCrawl-delay: 7\nDisallow: /skip/",
         m.INDEX: f"<sitemapindex><sitemap><loc>{MAP}</loc></sitemap></sitemapindex>",
         m.SINGLES: f'<a href="{last}" class="page-numbers">2</a>',
         MAP: "<urlset>"
@@ -103,7 +104,7 @@ def test_lists_first_then_resume(tmp_path, monkeypatch, permanent):
 
     assert collect(8, 0)["state"] == "partial"
     assert asked == [ROBOTS, m.INDEX, m.SINGLES, MAP, last]
-    assert waits == [4] * 4
+    assert waits == [7] * 4
     assert collect(2)["requests_sent"] == 2
     assert asked == [ROBOTS, A]
     collect(5)
@@ -194,3 +195,76 @@ def test_distinct_urls_with_one_post_id(tmp_path):
     assert parsed["songs_out"] == 1
     assert parsed["credits_out"] == 2
     assert parsed["left_out_duplicate_url"] == 1
+
+
+@pytest.mark.parametrize("failure", [ROBOTS, A])
+def test_rate_headers_on_refusal(tmp_path, monkeypatch, failure):
+    from email.message import Message
+    from unittest.mock import MagicMock
+
+    conn = MagicMock()
+    monkeypatch.setattr(crawl.http.client, "HTTPSConnection", lambda *a, **kw: conn)
+    headers = Message()
+    headers["Date"] = "Fri, 18 Dec 2026 14:50:00 GMT"
+    headers["retry-after"] = "Fri, 18 Dec 2026 15:50:00 GMT"
+    headers["ratelimit-reset"] = "3600"
+    headers["x-ratelimit-remaining"] = "0"
+    headers["Set-Cookie"] = "private"
+    response = conn.getresponse.return_value.__enter__.return_value
+    response.status = 429
+    response.getheader.side_effect = headers.get
+    waits = []
+
+    def fetch(url):
+        if url == failure:
+            return crawl._single_fetch(url)
+        assert url == ROBOTS
+        return 200, {"X-RateLimit-Remaining": "1"}, b"User-agent: *\nAllow: /"
+
+    result = crawl.collect(
+        tmp_path,
+        "melovy",
+        "IRN",
+        fetch=fetch,
+        seed_urls=[A, B],
+        request_limit=3,
+        countries=tmp_path / "countries",
+        sleep=waits.append,
+    )
+    assert result["state"] == "partial"
+    assert waits == ([] if failure == ROBOTS else [5])
+    response.read.assert_not_called()
+    raw = tmp_path / result["path"]
+    contents = (raw / "rate_limits.jsonl").read_text(encoding="utf-8")
+    assert "private" not in contents
+    events = [json.loads(line) for line in contents.splitlines()]
+    assert len(events) == result["requests_sent"]
+    assert events[-1]["url"] == failure and events[-1]["status"] == 429
+    assert events[-1]["server_date"] == headers["Date"]
+    assert events[-1]["headers"] == {
+        "Retry-After": headers["retry-after"],
+        "RateLimit-Reset": "3600",
+        "X-RateLimit-Remaining": "0",
+    }
+    if failure == A:
+        assert events[0]["headers"] == {"X-RateLimit-Remaining": "1"}
+
+
+@pytest.mark.parametrize("headers", [{"retry-after": "30"}, {"RateLimit-Remaining": "0"}])
+def test_wait_signal_on_success_stops_before_next_page(tmp_path, headers):
+    def fetch(url):
+        assert url == ROBOTS
+        return 200, headers, b"User-agent: *\nAllow: /"
+
+    result = crawl.collect(
+        tmp_path,
+        "melovy",
+        "IRN",
+        fetch=fetch,
+        seed_urls=[A],
+        request_limit=2,
+        countries=tmp_path / "countries",
+        sleep=lambda _: pytest.fail("unexpected wait"),
+    )
+    assert result["state"] == "partial" and result["requests_sent"] == 1
+    assert "rate_limits.jsonl" in result["known_gaps"][0]

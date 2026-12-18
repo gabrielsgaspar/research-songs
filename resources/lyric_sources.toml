@@ -774,7 +774,7 @@ url = "https://melovy.ir"
 stored_path = ""
 routes = ["live"]
 access = "allowed"
-request_delay_seconds = 2
+request_delay_seconds = 5
 checked = true
 notes = "On 2026-12-18, robots.txt listed the sitemap and excluded query URLs and feeds. Read only public sitemaps and HTML pages. The REST API requires authentication (HTTP 401). The contact page asks for credit. Rights to third-party lyrics are unclear. Post dates are not release dates."
 

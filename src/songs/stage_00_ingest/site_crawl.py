@@ -297,6 +297,19 @@ class _Session:
         return status, headers, body, ""
 
 
+_LIMIT_HEADERS = (
+    "Retry-After",
+    "RateLimit",
+    "RateLimit-Policy",
+    "RateLimit-Limit",
+    "RateLimit-Remaining",
+    "RateLimit-Reset",
+    "X-RateLimit-Limit",
+    "X-RateLimit-Remaining",
+    "X-RateLimit-Reset",
+)
+
+
 def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
     """Send one request without following redirects or reading media files."""
     parts = urlsplit(url)
@@ -306,6 +319,9 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         with conn.getresponse() as response:
             kind = response.getheader("Content-Type", "") or ""
             headers = {"Content-Type": kind}
+            for name in ("Date", *_LIMIT_HEADERS):
+                if (value := response.getheader(name)) is not None:
+                    headers[name] = value
             if response.status not in (200, 404, 410) or not kind.lower().startswith(
                 ("text/html", "text/plain", "text/xml", "application/xml")
             ):
@@ -313,7 +329,7 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
             size = response.length
             body = response.read(8_000_001)
             if size is not None and len(body) < size:
-                return 0, {}, b""
+                return 0, headers, b""
             return response.status, headers, body
     except OSError, http.client.HTTPException:
         return 0, {}, b""
@@ -329,14 +345,38 @@ class _LimitedSession(_Session):
         self.limit = limit
         self.site = site
         self.staging = staging
+        self.pause = False
+
+    def _record_limits(self, url: str, status: int, headers: dict[str, str]) -> None:
+        """Keep only timing and quota headers, including on refused requests."""
+        lower = {key.lower(): value for key, value in headers.items()}
+        limits = {k: lower[k.lower()] for k in _LIMIT_HEADERS if k.lower() in lower}
+        entry = {
+            "utc": run_records.utc_now(),
+            "url": url,
+            "status": status,
+            "server_date": lower.get("date"),
+            "headers": limits,
+        }
+        with (self.staging / "rate_limits.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        self.pause = "Retry-After" in limits or any(
+            limits.get(k, "").strip() == "0"
+            for k in ("RateLimit-Remaining", "X-RateLimit-Remaining")
+        )
+        if self.requests <= 2 or status != 200 or self.pause:
+            print(f"HTTP {status} rate limit headers {json.dumps(limits)}", flush=True)
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
+        if self.pause:
+            raise _Stop("review the server wait or quota in rate_limits.jsonl")
         if self.requests >= self.limit:
             raise _Stop(f"request limit of {self.limit}")
         if self.requests:
             self.sleep(self.delay)
         self.requests += 1
         status, headers, body = self.fetch(url)
+        self._record_limits(url, status, headers)
         problem = ""
         if re.search(
             rb"captcha|cf-chl-|challenge-platform|challenge-form"
@@ -545,10 +585,15 @@ def _destination(data: Path, source: str, day: str | None, *, move_forward: bool
 
 def _pack(data: Path, staging: Path, folder: Path, site, stopped: str, counts: dict) -> str | None:
     receipts = staging / "receipts"
-    if not receipts.is_dir() or not any(receipts.glob("*.json")):
-        if not stopped:
-            return None
-        folder.mkdir(parents=True)
+    has_pages = receipts.is_dir() and any(receipts.glob("*.json"))
+    if not has_pages and not stopped:
+        return None
+    folder.mkdir(parents=True)
+    if getattr(site, "REQUIRE_REQUEST_LIMIT", False):
+        for name in ("errors.tsv", "rate_limits.jsonl"):
+            if (staging / name).is_file():
+                (folder / name).write_bytes((staging / name).read_bytes())
+    if not has_pages:
         (folder / STOP_FILE).write_text(stopped + "\n", encoding="utf-8", newline="\n")
         manifests.write_manifest(
             data,
@@ -560,16 +605,12 @@ def _pack(data: Path, staging: Path, folder: Path, site, stopped: str, counts: d
             notes=stopped,
         )
         return paths.data_relative(data, folder)
-    folder.mkdir(parents=True)
     work = staging / "work"
     parts = []
     for part in tar_parts.pack(staging, work, folders=("receipts", "responses")):
         part.path.replace(folder / part.name)
         parts.append(part)
     tar_parts.write_members(work, folder)
-    errors = staging / "errors.tsv"
-    if getattr(site, "REQUIRE_REQUEST_LIMIT", False) and errors.is_file():
-        (folder / "errors.tsv").write_bytes(errors.read_bytes())
     if stopped:
         (folder / STOP_FILE).write_text(stopped + "\n", encoding="utf-8", newline="\n")
     manifests.write_manifest(
