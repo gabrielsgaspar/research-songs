@@ -47,6 +47,7 @@ SOURCES = (
     "aama",
     "akordite",
     "afghansonglyrics",
+    "akkordlar",
     "besedilo",
     "gitimala",
     "glatkistan",

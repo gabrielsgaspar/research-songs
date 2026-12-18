@@ -49,6 +49,7 @@ SITES = (
     "aama",
     "akordite",
     "afghansonglyrics",
+    "akkordlar",
     "altkia",
     "besedilo",
     "cuspajz",
