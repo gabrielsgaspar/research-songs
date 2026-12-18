@@ -3,11 +3,12 @@
 import hashlib
 import re
 import sys
-from collections import Counter
-from collections.abc import Set
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Set
+from functools import partial
 
 from songs.stage_00_ingest.pesmarica import is_chord_line
-from songs.stage_00_ingest.site_pages import Element, page_tree, song_row, verse_text
+from songs.stage_00_ingest.site_pages import Element, ParseSong, page_tree, song_row, verse_text
 
 SOURCE = "chordmyanmar"
 BASE = "https://chordmyanmar.com"
@@ -141,15 +142,49 @@ def _lines(sheet: Element) -> list[str]:
     return lines
 
 
-def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]], str]:
-    """Check the song URL against the transpose links. Ignore the related songs."""
+def is_listing(url: str) -> bool:
+    page = _PAGE.fullmatch(url)
+    return bool(page and page[1] == "songs")
+
+
+def parser_from_listings(listings: Iterable[tuple[str, str]]) -> ParseSong:
+    """Match a song in both directions. A singer can have several versions of one title."""
+    by_url: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    by_credit: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for url, html in listings:
+        if not is_listing(url):
+            continue
+        main = page_tree(html).find("main")
+        if main is None:
+            continue
+        for card in main.find_all("a", "group"):
+            link = card.attrs.get("href", "")
+            fields = card.find_all("span", "truncate")
+            if song_id(link) and len(fields) == 2:
+                credit = (fields[0].text(), fields[1].text())
+                by_url[link].add(credit)
+                by_credit[credit].add(link)
+    confirmed = {
+        link: credit
+        for credit, links in by_credit.items()
+        if len(links) == 1
+        for link in links
+        if len(by_url[link]) == 1
+    }
+    return partial(parse_song, confirmed=confirmed)
+
+
+def parse_song(
+    html: str, url: str, *, confirmed: dict[str, tuple[str, str]] | None = None
+) -> tuple[dict | None, list[tuple[str, str]], str]:
+    """Use a unique list entry only when the page has no transpose links."""
     main = page_tree(html).find("main")
     if main is None or not song_id(url):
         return None, [], "no_song_page"
     versions = {
         link.split("?")[0] for a in main.find_all("a") if "?t=" in (link := a.attrs.get("href", ""))
     }
-    if versions != {url}:
+    if versions and versions != {url}:
         return None, [], "unconfirmed_version"
     header = main.find("header")
     if header is None or (heading := header.find("h1")) is None or not heading.text():
@@ -165,6 +200,10 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]],
         return None, [], "no_artist"
     if not any(url.startswith(ARTIST_URL.format(key) + "/") for key, _ in artists):
         return None, [], "artist_mismatch"
+    if not versions and (
+        not confirmed or len(artists) != 1 or confirmed.get(url) != (heading.text(), artists[0][1])
+    ):
+        return None, [], "unconfirmed_version"
     sheets = [e for e in main.find_all("div", "sheet") if e.attrs.get("id") == "sheet"]
     if len(sheets) != 1:
         return None, [], "no_lyric_block"

@@ -432,6 +432,29 @@ def read_pages(
     rows: dict[str, dict] = {}
     credits: list[tuple] = []
     counts: Counter = Counter()
+    if parse_song is None and hasattr(site, "parser_from_listings"):
+        parse_song = site.parser_from_listings(_listings(folders, site))
+    for receipt, body in _saved_pages(folders, site, counts):
+        reason = _one_page(site, receipt, body, rows, credits, parse_song)
+        counts[reason or "songs_out"] += 1
+    return list(rows.values()), credits, counts
+
+
+def _listings(folders: Sequence[Path], site: ModuleType) -> Iterator[tuple[str, str]]:
+    """Read the index first, even when a song precedes its listing in the archive."""
+    for receipt, body in _saved_pages(folders, site, Counter()):
+        if not receipt or _field(receipt, "status", "http_status") != 200 or receipt.get("error"):
+            continue
+        url = receipt.get("url") or ""
+        if site.is_listing(url):
+            html = decode(body, _content_type(receipt))
+            if html is not None:
+                yield url, html
+
+
+def _saved_pages(
+    folders: Sequence[Path], site: ModuleType, counts: Counter
+) -> Iterator[tuple[dict | None, bytes]]:
     for folder in folders:
         parts = sorted(folder.glob("pages-*.tar.gz"))
         if not parts:
@@ -453,22 +476,15 @@ def read_pages(
                     if kind == "receipts":
                         receipts[key] = json.loads(data.decode("utf-8"))
                         if key in waiting:
-                            reason = _one_page(
-                                site, receipts.pop(key), waiting.pop(key), rows, credits, parse_song
-                            )
-                            counts[reason or "songs_out"] += 1
+                            yield receipts.pop(key), waiting.pop(key)
                         continue
                     counts["pages_in"] += 1
                     if getattr(site, "RECEIPT_AFTER_PAGE", False) and key not in receipts:
                         waiting[key] = data
                         continue
-                    reason = _one_page(
-                        site, receipts.pop(key, None), data, rows, credits, parse_song
-                    )
-                    counts[reason or "songs_out"] += 1
+                    yield receipts.pop(key, None), data
         counts["receipts_without_page"] += len(receipts)
         counts["no_receipt"] += len(waiting)
-    return list(rows.values()), credits, counts
 
 
 def _one_page(

@@ -266,3 +266,63 @@ def test_robots_blocks_a_song_before_a_request(tmp_path):
 def test_missing_artist_and_translation():
     assert site.parse_song(PAGE.replace("<a href=", "<em href=", 2), URL)[2] == "no_artist"
     assert site.parse_song(PAGE.replace("Verse", "Translation"), URL)[2] == "translation"
+
+
+def _card(link=URL, title="Invented Title", artist="First Artist"):
+    return f"""<a class="group" href="{link}">
+    <span class="truncate">{title}</span><span class="truncate">{artist}</span></a>"""
+
+
+NO_TRANSPOSE = PAGE.replace(f'<a href="{URL}?t=-1"></a>', "").replace(
+    f'<a href="{BASE}/artists/second">Second Artist</a>', ""
+)
+
+
+def test_a_unique_list_entry_can_confirm_a_sheet_without_transpose_links():
+    listing = "<main>" + _card() * 2 + "</main>"
+    parse = site.parser_from_listings([(INDEX, listing)])
+    row, artists, reason = parse(NO_TRANSPOSE, URL)
+    assert row and not reason and artists == [("first", "First Artist")]
+    assert (
+        row
+        == site.parse_song(
+            NO_TRANSPOSE.replace("</main>", f'<a href="{URL}?t=1"></a></main>'), URL
+        )[0]
+    )
+    conflict = NO_TRANSPOSE.replace("</main>", f'<a href="{URL}-other?t=1"></a></main>')
+    assert parse(conflict, URL)[2] == "unconfirmed_version"
+    assert parse(PAGE.replace("?t=-1", "?q=1"), URL)[2] == "unconfirmed_version"
+    assert parse(NO_TRANSPOSE.replace(VERSE, ""), URL)[2] == "no_lyric_lines"
+
+
+@pytest.mark.parametrize(
+    "cards",
+    [
+        "",
+        _card(URL + "-other"),
+        _card(title="Another title"),
+        _card(artist="Another singer"),
+        _card() + _card(URL + "-live"),
+        _card() + _card(title="Another title"),
+        _card() + _card(artist="Another singer"),
+    ],
+)
+def test_missing_conflicting_or_ambiguous_listings_stay_unconfirmed(cards):
+    parse = site.parser_from_listings([(INDEX, "<main>" + cards + "</main>")])
+    assert parse(NO_TRANSPOSE, URL) == (None, [], "unconfirmed_version")
+
+
+def test_saved_song_can_precede_its_index(tmp_path, monkeypatch):
+    ids = iter(["20261201T010000Z", "20261201T010001Z"])
+    monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
+    pilot = _collect(
+        tmp_path, {ROBOTS: RULES, URL: NO_TRANSPOSE}, [], request_limit=2, seed_urls=[URL]
+    )
+    assert pilot["songs_left_out"] == {"unconfirmed_version": 1}
+    listing = "<main>" + _card() + "Showing 1 to 1 of 1 results</main>"
+    result = _collect(tmp_path, {ROBOTS: RULES, INDEX: listing}, [], request_limit=2)
+    data = tmp_path / "data"
+    rows, credits, counts = site_pages.read_pages([data / result["path"]], site)
+    assert len(rows) == len(credits) == 1 and rows[0]["song_url"] == URL
+    assert counts["pages_in"] == 4 and counts["not_song_page"] == 3
+    assert site_pages.read_pages([data / pilot["path"]], site)[2]["unconfirmed_version"] == 1
