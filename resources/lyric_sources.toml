@@ -765,6 +765,20 @@ notes = "The site terms restrict copying and redistribution. Use the existing ar
 # --- Persian, Hebrew and Turkish -----------------------------------------------
 
 [[source]]
+id = "melovy"
+name = "Melovy"
+kind = "live_site"
+scope = "countries"
+countries = ["IRN"]
+url = "https://melovy.ir"
+stored_path = ""
+routes = ["live"]
+access = "allowed"
+request_delay_seconds = 2
+checked = true
+notes = "On 2026-12-18, robots.txt listed the sitemap and excluded query URLs and feeds. Read only public sitemaps and HTML pages. The REST API requires authentication (HTTP 401). The contact page asks for credit. Rights to third-party lyrics are unclear. Post dates are not release dates."
+
+[[source]]
 id = "navahang"
 name = "Navahang"
 kind = "site_archive"
