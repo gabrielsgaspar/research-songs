@@ -1,6 +1,7 @@
 """Offline checks for Melovy. The page contents are invented."""
 
 import json
+from datetime import UTC, datetime, timedelta
 from urllib.parse import quote
 
 import pytest
@@ -268,3 +269,258 @@ def test_wait_signal_on_success_stops_before_next_page(tmp_path, headers):
     )
     assert result["state"] == "partial" and result["requests_sent"] == 1
     assert "rate_limits.jsonl" in result["known_gaps"][0]
+
+
+class _Clock:
+    def __init__(self, tmp_path):
+        self.stage = tmp_path / "staging/site_crawl/melovy"
+        self.now = datetime(2026, 12, 19, 12, tzinfo=UTC)
+        self.waits = []
+        self.asked = []
+
+    def sleep(self, seconds):
+        if seconds >= 7200:
+            assert (self.stage / "RUNNING").is_file()
+            status = (self.stage / "status.txt").read_text(encoding="utf-8")
+            assert "state waiting" in status and "resume_at " in status
+            self.waits.append(seconds)
+        self.now += timedelta(seconds=seconds)
+
+
+@pytest.fixture
+def clock(tmp_path, monkeypatch):
+    counter = _Clock(tmp_path)
+    monkeypatch.setattr(crawl, "_now", lambda: counter.now)
+    ids = iter(["20261219T120000Z", "20261219T130000Z"])
+    monkeypatch.setattr(run_records, "new_run_id", lambda now=None: next(ids))
+    return counter
+
+
+def _auto(tmp_path, clock, answers, *, cap=30, maximum=None, urls=None):
+    replies = iter(answers)
+
+    def fetch(url):
+        clock.asked.append(url)
+        reply = next(replies)
+        if callable(reply):
+            reply = reply()
+        if isinstance(reply, tuple):
+            return reply
+        if url == ROBOTS:
+            return reply, {}, b"User-agent: *\nAllow: /"
+        return reply, {}, _page().replace(A, url).encode()
+
+    return crawl.collect(
+        tmp_path,
+        "melovy",
+        "IRN",
+        fetch=fetch,
+        seed_urls=urls or [A],
+        request_limit=cap,
+        auto_resume_429=True,
+        max_resumes=maximum,
+        countries=tmp_path / "countries",
+        sleep=clock.sleep,
+    )
+
+
+def test_wait_and_resume_same_post_without_repeating_saved_pages(tmp_path, clock):
+    result = _auto(tmp_path, clock, [200, 200, 429, 200, 200], urls=[A, B])
+    assert clock.asked == [ROBOTS, A, B, ROBOTS, B]
+    assert clock.waits == [7200]
+    assert result["requests_sent"] == 5 and result["retries"] == 1
+    assert result["songs_written"] == 2 and result["songs_left_out"] == {}
+    assert result["state"] == "complete"
+    assert len(list((clock.stage / "receipts").glob("*.json"))) == 4
+    assert not (clock.stage / "RUNNING").exists()
+    (record,) = run_records.read_run_records("IRN", tmp_path / "countries")
+    assert record.songs_attempted == 2 and record.requests_sent == 5
+    assert "HTTP 429 waits" in record.notes
+    assert "resumes 1 of 6" in record.notes
+    assert "state finished" in (clock.stage / "status.txt").read_text(encoding="utf-8")
+
+
+def test_two_close_repeats_stop(tmp_path, clock):
+    result = _auto(tmp_path, clock, [200, 429, 200, 429, 200, 429])
+    assert result["state"] == "partial"
+    assert clock.waits == [7200, 14400]
+    assert clock.asked == [ROBOTS, A] * 3
+    assert result["requests_sent"] == 6 and result["retries"] == 2
+    assert A not in crawl._load_seen(clock.stage)
+    assert "30 minutes" in result["known_gaps"][0]
+    assert len((clock.stage / "errors.tsv").read_text(encoding="utf-8").splitlines()) == 3
+
+
+def test_stable_period_resets_wait_but_not_total_budget(tmp_path, clock):
+    def stable():
+        clock.now += timedelta(minutes=31)
+        return 429
+
+    result = _auto(tmp_path, clock, [200, 429, 200, stable, 200, stable], maximum=2)
+    assert clock.waits == [7200, 7200]
+    assert "2 automatic resumes" in result["known_gaps"][0]
+    assert result["retries"] == 2 and result["requests_sent"] == 6
+
+
+@pytest.mark.parametrize(
+    ("value", "seconds"), [("30", 7200), ("10800", 10800), ("Sat, 19 Dec 2026 15:00:05 GMT", 10800)]
+)
+def test_wait_at_least_retry_after(tmp_path, clock, value, seconds):
+    headers = {"retry-after": value, "Date": "Sat, 19 Dec 2026 12:00:05 GMT"}
+    result = _auto(tmp_path, clock, [200, (429, headers, b""), 200, 200])
+    assert clock.waits == [seconds]
+    assert result["state"] == "complete"
+
+
+def test_new_robots_rules_apply_to_retry_and_later_songs(tmp_path, clock):
+    new_rules = b"User-agent: *\nDisallow: /first/\nCrawl-delay: 12"
+    result = _auto(tmp_path, clock, [200, 429, (200, {}, new_rules), 200], urls=[A, B])
+    assert clock.asked == [ROBOTS, A, ROBOTS, B]
+    assert clock.now == datetime(2026, 12, 19, 14, 0, 22, tzinfo=UTC)
+    assert result["songs_left_out"] == {"robots_disallowed": 1}
+
+
+def test_robots_429_is_also_bounded(tmp_path, clock):
+    result = _auto(tmp_path, clock, [429, 200, 200])
+    assert clock.asked == [ROBOTS, ROBOTS, A]
+    assert clock.waits == [7200] and result["state"] == "complete"
+
+
+@pytest.mark.parametrize("cap", [2, 3, 4])
+def test_robots_and_retries_share_the_request_limit(tmp_path, clock, cap):
+    result = _auto(tmp_path, clock, [200, 429, 200, 200], cap=cap)
+    assert clock.asked == ([ROBOTS, A] if cap < 4 else [ROBOTS, A, ROBOTS, A])
+    assert clock.waits == ([] if cap < 4 else [7200])
+    assert result["requests_sent"] == len(clock.asked) <= cap
+    assert result["state"] == ("complete" if cap == 4 else "partial")
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        401,
+        403,
+        301,
+        503,
+        0,
+        (200, {}, b"CAPTCHA"),
+        (429, {}, b"CAPTCHA"),
+        (429, {"Retry-After": "not a time"}, b""),
+    ],
+)
+def test_auto_resume_only_retries_plain_429(tmp_path, clock, reply):
+    result = _auto(tmp_path, clock, [200, reply])
+    assert result["state"] == "partial"
+    assert not clock.waits and clock.asked == [ROBOTS, A]
+
+
+def test_deadline_survives_interrupted_sleep(tmp_path, clock, monkeypatch):
+    normal_sleep = clock.sleep
+
+    def interrupt(seconds):
+        if seconds > 100:
+            clock.now += timedelta(hours=1)
+            raise KeyboardInterrupt
+        normal_sleep(seconds)
+
+    monkeypatch.setattr(clock, "sleep", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        _auto(tmp_path, clock, [200, (429, {"Retry-After": "14400"}, b"")])
+    assert not (clock.stage / "RUNNING").exists()
+    monkeypatch.setattr(clock, "sleep", normal_sleep)
+
+    def check_time():
+        assert clock.now == datetime(2026, 12, 19, 16, 0, 5, tzinfo=UTC)
+        return 200
+
+    result = _auto(tmp_path, clock, [check_time, 200])
+    assert clock.waits == [10800] and result["state"] == "complete"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"max_resumes": 2},
+        {"auto_resume_429": True, "max_resumes": 0},
+        {"auto_resume_429": True, "max_resumes": 7},
+    ],
+)
+def test_invalid_resume_options_fail_before_a_request(tmp_path, options):
+    with pytest.raises(crawl.CollectError, match="max-resumes"):
+        crawl.collect(tmp_path, "melovy", "IRN", request_limit=1, **options)
+    assert not (tmp_path / "staging").exists()
+
+
+def test_other_sites_cannot_opt_in(tmp_path):
+    with pytest.raises(crawl.CollectError, match="melovy only"):
+        crawl.collect(tmp_path, "hopamviet", "VNM", auto_resume_429=True)
+
+
+def test_default_six_resumes_and_bound(tmp_path, clock):
+    def stable():
+        clock.now += timedelta(minutes=31)
+        return 429
+
+    result = _auto(tmp_path, clock, [200, stable] * 7)
+    assert result["retries"] == 6 and result["requests_sent"] == 14
+    assert "6 automatic resumes" in result["known_gaps"][0]
+    assert clock.waits == [7200] * 6
+    (record,) = run_records.read_run_records("IRN", tmp_path / "countries")
+    assert "Request limit 14." in record.notes
+    status = (clock.stage / "status.txt").read_text(encoding="utf-8")
+    assert "state stopped" in status and "queue 1" in status and "resumes_left 0" in status
+
+
+def test_first_request_honors_previous_collector_log(tmp_path, clock):
+    clock.stage.mkdir(parents=True)
+    entry = {"utc": "2026-12-19T11:00:00Z", "status": 429, "headers": {}, "url": A}
+    (clock.stage / "rate_limits.jsonl").write_text(json.dumps(entry) + "\n", encoding="utf-8")
+
+    def initial():
+        assert clock.now == datetime(2026, 12, 19, 13, tzinfo=UTC)
+        return 200
+
+    result = _auto(tmp_path, clock, [initial, 200])
+    assert result["state"] == "complete" and result["requests_sent"] == 2
+
+
+def test_no_retrieval_of_saved_urls_on_a_later_invocation(tmp_path, clock):
+    result = _auto(tmp_path, clock, [200, 404, 200], urls=[A, B])
+    assert result["requests_sent"] == 3
+    with pytest.raises(crawl.CollectError, match="no pending"):
+        _auto(tmp_path, clock, [], urls=[A, B])
+    assert not (clock.stage / "RUNNING").exists()
+
+
+def test_cli_selects_bounded_melovy_session(tmp_path, monkeypatch):
+    from typer.testing import CliRunner
+
+    from songs.cli import app
+
+    captured = {}
+
+    def collect(data, source, code, **kw):
+        captured.update(kw)
+        raise ValueError("checked offline")
+
+    monkeypatch.setenv("SONGS_DATA_ROOT", str(tmp_path))
+    monkeypatch.setattr(crawl, "collect", collect)
+    result = CliRunner().invoke(
+        app,
+        [
+            "lyrics",
+            "collect",
+            "melovy",
+            "IRN",
+            "--delay",
+            "5",
+            "--request-limit",
+            "100",
+            "--auto-resume-429",
+            "--max-resumes",
+            "6",
+        ],
+    )
+    assert "checked offline" in result.output
+    assert captured["auto_resume_429"] and captured["max_resumes"] == 6
+    assert captured["request_limit"] == 100 and captured["delay"] == 5

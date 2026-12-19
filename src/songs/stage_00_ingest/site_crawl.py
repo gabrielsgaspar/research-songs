@@ -4,7 +4,7 @@ The collector is the same for every site that has a page reader. It reads
 `robots.txt` first and does not request a page that file disallows. It waits
 between requests. A request with no answer, a server error or an empty page is
 sent again after each wait of `RETRY_WAITS`. Status 401, 403 or 429 stops the
-crawl. A limited session stops for review on transient errors.
+crawl unless a Melovy run opts into bounded waits after HTTP 429.
 Each response is one receipt and one body. At the end the collector packs
 those files into `raw/<source>/<YYYYMMDD>/` (`pages-00001.tar.gz`,
 `members.parquet` and the manifest). A folder that already has a manifest is
@@ -29,6 +29,7 @@ import urllib.request
 from collections import Counter, deque
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
 
@@ -322,7 +323,7 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
             for name in ("Date", *_LIMIT_HEADERS):
                 if (value := response.getheader(name)) is not None:
                     headers[name] = value
-            if response.status not in (200, 404, 410) or not kind.lower().startswith(
+            if response.status not in (200, 404, 410, 429) or not kind.lower().startswith(
                 ("text/html", "text/plain", "text/xml", "application/xml")
             ):
                 return response.status, headers, b""
@@ -337,17 +338,128 @@ def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         conn.close()
 
 
+class _RateLimit(_Stop):
+    def __init__(self, event: dict):
+        super().__init__("HTTP 429")
+        self.event = event
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+def _deadline_429(event: dict, hours: int) -> datetime:
+    """Use the later of the local wait and the server's Retry-After time."""
+    received = datetime.fromisoformat(event["utc"])
+    minimum = received + timedelta(hours=hours)
+    value = event["headers"].get("Retry-After")
+    if value is None:
+        return minimum
+    try:
+        if re.fullmatch(r"[0-9]+", value.strip()):
+            return max(minimum, received + timedelta(seconds=int(value)))
+        target = parsedate_to_datetime(value)
+        if target.tzinfo is None:
+            target = target.replace(tzinfo=UTC)
+        if event.get("server_date"):
+            server = parsedate_to_datetime(event["server_date"])
+            minimum = max(minimum, received + (target - server))
+        return max(minimum, target.astimezone(UTC))
+    except (ValueError, TypeError, OverflowError) as error:
+        raise _Stop("HTTP 429 with invalid Retry-After or Date") from error
+
+
 class _LimitedSession(_Session):
     """Count each attempt. Leave transient failures for review before a retry."""
 
-    def __init__(self, fetch, sleep, delay, limit: int, staging: Path, site):
+    def __init__(self, fetch, sleep, delay, limit: int, staging: Path, site, max_resumes: int):
         super().__init__(fetch, sleep, delay)
         self.limit = limit
         self.site = site
         self.staging = staging
         self.pause = False
+        self.max_resumes = max_resumes
+        self.short_repeats = 0
+        self.resumed_at: datetime | None = None
+        self.waits: list[str] = []
+        self.last_429 = self.resume_at = ""
+        self.remaining = self.fetched = 0
 
-    def _record_limits(self, url: str, status: int, headers: dict[str, str]) -> None:
+    def progress(self, state: str, note: str = "") -> None:
+        message = (
+            f"state {state}\nrequests {self.requests}\nsongs {self.fetched}\n"
+            f"queue {self.remaining}\nresumes {self.retries}\n"
+            f"resumes_left {self.max_resumes - self.retries}\n{note}\n"
+        )
+        if self.last_429:
+            message += f"last_429 {self.last_429}\n"
+        if self.resume_at:
+            message += f"resume_at {self.resume_at}\n"
+        temp = self.staging / "status.tmp"
+        temp.write_text(message, encoding="utf-8", newline="\n")
+        temp.replace(self.staging / "status.txt")
+
+    def _wait(self, event: dict, *, startup: bool = False) -> None:
+        """Wait without polling. A fresh process also observes an unfinished wait."""
+        self.last_429 = event["utc"]
+        self.resume_at = ""
+        hours = event.get("wait_hours", 2)
+        deadline = _deadline_429(event, hours)
+        seconds = (deadline - _now()).total_seconds()
+        if startup and seconds <= 0:
+            return
+        if not self.max_resumes:
+            raise _Stop(f"HTTP 429 wait until {deadline.isoformat()}")
+        if not startup:
+            if self.short_repeats >= 2:
+                raise _Stop("HTTP 429 twice within 30 minutes of resuming")
+            if self.retries >= self.max_resumes:
+                raise _Stop(f"HTTP 429 after {self.retries} automatic resumes")
+            needed = 1 if event["url"] == self._robots_url else 2
+            if self.limit - self.requests < needed:
+                raise _Stop(f"request limit of {self.limit} leaves no retry after HTTP 429")
+        else:
+            self.short_repeats = int(hours == 4)
+        self.resume_at = deadline.isoformat()
+        self.progress("waiting", f"url {event['url']}")
+        print(f"HTTP 429 at {self.last_429}. Wait until {self.resume_at}.", flush=True)
+        self.waits.append(f"{self.last_429} until {self.resume_at}")
+        self.sleep(max(seconds, 0))
+        if not startup:
+            self.retries += 1
+        self.resumed_at = _now()
+        self.resume_at = ""
+        self.pause = False
+        self.progress("running", f"url {self.site.BASE}/robots.txt")
+        print(f"Checking robots.txt after HTTP 429. Resumes {self.retries}.", flush=True)
+
+    def read_robots(self, site, fetch_robots: Callable[[str, bytes], None]) -> None:
+        self.save_robots = fetch_robots
+        log = self.staging / "rate_limits.jsonl"
+        if not self.requests and log.exists():
+            with log.open(encoding="utf-8") as stream:
+                tail = deque(stream, maxlen=1)
+            if tail:
+                event = json.loads(tail[0])
+                if event["status"] == 429 and (self.max_resumes or "wait_hours" in event):
+                    self._wait(event, startup=True)
+        while True:
+            try:
+                super().read_robots(site, fetch_robots)
+                return
+            except _RateLimit as error:
+                self._wait(error.event)
+
+    def get(self, url: str) -> tuple[int, dict[str, str], bytes, str]:
+        while True:
+            try:
+                return super().get(url)
+            except _RateLimit as error:
+                self._wait(error.event)
+                self.read_robots(self.site, self.save_robots)
+                self.progress("running", f"url {url}")
+
+    def _record_limits(self, url: str, status: int, headers: dict[str, str], retry: bool) -> dict:
         """Keep only timing and quota headers, including on refused requests."""
         lower = {key.lower(): value for key, value in headers.items()}
         limits = {k: lower[k.lower()] for k in _LIMIT_HEADERS if k.lower() in lower}
@@ -358,6 +470,13 @@ class _LimitedSession(_Session):
             "server_date": lower.get("date"),
             "headers": limits,
         }
+        if retry:
+            now = _now()
+            if self.resumed_at and now - self.resumed_at <= timedelta(minutes=30):
+                self.short_repeats += 1
+            else:
+                self.short_repeats = 0
+            entry.update(utc=now.isoformat(), wait_hours=4 if self.short_repeats else 2)
         with (self.staging / "rate_limits.jsonl").open("a", encoding="utf-8") as log:
             log.write(json.dumps(entry, ensure_ascii=False) + "\n")
         self.pause = "Retry-After" in limits or any(
@@ -366,6 +485,7 @@ class _LimitedSession(_Session):
         )
         if self.requests <= 2 or status != 200 or self.pause:
             print(f"HTTP {status} rate limit headers {json.dumps(limits)}", flush=True)
+        return entry
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
         if self.pause:
@@ -376,7 +496,6 @@ class _LimitedSession(_Session):
             self.sleep(self.delay)
         self.requests += 1
         status, headers, body = self.fetch(url)
-        self._record_limits(url, status, headers)
         problem = ""
         if re.search(
             rb"captcha|cf-chl-|challenge-platform|challenge-form"
@@ -392,9 +511,13 @@ class _LimitedSession(_Session):
             problem = "empty, non-text or oversized response"
         elif url == self._robots_url and not re.search(rb"(?im)^\s*user-agent\s*:", body):
             problem = "unexpected robots.txt"
+        retry = bool(self.max_resumes and problem == "HTTP 429")
+        event = self._record_limits(url, status, headers, retry)
         if problem:
             with (self.staging / "errors.tsv").open("a", encoding="utf-8") as out:
                 out.write(f"{run_records.utc_now()}\t{status}\t{url}\t{problem}\n")
+            if retry:
+                raise _RateLimit(event)
             if not (
                 status in (404, 410) and problem == f"HTTP {status}" and self.site.song_id(url)
             ):
@@ -652,6 +775,8 @@ def collect(
     reason: str | None = None,
     seed_urls: list[str] | None = None,
     request_limit: int | None = None,
+    auto_resume_429: bool = False,
+    max_resumes: int | None = None,
     fetch: Fetch | None = None,
     sleep: Callable[[float], None] = time.sleep,
     countries: Path | None = None,
@@ -671,6 +796,11 @@ def collect(
         raise CollectError(f"requests to {source} are {listed.access} in the source file")
     if all(item.id != source for item in lyric_sources.sources_for(iso3)):
         raise CollectError(f"{source} does not serve {iso3} in the source file")
+    if auto_resume_429 and source != "melovy":
+        raise CollectError("automatic resumes are available for melovy only")
+    if max_resumes is not None and (not auto_resume_429 or not 1 <= max_resumes <= 6):
+        raise CollectError("use --max-resumes 1 to 6 with --auto-resume-429")
+    resume_limit = (max_resumes or 6) if auto_resume_429 else 0
     limited = getattr(site, "REQUIRE_REQUEST_LIMIT", False)
     if limited and (request_limit is None or request_limit < 1):
         raise CollectError("give a positive --request-limit")
@@ -705,7 +835,9 @@ def collect(
         raise
     delay = max(delay, MIN_DELAY_SECONDS, listed.request_delay_seconds or 0)
     session = (
-        _LimitedSession(fetch or _single_fetch, sleep, delay, request_limit, staging, site)
+        _LimitedSession(
+            fetch or _single_fetch, sleep, delay, request_limit, staging, site, resume_limit
+        )
         if request_limit is not None
         else _Session(fetch or http_fetch, sleep, delay)
     )
@@ -719,10 +851,18 @@ def collect(
         except BaseException:
             _unlock(staging)
             raise
+    if isinstance(session, _LimitedSession):
+        session.remaining = len(queue)
+        if auto_resume_429 and all(site.song_id(u) for u in queue):
+            if not queue:
+                _unlock(staging)
+                raise CollectError("no pending Melovy URLs")
+            session.limit = min(session.limit, len(queue) + 1 + 2 * resume_limit)
     artists = 0
     stopped = ""
     limits: dict = {}
     saved: dict = {}
+    current = ""
     try:
         with run_records.record_run(
             iso3,
@@ -737,25 +877,23 @@ def collect(
             if seed_urls:
                 record.notes = (record.notes + f" Selected {len(seeds)} song URLs.").strip()
             try:
-                saved_robots = {"done": False}
 
                 def remember_robots(url: str, body: bytes) -> None:
                     nonlocal number
-                    if saved_robots["done"]:
-                        return
-                    saved_robots["done"] = True
                     _save_page(staging, number, url, 200, {"Content-Type": "text/plain"}, body, "")
                     number += 1
                     _store_id(staging, number)
 
-                if limited:
-                    record.notes = f"{record.notes} Request limit {request_limit}.".strip()
+                if isinstance(session, _LimitedSession):
+                    record.notes = f"{record.notes} Request limit {session.limit}.".strip()
+                    session.progress("running", f"url {site.BASE}/robots.txt")
                 session.read_robots(site, remember_robots)
                 timed_prefix = ""
                 timed_run = 0
                 skip_prefixes: set[str] = set()
                 while queue:
                     url = queue.popleft()
+                    current = url
                     if url in seen:
                         continue
                     if limited and song_limit == 0 and site.song_id(url):
@@ -772,12 +910,17 @@ def collect(
                         seen.add(url)
                         _append_seen(staging, url)
                         continue
-                    (staging / "status.txt").write_text(
-                        f"requests {session.requests}\nsongs {counts['songs_fetched']}\n"
-                        f"queue {len(queue)}\nurl {url}\n",
-                        encoding="utf-8",
-                        newline="\n",
-                    )
+                    if isinstance(session, _LimitedSession):
+                        session.remaining = len(queue) + 1
+                        session.fetched = counts["songs_fetched"]
+                        session.progress("running", f"url {url}")
+                    else:
+                        (staging / "status.txt").write_text(
+                            f"requests {session.requests}\nsongs {counts['songs_fetched']}\n"
+                            f"queue {len(queue)}\nurl {url}\n",
+                            encoding="utf-8",
+                            newline="\n",
+                        )
                     if (
                         artist_limit is not None
                         and site.is_artist_page(url)
@@ -875,6 +1018,13 @@ def collect(
                     "listings": counts["listings"],
                     **{f"left_out_{name}": value for name, value in left.items()},
                 }
+                if isinstance(session, _LimitedSession) and auto_resume_429:
+                    record.notes += (
+                        f" HTTP 429 automatic resumes {session.retries} of {resume_limit}."
+                    )
+                    if session.waits:
+                        record.notes += " HTTP 429 waits in UTC " + ", ".join(session.waits) + "."
+                    report["resumes_429"] = session.retries
                 record.request_delay_seconds = session.delay
                 record.requests_sent = session.requests
                 record.artists_attempted = artists
@@ -910,11 +1060,13 @@ def collect(
                 saved.update(path=path, state=record.state, gaps=list(record.known_gaps))
                 if path:
                     record.notes = f"{record.notes} Wrote {path}".strip()
-                if limited:
-                    (staging / "status.txt").write_text(
-                        f"requests {session.requests}\nsongs {counts['songs_fetched']}\n"
-                        f"saved {path}\n{stopped or 'Finished'}\n",
-                        encoding="utf-8",
+                if isinstance(session, _LimitedSession):
+                    session.fetched = counts["songs_fetched"]
+                    pending = bool(stopped and current and current not in seen)
+                    session.remaining = len(queue) + int(pending) + counts["robots_disallowed"]
+                    session.progress(
+                        "stopped" if stopped else "finished",
+                        f"saved {path}\n{stopped or 'Finished'}",
                     )
                 if path and not stopped and not limited:
                     for child in staging.rglob("*"):

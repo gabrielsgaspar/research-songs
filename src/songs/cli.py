@@ -482,6 +482,15 @@ def lyrics_collect(
         int | None,
         typer.Option("--request-limit", help="Cap all requests for Dainutekstai or Melovy."),
     ] = None,
+    auto_resume_429: Annotated[
+        bool, typer.Option("--auto-resume-429", help="Wait and retry HTTP 429 on Melovy only.")
+    ] = False,
+    max_resumes: Annotated[
+        int | None,
+        typer.Option(
+            "--max-resumes", min=1, max=6, help="Limit automatic resumes to 1–6. Default 6."
+        ),
+    ] = None,
     reason: Annotated[
         str | None,
         typer.Option(help="Why the site is collected again. Needed to repeat a complete run."),
@@ -512,6 +521,8 @@ def lyrics_collect(
     data = data_root()
     try:
         if source == dainutekstai.SOURCE:
+            if auto_resume_429 or max_resumes is not None:
+                raise ValueError("automatic resumes are available for melovy only")
             if seed_url:
                 raise ValueError("this collector does not accept --seed-url")
             result = dainutekstai.collect(
@@ -529,6 +540,8 @@ def lyrics_collect(
                 source,
                 code,
                 seed_urls=seed_url,
+                auto_resume_429=auto_resume_429,
+                max_resumes=max_resumes,
                 request_limit=request_limit,
                 delay=delay,
                 artist_limit=artist_limit,
