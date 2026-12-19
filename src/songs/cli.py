@@ -483,7 +483,11 @@ def lyrics_collect(
         typer.Option("--request-limit", help="Cap all requests for Dainutekstai or Melovy."),
     ] = None,
     auto_resume_429: Annotated[
-        bool, typer.Option("--auto-resume-429", help="Wait and retry HTTP 429 on Melovy only.")
+        bool,
+        typer.Option(
+            "--auto-resume-429",
+            help="On Melovy, retry HTTP 429, timeouts and HTTP 500, 502, 503 or 504 within limits.",
+        ),
     ] = False,
     max_resumes: Annotated[
         int | None,

@@ -311,29 +311,45 @@ _LIMIT_HEADERS = (
 )
 
 
+_TRANSIENT_STATUSES = (500, 502, 503, 504)
+_TRANSIENT_WAITS = (60, 300)
+_MAX_TRANSIENT_RETRIES = 6
+
+
 def _single_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
     """Send one request without following redirects or reading media files."""
     parts = urlsplit(url)
     conn = http.client.HTTPSConnection(parts.netloc, timeout=TIMEOUT_SECONDS)
+    status = 0
+    headers = {}
     try:
         conn.request("GET", parts.path, headers={"User-Agent": USER_AGENT})
         with conn.getresponse() as response:
+            status = response.status
             kind = response.getheader("Content-Type", "") or ""
             headers = {"Content-Type": kind}
             for name in ("Date", *_LIMIT_HEADERS):
                 if (value := response.getheader(name)) is not None:
                     headers[name] = value
-            if response.status not in (200, 404, 410, 429) or not kind.lower().startswith(
+            if status not in (
+                200,
+                404,
+                410,
+                429,
+                *_TRANSIENT_STATUSES,
+            ) or not kind.lower().startswith(
                 ("text/html", "text/plain", "text/xml", "application/xml")
             ):
                 return response.status, headers, b""
             size = response.length
             body = response.read(8_000_001)
             if size is not None and len(body) < size:
-                return 0, headers, b""
-            return response.status, headers, body
+                return status, {**headers, "X-Incomplete": "1"}, b""
+            return status, headers, body
+    except TimeoutError:
+        return status, {**headers, "X-Timeout": "1"}, b""
     except OSError, http.client.HTTPException:
-        return 0, {}, b""
+        return status, {**headers, "X-Incomplete": "1"}, b""
     finally:
         conn.close()
 
@@ -348,10 +364,13 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-def _deadline_429(event: dict, hours: int) -> datetime:
+def _retry_deadline(event: dict) -> datetime:
     """Use the later of the local wait and the server's Retry-After time."""
     received = datetime.fromisoformat(event["utc"])
-    minimum = received + timedelta(hours=hours)
+    if "wait_hours" in event:
+        minimum = received + timedelta(hours=event["wait_hours"])
+    else:
+        minimum = received + timedelta(seconds=event.get("wait_seconds", 1800))
     value = event["headers"].get("Retry-After")
     if value is None:
         return minimum
@@ -366,11 +385,11 @@ def _deadline_429(event: dict, hours: int) -> datetime:
             minimum = max(minimum, received + (target - server))
         return max(minimum, target.astimezone(UTC))
     except (ValueError, TypeError, OverflowError) as error:
-        raise _Stop("HTTP 429 with invalid Retry-After or Date") from error
+        raise _Stop("invalid Retry-After or Date") from error
 
 
 class _LimitedSession(_Session):
-    """Count each attempt. Leave transient failures for review before a retry."""
+    """Count each request and enforce a shared limit across waits and retries."""
 
     def __init__(self, fetch, sleep, delay, limit: int, staging: Path, site, max_resumes: int):
         super().__init__(fetch, sleep, delay)
@@ -379,17 +398,34 @@ class _LimitedSession(_Session):
         self.staging = staging
         self.pause = False
         self.max_resumes = max_resumes
+        self.started_at = _now()
+        self.waited = timedelta()
+        self.transient_attempts: Counter[str] = Counter()
+        self.transient_retries = 0
         self.short_repeats = 0
         self.resumed_at: datetime | None = None
         self.waits: list[str] = []
         self.last_429 = self.resume_at = ""
         self.remaining = self.fetched = 0
 
+    def timing(self, fetched: int, remaining: int) -> str:
+        now = _now()
+        current = f"UTC {now:%Y-%m-%d %H:%M:%S}"
+        if not fetched:
+            return current
+        active = now - self.started_at - self.waited
+        seconds = max(self.delay, active.total_seconds() / fetched)
+        start = datetime.fromisoformat(self.resume_at) if self.resume_at else now
+        finish = start + timedelta(seconds=seconds * remaining)
+        return f"{current} 終了予想 UTC {finish:%Y-%m-%d %H:%M:%S}"
+
     def progress(self, state: str, note: str = "") -> None:
         message = (
             f"state {state}\nrequests {self.requests}\nsongs {self.fetched}\n"
             f"queue {self.remaining}\nresumes {self.retries}\n"
-            f"resumes_left {self.max_resumes - self.retries}\n{note}\n"
+            f"resumes_left {self.max_resumes - self.retries}\n"
+            f"transient_retries {self.transient_retries}\n"
+            f"{self.timing(self.fetched, self.remaining)}\n{note}\n"
         )
         if self.last_429:
             message += f"last_429 {self.last_429}\n"
@@ -399,17 +435,30 @@ class _LimitedSession(_Session):
         temp.write_text(message, encoding="utf-8", newline="\n")
         temp.replace(self.staging / "status.txt")
 
+    def _sleep_until(self, event: dict, deadline: datetime, reason: str) -> None:
+        start = _now()
+        if deadline <= start:
+            return
+        if not self.max_resumes:
+            raise _Stop(f"{reason} wait until {deadline.isoformat()}")
+        self.resume_at = deadline.isoformat()
+        self.progress("waiting", f"reason {reason}\nurl {event['url']}")
+        print(
+            f"{reason} 待機中 UTC {start:%Y-%m-%d %H:%M:%S} "
+            f"再開予定 UTC {deadline:%Y-%m-%d %H:%M:%S}",
+            flush=True,
+        )
+        self.sleep((deadline - start).total_seconds())
+        self.waited += _now() - start
+        self.resume_at = ""
+        self.pause = False
+
     def _wait(self, event: dict, *, startup: bool = False) -> None:
         """Wait without polling. A fresh process also observes an unfinished wait."""
         self.last_429 = event["utc"]
-        self.resume_at = ""
-        hours = event.get("wait_hours", 2)
-        deadline = _deadline_429(event, hours)
-        seconds = (deadline - _now()).total_seconds()
-        if startup and seconds <= 0:
+        deadline = _retry_deadline(event)
+        if startup and deadline <= _now():
             return
-        if not self.max_resumes:
-            raise _Stop(f"HTTP 429 wait until {deadline.isoformat()}")
         if not startup:
             if self.short_repeats >= 2:
                 raise _Stop("HTTP 429 twice within 30 minutes of resuming")
@@ -419,17 +468,14 @@ class _LimitedSession(_Session):
             if self.limit - self.requests < needed:
                 raise _Stop(f"request limit of {self.limit} leaves no retry after HTTP 429")
         else:
-            self.short_repeats = int(hours == 4)
-        self.resume_at = deadline.isoformat()
-        self.progress("waiting", f"url {event['url']}")
-        print(f"HTTP 429 at {self.last_429}. Wait until {self.resume_at}.", flush=True)
-        self.waits.append(f"{self.last_429} until {self.resume_at}")
-        self.sleep(max(seconds, 0))
+            self.short_repeats = int(
+                event.get("wait_seconds") == 14400 or event.get("wait_hours") == 4
+            )
+        self.waits.append(f"{self.last_429} until {deadline.isoformat()}")
+        self._sleep_until(event, deadline, "HTTP 429")
         if not startup:
             self.retries += 1
         self.resumed_at = _now()
-        self.resume_at = ""
-        self.pause = False
         self.progress("running", f"url {self.site.BASE}/robots.txt")
         print(f"Checking robots.txt after HTTP 429. Resumes {self.retries}.", flush=True)
 
@@ -441,8 +487,12 @@ class _LimitedSession(_Session):
                 tail = deque(stream, maxlen=1)
             if tail:
                 event = json.loads(tail[0])
-                if event["status"] == 429 and (self.max_resumes or "wait_hours" in event):
+                if event["status"] == 429 and (
+                    self.max_resumes or "wait_hours" in event or "wait_seconds" in event
+                ):
                     self._wait(event, startup=True)
+                elif "wait_seconds" in event:
+                    self._sleep_until(event, _retry_deadline(event), event["reason"])
         while True:
             try:
                 super().read_robots(site, fetch_robots)
@@ -459,35 +509,74 @@ class _LimitedSession(_Session):
                 self.read_robots(self.site, self.save_robots)
                 self.progress("running", f"url {url}")
 
-    def _record_limits(self, url: str, status: int, headers: dict[str, str], retry: bool) -> dict:
+    def _record_limits(self, url: str, status: int, headers: dict[str, str], problem: str) -> dict:
         """Keep only timing and quota headers, including on refused requests."""
         lower = {key.lower(): value for key, value in headers.items()}
         limits = {k: lower[k.lower()] for k in _LIMIT_HEADERS if k.lower() in lower}
+        now = _now()
         entry = {
-            "utc": run_records.utc_now(),
+            "utc": now.isoformat(),
             "url": url,
             "status": status,
             "server_date": lower.get("date"),
             "headers": limits,
         }
-        if retry:
-            now = _now()
+        if self.max_resumes and problem == "HTTP 429":
             if self.resumed_at and now - self.resumed_at <= timedelta(minutes=30):
                 self.short_repeats += 1
             else:
                 self.short_repeats = 0
-            entry.update(utc=now.isoformat(), wait_hours=4 if self.short_repeats else 2)
+            entry["wait_seconds"] = 14400 if self.short_repeats else 1800
+        elif self.max_resumes and (
+            problem == "timeout" or (status in _TRANSIENT_STATUSES and problem == f"HTTP {status}")
+        ):
+            attempt = self.transient_attempts[url]
+            if attempt < len(_TRANSIENT_WAITS):
+                entry.update(wait_seconds=_TRANSIENT_WAITS[attempt], reason=problem)
+            elif "Retry-After" in limits:
+                entry.update(wait_seconds=0, reason=problem)
         with (self.staging / "rate_limits.jsonl").open("a", encoding="utf-8") as log:
             log.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        self.pause = "Retry-After" in limits or any(
+        self.quota_empty = any(
             limits.get(k, "").strip() == "0"
             for k in ("RateLimit-Remaining", "X-RateLimit-Remaining")
         )
+        self.pause = "Retry-After" in limits or self.quota_empty
+        if status == 429:
+            self.last_429 = entry["utc"]
+            print(f"HTTP 429 UTC {now:%Y-%m-%d %H:%M:%S}", flush=True)
         if self.requests <= 2 or status != 200 or self.pause:
             print(f"HTTP {status} rate limit headers {json.dumps(limits)}", flush=True)
         return entry
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
+        while True:
+            status, headers, body, problem = self._attempt(url)
+            event = self._record_limits(url, status, headers, problem)
+            if not problem:
+                return status, headers, body
+            with (self.staging / "errors.tsv").open("a", encoding="utf-8") as out:
+                out.write(f"{event['utc']}\t{status}\t{url}\t{problem}\n")
+            if status in (404, 410) and problem == f"HTTP {status}" and self.site.song_id(url):
+                return status, headers, body
+            if status == 429 and "wait_seconds" in event:
+                raise _RateLimit(event)
+            if self.transient_attempts[url] >= len(_TRANSIENT_WAITS):
+                raise _Stop(f"{problem} after {len(_TRANSIENT_WAITS)} retries on this URL")
+            if "wait_seconds" not in event:
+                raise _Stop(problem)
+            if self.quota_empty:
+                raise _Stop("review the server quota in rate_limits.jsonl")
+            if self.requests >= self.limit:
+                raise _Stop(f"{problem} at the request limit of {self.limit}")
+            if self.transient_retries >= _MAX_TRANSIENT_RETRIES:
+                raise _Stop(f"{problem} at the retry limit of {_MAX_TRANSIENT_RETRIES}")
+            self._sleep_until(event, _retry_deadline(event), problem)
+            self.transient_attempts[url] += 1
+            self.transient_retries += 1
+            self.progress("running", f"url {url}")
+
+    def _attempt(self, url: str) -> tuple[int, dict[str, str], bytes, str]:
         if self.pause:
             raise _Stop("review the server wait or quota in rate_limits.jsonl")
         if self.requests >= self.limit:
@@ -505,27 +594,20 @@ class _LimitedSession(_Session):
             re.I,
         ):
             problem = "access challenge or redirect"
+        elif status in (0, 200, *_TRANSIENT_STATUSES) and headers.get("X-Timeout"):
+            problem = "timeout"
+        elif headers.get("X-Incomplete") or headers.get("X-Timeout") or len(body) > 8_000_000:
+            problem = "incomplete or oversized response"
         elif status != 200:
             problem = f"HTTP {status}" if status else "connection failure"
-        elif not body.strip() or len(body) > 8_000_000:
-            problem = "empty, non-text or oversized response"
+        elif not body.strip():
+            problem = "empty or non-text response"
         elif url == self._robots_url and not re.search(rb"(?im)^\s*user-agent\s*:", body):
             problem = "unexpected robots.txt"
-        retry = bool(self.max_resumes and problem == "HTTP 429")
-        event = self._record_limits(url, status, headers, retry)
-        if problem:
-            with (self.staging / "errors.tsv").open("a", encoding="utf-8") as out:
-                out.write(f"{run_records.utc_now()}\t{status}\t{url}\t{problem}\n")
-            if retry:
-                raise _RateLimit(event)
-            if not (
-                status in (404, 410) and problem == f"HTTP {status}" and self.site.song_id(url)
-            ):
-                raise _Stop(problem)
-        if url == self._robots_url:
+        elif url == self._robots_url:
             for delay in re.findall(rb"(?im)^\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", body):
                 self.delay = max(self.delay, float(delay))
-        return status, headers, body
+        return status, headers, body, problem
 
 
 def _alive(pid: int) -> bool:
@@ -857,7 +939,9 @@ def collect(
             if not queue:
                 _unlock(staging)
                 raise CollectError("no pending Melovy URLs")
-            session.limit = min(session.limit, len(queue) + 1 + 2 * resume_limit)
+            session.limit = min(
+                session.limit, len(queue) + 1 + 2 * resume_limit + _MAX_TRANSIENT_RETRIES
+            )
     artists = 0
     stopped = ""
     limits: dict = {}
@@ -976,6 +1060,24 @@ def collect(
                         print(
                             f"{source} requests={session.requests} queue={len(queue)}", flush=True
                         )
+                    fetched = counts["songs_fetched"]
+                    if fetched and fetched % 25 == 0 and site.song_id(url):
+                        timing = ""
+                        if source == "melovy" and isinstance(session, _LimitedSession):
+                            remaining = (
+                                len(queue)
+                                if song_limit is None
+                                else min(len(queue), song_limit - fetched)
+                            )
+                            timing = " " + session.timing(fetched, remaining)
+                        try:
+                            print(
+                                f"{source} songs={fetched} "
+                                f"parsed={counts['songs_parsed']} queue={len(queue)}{timing}",
+                                flush=True,
+                            )
+                        except UnicodeError:
+                            pass
                     if (
                         song_limit is not None
                         and (not limited or song_limit != 0)
@@ -984,15 +1086,6 @@ def collect(
                         limits["song_limit"] = song_limit
                         stopped = f"The run reached the song limit of {song_limit}."
                         break
-                    if counts["songs_fetched"] and counts["songs_fetched"] % 25 == 0:
-                        try:
-                            print(
-                                f"{source} songs={counts['songs_fetched']} "
-                                f"parsed={counts['songs_parsed']} queue={len(queue)}",
-                                flush=True,
-                            )
-                        except UnicodeError:
-                            pass
             except _Stop as stop:
                 stopped = f"The run stopped: {stop}."
                 limits["stopped"] = str(stop)
@@ -1025,6 +1118,11 @@ def collect(
                     if session.waits:
                         record.notes += " HTTP 429 waits in UTC " + ", ".join(session.waits) + "."
                     report["resumes_429"] = session.retries
+                    record.notes += (
+                        f" Transient retries {session.transient_retries}"
+                        f" of {_MAX_TRANSIENT_RETRIES}."
+                    )
+                    report["transient_retries"] = session.transient_retries
                 record.request_delay_seconds = session.delay
                 record.requests_sent = session.requests
                 record.artists_attempted = artists
