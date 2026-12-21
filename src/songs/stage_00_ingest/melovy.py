@@ -44,7 +44,7 @@ _VERSION = re.compile(
     r"\b(?:کاور|دمو|میکس)\b|\b(?:remix|version|live)\b",
     re.I,
 )
-_TRANSLATION = re.compile(r"ترجمه|معنی (?:آهنگ|ترانه)|\btranslation\b", re.I)
+_TRANSLATION = re.compile(r"ترجمه|معنی (?:آهنگ|ترانه)|معن[یي]\s*[:：]|\btranslation\b", re.I)
 _METADATA = re.compile(
     r"دانلود|https?://|www\.|melovy|ملووی|متن (?:آهنگ|ترانه)|"
     r"^(?:شاعر|ترانه[ ‌]?سرا|آهنگ[ ‌]?ساز|تنظیم|میکس|ترانه|موزیک|"
@@ -215,6 +215,24 @@ def _paragraphs(block: Element, translated: bool) -> tuple[list[Element], str]:
     return selected, ""
 
 
+def _clean_line(line: str) -> str:
+    """Remove stand-alone stage labels, credits and links inside the text."""
+    line = re.sub(r"[♩♬♫♪♭♯]+", " ", line).strip()
+    if not re.search(r"\w", line):
+        return ""
+    if re.fullmatch(r'[“"]?\[[^\]]{1,80}\][”"]?', line):
+        return ""
+    if re.match(r"^(?:ملودی|شعر|songwriters?)\s*[:：]", line, re.I):
+        return ""
+    if line.startswith(("دانلود آهنگ ", "دانلود اهنگ ", "دانلود مداحی ")):
+        return ""
+    if re.fullmatch(r"(?:کروس|کورس)\s*:\s*\d+ بار تکرار", line):
+        return ""
+    if re.fullmatch(r"[آ-ی ]{2,28}\s*:", line):
+        return ""
+    return re.sub(r"^(?:کروس|کورس|دکلمه)\s*:\s*", "", line)
+
+
 def _verses(block: Element, translated: bool) -> tuple[list[str], str]:
     if not block.text():
         return [], "held_image_only" if block.find("img") else "no_lyrics"
@@ -225,6 +243,8 @@ def _verses(block: Element, translated: bool) -> tuple[list[str], str]:
     for paragraph in paragraphs:
         if not paragraph.text():
             continue
+        if re.match(r"^توضیحات\b.*[:：]$", paragraph.text()):
+            break
         if any(len(a.text()) > 1 for a in paragraph.find_all("a")) or any(
             e.tag not in {"br", "strong", "b", "i", "em", "span", "img", "a", "u"}
             for e in paragraph.elements()
@@ -233,17 +253,9 @@ def _verses(block: Element, translated: bool) -> tuple[list[str], str]:
         stanza = []
         for raw in verse_text(paragraph).strip().split("\n"):
             line = " ".join(raw.split())
-            if re.fullmatch(
-                r"\[(?:verse|intro|outro|chorus|(?:pre|post)[- ]chorus|"
-                r"bridge|refrain|hook|interlude|guitar solo)\b[^\]]*\]",
-                line,
-                re.I,
-            ):
-                line = ""
-            if re.fullmatch(r"[─┤├ ♩♬♫♪♭]+", line) or line.startswith(
-                ("دانلود آهنگ ", "دانلود اهنگ ", "دانلود مداحی ")
-            ):
-                line = ""
+            if re.match(r"^گفتنی است\s*[:：]", line):
+                return [], "held_annotation"
+            line = _clean_line(line)
             if _METADATA.search(line):
                 return [], "held_annotation"
             stanza.append(line)
@@ -330,6 +342,8 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None,
     if len(fields) != 1:
         return None, [], "held_missing_credit"
     singer, title = fields[0]
+    if re.fullmatch(r"دعای روز .+ ماه رمضان", title):
+        return None, [], "not_song"
     if _VERSION.search(title):
         return None, [], "held_version"
     if "دانلود" in title:

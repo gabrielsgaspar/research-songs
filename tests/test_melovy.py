@@ -730,3 +730,28 @@ def test_audio_post_with_four_lines_is_held_even_without_an_image():
         m.parse_song(_page("<p>یک<br>دو<br>سه<br>چهار</p>") + "<audio></audio>", A)[2]
         == "held_possible_excerpt"
     )
+
+
+def test_comment_after_a_stanza_and_writer_credit_are_not_lyrics():
+    page = _page(
+        "<p>یک<br>شعر : نمونه<br>دو<br>Songwriters: Example</p>"
+        "<p>توضیحات جدید نمونه:</p><p>درباره نمونه</p>"
+    )
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "یک\n\nدو"
+
+
+def test_inline_translation_is_held_even_with_a_parenthesis():
+    page = _page("<p>نمونه<br>(معنی: نمونه دیگر)</p>")
+    assert m.parse_song(page, A)[2] == "held_translation"
+
+
+def test_section_markers_and_music_notes():
+    page = _page("<p>[Solo]<br>♪ یک ♬<br>کروس : 2 بار تکرار<br>کورس : دو</p>")
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "یک\n\nدو"
+
+
+def test_daily_prayer_is_not_a_song():
+    page = _page().replace("ساختگی", "دعای روز یکم ماه رمضان")
+    assert m.parse_song(page, A)[2] == "not_song"
