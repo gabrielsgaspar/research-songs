@@ -100,7 +100,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [IDN](../../countries/IDN/) | 20 | 2026-12-11 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, kapanlagi, lrclib, old_pipeline, text_copies | 28624 |
 | [IND](../../countries/IND/) | 22 | 2026-12-11 | drop_copies, dump_name, held_title, old_layout | genius, giitaayan, gitimala, held_songs, lrclib, old_pipeline, text_copies | 61692 |
 | [IRL](../../countries/IRL/) | 18 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, nicolas_bzrd_songs, old_pipeline, text_copies | 31210 |
-| [IRN](../../countries/IRN/) | 43 | 2026-12-15 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, lrclib, musicdel, mustext, navahang, old_pipeline, ritmahang, text_copies, zibamatn | 15157 |
+| [IRN](../../countries/IRN/) | 52 | 2026-12-19 | drop_copies, dump_name, held_title, live, old_layout | genius, held_songs, lrclib, melovy, musicdel, mustext, navahang, old_pipeline, ritmahang, text_copies, zibamatn | 15157 |
 | [IRQ](../../countries/IRQ/) | 21 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | aama, aghanilyrics, fnanen, genius, held_songs, lrclib, old_pipeline, tarab_hf, text_copies | 4820 |
 | [ISL](../../countries/ISL/) | 32 | 2026-12-15 | drop_confirmed, drop_copies, dump_name, held_title, live, old_layout | confirmed_credit_songs, eurovision_lyrics_hf, genius, glatkistan, guitarparty, held_songs, lrclib, old_pipeline, text_copies | 8889 |
 | [ISR](../../countries/ISR/) | 33 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | genius, hebrew_lyrics_hf, held_songs, hngn, joinmyjam, jyrics, lrclib, old_pipeline, text_copies, zemereshet | 32927 |
