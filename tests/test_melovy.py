@@ -621,3 +621,112 @@ def test_retry_after_on_last_failure_cannot_extend_retry_budget(tmp_path, clock)
     assert clock.waits == [60, 300] and "after 2 retries" in result["known_gaps"][0]
     result = _auto(tmp_path, clock, [200, 200])
     assert clock.waits == [60, 300, 900] and result["state"] == "complete"
+
+
+def test_devotional_credit_must_match_lyric_heading():
+    page = _page().replace("دانلود آهنگ اول و دوم به نام", "دانلود مداحی اول و دوم -")
+    row, artists, reason = m.parse_song(page, A)
+    assert not reason and row and row["song_name"] == "ساختگی"
+    assert artists == [("one", "اول"), ("two", "دوم")]
+    assert m.parse_song(page.replace(" - ساختگی", " - دیگر"), A)[2] == "held_heading"
+
+
+def test_band_path_and_credit_keep_source_spelling():
+    group = f'<a href="{m.BASE}/bands/example/">آبی ها</a>'
+    page = _page(tags=group).replace("اول و دوم", "گروه آبی‌ها")
+    row, artists, reason = m.parse_song(page, A)
+    assert not reason and row and row["artist_url"] == m.BASE + "/bands/example/"
+    assert artists == [("bands/example", "گروه آبی‌ها")]
+
+
+def test_ambiguous_tag_is_held():
+    tags = _tags() + f'<a href="{m.BASE}/bands/another/">اول</a>'
+    assert m.parse_song(_page(tags=tags), A)[2] == "held_artist"
+
+
+def test_artist_without_a_profile_needs_the_headline_too():
+    page = _page(tags="").replace("اول و دوم", "نمونه")
+    assert m.parse_song(page, A)[2] == "held_artist"
+    page = page.replace(" </h1>", " از نمونه</h1>")
+    row, artists, reason = m.parse_song(page, A)
+    assert not reason and row and row["artist_url"] is None
+    assert artists == [(None, "نمونه")]
+    assert m.parse_song(page.replace("نمونه", "خواننده ناشناس"), A)[2] == "held_unknown_artist"
+
+
+def test_use_only_the_original_before_a_translation_heading():
+    page = _page("<p>ساختگی یک<br>ساختگی دو</p><h2>ترجمه فارسی</h2><p>Example</p>", label="ترجمه")
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "ساختگی یک\nساختگی دو"
+    assert m.parse_song(page.replace("<h2>ترجمه فارسی</h2>", ""), A)[2] == "held_translation"
+    assert m.parse_song(_page("<h2>ترجمه:</h2><p>Example</p>"), A)[2] == "held_translation"
+
+
+def test_strip_music_dividers_and_standalone_download_labels():
+    page = _page("<p>یک<br>───┤ ♩♬♫♪♭ ├───<br>دو<br>دانلود آهنگ ساختگی<br>سه</p>")
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "یک\n\nدو\n\nسه"
+    assert m.parse_song(_page("<p>یک<br>تنظیم قطعه : دو</p>"), A)[2] == "held_annotation"
+    assert m.parse_song(_page("<p>یک<br>به زودی منتشر می شود</p>"), A)[2] == "held_annotation"
+
+
+@pytest.mark.parametrize(
+    ("kind", "reason"),
+    [
+        ("وبلاگ ملووی", "not_song"),
+        ("قرائت قرآن صوتی", "not_song"),
+        ("آلبوم", "collection"),
+        ("بزودی", "held_preview"),
+    ],
+)
+def test_category_exclusions(kind, reason):
+    page = _page() + f'<div class="dsate-mi">{kind}</div>'
+    assert m.parse_song(page, A)[2] == reason
+
+
+def test_duplicate_text_needs_the_same_performers(tmp_path):
+    parse, _ = m.prepare_parser(tmp_path)
+    first = _page()
+    second = first.replace(A, B).replace("42", "43").replace("ساختگی", "دیگر")
+    assert parse(first, A)[0]
+    assert parse(second, B)[2] == "duplicate_performance"
+    other = second.replace("/tag/one/", "/tag/other/").replace("اول", "سوم")
+    assert parse(other, B)[0]
+
+
+def test_body_heading_can_mark_a_version_absent_from_the_headline():
+    page = (
+        _page()
+        .replace("به نام ساختگی", "به نام ساختگی ریمیکس")
+        .replace("متن آهنگ ساختگی", "متن آهنگ ساختگی ریمیکس")
+    )
+    assert m.parse_song(page, A)[2] == "held_version"
+
+
+def test_block_translation_and_verse_labels():
+    page = _page("<p>[Chorus]<br>Sample</p><h3>ترجمه فارسی</h3><p>نمونه</p>", label="ترجمه")
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "Sample"
+    assert m.parse_song(_page("<p>Пример<br>نمونه</p>"), A)[2] == "held_mixed_languages"
+
+
+def test_direct_verse_blocks_preserve_blank_lines():
+    page = _page("<div>نمونه یک</div><div>نمونه دو</div>")
+    row, _, reason = m.parse_song(page, A)
+    assert not reason and row and row["lyrics"] == "نمونه یک\n\nنمونه دو"
+
+
+def test_full_second_credit_can_identify_an_alias(tmp_path):
+    parse, _ = m.prepare_parser(tmp_path)
+    page = _page() + "<h4>Download New Music Example - Sample</h4>"
+    alias = page.replace("42", "43").replace("اول", "سوم").replace("/tag/one/", "/tag/three/")
+    assert parse(page, A)[0]
+    assert parse(alias, A)[2] == "duplicate_performance"
+    assert parse(alias.replace("Sample", "Another"), A)[0]
+
+
+def test_audio_post_with_four_lines_is_held_even_without_an_image():
+    assert (
+        m.parse_song(_page("<p>یک<br>دو<br>سه<br>چهار</p>") + "<audio></audio>", A)[2]
+        == "held_possible_excerpt"
+    )

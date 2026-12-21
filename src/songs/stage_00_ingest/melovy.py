@@ -1,7 +1,10 @@
 """Read Melovy's WordPress post sitemaps and public song pages."""
 
+import hashlib
 import re
 import sys
+import unicodedata
+from pathlib import Path
 from urllib.parse import quote, unquote
 from xml.etree import ElementTree
 
@@ -31,17 +34,24 @@ COLUMNS = (
     "release_year_raw",
     "retrieved_at_utc",
 )
-ARTIST_URL = BASE + "/tag/{}/"
 INSTRUMENTAL = frozenset({"instrumental", "بی کلام"})
 TITLE_KINDS = ()
 _CREDIT = re.compile(r"دانلود آهنگ (.+?) به نام (.+?) با لینک مستقیم")
-_TAG = re.compile(re.escape(BASE) + r"/tag/([^/?#]+)/")
+_DEVOTIONAL = re.compile(r"دانلود مداحی (.+?) - (.+?) با لینک مستقیم")
+_TAG = re.compile(re.escape(BASE) + r"/(tag|bands)/([^/?#]+)/")
+_VERSION = re.compile(
+    r"ریمی?کس|رمیکس|ورژن|نسخه|اجرای زنده|بازخوانی|آکوستیک|"
+    r"\b(?:کاور|دمو|میکس)\b|\b(?:remix|version|live)\b",
+    re.I,
+)
 _TRANSLATION = re.compile(r"ترجمه|معنی (?:آهنگ|ترانه)|\btranslation\b", re.I)
 _METADATA = re.compile(
     r"دانلود|https?://|www\.|melovy|ملووی|متن (?:آهنگ|ترانه)|"
     r"^(?:شاعر|ترانه[ ‌]?سرا|آهنگ[ ‌]?ساز|تنظیم|میکس|ترانه|موزیک|"
     r"خواننده|lyrics by|music by|composer|arrangement)\s*[:：\-]|"
-    r"^(?:تکرار|ادامه مطلب|بخشی از متن|بزودی|به زودی)\b",
+    r"^(?:ادامه مطلب|بخشی از متن|بزودی|به زودی)\b|^تکرار(?:\s*[:：]|$)|"
+    r"^(?:تنظیم قطعه|آهنگسازی|شعر و ملودی|شعر و آهنگ|ترانه و ملودی|میکس و مستر)[^:：]*[:：]|"
+    r"(?:منتشر می[ ‌]?شود|پخش (?:به زودی|بزودی))",
     re.I,
 )
 
@@ -116,62 +126,142 @@ def crawl_urls(html: str, page_url: str) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
-def _credits(root: Element, singer: str) -> list[tuple[str, str]]:
-    """Match the credit line to tag names. One tag can name a group."""
+def ARTIST_URL(artist: str) -> str:
+    if artist.startswith("bands/"):
+        return f"{BASE}/{artist}/"
+    return f"{BASE}/tag/{artist}/"
+
+
+def _name_key(name: str) -> str:
+    """Compare tag spelling without changing the displayed credit or URL."""
+    name = unicodedata.normalize("NFC", name).translate(str.maketrans("كي", "کی"))
+    return re.sub(r"[\s‌]", "", name)
+
+
+def _credits(root: Element, singer: str) -> list[tuple[str | None, str]]:
     box = root.find("div", "tag-si")
     if not box:
         return []
-    tags = {}
+    tags: dict[str, set[str]] = {}
     for a in box.find_all("a"):
         tag = _TAG.fullmatch(a.attrs.get("href", ""))
         if tag and a.text():
-            tags[a.text()] = quote(unquote(tag[1]), safe="")
-    if singer in tags:
-        return [(tags[singer], singer)]
-    ordered = []
+            key = quote(unquote(tag[2]), safe="")
+            if tag[1] == "bands":
+                key = "bands/" + key
+            tags.setdefault(_name_key(a.text()), set()).add(key)
+    ordered: list[tuple[str | None, str]] = []
     while singer:
-        matches = [name for name in tags if singer == name or singer.startswith(name + " و ")]
-        if len(matches) != 1:
+        names = [singer, *(singer[: m.start()] for m in re.finditer(" و ", singer))]
+        matches = []
+        for name in names:
+            ids = tags.get(_name_key(name), set()).copy()
+            if name.startswith("گروه "):
+                ids.update(
+                    i for i in tags.get(_name_key(name[5:]), set()) if i.startswith("bands/")
+                )
+            if ids:
+                matches.append((ids, name))
+                if name == singer:
+                    break
+        if len(matches) != 1 or len(matches[0][0]) != 1:
             return []
-        name = matches[0]
-        ordered.append((tags.pop(name), name))
+        ids, name = matches[0]
+        artist = next(iter(ids))
+        if any(previous == artist for previous, _ in ordered):
+            return []
+        ordered.append((artist, name))
         singer = singer.removeprefix(name).removeprefix(" و ")
     return ordered
 
 
-def _verses(block: Element) -> tuple[list[str], str]:
+def _paragraphs(block: Element, translated: bool) -> tuple[list[Element], str]:
+    """Only separate a translation that follows its own heading."""
+    headings = [child for child in block.elements() if child.tag in ("h2", "h3", "h4")]
+    boundary = [
+        h
+        for h in headings
+        if re.search(
+            r"^ترجمه(?: فارسی|:|$)|\benglish\b.*\blyrics\b|\blyrics\b.*\benglish\b", h.text(), re.I
+        )
+    ]
+    if translated and not boundary:
+        return [], "held_translation"
+    if not headings and not block.text(lambda node: node.tag == "p"):
+        return block.find_all("p"), ""
+    selected = []
+    past_boundary = False
+    for child in block.children:
+        if isinstance(child, str):
+            if child.strip():
+                return [], "held_layout"
+        elif child.tag == "p" or (
+            child.tag == "div" and (not child.classes() or "lyrics" in child.classes())
+        ):
+            if not past_boundary:
+                selected.append(child)
+        elif child in boundary and len(boundary) == 1:
+            past_boundary = True
+        elif child.tag == "h2" and child.text().rstrip(":") == "متن آهنگ" and not selected:
+            continue
+        elif child.tag in ("h2", "h3", "h4") and (
+            child.text().startswith(("دانلود آهنگ ", "متن آهنگ ")) or child.find("a")
+        ):
+            continue
+        else:
+            return [], "held_layout"
+    if boundary and not selected:
+        return [], "held_translation"
+    return selected, ""
+
+
+def _verses(block: Element, translated: bool) -> tuple[list[str], str]:
     if not block.text():
         return [], "held_image_only" if block.find("img") else "no_lyrics"
-    if _TRANSLATION.search(block.text()):
-        return [], "held_translation"
-    paragraphs = block.find_all("p")
-    if not paragraphs or block.text(lambda node: node.tag == "p"):
-        return [], "held_layout"
-    lines = []
+    paragraphs, reason = _paragraphs(block, translated or bool(_TRANSLATION.search(block.text())))
+    if reason:
+        return [], reason
+    lines: list[str] = []
     for paragraph in paragraphs:
         if not paragraph.text():
             continue
-        if any(a.text() for a in paragraph.find_all("a")) or any(
+        if any(len(a.text()) > 1 for a in paragraph.find_all("a")) or any(
             e.tag not in {"br", "strong", "b", "i", "em", "span", "img", "a", "u"}
             for e in paragraph.elements()
         ):
             return [], "held_markup"
-        text = verse_text(paragraph).strip()
-        stanza = [" ".join(line.split()) for line in text.split("\n")]
-        if any(_METADATA.search(line) for line in stanza):
-            return [], "held_annotation"
+        stanza = []
+        for raw in verse_text(paragraph).strip().split("\n"):
+            line = " ".join(raw.split())
+            if re.fullmatch(
+                r"\[(?:verse|intro|outro|chorus|(?:pre|post)[- ]chorus|"
+                r"bridge|refrain|hook|interlude|guitar solo)\b[^\]]*\]",
+                line,
+                re.I,
+            ):
+                line = ""
+            if re.fullmatch(r"[─┤├ ♩♬♫♪♭]+", line) or line.startswith(
+                ("دانلود آهنگ ", "دانلود اهنگ ", "دانلود مداحی ")
+            ):
+                line = ""
+            if _METADATA.search(line):
+                return [], "held_annotation"
+            stanza.append(line)
         if lines:
             lines.append("")
         lines.extend(stanza)
     visible = [s for s in lines if s]
+    if not visible:
+        return [], "held_image_only" if block.find("img") else "no_lyrics"
     if block.find("img") and len(visible) <= 4:
         return [], "held_possible_excerpt"
-    if re.search("[A-Za-z]", block.text()) and re.search("[آ-ی]", block.text()):
+    text = " ".join(visible)
+    if re.search("[A-Za-zА-я一-龯가-힣]", text) and re.search("[آ-ی]", text):
         return [], "held_mixed_languages"
     return lines, ""
 
 
-def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]], str]:
+def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str | None, str]], str]:
     """Read one WordPress post. Keep version and translation questions for review."""
     key = song_id(url)
     if not key:
@@ -196,39 +286,106 @@ def parse_song(html: str, url: str) -> tuple[dict | None, list[tuple[str, str]],
     if not headline:
         return None, [], "parse_heading"
     category = root.find("div", "dsate-mi")
-    context = " ".join(
-        [headline.text(), category.text() if category else "", unquote(key).replace("-", " ")]
-    )
+    kind = category.text() if category else ""
+    if "وبلاگ ملووی" in kind or "قرائت قرآن" in kind:
+        return None, [], "not_song"
+    if "آلبوم" in kind:
+        return None, [], "collection"
+    context = " ".join([headline.text(), kind, unquote(key).replace("-", " ")])
     if re.search(r"بی[ ‌]?کلام|\binstrumental\b", context, re.I):
         return None, [], "instrumental"
-    if re.search(r"ریمیکس|رمیکس|ورژن|نسخه|اجرای زنده|\b(?:remix|version|live)\b", context, re.I):
+    if _VERSION.search(context):
         return None, [], "held_version"
-    if _TRANSLATION.search(context):
-        return None, [], "held_translation"
+    if "بزودی" in kind:
+        return None, [], "held_preview"
     blocks = root.find_all("div", "matn-aa")
     if not blocks:
         if len(root.find_all("audio")) > 1:
             return None, [], "collection"
-        return None, [], "no_lyric_block" if root.find("div", "name-faen") else "parse_layout"
+        if root.find("div", "name-faen") or root.find("audio"):
+            return None, [], "no_lyric_block"
+        return None, [], "parse_layout"
     if len(blocks) != 1:
         return None, [], "held_multiple_blocks"
     block = blocks[0]
-    lines, reason = _verses(block)
+    lines, reason = _verses(block, bool(_TRANSLATION.search(context)))
     if reason:
         return None, [], reason
+    if root.find("audio") and sum(bool(line) for line in lines) <= 4:
+        return None, [], "held_possible_excerpt"
     heading = block.parent.find("h3") if block.parent else None
     box = root.find("div", "name-faen")
-    fields = (
-        [m.groups() for h in box.find_all("h2") if (m := _CREDIT.fullmatch(h.text()))]
-        if box
-        else []
-    )
+    headings = box.find_all("h2") if box else []
+    fields = [
+        match.groups()
+        for h in headings
+        if (match := _CREDIT.fullmatch(h.text()) or _DEVOTIONAL.fullmatch(h.text()))
+    ]
+    if not fields and heading:
+        match = re.fullmatch(
+            r"(?:دانلود )?(?:مولودی|آهنگ(?: کردی)?) (.+?) از (.+)", headline.text()
+        )
+        if match and heading.text() == f"متن آهنگ {match[1]} {match[2]}":
+            fields.append((match[2], match[1]))
     if len(fields) != 1:
-        return None, [], "parse_credits"
+        return None, [], "held_missing_credit"
     singer, title = fields[0]
+    if _VERSION.search(title):
+        return None, [], "held_version"
+    if "دانلود" in title:
+        return None, [], "held_heading"
     if not heading or heading.text() != f"متن آهنگ {title} {singer}":
         return None, [], "held_heading"
+    if re.search(r"ناشناس|ناشناخته|نامشخص|اجرای گروهی|گروه کر$|^مختلف$", singer):
+        return None, [], "held_unknown_artist"
     artists = _credits(root, singer)
     if not artists:
-        return None, [], "held_artist"
+        box_tags = root.find("div", "tag-si")
+        untagged = box_tags and not any(
+            _TAG.fullmatch(a.attrs.get("href", "")) for a in box_tags.find_all("a")
+        )
+        if (
+            untagged
+            and re.search(r"(?<!\w)" + re.escape(singer) + r"(?!\w)", headline.text())
+            and not re.search(r" و |[&,،/+]|\b(?:ft|feat)\b", singer, re.I)
+        ):
+            artists = [(None, singer)]
+        else:
+            return None, [], "held_artist"
     return song_row(sys.modules[__name__], url, title, artists, lines, provider_song_id=post_ids[0])
+
+
+def _performance_keys(html: str, row: dict, artists: list[tuple[str | None, str]]) -> list[tuple]:
+    """Compare whole texts with profile IDs, credit names or a second full credit."""
+    text = " ".join(row["lyrics"].split())
+    digest = hashlib.sha256(text.encode()).digest()
+    keys = [(digest, "names", tuple(sorted(_name_key(name) for _, name in artists)))]
+    if all(key for key, _ in artists):
+        keys.append((digest, "profiles", tuple(sorted(key for key, _ in artists if key))))
+    english = re.findall(r"<h4[^>]*>\s*Download New Music\s+([^<]+?)\s*</h4>", html, re.I)
+    if len(english) == 1 and re.fullmatch(r".+? - .+", english[0]):
+        keys.append(
+            (
+                digest,
+                "alias",
+                (_name_key(row["song_name"]), " ".join(english[0].casefold().split())),
+            )
+        )
+    return keys
+
+
+def prepare_parser(data: Path):
+    """Keep the first post for each performance in the input archives."""
+    seen: dict[tuple, str] = {}
+
+    def parse(html: str, url: str):
+        row, artists, reason = parse_song(html, url)
+        if row is not None:
+            keys = _performance_keys(html, row, artists)
+            if any(key in seen and seen[key] != row["provider_song_id"] for key in keys):
+                return None, [], "duplicate_performance"
+            for key in keys:
+                seen[key] = row["provider_song_id"]
+        return row, artists, reason
+
+    return parse, []
