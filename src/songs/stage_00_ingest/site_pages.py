@@ -71,6 +71,7 @@ SITES = (
     "lyricslk",
     "matinder",
     "mediastar",
+    "melovy",
     "mojimlyrics",
     "musiburma",
     "musica",

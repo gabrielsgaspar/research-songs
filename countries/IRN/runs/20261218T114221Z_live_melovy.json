@@ -1,0 +1,33 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261218T114014Z",
+  "code_commit": "aca7b089a1d2b87f8547c42d71e83770fd227fb3",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-18T11:42:46Z",
+  "iso3": "IRN",
+  "known_gaps": [
+    "The run reached the song limit of 10."
+  ],
+  "limits_hit": {
+    "song_limit": 10
+  },
+  "notes": "Selected 10 song URLs. Request limit 11. Wrote raw/melovy/20261219/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 11,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261218T114221Z",
+  "schema_version": 2,
+  "song_limit": 10,
+  "songs_accepted": 0,
+  "songs_attempted": 10,
+  "songs_rejected": {
+    "pending_layout_review": 10
+  },
+  "source": "melovy",
+  "started_utc": "2026-12-18T11:42:21Z",
+  "state": "partial"
+}

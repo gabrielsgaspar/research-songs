@@ -1,0 +1,31 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261218T114014Z",
+  "code_commit": "aca7b089a1d2b87f8547c42d71e83770fd227fb3",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-18T11:41:49Z",
+  "iso3": "IRN",
+  "known_gaps": [
+    "Saved the lists only."
+  ],
+  "limits_hit": {
+    "song_limit": 0
+  },
+  "notes": "Request limit 23. Wrote raw/melovy/20261218/",
+  "request_delay_seconds": 2.0,
+  "requests_sent": 23,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261218T114016Z",
+  "schema_version": 2,
+  "song_limit": 0,
+  "songs_accepted": 0,
+  "songs_attempted": 0,
+  "songs_rejected": {},
+  "source": "melovy",
+  "started_utc": "2026-12-18T11:40:16Z",
+  "state": "partial"
+}
