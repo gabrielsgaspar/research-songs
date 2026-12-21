@@ -1,0 +1,32 @@
+{
+  "artist_limit": null,
+  "artists_attempted": 0,
+  "backfilled": false,
+  "bulk_file": null,
+  "campaign_id": "20261217T123049Z",
+  "code_commit": "d0eb8dea047a49d5ed3c0b10f9e2d17194cbf7c6",
+  "deadline_utc": null,
+  "ended_utc": "2026-12-17T12:34:10Z",
+  "iso3": "THA",
+  "known_gaps": [
+    "The run stopped: the run reached the request limit of 2."
+  ],
+  "limits_hit": {
+    "request_limit": 2,
+    "stopped": "the run reached the request limit of 2"
+  },
+  "notes": "Reuse the first sitemap after the URL fix and read only the second sitemap. Limit of 2 requests. Wrote raw/oldsonghome/20261219/",
+  "request_delay_seconds": 10,
+  "requests_sent": 2,
+  "route": "live",
+  "rows_added": 0,
+  "run_id": "20261217T123359Z",
+  "schema_version": 2,
+  "song_limit": null,
+  "songs_accepted": 0,
+  "songs_attempted": 0,
+  "songs_rejected": {},
+  "source": "oldsonghome",
+  "started_utc": "2026-12-17T12:33:59Z",
+  "state": "partial"
+}

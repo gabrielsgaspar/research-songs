@@ -1449,6 +1449,20 @@ checked = true
 notes = "A site archive dated 2026-11-11 exists. The songs have no year and no language. Many artist names have a Thai and a Latin form."
 
 [[source]]
+id = "oldsonghome"
+name = "Old Song Home"
+kind = "live_site"
+scope = "countries"
+countries = ["THA"]
+url = "https://oldsonghome.com"
+stored_path = ""
+routes = ["live"]
+access = "allowed"
+request_delay_seconds = 2
+checked = true
+notes = "Checked 2026-12-17. https://oldsonghome.com/robots.txt lists no restricted paths. Use a request limit for public song pages, sheet music sitemaps and public WordPress metadata. The site shows a copyright notice. We found no license for bulk collection or redistribution."
+
+[[source]]
 id = "kapanlagi"
 name = "KapanLagi"
 kind = "live_site"
@@ -2359,10 +2373,11 @@ scope = "countries"
 countries = ["AZE"]
 url = "https://akkordlar.az"
 stored_path = ""
-routes = ["archive"]
-access = "unknown"
+routes = ["archive", "live"]
+access = "allowed"
+request_delay_seconds = 2.0
 checked = true
-notes = ""
+notes = "The site was rebuilt in November 2026 with about 6,300 lyric pages. robots.txt, checked on 2026-12-16: 'Disallow: /' for 11 named crawlers (GPTBot, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, Bytespider, Meta-ExternalAgent, cohere-training-data-crawler, Diffbot, Omgilibot), 'Allow: /' for every other crawler, and no crawl delay. The collector sends its own name and obeys robots.txt. The terms page (updated 2026-11-02, checked on 2026-12-16) gives the content for personal, non-commercial learning and performing, and says that the rights belong to the authors. It does not forbid bulk copying or crawlers."
 
 [[source]]
 id = "georgianlyrics"

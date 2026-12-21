@@ -480,7 +480,9 @@ def lyrics_collect(
     ] = None,
     request_limit: Annotated[
         int | None,
-        typer.Option("--request-limit", help="Cap all requests for Dainutekstai or Melovy."),
+        typer.Option(
+            "--request-limit", help="Cap requests for Dainutekstai, Old Song Home or Melovy."
+        ),
     ] = None,
     auto_resume_429: Annotated[
         bool,

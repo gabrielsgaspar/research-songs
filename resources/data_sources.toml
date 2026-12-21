@@ -39,7 +39,20 @@ unit = "2011 international dollars"
 url = "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database"
 raw_path = "raw/gdp_maddison/20261013/"
 checked = true
-notes = "This is the GDP series in the country-year panel."
+notes = "This is the GDP series in the country-year panel. It ends in 2022; the panel extends it with `gdp_growth_wdi`."
+
+[[source]]
+id = "gdp_growth_wdi"
+concept = "GDP per capita growth"
+status = "canonical"
+columns = []
+source = "World Bank, World Development Indicators, NY.GDP.PCAP.KD.ZG"
+version = "last updated 2026-11-11, downloaded 2026-12-17"
+unit = "percent per year, real GDP per capita in constant 2015 US dollars"
+url = "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG"
+raw_path = "raw/gdp_growth_wdi/20261217/"
+checked = true
+notes = "Used only to carry `gdp_per_capita` past the last Maddison year: each later year is the year before times one plus the growth rate. The chain stops at the first year with no rate. `gdp_source_name` names the extension on those rows."
 
 [[source]]
 id = "gdp_pwt"

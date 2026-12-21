@@ -16,7 +16,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [ATG](../../countries/ATG/) | 2 | 2026-11-21 | old_layout | old_pipeline | 12 |
 | [AUS](../../countries/AUS/) | 18 | 2026-12-15 | drop_copies, dump_name, held_title, old_layout | genius, held_songs, lrclib, old_pipeline, text_copies | 116456 |
 | [AUT](../../countries/AUT/) | 19 | 2026-12-15 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 29161 |
-| [AZE](../../countries/AZE/) | 20 | 2026-12-15 | drop_confirmed, drop_copies, dump_name, manual_review, old_layout | akkordlar, confirmed_credit_songs, genius, geniusru, lrclib, old_pipeline, review_workbook, text_copies, textpesenok | 1669 |
+| [AZE](../../countries/AZE/) | 22 | 2026-12-17 | drop_confirmed, drop_copies, dump_name, live, manual_review, old_layout | akkordlar, confirmed_credit_songs, genius, geniusru, lrclib, old_pipeline, review_workbook, text_copies, textpesenok | 2100 |
 | [BDI](../../countries/BDI/) | 6 | 2026-12-10 | dump_name, manual_review, old_layout | letras, lrclib, old_pipeline, review_workbook | 375 |
 | [BEL](../../countries/BEL/) | 58 | 2026-12-11 | drop_copies, dump_name, held_title, live, manual_review, old_layout | dainuzodziai, genius, hebrew_lyrics_hf, held_songs, karaoketexty, kugeci, lacoccinelle, letras, lrclib, lyricsmy, musica, nhaccuatui, old_pipeline, paroles2chansons, parolesnet, review_workbook, songteksten, stixoi, tekstomanija, text_copies, textovenapesni, textpesenok, tkaraoke, zoznam_hudba | 52473 |
 | [BEN](../../countries/BEN/) | 15 | 2026-12-10 | drop_copies, dump_name, held_title, manual_review, old_layout | genius, held_songs, kasilyrics, lacoccinelle, letras, lrclib, old_pipeline, parolesnet, review_workbook, text_copies, textpesenok | 1066 |
@@ -203,7 +203,7 @@ Generated from `countries/*/runs/` by `uv run songs lyrics coverage --write`. Do
 | [TCA](../../countries/TCA/) | 2 | 2026-11-21 | old_layout | old_pipeline | 0 |
 | [TCD](../../countries/TCD/) | 3 | 2026-12-10 | dump_name, old_layout | lrclib, old_pipeline | 25 |
 | [TGO](../../countries/TGO/) | 10 | 2026-12-15 | drop_copies, dump_name, manual_review, old_layout | genius, lacoccinelle, lrclib, old_pipeline, paroles2chansons, review_workbook, text_copies | 920 |
-| [THA](../../countries/THA/) | 29 | 2026-12-15 | drop_copies, dump_name, held_title, manual_review, old_layout | deungdutjai, genius, held_songs, lrclib, old_pipeline, review_workbook, text_copies | 21217 |
+| [THA](../../countries/THA/) | 38 | 2026-12-17 | drop_copies, dump_name, held_title, live, manual_review, old_layout | deungdutjai, genius, held_songs, lrclib, old_pipeline, oldsonghome, review_workbook, text_copies | 21217 |
 | [TJK](../../countries/TJK/) | 2 | 2026-11-21 | old_layout | old_pipeline | 16 |
 | [TKM](../../countries/TKM/) | 2 | 2026-11-21 | old_layout | old_pipeline | 1 |
 | [TLS](../../countries/TLS/) | 2 | 2026-11-21 | old_layout | old_pipeline | 2 |

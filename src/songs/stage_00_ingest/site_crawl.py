@@ -30,8 +30,9 @@ from collections import Counter, deque
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
+from functools import partial
 from pathlib import Path
-from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote_from_bytes, unquote_to_bytes, urljoin, urlsplit, urlunsplit
 
 from songs.common import lyric_sources, manifests, paths, run_records, tar_parts
 from songs.stage_00_ingest.site_pages import page_links, site_module, site_path
@@ -48,6 +49,7 @@ SOURCES = (
     "aama",
     "akordite",
     "afghansonglyrics",
+    "akkordlar",
     "besedilo",
     "gitimala",
     "glatkistan",
@@ -58,6 +60,7 @@ SOURCES = (
     "melovy",
     "musiburma",
     "musica",
+    "oldsonghome",
     "paroles2chansons",
     "parolesnet",
     "pesninet",
@@ -84,21 +87,35 @@ class _Stop(Exception):
     """The crawl ends now. The text is the cause."""
 
 
+class _RequestLimit(_Stop):
+    """The next request would exceed the limit for this run."""
+
+
 def request_url(url: str) -> str:
     """Return `url` with its path percent-encoded. Slashes stay slashes."""
     parts = urlsplit(url)
-    path = quote(unquote(parts.path), safe="/")
+    path = quote_from_bytes(unquote_to_bytes(parts.path), safe="/")
     return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
 
-def _http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would send an extra request outside the session's count."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _http_fetch(url: str, *, follow_redirects: bool = True) -> tuple[int, dict[str, str], bytes]:
     socket.setdefaulttimeout(TIMEOUT_SECONDS)
     try:
         request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT})
     except UnicodeError:
         return 400, {}, b""
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        send = urllib.request.urlopen
+        if not follow_redirects:
+            send = urllib.request.build_opener(_NoRedirect()).open
+        with send(request, timeout=TIMEOUT_SECONDS) as response:
             kind = response.headers.get("Content-Type", "")
             return response.status, {"Content-Type": kind}, response.read()
     except UnicodeError:
@@ -111,7 +128,7 @@ def _http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
         return 0, {"X-Timeout": "1"}, b""
 
 
-def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+def http_fetch(url: str, *, follow_redirects: bool = True) -> tuple[int, dict[str, str], bytes]:
     """Send one GET. Return the status, a content-type header and the body.
 
     Status 0 means no answer. The body is the bytes the site sent. A path that
@@ -121,7 +138,7 @@ def http_fetch(url: str) -> tuple[int, dict[str, str], bytes]:
     box: dict = {}
 
     def run() -> None:
-        box["result"] = _http_fetch(url)
+        box["result"] = _http_fetch(url, follow_redirects=follow_redirects)
 
     thread = threading.Thread(target=run, daemon=True)
     thread.start()
@@ -176,7 +193,12 @@ def _accept(site, url: str) -> str | None:
 def _linked(site, html: str, page_url: str) -> list[str]:
     """Return the song and listing URLs a page links to."""
     if hasattr(site, "crawl_urls"):
-        return [url for url in site.crawl_urls(html, page_url) if url]
+        try:
+            return [url for url in site.crawl_urls(html, page_url) if url]
+        except ValueError as error:
+            if getattr(site, "REQUIRE_REQUEST_LIMIT", False):
+                raise _Stop(str(error)) from error
+            raise
     found: list[str] = []
     seen: set[str] = set()
 
@@ -234,8 +256,15 @@ def _seeds(site) -> list[str]:
 class _Session:
     """One run: robots first, a wait between requests, a stop when the site refuses."""
 
-    def __init__(self, fetch: Fetch, sleep: Callable[[float], None], delay: float) -> None:
+    def __init__(
+        self,
+        fetch: Fetch,
+        sleep: Callable[[float], None],
+        delay: float,
+        request_limit: int | None = None,
+    ) -> None:
         self.fetch, self.sleep, self.delay = fetch, sleep, delay
+        self.request_limit = request_limit
         self.requests = self.errors = self.errors_in_a_row = self.robots_disallowed = 0
         self.retries = 0
         self.robots_ready = False
@@ -243,7 +272,13 @@ class _Session:
 
     def _send(self, url: str) -> tuple[int, dict[str, str], bytes]:
         waits = iter(RETRY_WAITS)
+        wait = None
         while True:
+            if self.request_limit is not None and self.requests >= self.request_limit:
+                raise _RequestLimit(f"the run reached the request limit of {self.request_limit}")
+            if wait is not None:
+                self.retries += 1
+                self.sleep(wait)
             if self.requests:
                 self.sleep(self.delay)
             self.requests += 1
@@ -252,6 +287,11 @@ class _Session:
             except UnicodeError:
                 return 400, {}, b""
             self.requests += int(headers.get("X-Redirect-Requests", "0"))
+            if self.request_limit is not None:
+                if 300 <= status < 400:
+                    raise _Stop(f"the site redirected the request with HTTP {status}")
+                if b"challenge-form" in body or b"cf-chl-" in body:
+                    raise _Stop("the site returned an access challenge")
             if headers.get("X-Timeout"):
                 return status, headers, body
             empty = status == 200 and not body.strip()
@@ -259,8 +299,6 @@ class _Session:
             wait = next(waits, None) if passing else None
             if wait is None:
                 return status, headers, body
-            self.retries += 1
-            self.sleep(wait)
 
     def read_robots(self, site, fetch_robots: Callable[[str, bytes], None]) -> None:
         from urllib.robotparser import RobotFileParser
@@ -388,7 +426,7 @@ def _retry_deadline(event: dict) -> datetime:
         raise _Stop("invalid Retry-After or Date") from error
 
 
-class _LimitedSession(_Session):
+class _MelovySession(_Session):
     """Count each request and enforce a shared limit across waits and retries."""
 
     def __init__(self, fetch, sleep, delay, limit: int, staging: Path, site, max_resumes: int):
@@ -794,7 +832,7 @@ def _pack(data: Path, staging: Path, folder: Path, site, stopped: str, counts: d
     if not has_pages and not stopped:
         return None
     folder.mkdir(parents=True)
-    if getattr(site, "REQUIRE_REQUEST_LIMIT", False):
+    if site.SOURCE == "melovy":
         for name in ("errors.tsv", "rate_limits.jsonl"):
             if (staging / name).is_file():
                 (folder / name).write_bytes((staging / name).read_bytes())
@@ -854,9 +892,9 @@ def collect(
     delay: float = MIN_DELAY_SECONDS,
     artist_limit: int | None = None,
     song_limit: int | None = None,
+    request_limit: int | None = None,
     reason: str | None = None,
     seed_urls: list[str] | None = None,
-    request_limit: int | None = None,
     auto_resume_429: bool = False,
     max_resumes: int | None = None,
     fetch: Fetch | None = None,
@@ -883,11 +921,12 @@ def collect(
     if max_resumes is not None and (not auto_resume_429 or not 1 <= max_resumes <= 6):
         raise CollectError("use --max-resumes 1 to 6 with --auto-resume-429")
     resume_limit = (max_resumes or 6) if auto_resume_429 else 0
-    limited = getattr(site, "REQUIRE_REQUEST_LIMIT", False)
-    if limited and (request_limit is None or request_limit < 1):
-        raise CollectError("give a positive --request-limit")
-    if not limited and request_limit is not None:
-        raise CollectError("--request-limit is available for dainutekstai and melovy")
+    is_melovy = source == "melovy"
+    bounded = getattr(site, "REQUIRE_REQUEST_LIMIT", False)
+    if request_limit is not None and not bounded:
+        raise CollectError(f"--request-limit is not available for {source}")
+    if bounded and (request_limit is None or request_limit < 1):
+        raise CollectError(f"give a positive --request-limit for {source}")
     if seed_urls:
         seeds = []
         for url in seed_urls:
@@ -898,7 +937,7 @@ def collect(
                 or not site.song_id(url)
             ):
                 raise CollectError(f"expected a song page on {site.BASE}: {url}")
-            if limited:
+            if bounded:
                 url = site.canonicalize(url)
             if url not in seeds:
                 seeds.append(url)
@@ -916,24 +955,25 @@ def collect(
         _unlock(staging)
         raise
     delay = max(delay, MIN_DELAY_SECONDS, listed.request_delay_seconds or 0)
-    session = (
-        _LimitedSession(
+    if is_melovy and request_limit is not None:
+        session = _MelovySession(
             fetch or _single_fetch, sleep, delay, request_limit, staging, site, resume_limit
         )
-        if request_limit is not None
-        else _Session(fetch or http_fetch, sleep, delay)
-    )
+    else:
+        if fetch is None:
+            fetch = partial(http_fetch, follow_redirects=False) if bounded else http_fetch
+        session = _Session(fetch, sleep, delay, request_limit)
     number = _next_id(staging)
     counts: Counter = Counter()
     queue: deque[str] = deque(url for url in seeds if url not in seen)
     queued = set(queue) | seen
-    if not seed_urls:
+    if is_melovy and not seed_urls:
         try:
             _replay(staging, site, seen, queue, queued)
         except BaseException:
             _unlock(staging)
             raise
-    if isinstance(session, _LimitedSession):
+    if isinstance(session, _MelovySession):
         session.remaining = len(queue)
         if auto_resume_429 and all(site.song_id(u) for u in queue):
             if not queue:
@@ -960,7 +1000,11 @@ def collect(
         ) as record:
             if seed_urls:
                 record.notes = (record.notes + f" Selected {len(seeds)} song URLs.").strip()
+            if bounded and not is_melovy:
+                record.notes = (record.notes + f" Limit of {request_limit} requests.").strip()
             try:
+                if not is_melovy and not seed_urls:
+                    _replay(staging, site, seen, queue, queued)
 
                 def remember_robots(url: str, body: bytes) -> None:
                     nonlocal number
@@ -968,7 +1012,7 @@ def collect(
                     number += 1
                     _store_id(staging, number)
 
-                if isinstance(session, _LimitedSession):
+                if isinstance(session, _MelovySession):
                     record.notes = f"{record.notes} Request limit {session.limit}.".strip()
                     session.progress("running", f"url {site.BASE}/robots.txt")
                 session.read_robots(site, remember_robots)
@@ -980,7 +1024,7 @@ def collect(
                     current = url
                     if url in seen:
                         continue
-                    if limited and song_limit == 0 and site.song_id(url):
+                    if is_melovy and song_limit == 0 and site.song_id(url):
                         limits["song_limit"] = 0
                         stopped = "Saved the lists only."
                         break
@@ -994,7 +1038,7 @@ def collect(
                         seen.add(url)
                         _append_seen(staging, url)
                         continue
-                    if isinstance(session, _LimitedSession):
+                    if isinstance(session, _MelovySession):
                         session.remaining = len(queue) + 1
                         session.fetched = counts["songs_fetched"]
                         session.progress("running", f"url {url}")
@@ -1016,16 +1060,20 @@ def collect(
                     try:
                         status, headers, body, problem = session.get(url)
                     except _Stop:
-                        if limited and session.requests > before and site.song_id(url):
+                        if is_melovy and session.requests > before and site.song_id(url):
                             counts["fetch_failed"] += 1
                         raise
                     except UnicodeError:
                         status, headers, body, problem = 400, {}, b"", "bad_url"
                     if problem == "robots_disallowed":
                         counts["robots_disallowed"] += 1
+                        if bounded and not site.song_id(url):
+                            raise _Stop("robots.txt disallows a sitemap")
                         continue
                     if headers.get("X-Timeout"):
                         counts["timeout"] += 1
+                        if bounded:
+                            raise _Stop("a request timed out")
                         timed_run = timed_run + 1 if section == timed_prefix else 1
                         timed_prefix = section
                         if timed_run >= 2 and section:
@@ -1033,6 +1081,8 @@ def collect(
                         continue
                     if problem:
                         counts["http_error"] += 1
+                        if bounded and not site.song_id(url):
+                            raise _Stop(f"a sitemap request failed with HTTP {status}")
                         if 400 <= status < 500:
                             seen.add(url)
                             _append_seen(staging, url)
@@ -1056,14 +1106,16 @@ def collect(
                         elif link not in queued:
                             counts["robots_disallowed"] += 1
                             queued.add(link)
-                    if limited and not site.song_id(url):
+                            if bounded and not site.song_id(link):
+                                raise _Stop("robots.txt disallows a sitemap")
+                    if is_melovy and not site.song_id(url):
                         print(
                             f"{source} requests={session.requests} queue={len(queue)}", flush=True
                         )
                     fetched = counts["songs_fetched"]
                     if fetched and fetched % 25 == 0 and site.song_id(url):
                         timing = ""
-                        if source == "melovy" and isinstance(session, _LimitedSession):
+                        if source == "melovy" and isinstance(session, _MelovySession):
                             remaining = (
                                 len(queue)
                                 if song_limit is None
@@ -1080,22 +1132,26 @@ def collect(
                             pass
                     if (
                         song_limit is not None
-                        and (not limited or song_limit != 0)
+                        and (not is_melovy or song_limit != 0)
                         and counts["songs_fetched"] >= song_limit
                     ):
                         limits["song_limit"] = song_limit
                         stopped = f"The run reached the song limit of {song_limit}."
+                        if bounded:
+                            record.state = "partial"
                         break
             except _Stop as stop:
                 stopped = f"The run stopped: {stop}."
                 limits["stopped"] = str(stop)
+                if isinstance(stop, _RequestLimit):
+                    limits["request_limit"] = request_limit
                 record.state = "partial"
             except BaseException as error:
                 stopped = f"The run stopped: {type(error).__name__}."
                 limits["stopped"] = type(error).__name__
                 raise
             finally:
-                if limited and (stopped or counts["http_error"] or counts["robots_disallowed"]):
+                if is_melovy and (stopped or counts["http_error"] or counts["robots_disallowed"]):
                     record.state = "partial"
                 if stopped:
                     (staging / STOP_FILE).write_text(stopped + "\n", encoding="utf-8", newline="\n")
@@ -1111,7 +1167,7 @@ def collect(
                     "listings": counts["listings"],
                     **{f"left_out_{name}": value for name, value in left.items()},
                 }
-                if isinstance(session, _LimitedSession) and auto_resume_429:
+                if isinstance(session, _MelovySession) and auto_resume_429:
                     record.notes += (
                         f" HTTP 429 automatic resumes {session.retries} of {resume_limit}."
                     )
@@ -1131,14 +1187,14 @@ def collect(
                     for name in (
                         "http_error",
                         "robots_disallowed",
-                        "fetch_failed" if limited else "parse_error",
+                        "fetch_failed" if is_melovy else "parse_error",
                     )
                 )
                 record.songs_accepted = counts["songs_parsed"]
                 record.songs_rejected = left
                 record.limits_hit = limits
                 record.rows_added = 0
-                if limited and counts["http_error"]:
+                if is_melovy and counts["http_error"]:
                     record.known_gaps.append(
                         f"{counts['http_error']} pages returned HTTP 404 or 410."
                     )
@@ -1158,7 +1214,7 @@ def collect(
                 saved.update(path=path, state=record.state, gaps=list(record.known_gaps))
                 if path:
                     record.notes = f"{record.notes} Wrote {path}".strip()
-                if isinstance(session, _LimitedSession):
+                if isinstance(session, _MelovySession):
                     session.fetched = counts["songs_fetched"]
                     pending = bool(stopped and current and current not in seen)
                     session.remaining = len(queue) + int(pending) + counts["robots_disallowed"]
@@ -1166,7 +1222,7 @@ def collect(
                         "stopped" if stopped else "finished",
                         f"saved {path}\n{stopped or 'Finished'}",
                     )
-                if path and not stopped and not limited:
+                if path and not stopped and not is_melovy:
                     for child in staging.rglob("*"):
                         if child.is_file() and child != staging / "RUNNING":
                             child.unlink(missing_ok=True)

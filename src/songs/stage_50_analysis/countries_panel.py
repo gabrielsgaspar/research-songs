@@ -60,7 +60,7 @@ SCHEMAS = {
     "income_groups": "country_iso3 VARCHAR, world_bank_income_group VARCHAR",
     "sample": "country_iso3 VARCHAR, analysis_tier VARCHAR, analysis_included BOOLEAN, "
     "analysis_exclusion_reason VARCHAR",
-    "gdp": "country_iso3 VARCHAR, year INTEGER, gdp_per_capita DOUBLE",
+    "gdp": "country_iso3 VARCHAR, year INTEGER, gdp_per_capita DOUBLE, gdp_is_extended BOOLEAN",
     "population": "country_iso3 VARCHAR, year INTEGER, population_total DOUBLE, "
     "population_is_projected BOOLEAN, log_population DOUBLE",
     "labor": f"country_iso3 VARCHAR, year INTEGER, {labor.COLUMN} DOUBLE",
@@ -170,6 +170,7 @@ ARTIST_COUNT_METHOD = "distinct artist_id of the eligible songs"
 # Raw files: (input name, concept in the data source file, file name in its raw folder).
 RAW_FILES = {
     "gdp": (gdp.CONCEPT, gdp.FILE_NAME),
+    "gdp_growth": (gdp.GROWTH_CONCEPT, gdp.GROWTH_FILE_NAME),
     "population": (population.CONCEPT, population.FILE_NAME),
     "labor": (labor.CONCEPT, labor.FILE_NAME),
     "fertility": (fertility.CONCEPT, ""),
@@ -329,7 +330,12 @@ def read_tables(
     readers: dict[str, Callable[[], pd.DataFrame]] = {
         "regions": lambda: world_bank_countries.load_regions(inputs["regions"]),
         "income_groups": lambda: world_bank_countries.load_income_groups(inputs["income_groups"]),
-        "gdp": lambda: gdp.load_gdp(inputs["gdp"]),
+        "gdp": lambda: gdp.extend_gdp(
+            gdp.load_gdp(present["gdp"]),
+            gdp.load_growth(present["gdp_growth"])
+            if "gdp_growth" not in absent
+            else pd.DataFrame(columns=["country_iso3", "year", "growth_percent"]),
+        ),
         "population": lambda: population.load_population(inputs["population"]),
         "labor": lambda: labor.load_female_labor_force(inputs["labor"]),
         "fertility": lambda: fertility.load_fertility(inputs["fertility"]),
@@ -338,6 +344,12 @@ def read_tables(
     }
     tables = {"registry": registry, **song}
     tables |= {name: read() for name, read in readers.items() if name not in absent}
+    if "gdp" in tables:
+        extended = tables["gdp"][tables["gdp"]["gdp_is_extended"]]
+        counts |= {
+            "gdp_rows_extended": len(extended),
+            "gdp_countries_extended": extended["country_iso3"].nunique(),
+        }
     tables, absent, counts = _family_tables(inputs, tables, absent, counts)
     parts = [crises.load_hyperinflation(countries)]  # the episodes are a tracked file
     if "banking" not in absent:
@@ -428,8 +440,13 @@ def _family_tables(
     return tables, absent, counts
 
 
-def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.DuckDBPyRelation:
-    """Join the tables into the panel. A table that is not given leaves its columns empty."""
+def join_panel(
+    tables: dict[str, pd.DataFrame], gdp_source_name: str, extended_source_name: str = ""
+) -> duckdb.DuckDBPyRelation:
+    """Join the tables into the panel. A table that is not given leaves its columns empty.
+
+    A GDP row past the last year of the GDP source names `extended_source_name`.
+    """
     connection = duckdb.connect()
     old_codes = pd.DataFrame(OLD_CODES.items(), columns=["old", "iso3"])
     connection.register("old_codes", old_codes)
@@ -485,7 +502,8 @@ def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.
             country_iso3, registry.country_name, years.year, region_name,
             world_bank_income_group, sample.* EXCLUDE (country_iso3), in_wvs, in_evs,
             gdp_per_capita,
-            CASE WHEN gdp_per_capita IS NOT NULL THEN $gdp_source_name END AS gdp_source_name,
+            CASE WHEN gdp_is_extended THEN $extended_source_name
+                WHEN gdp_per_capita IS NOT NULL THEN $gdp_source_name END AS gdp_source_name,
             {yearly_columns},
             crisis_wide.* EXCLUDE (country_iso3, year),
             {any_crisis("state")} AS any_crisis_state,
@@ -504,7 +522,10 @@ def join_panel(tables: dict[str, pd.DataFrame], gdp_source_name: str) -> duckdb.
         {validation_joins}
         ORDER BY country_iso3, year
         """,
-        params={"gdp_source_name": gdp_source_name},
+        params={
+            "gdp_source_name": gdp_source_name,
+            "extended_source_name": extended_source_name or gdp_source_name,
+        },
     )
     if tuple(panel.columns) != COUNTRY_COLUMNS:
         raise ValueError(f"the panel columns differ from the contract: {panel.columns}")
@@ -555,7 +576,10 @@ def build(data: Path, *, allow_missing: bool = False, today: date | None = None)
         )
     inputs = default_inputs(data)
     tables, absent, counts = read_tables(inputs, data, allow_missing=allow_missing)
-    panel = join_panel(tables, canonical(gdp.CONCEPT).source)
+    source = canonical(gdp.CONCEPT).source
+    panel = join_panel(
+        tables, source, f"{source} to its last year, then {canonical(gdp.GROWTH_CONCEPT).source}"
+    )
     folder.mkdir(parents=True)
     out = folder / manifests.COUNTRIES_FILE
     panel.write_parquet(str(out), compression="zstd")
